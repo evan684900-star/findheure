@@ -4704,7 +4704,7 @@ class Component extends DCLogic {
       const b = document.querySelector('[data-fhnewton]');
       if (b && b.offsetParent && !this.nwBusy) {
         const rc = b.getBoundingClientRect(), k = rc.width / 220, box = b.parentElement, ouch = box.querySelector('[data-fhnewton-ouch]');
-        ex = { hx: rc.left + 74 * k - h.x, hy: rc.top + 30 * k - h.y, gy: rc.bottom - 10 * k - h.y, nk: k * 1.1 };
+        ex = { hx: rc.left + 78 * k - h.x, hy: rc.top + 27 * k - h.y, gy: rc.bottom - 10 * k - h.y, nk: k * 1.1 };
         this.nwBusy = true; setTimeout(() => { this.nwBusy = false; }, 5000);
         try {
           box.animate([{ transform: 'translate(0,0) scale(1,1)' }, { transform: `translate(0,${(5 * k).toFixed(1)}px) scale(1.03,.94)`, offset: 0.2 }, { transform: `translate(0,${(-3 * k).toFixed(1)}px) scale(.98,1.03)`, offset: 0.5 }, { transform: 'translate(0,0) scale(1,1)' }], { duration: 520, delay: 540, composite: 'add', easing: 'ease-out' });
