@@ -282,6 +282,11 @@ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 -16px 30px rgba(var(-
 @keyframes fhx-cloud{0%{transform:scale(.3);opacity:0}14%{transform:scale(1.06);opacity:1}22%{transform:scale(1)}86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
 @keyframes fhx-ring{0%{transform:scale(.1);opacity:.9}100%{transform:scale(1);opacity:0}}
 @keyframes fhx-arcin{0%{transform:scale(.2);opacity:0}25%{transform:scale(1);opacity:.9}80%{opacity:.9}100%{opacity:0}}
+/* Newton : la pomme tombe sur la perruque, rebondit et roule ; bulles « Aïe » puis la grande question */
+@keyframes fhx-nwa{0%{transform:translate(0,0) rotate(0deg);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.45)}4%{opacity:1}12%{transform:translate(0,var(--hy)) rotate(25deg);animation-timing-function:cubic-bezier(.2,.6,.45,1)}21%{transform:translate(calc(var(--bx) * .45),calc(var(--hy) - var(--up))) rotate(170deg);animation-timing-function:cubic-bezier(.6,0,1,.5)}30%{transform:translate(calc(var(--bx) * .85),var(--gy)) rotate(340deg);animation-timing-function:cubic-bezier(.2,.6,.45,1)}35%{transform:translate(calc(var(--bx) * .94),calc(var(--gy) - var(--up) * .22)) rotate(390deg);animation-timing-function:cubic-bezier(.6,0,1,.5)}40%{transform:translate(var(--bx),var(--gy)) rotate(430deg);animation-timing-function:cubic-bezier(.2,.7,.4,1)}52%,90%{transform:translate(calc(var(--bx) * 1.14),var(--gy)) rotate(500deg);opacity:1}100%{transform:translate(calc(var(--bx) * 1.14),var(--gy)) rotate(500deg);opacity:0}}
+@keyframes fhx-nwb{0%{transform:translate(0,-100%) scale(.2);opacity:0}10%{transform:translate(0,-100%) scale(1.08);opacity:1}16%{transform:translate(0,-100%) scale(1)}86%{transform:translate(0,-100%) scale(1);opacity:1}100%{transform:translate(0,-108%) scale(.94);opacity:0}}
+@keyframes fhx-nws{0%{transform:rotate(0deg);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:rotate(900deg);opacity:0}}
+@keyframes fhx-nwl{0%{transform:translate(0,0) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion: reduce){[data-fhx] *{animation-duration:.01s!important;animation-iteration-count:1!important}}
 @keyframes fh-ghost{0%{transform:translate3d(-14vw,0,0)}100%{transform:translate3d(118vw,-8vh,0)}}
 @keyframes fh-bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(5deg)}}
@@ -625,6 +630,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.31.0', d: '2026-11-21', items: ['Verger : Isaac Newton lit, adossé au grand pommier. Touchez l’arbre au-dessus de lui (ou Newton) : la pomme lui tombe sur la tête… et il se pose la grande question.|Orchard: Isaac Newton is reading against the big apple tree. Tap the tree above him (or Newton): the apple falls on his head… and he asks the big question.'] },
   { v: '2.30.0', d: '2026-11-21', items: ['Paramètres réorganisés : des rubriques à gauche (Horloge, Date, Langue et région, À l’écran, Thèmes, Police, Couleurs, Fond, Effets, Interface), une seule affichée à la fois.|Settings reorganized: sections on the left (Clock, Date, Language & region, On screen, Themes, Font, Colors, Background, Effects, Interface), one shown at a time.'] },
   { v: '2.29.0', d: '2026-11-21', items: ['Fête de la musique : nouveau décor, avec le groupe sur scène, l’écran géant, la boule à facettes, les lasers, la foule qui saute et les confettis.|Music Day: new scene with the band on stage, a giant screen, a disco ball, lasers, a jumping crowd and confetti.'] },
   { v: '2.28.0', d: '2026-11-21', items: ['Cinq nouvelles choses à toucher dans chaque décor (43 thèmes) : animaux qui sortent ou traversent, bulles de BD, fumée, nuages qui pleuvent, éclairs, ballons, objets lancés…|Five new things to tap in every scene (43 themes): animals peeking or crossing, speech bubbles, smoke, rain clouds, lightning, balloons, thrown objects…', 'Halloween a maintenant sa vraie miniature dans la page Thèmes.|Halloween now has its real thumbnail on the Themes page.', 'Clic sur le fond : marche aussi juste au-dessus de l’heure avec les polices qui débordent.|Background click now also works just above the clock with overflowing fonts.'] },
@@ -1351,7 +1357,7 @@ const DECO_TAP = {
   xmas: [[298, 166, 70, 'moon'], [1318, 676, 120, 'twinkle'], [1318, 476, 40, 'gold'], [298, 716, 70, 'snow'], [1328, 856, 60, 'confetti'], [592, 556, 40, 'bigben']],
   rainwood: [[420, 846, 80, 'ripple'], [1010, 872, 100, 'ripple'], [1330, 820, 60, 'ripple'], [60, 450, 150, 'leaves'], [1555, 470, 140, 'leaves']],
   vineyard: [[1400, 580, 110, 'confetti'], [1250, 330, 60, 'sun']],
-  orchard: [[200, 480, 170, 'leaves'], [300, 150, 55, 'sun'], [1090, 880, 50, 'confetti']],
+  orchard: [[200, 480, 170, 'leaves'], [300, 150, 55, 'sun'], [1090, 880, 50, 'confetti'], [300, 676, 64, 'xnewton'], [306, 812, 72, 'xnewton']],
   camping: [[1330, 140, 50, 'moon'], [760, 800, 70, 'warm'], [800, 220, 200, 'stars']],
   tropical: [[1300, 120, 46, 'sun'], [800, 860, 120, 'bubbles'], [200, 830, 70, 'bubbles'], [1400, 830, 70, 'bubbles']],
   fair: [[600, 170, 200, 'fw'], [130, 650, 70, 'confetti'], [1510, 650, 70, 'confetti']],
@@ -1637,6 +1643,37 @@ function tapX(E, tp) {
       add({ ...box(rr(-20, 20) * u, rr(-6, 6) * u, z), '--tx': dx.toFixed(1) + 'px', '--ty': (rr(-30, 30) * u).toFixed(1) + 'px', animation: `${anim('fhx-walk', rr(1.6, 2.4), dl, 'both cubic-bezier(.2,.5,.5,1)')}, ${anim('fhx-in', 2.4, dl)}` },
         div({ inset: 0, '--hop': (-z * 0.18).toFixed(1) + 'px', animation: `fhx-hop ${rr(0.14, 0.2).toFixed(2)}s linear infinite` }, emo(choose(P[0]), z, { transform: dir > 0 ? 'scaleX(-1)' : undefined, color: P[2] || undefined })));
     }
+  } else if (fx === 'xnewton') {
+    // la pomme de Newton : quelques feuilles, la pomme lui tombe pile sur la perruque, rebondit et roule dans l'herbe ;
+    // des étoiles tournent autour de sa tête, « Aïe ! », puis il se pose LA question
+    const k = tp.nk || u, hx = tp.hx == null ? 0 : tp.hx, hy = tp.hy == null ? 120 * u : tp.hy, gy = tp.gy == null ? hy + 120 * u : tp.gy;
+    const z = 30 * k, y0 = hy - 96 * k;
+    for (let i = 0; i < lite(3); i++) {
+      const lz = rr(16, 22) * k;
+      add({ ...box(hx + rr(-40, 40) * k, y0 + rr(-10, 10) * k, lz), '--tx': (rr(30, 90) * k).toFixed(1) + 'px', '--ty': (rr(110, 180) * k).toFixed(1) + 'px', '--r': rr(-260, 260).toFixed(0) + 'deg', animation: anim('fhx-nwl', rr(2.4, 3.2), i * 0.15, 'both cubic-bezier(.3,.2,.6,1)') },
+        E('svg', { viewBox: '0 0 20 20', width: lz, height: lz, style: { display: 'block' } }, E('path', { d: 'M2 18Q2 4 18 2Q18 16 2 18Z', fill: i % 2 ? '#6aa83f' : '#98c860' }), E('path', { d: 'M3 17Q10 10 16 4', stroke: '#4a8a2e', strokeWidth: 1.3, fill: 'none' })));
+    }
+    const apple = E('svg', { viewBox: '0 0 40 44', width: z, height: z * 1.1, style: { display: 'block', overflow: 'visible' } },
+      E('path', { d: 'M20 12C14 6 3 8 3 22C3 34 11 43 17 42C19 41.6 21 41.6 23 42C29 43 37 34 37 22C37 8 26 6 20 12Z', fill: '#d62d20' }),
+      E('path', { d: 'M20 12C26 6 37 8 37 22C37 34 29 43 23 42C30 36 33 24 28 15C26 11 23 11 20 12Z', fill: '#a81e16' }),
+      E('ellipse', { cx: 11, cy: 19, rx: 3.5, ry: 6, fill: '#ffffff', opacity: 0.45, transform: 'rotate(18 11 19)' }),
+      E('path', { d: 'M20 13Q20 6 23 2', stroke: '#5a3a24', strokeWidth: 2.4, strokeLinecap: 'round', fill: 'none' }),
+      E('path', { d: 'M22 6Q30 -1 36 4Q30 10 22 6Z', fill: '#5f9a3a' }));
+    add({ left: hx - z / 2, top: y0 - z * 0.55, width: z, height: z * 1.1, '--hy': (hy - y0 - z * 0.42).toFixed(1) + 'px', '--gy': (gy - y0 - z * 0.5).toFixed(1) + 'px', '--bx': (120 * k).toFixed(1) + 'px', '--up': (70 * k).toFixed(1) + 'px', transformOrigin: '50% 55%', animation: anim('fhx-nwa', 4.6, 0, 'both') }, apple);
+    // l'impact : « POC ! », éclats, étoiles qui tournent
+    add({ left: hx - 40 * k, top: hy - 6 * k, width: 0, height: 0 }, E('div', { style: { position: 'absolute', transform: 'translate(-50%,-50%)', '--r': '12deg', font: `900 ${(22 * k).toFixed(1)}px/1 'Archivo Black', Geist, system-ui, sans-serif`, color: '#ffd23f', WebkitTextStroke: `${(1.6 * k).toFixed(1)}px #7a2626`, whiteSpace: 'nowrap', animation: anim('fhx-stamp', 1.1, 0.53) } }, 'POC !'));
+    dots(hx, hy, 7, '#fff3c4', 28, 64, 0.53);
+    add({ left: hx, top: hy + 4 * k, width: 0, height: 0, transform: 'scaleY(.42)' },
+      div({ left: 0, top: 0, width: 0, height: 0, animation: anim('fhx-nws', 3.2, 0.6, 'both linear') },
+        ...['⭐', '💫', '✨'].slice(0, lite(3)).map((ch, i) => { const a = i * 2.094, sz = 16 * k; return div({ left: Math.cos(a) * 34 * k - sz / 2, top: Math.sin(a) * 34 * k - sz / 2, width: sz, height: sz }, emo(ch, sz, { transform: 'scaleY(2.2)' })); })));
+    // les bulles : d'abord le cri, puis la question qui le fera entrer dans l'histoire
+    const bub = (txt, dl, dur, think, big) => add({ left: hx + 10 * k, top: hy - 22 * k, width: 0, height: 0 },
+      E('div', { style: { position: 'absolute', left: 0, top: 0, transformOrigin: '0 100%', padding: `${(7 * k).toFixed(0)}px ${(13 * k).toFixed(0)}px`, borderRadius: (think ? 22 : 14) * k, background: '#ffffff', color: '#1d1b20', font: `${big ? 800 : 700} ${Math.max(14, (big ? 22 : 17) * k).toFixed(1)}px/1.15 Geist, system-ui, sans-serif`, whiteSpace: 'nowrap', boxShadow: '0 6px 20px rgba(0,0,0,.28)', animation: anim('fhx-nwb', dur, dl) } },
+        txt,
+        think ? div({ left: 6 * k, bottom: -11 * k, width: 9 * k, height: 9 * k, borderRadius: '50%', background: '#ffffff' }) : div({ left: 12 * k, bottom: -7 * k, width: 14 * k, height: 14 * k, background: '#ffffff', transform: 'rotate(45deg)', borderRadius: 3 }),
+        think ? div({ left: 0, bottom: -20 * k, width: 5 * k, height: 5 * k, borderRadius: '50%', background: '#ffffff' }) : null));
+    bub('Aïe !', 0.62, 1.55, false, true);
+    bub(E('span', null, 'Aïe… mais pourquoi', E('br'), 'vers le ', E('b', { style: { fontWeight: 900, color: '#d62d20', letterSpacing: '.03em' } }, 'BAS'), ' ?'), 2.05, 3.4, true, false);
   } else if (fx === 'xwind') {
     // un coup de vent emporte feuilles, pétales… vers la droite en tourbillonnant
     const k = lite(num(P[1], 10));
@@ -4661,8 +4698,23 @@ class Component extends DCLogic {
   decoTap = (h) => {
     const st = this.state, id = (this.tapN = (this.tapN || 0) + 1), tz = st.s.tz === 'local' ? undefined : st.s.tz, sk = skyLight(st.s, new Date(), tz);
     const fx = h.fx === 'sun' && sk && sk.night > 0.55 ? 'moon' : h.fx, u = Math.max(0.55, Math.min(1.6, Math.max(st.vw, st.vh * 16 / 9) / 1600));
-    this.setState(s0 => ({ taps: [...s0.taps.slice(-5), { id, fx, x: h.x, y: h.y, r: h.r, c: h.c, u, vw: st.vw, vh: st.vh, lite: st.s.quality === 'low', seed: (Date.now() * 7919 + id * 104729) | 0 }] }));
-    setTimeout(() => this.setState(s0 => ({ taps: s0.taps.filter(x => x.id !== id) })), 4200);
+    let ex = null, life = 4200;
+    if (fx === 'xnewton') {
+      // Newton : on vise le haut de sa perruque (son dessin fait 220 × 220), il grimace et sursaute au moment du choc
+      const b = document.querySelector('[data-fhnewton]');
+      if (b && b.offsetParent && !this.nwBusy) {
+        const rc = b.getBoundingClientRect(), k = rc.width / 220, box = b.parentElement, ouch = box.querySelector('[data-fhnewton-ouch]');
+        ex = { hx: rc.left + 74 * k - h.x, hy: rc.top + 30 * k - h.y, gy: rc.bottom - 10 * k - h.y, nk: k * 1.1 };
+        this.nwBusy = true; setTimeout(() => { this.nwBusy = false; }, 5000);
+        try {
+          box.animate([{ transform: 'translate(0,0) scale(1,1)' }, { transform: `translate(0,${(5 * k).toFixed(1)}px) scale(1.03,.94)`, offset: 0.2 }, { transform: `translate(0,${(-3 * k).toFixed(1)}px) scale(.98,1.03)`, offset: 0.5 }, { transform: 'translate(0,0) scale(1,1)' }], { duration: 520, delay: 540, composite: 'add', easing: 'ease-out' });
+          if (ouch) ouch.animate([{ opacity: 0 }, { opacity: 1, offset: 0.01 }, { opacity: 1, offset: 0.95 }, { opacity: 0 }], { duration: 4700, delay: 540 });
+        } catch (e) {}
+      } else if (this.nwBusy) return;
+      life = 5600;
+    }
+    this.setState(s0 => ({ taps: [...s0.taps.slice(-5), { id, fx, x: h.x, y: h.y, r: h.r, c: h.c, u, vw: st.vw, vh: st.vh, lite: st.s.quality === 'low', seed: (Date.now() * 7919 + id * 104729) | 0, ...ex }] }));
+    setTimeout(() => this.setState(s0 => ({ taps: s0.taps.filter(x => x.id !== id) })), life);
   };
   // ---------- objets animés du décor qu'on peut toucher (taxi qui s'arrête, oiseaux qui filent, grande roue qui s'emballe…) ----------
   // les décors marquent ces objets avec data-fhtap="action[:effet]" ; on cherche celui sous le doigt, même s'il bouge

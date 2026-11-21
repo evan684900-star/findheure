@@ -2142,6 +2142,7 @@
   def('orchard', {
     base: (o) => o.bg1,
     layers: (t, o) => {
+      const E0 = t.E;
       const appleTree = (r, x, b, h, big) => tree(r, x, b, h, { cols: ['#6aa83f', '#4a8a2e', '#98c860'], trunk: '#5a3a24', R: 0.38, ground: 'rgba(40,60,20,.25)', tufts: big ? 10 : 4, lobes: big ? [[-0.35, 0.1, 0.8], [0.35, 0.08, 0.85], [0, -0.22, 0.9]] : undefined, dots: { n: Math.round(h / (big ? 9 : 7)), r: Math.max(3, h / 55), c: ['#d62d20', '#e8452c', '#c21f1a', '#f2c230'], out: Math.round(h / 40) } });
       return [
         t.art('sky', (p) => sky(p + 's', [[0, o.bg2], [0.6, o.bg1], [0.85, o.bg3]])),
@@ -2168,23 +2169,108 @@
           s += grass(r, 220, { x0: -10, x1: 1610, y0: 790, y1: 900, h: [10, 26], c: ['#5f8a2e', '#6f9e34', '#8aaa44'], w: 2 });
           // grand pommier à gauche, échelle et panier
           s += appleTree(r, 200, 900, 620, 1);
-          s += line('M330 900L392 610M366 900L428 610', '#8a5a2e', 7) + Array.from({ length: 9 }, (_, i) => line(`M${N(336 + i * 6.5)} ${N(870 - i * 31)}H${N(372 + i * 6.5)}`, '#8a5a2e', 5)).join('');
-          s += path('M430 860L520 860L508 900L442 900Z', '#b07a43') + line('M436 872H514M440 886H510', '#8a5a2e', 3) + [450, 470, 490, 505, 460, 482, 498].map((x, i) => circ(x, i < 4 ? 852 : 842, 11, i % 2 ? '#d62d20' : '#e8452c')).join('');
+          s += line('M450 900L512 610M486 900L548 610', '#8a5a2e', 7) + Array.from({ length: 9 }, (_, i) => line(`M${N(456 + i * 6.5)} ${N(870 - i * 31)}H${N(492 + i * 6.5)}`, '#8a5a2e', 5)).join('');
+          s += path('M560 860L650 860L638 900L572 900Z', '#b07a43') + line('M566 872H644M570 886H640', '#8a5a2e', 3) + [580, 600, 620, 635, 590, 612, 628].map((x, i) => circ(x, i < 4 ? 852 : 842, 11, i % 2 ? '#d62d20' : '#e8452c')).join('');
           // citrouilles et brouette
           [[1080, 880, 30], [1130, 888, 22], [1040, 892, 18]].forEach(([x, y, z]) => { s += ell(x, y, z * 1.25, z, '#e8761c') + ell(x, y, z * 0.55, z, '#f08a24') + rect(x - 3, y - z - 10, 6, 12, '#4a6a2a'); });
           s += path('M1340 840L1470 840L1450 880L1360 880Z', '#7a8a9a') + line('M1470 845L1530 820', '#5a3a24', 7) + circ(1360, 888, 16, '#333333') + circ(1360, 888, 6, '#999999') + [1370, 1392, 1414, 1436, 1384, 1406, 1428].map((x, i) => circ(x, i < 4 ? 834 : 824, 11, i % 3 ? '#d62d20' : '#f2c230')).join('');
           // pommes tombées
-          for (let i = 0; i < 26; i++) { const x = rr(r, 60, 560), y = rr(r, 880, 900); s += circ(x, y, rr(r, 6, 9), pick(r, ['#d62d20', '#c21f1a', '#e8452c'])); }
+          for (let i = 0; i < 26; i++) { const x = i % 2 ? rr(r, 50, 190) : rr(r, 420, 690), y = rr(r, 880, 900); s += circ(x, y, rr(r, 6, 9), pick(r, ['#d62d20', '#c21f1a', '#e8452c'])); }
           return s;
         }),
         t.el('sc', t.img(spr2('scarecrow'), { left: em(860), top: em(640), width: em(120), height: em(200), transformOrigin: '50% 100%', '--a': '2.5deg', animation: 'fhs-rock 5s ease-in-out infinite' })),
         t.still(`<image href="${spr2('scarecrow').slice(5, -2)}" x="860" y="640" width="120" height="200"/>`),
         t.el('sq', t.img(spr2('squirrel'), { left: em(1220), top: em(812), width: em(64), height: em(56), '--hy': em(-28), animation: 'fhs-hop 5s ease-in-out -1s infinite' })),
         t.still(`<image href="${spr2('squirrel').slice(5, -2)}" x="1220" y="812" width="64" height="56"/>`),
+        // Isaac Newton, adossé au grand pommier, plongé dans son livre (toucher l'arbre au-dessus de lui : la pomme lui tombe dessus)
+        t.el('nw', { position: 'absolute', left: em(212), top: em(688), width: em(220), height: em(220), transformOrigin: '10% 100%', '--a': '.8deg', animation: 'fhs-rock 7s ease-in-out infinite' },
+          [E0('div', { key: 'b', 'data-fhnewton': '', style: t.img(spr2('newton'), { inset: 0 }) }), E0('div', { key: 'o', 'data-fhnewton-ouch': '', style: t.img(spr2('newtonOuch'), { inset: 0, opacity: 0 }) })]),
+        t.still(`<image href="${spr2('newton').slice(5, -2)}" x="212" y="688" width="220" height="220"/>`),
         ...drift(t, 'cr', t.n('cr', 3, (r, i) => ({ x: -120, y: rr(r, 150, 300), w: 46, h: 24, x1: 1900, y1: rr(r, -60, 60), dur: rr(r, 22, 30), dl: -i * 9, wing: 'bird', wc: '#1d1b22', flap: 0.7 }))),
-        ...drift(t, 'ap', t.n('ap', 4, (r, i) => ({ x: rr(r, 90, 330), y: rr(r, 420, 520), w: 16, y1: 900 - 470, dur: rr(r, 7, 11), dl: -i * 2.6, fade: true, ease: 'cubic-bezier(.5,0,1,.6)', img: spr('dot', '#d62d20') }))),
+        ...drift(t, 'ap', t.n('ap', 4, (r, i) => ({ x: rr(r, 70, 175), y: rr(r, 420, 520), w: 16, y1: 900 - 470, dur: rr(r, 7, 11), dl: -i * 2.6, fade: true, ease: 'cubic-bezier(.5,0,1,.6)', img: spr('dot', '#d62d20') }))),
       ];
     },
+  });
+
+  // Isaac Newton assis contre le pommier : perruque grise bouclée, jabot blanc, habit brun à boutons d'or, bas blancs, souliers à boucle, livre ouvert sur le genou
+  const NW = { wig: '#ece7dc', wigS: '#cdc4b4', wigD: '#b3a996', skin: '#f2cda8', skinS: '#dfaf88', coat: '#5b2c28', coatS: '#45201d', coatL: '#74403a', vest: '#8a5a2c', gold: '#e6bf55', ink: '#3a2a24', sock: '#f6f2e8', sockS: '#d9d2c2', shoe: '#221c1e' };
+  const nwCurl = (x, y, r) => circ(x, y, r, NW.wig) + path(`M${N(x - r * 0.7)} ${N(y + r * 0.1)}Q${N(x)} ${N(y + r * 1.1)} ${N(x + r * 0.75)} ${N(y + r * 0.05)}`, 'none', ` stroke="${NW.wigS}" stroke-width="${N(r * 0.35)}" stroke-linecap="round"`);
+  function nwHead(ouch) {
+    const C = NW;
+    let s = '';
+    // masse de la perruque, derrière (longues boucles jusqu'à la poitrine)
+    s += path('M50 46Q58 26 78 28Q96 32 96 52Q96 60 92 66L64 70Q60 92 68 118Q54 128 40 120Q26 106 32 84Q34 60 50 46Z', C.wig);
+    s += path('M40 120Q26 106 32 84Q34 70 40 60Q38 84 46 100Q52 112 66 116Q56 126 40 120Z', C.wigS);
+    [[38, 74, 8], [34, 88, 8.5], [36, 102, 8.5], [43, 114, 8], [55, 119, 7.5], [66, 115, 7]].forEach(([x, y, r]) => { s += nwCurl(x, y, r); });
+    // boucles du côté éloigné, derrière la mâchoire
+    s += path('M84 62Q96 70 96 88Q95 104 89 112Q83 102 84 90Q85 78 80 70Z', C.wigS);
+    [[92, 84, 6], [91, 97, 6.5], [87, 108, 6]].forEach(([x, y, r]) => { s += nwCurl(x, y, r); });
+    // cou et visage (de trois quarts, tourné vers la droite)
+    s += path('M66 76L80 76L80 92L66 92Z', C.skinS);
+    s += path('M62 52Q66 40 78 40Q90 42 91 56Q92 64 89 70Q88 82 80 86Q70 88 64 78Q60 66 62 52Z', C.skin);
+    s += path('M64 78Q70 88 80 86Q74 84 70 78Z', C.skinS, ' opacity=".7"');
+    // nez long et fin
+    s += path('M88 52Q92 62 97 69Q95 73.5 89 72.5Q87 66 86 58Z', C.skin) + line('M97 69Q95 73.5 89 72.5', C.skinS, 1.4) + line('M90 71Q91.5 69.5 93 71', C.skinS, 1);
+    // menton un peu pointu, mâchoire
+    s += path('M78 84Q84 86 88 80Q87 86 82 88Q78 88 78 84Z', C.skinS, ' opacity=".55"');
+    s += ell(82, 70, 4, 2.6, '#f0a088', ' opacity=".45"');
+    if (!ouch) {
+      // il lit : paupières baissées, sourcils gris, petit sourire pensif
+      s += line('M78 58Q82 60.5 86 58.5', C.ink, 1.8) + line('M79 59.5L78 61', C.ink, 1);
+      s += line('M77 52.5Q82 50 87 52', '#9a9288', 2);
+      s += line('M80 78Q84 79.5 87 77', '#a5604c', 1.6);
+    } else {
+      // aïe : yeux plissés, sourcils froncés, bouche ouverte, larme
+      s += line('M77 56L84 59L77 62', C.ink, 2.2);
+      s += line('M76 51Q81 54 87 52', '#9a9288', 2.2);
+      s += path('M80 76Q85 73 88 76Q88 82 84 82Q80 81 80 76Z', '#7a2626') + path('M81.5 80Q84 78.5 86.5 80Q85 82 84 82Q82 81.5 81.5 80Z', '#d9595a');
+      s += path('M75 64Q73 69 75 70.5Q77 69 75 64Z', '#9fd4ff');
+    }
+    // perruque devant : raie au milieu, bandeaux sur le front, mèche qui retombe sur l'épaule
+    s += path('M60 58Q58 40 74 34Q88 30 96 42Q98 50 95 56Q90 44 80 42Q74 41 70 46Q64 50 64 66Q60 66 60 58Z', C.wig);
+    s += line('M80 31Q78 36 79 42', C.wigS, 1.6) + line('M70 40Q66 46 66 56M88 38Q93 42 94 50', C.wigS, 1.4);
+    [[60, 60, 6], [58, 70, 6.5]].forEach(([x, y, r]) => { s += nwCurl(x, y, r); });
+    if (ouch) {
+      // la bosse et les étoiles
+      s += circ(72, 30, 8, '#f19a8e') + circ(72, 30, 8, 'none', ' stroke="#c9645a" stroke-width="1.5"') + ell(69.5, 27.5, 2.6, 1.8, '#ffffff', ' opacity=".7"');
+    }
+    return s;
+  }
+  Object.assign(SPR2, {
+    newton: () => {
+      const C = NW;
+      let s = ell(104, 210, 98, 7, 'rgba(40,60,20,.3)');
+      // pan de l'habit posé dans l'herbe
+      s += path('M18 146Q8 192 16 210L74 210Q50 198 42 168Z', C.coatS);
+      // jambe allongée
+      s += path('M46 184Q84 178 120 186L120 206Q84 210 46 208Z', '#3b2320');
+      s += path('M118 187L172 192Q177 199 172 207L118 206Z', C.sock) + path('M118 201L172 203Q174 206 172 207L118 206Z', C.sockS);
+      s += path('M168 189Q180 185 192 194Q198 204 192 209L166 209Z', C.shoe) + rect(166, 203, 7, 6, '#7a1f1f') + rect(173, 192, 9, 7, 'none', ' stroke="#dfe3e8" stroke-width="2" rx="1"');
+      // jambe repliée : cuisse, jarretière, bas blanc, soulier à talon rouge et boucle d'argent
+      s += path('M36 182Q70 148 114 134Q128 132 132 146Q130 158 118 162Q86 172 62 204Z', '#4a2a24') + path('M60 180Q90 160 120 158Q106 168 70 192Z', '#3b2320', ' opacity=".6"');
+      s += path('M116 148Q126 140 134 148L156 198L138 202Z', C.sock) + path('M140 158L156 198L148 200Z', C.sockS);
+      s += line('M117 150Q125 145 133 150', C.gold, 3);
+      s += path('M136 198Q148 186 170 199Q174 207 168 209L136 209Z', C.shoe) + rect(136, 202, 7, 7, '#7a1f1f') + rect(147, 194, 9, 7, 'none', ' stroke="#dfe3e8" stroke-width="2" rx="1"');
+      // habit, gilet et ses boutons d'or
+      s += path('M20 120Q24 98 50 92L82 92Q100 100 102 124L106 178Q78 194 36 196Q14 170 20 120Z', C.coat);
+      s += path('M20 120Q24 98 44 93Q30 110 32 140Q34 170 46 194L36 196Q14 170 20 120Z', C.coatS);
+      s += path('M70 96L86 96L94 178L78 182Z', C.vest) + path('M70 96L76 96L82 181L78 182Z', 'rgba(0,0,0,.18)');
+      for (let i = 0; i < 6; i++) s += circ(80.5 + i * 1.3, 110 + i * 13, 2.2, C.gold);
+      s += line('M68 96Q74 140 76 190', '#3a1a17', 2) + line('M96 104Q101 140 104 176', C.coatL, 2, ' opacity=".7"');
+      s += path('M28 162L54 160L54 169L28 171Z', C.coatS) + [32, 41, 50].map(x => circ(x, 165.5, 1.8, C.gold)).join('');
+      // jabot de dentelle
+      s += path('M64 88L82 88L84 104Q79 118 72 113Q65 118 61 104Z', '#ffffff') + line('M68 96Q72 104 70 112M77 96Q78 104 75 112', '#d8d3ca', 1.2);
+      // bras du fond, livre, bras de devant (manche, revers, dentelle, main)
+      s += line('M50 104Q62 124 96 120', C.coatS, 15) + ell(98, 119, 6, 5, C.skinS);
+      s += path('M94 120L120 104L150 114L124 132Z', '#6b1f1f') + path('M96 117L120 102L147 111L123 128Z', '#fbf5e4') + line('M120 102L123 128', '#cbbd9c', 1.4);
+      s += [0, 1, 2, 3].map(i => line(`M${103 + i * 3} ${N(114 - i * 2.2)}L${116 + i * 1.6} ${N(106 - i * 1.4 + 6)}`, '#b9ad94', 1)).join('');
+      s += [0, 1, 2, 3].map(i => line(`M${127 + i * 1.5} ${N(110 + i * 3)}L${140 - i * 0.6} ${N(112 + i * 2.4)}`, '#b9ad94', 1)).join('');
+      s += line('M90 102Q100 120 110 128', C.coat, 16) + line('M98 110Q104 120 110 126', C.coatL, 3, ' opacity=".6"');
+      s += ell(111, 128, 9.5, 8, C.coatL) + path('M114 120Q124 122 122 132Q118 136 114 134Z', '#ffffff');
+      s += ell(126, 126, 7, 5.5, C.skin) + line('M122 124Q126 122 130 124', C.skinS, 1.2);
+      return svg('0 0 220 220', s + nwHead(false));
+    },
+    newtonOuch: () => svg('0 0 220 220', nwHead(true)),
   });
 
   Object.assign(SPR2, {
