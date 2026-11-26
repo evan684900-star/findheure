@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Griffy&family=Caveat:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,add_photo_alternate,air,animation,arrow_back,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,calendar_today,casino,chat,check,chevron_right,close,close_fullscreen,delete,edit,event,exposure_zero,flag,flip_to_front,format_color_fill,format_italic,format_size,fullscreen,fullscreen_exit,gradient,grid_view,help,hourglass_top,hub,image,landscape,link,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,picture_in_picture_alt,pie_chart,play_arrow,public,push_pin,remove,reorder,replay,restart_alt,save,schedule,settings,sports_esports,sticky_note_2,stop,swap_horiz,text_fields,timer,title,toll,touch_app,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,add_photo_alternate,air,animation,arrow_back,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,bug_report,calendar_today,casino,chat,check,check_circle,chevron_right,close,close_fullscreen,contact_support,delete,edit,error,event,exposure_zero,flag,flip_to_front,format_color_fill,format_italic,format_size,fullscreen,fullscreen_exit,gradient,grid_view,help,hourglass_top,hub,image,landscape,lightbulb,link,mark_chat_unread,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,picture_in_picture_alt,pie_chart,play_arrow,public,push_pin,rate_review,remove,reorder,replay,restart_alt,save,schedule,send,settings,sports_esports,sticky_note_2,stop,support,swap_horiz,text_fields,timer,title,toll,touch_app,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
 <style>
 html,body{margin:0;height:100%;background:#05020a;overflow:hidden}
 a{color:inherit}a:hover{opacity:.8}
@@ -574,6 +574,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.26.0', d: '2026-11-26', items: ['Nouveau bouton « ? » en bas à droite : envoyez un avis, une question, un bug ou une idée au créateur du site, et recevez sa réponse ici.|New “?” button at the bottom right: send feedback, a question, a bug or an idea to the site’s creator, and get the reply right here.'] },
   { v: '2.25.0', d: '2026-11-20', items: ['Les 12 nouveaux décors ont été redessinés : plus de détails, de vrais arbres, des sols partout.|The 12 new scenes have been redrawn: more detail, real trees, proper ground everywhere.', 'La carte mentale n’est plus en bêta.|The mind map is no longer in beta.'] },
   { v: '2.24.0', d: '2026-11-20', items: ['Trois nouveaux décors d’été : Camping, Île tropicale et Fête foraine.|Three new summer scenes: Camping, Tropical island and Funfair.'] },
   { v: '2.23.0', d: '2026-11-20', items: ['Trois nouveaux décors de printemps : Jardin japonais, À la ferme et Cerfs-volants.|Three new spring scenes: Japanese garden, On the farm and Kites.'] },
@@ -683,6 +684,7 @@ const MKEY = 'findheure:mind:v1';
 const GKEY = 'findheure:games:v1', GOKEY = 'findheure:gameopts:v1', HANG_MAX = 10;
 // créations par l'IA : compteur du jour (5 par jour et par navigateur) et listes de mots du pendu qu'elle a faites
 const IAKEY = 'findheure:ia:v1', HLKEY = 'findheure:hanglists:v1', IA_MAX = 5;
+const FBKEY = 'findheure:avis:v1', FB_KINDS = [['avis', 'rate_review'], ['aide', 'support'], ['bug', 'bug_report'], ['idee', 'lightbulb']];
 const GDATA = () => window.FHGames || { cats: [] };
 const gShuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 // teintes des bulles de la carte mentale (en r,g,b pour les transparences)
@@ -908,7 +910,16 @@ const T_RAW = {
   md_coin: "Pile ou face|Heads or tails|Cara o cruz|Kopf oder Zahl", coinFace: "Face|Heads|Cara|Kopf", coinPile: "Pile|Tails|Cruz|Zahl", coinFlip: "Lancer la pièce|Flip the coin|Lanzar la moneda|Münze werfen",
   coinBroke: "Pièce brisée !|Coin broken!|¡Moneda rota!|Münze zerbrochen!", coinBrokeSub: "Pas de surprise aujourd’hui 😉|No surprise today 😉|Hoy no hay sorpresa 😉|Heute keine Überraschung 😉", coinMenu: "Ce que veut dire chaque côté|What each side means|Qué significa cada lado|Was jede Seite bedeutet", coinPh: "à écrire (facultatif)|type here (optional)|escribe aquí (opcional)|hier eintippen (optional)", coinAir: "La pièce est en l’air…|The coin is in the air…|La moneda está en el aire…|Die Münze fliegt…", coinSound: "Son de la pièce|Coin sound|Sonido de la moneda|Münzgeräusch",
   md_show: "Site ou image|Website or image|Sitio o imagen|Website oder Bild",
-  md_mind: "Carte mentale|Mind map|Mapa mental|Mindmap", beta: "Bêta|Beta|Beta|Beta", mindBeta: "Carte mentale · version bêta|Mind map · beta version|Mapa mental · versión beta|Mindmap · Beta-Version", newsT: "Quoi de neuf ?|What’s new?|Novedades|Was ist neu?", newsVer: "Version|Version|Versión|Version", newsOk: "C’est noté !|Got it!|¡Entendido!|Verstanden!", newsMenu: "Quoi de neuf ?|What’s new?|Novedades|Was ist neu?",
+  md_mind: "Carte mentale|Mind map|Mapa mental|Mindmap",
+  fbBtn: "Un avis, une question ?|Feedback or a question?|¿Una opinión, una pregunta?|Feedback oder eine Frage?", fbT: "Écrire au créateur du site|Write to the site’s creator|Escribir al creador del sitio|Dem Ersteller der Seite schreiben", fbSub: "Précisez votre demande :|What is it about?|Especifique su solicitud:|Worum geht es?",
+  fbK_avis: "Avis|Feedback|Opinión|Feedback", fbD_avis: "Ce que vous aimez, ou moins|What you like, or don’t|Lo que le gusta, o no tanto|Was Ihnen gefällt oder nicht", fbK_aide: "Aide|Help|Ayuda|Hilfe", fbD_aide: "Une question, un blocage|A question, something stuck|Una pregunta, un bloqueo|Eine Frage, ein Problem",
+  fbK_bug: "Bug|Bug|Error|Fehler", fbD_bug: "Quelque chose ne marche pas|Something doesn’t work|Algo no funciona|Etwas funktioniert nicht", fbK_idee: "Idée|Idea|Idea|Idee", fbD_idee: "Une envie, une suggestion|A wish, a suggestion|Un deseo, una sugerencia|Ein Wunsch, ein Vorschlag",
+  fbPh_avis: "Dites-moi ce que vous en pensez…|Tell me what you think…|Dígame qué opina…|Sagen Sie mir Ihre Meinung…", fbPh_aide: "Décrivez votre question…|Describe your question…|Describa su pregunta…|Beschreiben Sie Ihre Frage…", fbPh_bug: "Que s’est-il passé ? Qu’aviez-vous fait juste avant ?|What happened? What did you do just before?|¿Qué pasó? ¿Qué hizo justo antes?|Was ist passiert? Was haben Sie kurz davor gemacht?", fbPh_idee: "Décrivez votre idée…|Describe your idea…|Describa su idea…|Beschreiben Sie Ihre Idee…",
+  fbMail: "Votre e-mail (facultatif)|Your email (optional)|Su correo (opcional)|Ihre E-Mail (optional)", fbPriv: "La réponse s’affichera ici, sur ce navigateur. Seuls votre message, votre e-mail si vous le donnez, la version du site et le type d’appareil sont envoyés.|The reply will show up here, in this browser. Only your message, your email if given, the site version and the device type are sent.|La respuesta aparecerá aquí, en este navegador. Solo se envían su mensaje, su correo si lo indica, la versión del sitio y el tipo de dispositivo.|Die Antwort erscheint hier in diesem Browser. Gesendet werden nur Ihre Nachricht, ggf. Ihre E-Mail, die Version und der Gerätetyp.",
+  fbSend: "Envoyer|Send|Enviar|Senden", fbSending: "Envoi…|Sending…|Enviando…|Senden…", fbCancel: "Annuler|Cancel|Cancelar|Abbrechen", fbClose: "Fermer|Close|Cerrar|Schließen",
+  fbDone: "Merci ! Votre message est bien parti.|Thank you! Your message has been sent.|¡Gracias! Su mensaje ha sido enviado.|Danke! Ihre Nachricht wurde gesendet.", fbDoneSub: "Si je vous réponds, une pastille apparaîtra sur le bouton « ? » en bas à droite.|If I reply, a badge will appear on the “?” button at the bottom right.|Si le respondo, aparecerá una insignia en el botón «?» abajo a la derecha.|Wenn ich antworte, erscheint ein Hinweis auf dem „?“-Knopf unten rechts.",
+  fbE_no_key: "L’envoi n’est pas encore activé. Réessayez un peu plus tard.|Sending isn’t set up yet. Please try again later.|El envío aún no está activado. Inténtelo más tarde.|Das Senden ist noch nicht eingerichtet. Bitte später erneut versuchen.", fbE_limit: "Trop de messages envoyés aujourd’hui. Réessayez demain.|Too many messages today. Try again tomorrow.|Demasiados mensajes hoy. Inténtelo mañana.|Heute zu viele Nachrichten. Bitte morgen erneut versuchen.", fbE_email: "Cette adresse e-mail ne semble pas valide.|That email address doesn’t look valid.|Esa dirección de correo no parece válida.|Diese E-Mail-Adresse scheint ungültig zu sein.", fbE_network: "Impossible d’envoyer pour l’instant. Vérifiez la connexion et réessayez.|Couldn’t send right now. Check the connection and try again.|No se pudo enviar ahora. Revise la conexión e inténtelo de nuevo.|Senden gerade nicht möglich. Verbindung prüfen und erneut versuchen.",
+  fbNew: "Le dev vous a répondu !|The developer replied!|¡El desarrollador le ha respondido!|Der Entwickler hat geantwortet!", fbReplies: "Mes messages|My messages|Mis mensajes|Meine Nachrichten", fbYou: "Votre message|Your message|Su mensaje|Ihre Nachricht", fbDev: "Réponse du dev|Developer’s reply|Respuesta del desarrollador|Antwort des Entwicklers", fbWrite: "Nouveau message|New message|Nuevo mensaje|Neue Nachricht", fbSee: "Voir les réponses|See replies|Ver respuestas|Antworten ansehen", beta: "Bêta|Beta|Beta|Beta", mindBeta: "Carte mentale · version bêta|Mind map · beta version|Mapa mental · versión beta|Mindmap · Beta-Version", newsT: "Quoi de neuf ?|What’s new?|Novedades|Was ist neu?", newsVer: "Version|Version|Versión|Version", newsOk: "C’est noté !|Got it!|¡Entendido!|Verstanden!", newsMenu: "Quoi de neuf ?|What’s new?|Novedades|Was ist neu?",
   newsSub: "Depuis ta dernière visite|Since your last visit|Desde tu última visita|Seit deinem letzten Besuch", newsAll: "Toutes les nouveautés|All updates|Todas las novedades|Alle Neuerungen", mindTitlePh: "Le sujet…|The topic…|El tema…|Das Thema…", mindIdeaPh: "Une idée…|An idea…|Una idea…|Eine Idee…",
   mindHint: "Écris le sujet, puis Entrée|Write the topic, then Enter|Escribe el tema y pulsa Intro|Thema eingeben, dann Enter", mindNew: "Nouvelle carte mentale|New mind map|Nuevo mapa mental|Neue Mindmap",
   mindSub: "Ajouter une sous-bulle|Add a sub-bubble|Añadir una sub-burbuja|Unterblase hinzufügen", mindSubPh: "Un détail…|A detail…|Un detalle…|Ein Detail…",
@@ -1889,7 +1900,7 @@ class Component extends DCLogic {
     tm.dur = Math.max(0, fin(tm.dur, 300000)); tm.left = Math.max(0, fin(tm.left, tm.dur)); tm.endAt = Number.isFinite(tm.endAt) ? tm.endAt : null; tm.done = !!tm.done;
     sw.acc = Math.max(0, fin(sw.acc, 0)); sw.laps = sw.laps.filter(Number.isFinite);
     sw.start = null; // le chrono ne continue pas à tourner quand on a quitté le site
-    return { news: null, game: null, gameDD: null, gDrag: null, mind, mindSets, mindDD: null, mindAll: false, mindGone: [], mindOn: null, mindDrag: null, s, pinDrag: null, showDraft: '', showDrag: null, mediaReady: false, snd: { on: false, err: '', lv: 0, alert: false, count: 0 }, tour: null, tourRect: null, styles: Array.isArray(styles) ? styles : [], notes: Array.isArray(notes) ? notes.filter(n => n && n.id && Number.isFinite(n.x) && Number.isFinite(n.y)) : [], pics: Array.isArray(pics) ? pics.filter(q => q && q.id && q.m && [q.x, q.y, q.w].every(Number.isFinite)) : [], picDrag: '', tm, sw, ringing: false, testing: false, menu: null, coinBusy: false, coinRes: null, coinN: 0, pip: false, taps: [], lift: null, gone: [], moveMode: null, dropZone: null, tmEdit: false, tmDraft: { h: 0, m: 5, s: 0 }, tourLong: false, tourOk: false, acState: '', ind: null, panelDir: 'd', now: new Date(), tab: null, idle: false, fs: false, fontCat: 'all', media: [], dragOver: false, toast: null, saveName: '', vw: window.innerWidth, vh: window.innerHeight, ratio: 3, prevBg: null, fontsTick: 0 };
+    return { news: null, fb: null, fbItems: [], fbUnread: 0, fbTip: true, game: null, gameDD: null, gDrag: null, mind, mindSets, mindDD: null, mindAll: false, mindGone: [], mindOn: null, mindDrag: null, s, pinDrag: null, showDraft: '', showDrag: null, mediaReady: false, snd: { on: false, err: '', lv: 0, alert: false, count: 0 }, tour: null, tourRect: null, styles: Array.isArray(styles) ? styles : [], notes: Array.isArray(notes) ? notes.filter(n => n && n.id && Number.isFinite(n.x) && Number.isFinite(n.y)) : [], pics: Array.isArray(pics) ? pics.filter(q => q && q.id && q.m && [q.x, q.y, q.w].every(Number.isFinite)) : [], picDrag: '', tm, sw, ringing: false, testing: false, menu: null, coinBusy: false, coinRes: null, coinN: 0, pip: false, taps: [], lift: null, gone: [], moveMode: null, dropZone: null, tmEdit: false, tmDraft: { h: 0, m: 5, s: 0 }, tourLong: false, tourOk: false, acState: '', ind: null, panelDir: 'd', now: new Date(), tab: null, idle: false, fs: false, fontCat: 'all', media: [], dragOver: false, toast: null, saveName: '', vw: window.innerWidth, vh: window.innerHeight, ratio: 3, prevBg: null, fontsTick: 0 };
   })();
   timeRef = React.createRef();
   fileRef = React.createRef();
@@ -1909,11 +1920,50 @@ class Component extends DCLogic {
   };
   newsSeen = () => { try { localStorage.setItem(NEWSKEY, NEWS[0].v); } catch (e) {} };
   newsClose = () => { this.newsSeen(); this.setState({ news: null }); this.activity(); };
+  // ---------- bouton « ? » en bas à droite : avis, aide, bug, idée -> e-mail au développeur (api/avis), réponses affichées ici ----------
+  fbData = () => { const v = loadJSON(FBKEY, {}); return v && typeof v === 'object' ? v : {}; };
+  fbSave = (v) => { try { localStorage.setItem(FBKEY, JSON.stringify(v)); } catch (e) {} };
+  fbUid = () => {
+    const v = this.fbData();
+    if (!/^[a-z0-9]{24,40}$/.test(v.uid || '')) { const a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => { a[i] = Math.random() * 256; }); v.uid = [...a].map(b => b.toString(16).padStart(2, '0')).join(''); this.fbSave(v); }
+    return v.uid;
+  };
+  fbKey = (x) => x.mid + ':' + x.replyAt;
+  // ne demande au serveur que si ce navigateur a écrit (moins de 6 mois) : sinon il n'y a rien à attendre
+  fbCheck = async () => {
+    const v = this.fbData();
+    if (!v.uid || !v.last || Date.now() - v.last > 180 * 864e5 || document.hidden) return;
+    try {
+      const r = await fetch('./api/avis?u=' + v.uid, { cache: 'no-store' }); if (!r.ok) return;
+      const items = ((await r.json()).items || []).filter(x => x && x.reply).sort((a, b) => b.replyAt - a.replyAt), seen = v.seen || [];
+      const unread = items.filter(x => !seen.includes(this.fbKey(x))).length;
+      this.setState({ fbItems: items, fbUnread: unread, fbTip: unread > this.state.fbUnread ? true : this.state.fbTip });
+    } catch (e) {}
+  };
+  fbOpen = () => { this.closeMenu(); if (this.state.tab) this.setState({ tab: null }); const rep = this.state.fbUnread > 0; this.setState({ fb: { view: rep ? 'replies' : 'form', kind: null, msg: '', email: this.fbData().email || '', hp: '', busy: false, err: null } }); if (rep) this.fbRead(); };
+  fbClose = () => { this.setState({ fb: null }); this.activity(); };
+  fbSet = (o) => this.setState(st => (st.fb ? { fb: { ...st.fb, ...o } } : null));
+  fbRead = () => { const v = this.fbData(); v.seen = [...new Set([...(v.seen || []), ...this.state.fbItems.map(this.fbKey)])].slice(-200); this.fbSave(v); this.setState({ fbUnread: 0, fbTip: false }); };
+  fbSend = async () => {
+    const f = this.state.fb; if (!f || f.busy || !f.kind || f.msg.trim().length < 5) return;
+    const s = this.state.s, uid = this.fbUid();
+    this.fbSet({ busy: true, err: null });
+    const ctx = { v: NEWS[0].v, lang: s.uiLang || 'auto', mode: s.mode, theme: s.scene || '', screen: `${window.innerWidth}×${window.innerHeight}`, ua: navigator.userAgent.slice(0, 180) };
+    try {
+      const r = await fetch('./api/avis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: f.kind, msg: f.msg, email: f.email.trim(), hp: f.hp, uid, ctx }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) { this.fbSet({ busy: false, err: ['no_key', 'limit', 'email'].includes(j.error) ? j.error : 'network' }); return; }
+      const v = this.fbData(); v.last = Date.now(); if (f.email.trim()) v.email = f.email.trim(); this.fbSave(v);
+      this.fbSet({ busy: false, view: 'done' });
+    } catch (e) { this.fbSet({ busy: false, err: 'network' }); }
+  };
+
   newsOpen = () => { this.closeMenu(); this.setState({ news: NEWS }); };
   componentDidMount() {
     const s = this.state.s;
     this.ensureFonts([s.font, s.dateFont]);
     this.warmT = setTimeout(() => (window.requestIdleCallback || setTimeout)(this.warmThemes), 1000);
+    this.fbT = setTimeout(this.fbCheck, 2500); this.fbI = setInterval(this.fbCheck, 15 * 60 * 1000);
     const loop = () => { this.tick(); this.tmr = setTimeout(loop, 1000 - (Date.now() % 1000) + 10); };
     this.tmr = setTimeout(loop, 1000 - (Date.now() % 1000) + 10);
     const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); this.offs.push(() => t.removeEventListener(ev, fn, o)); };
@@ -1957,7 +2007,7 @@ class Component extends DCLogic {
     }).catch(() => this.setState({ mediaReady: true }));
     this.measure();
   }
-  componentWillUnmount() { this.closePip(); cancelAnimationFrame(this.depthRaf); [this.tmr, this.idleT, this.toastT, this.prevT, this.noteT, this.tourT, this.ringT, this.testT, this.fontT, this.warmT].forEach(clearTimeout); clearInterval(this.fastT); this.cancelPlan(); this.gridStop(); this.sndStop(true); this.offs.forEach(f => f()); this.state.media.forEach(m => URL.revokeObjectURL(m.url)); }
+  componentWillUnmount() { clearTimeout(this.fbT); clearInterval(this.fbI); this.closePip(); cancelAnimationFrame(this.depthRaf); [this.tmr, this.idleT, this.toastT, this.prevT, this.noteT, this.tourT, this.ringT, this.testT, this.fontT, this.warmT].forEach(clearTimeout); clearInterval(this.fastT); this.cancelPlan(); this.gridStop(); this.sndStop(true); this.offs.forEach(f => f()); this.state.media.forEach(m => URL.revokeObjectURL(m.url)); }
   // pastille de l'onglet actif de la barre du haut : elle glisse d'un mode à l'autre (et s'étire à la bonne largeur)
   modePillRef = (el) => { this.pillEl = el; if (el) requestAnimationFrame(() => this.placeModePill()); };
   placeModePill = () => {
@@ -3759,6 +3809,7 @@ class Component extends DCLogic {
     const tg = e.target, tn = tg && tg.tagName;
     // Échap ferme toujours un menu ou annule le déplacement, même si le curseur est dans un champ
     if (e.key === 'Escape' && this.state.news) { this.newsClose(); return; }
+    if (e.key === 'Escape' && this.state.fb) { this.fbClose(); return; }
     if (e.key === 'Escape' && (this.state.mindDD || this.state.mindAll)) { this.mindDDClose(); this.setState({ mindAll: false }); return; }
     if (e.key === 'Escape' && this.state.gameDD) { this.gameDDClose(); return; }
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 's' && this.state.s.mode === 'mind') { e.preventDefault(); this.mindStore(); return; }
@@ -5219,6 +5270,62 @@ class Component extends DCLogic {
           E('div', { style: { padding: '12px 26px 22px', display: 'flex', justifyContent: 'flex-end' } },
             E('button', { type: 'button', className: 'fh-btn', autoFocus: true, onClick: this.newsClose, style: { height: 42, padding: '0 22px', borderRadius: 999, border: 0, background: ui.invBg, color: ui.invFg, font: '600 15px/1 Geist, system-ui, sans-serif', cursor: 'pointer' } }, L.newsOk))));
     }
+
+    // ---------- bouton « ? » en bas à droite + sa fenêtre (avis, aide, bug, idée ; réponses du dev) ----------
+    const fbEls = [];
+    {
+      const f = st.fb, stop = (e) => e.stopPropagation(), font = (w, z) => `${w} ${z}px/1.35 Geist, system-ui, sans-serif`;
+      const glass = { background: ui.bar || (dark ? 'rgba(28,26,31,.8)' : 'rgba(255,255,255,.8)'), border: `1px solid ${ui.border}`, boxShadow: ui.shadow, backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' };
+      if (!f && st.tour == null && (!hidden || st.fbUnread > 0)) {
+        fbEls.push(E('button', { key: 'fbbtn', type: 'button', className: 'fh-btn', 'data-menu': 'none', 'aria-label': L.fbBtn, title: L.fbBtn, onClick: (e) => { stop(e); this.fbOpen(); }, onPointerDown: stop,
+          style: { position: 'absolute', right: 18, bottom: 18, zIndex: 46, width: 48, height: 48, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', color: ui.fg, cursor: 'pointer', padding: 0, ...glass, animation: 'fh-bar-fadein .4s ease both' } },
+          E('span', { style: { ...ICON, fontSize: 26 } }, 'contact_support'),
+          st.fbUnread > 0 ? E('span', { style: { position: 'absolute', top: -4, right: -4, minWidth: 20, height: 20, padding: '0 5px', boxSizing: 'border-box', borderRadius: 99, background: '#e5484d', color: '#fff', font: '700 12px/20px Geist, system-ui, sans-serif', textAlign: 'center', boxShadow: `0 0 0 2px ${ui.solid || '#fff'}`, animation: 'fh-tabpop .6s cubic-bezier(.3,1.5,.5,1) both' } }, String(Math.min(9, st.fbUnread))) : null));
+        if (st.fbUnread > 0 && st.fbTip) fbEls.push(E('div', { key: 'fbtip', 'data-menu': 'none', role: 'status', onClick: (e) => { stop(e); this.fbOpen(); }, onPointerDown: stop,
+          style: { position: 'absolute', right: 76, bottom: 22, zIndex: 46, display: 'flex', alignItems: 'center', gap: 10, padding: '9px 8px 9px 14px', borderRadius: 16, color: ui.fg, cursor: 'pointer', font: font(600, 14.5), ...glass, animation: 'fh-mi-in .5s cubic-bezier(.2,.8,.2,1) both' } },
+          E('span', { style: { ...ICON, fontSize: 20, color: accUi } }, 'mark_chat_unread'), L.fbNew,
+          E('button', { type: 'button', className: 'fh-btn', 'aria-label': L.fbClose, onClick: (e) => { stop(e); this.setState({ fbTip: false }); }, style: { width: 26, height: 26, borderRadius: 99, border: 0, background: 'transparent', color: ui.fg2, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 } }, E('span', { style: { ...ICON, fontSize: 18 } }, 'close'))));
+      }
+      if (f) {
+        const btn = (label, onClick, main, dis, icon) => E('button', { type: 'button', className: 'fh-btn', disabled: !!dis, onClick, style: { height: 42, padding: icon ? '0 20px 0 16px' : '0 20px', display: 'inline-flex', alignItems: 'center', gap: 7, borderRadius: 999, border: 0, background: main ? ui.invBg : ui.field || ui.hover, color: main ? ui.invFg : ui.fg, font: font(600, 15), cursor: dis ? 'default' : 'pointer', opacity: dis ? 0.45 : 1 } }, icon ? E('span', { style: { ...ICON, fontSize: 19 } }, icon) : null, label);
+        const field = { boxSizing: 'border-box', width: '100%', padding: '11px 13px', borderRadius: 12, border: `1px solid ${ui.border}`, background: ui.field || 'transparent', color: ui.fg, font: font(400, 15), outline: 'none' };
+        const dfmt = (t) => { try { return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(new Date(t)); } catch (e) { return ''; } };
+        let body;
+        if (f.view === 'done') {
+          body = E('div', { style: { padding: '34px 26px 10px', textAlign: 'center' } },
+            E('span', { style: { ...ICON, fontSize: 54, color: '#2f9e44', animation: 'fh-tabpop .7s cubic-bezier(.3,1.5,.5,1) both' } }, 'check_circle'),
+            E('div', { style: { marginTop: 10, font: font(650, 20) } }, L.fbDone), E('div', { style: { marginTop: 6, font: font(400, 14.5), color: ui.fg2 } }, L.fbDoneSub));
+        } else if (f.view === 'replies') {
+          body = E('div', { style: { padding: '4px 26px 6px', overflowY: 'auto', overscrollBehavior: 'contain' } }, st.fbItems.map((x, i) => E('div', { key: x.mid, style: { padding: '14px 0', borderTop: i ? `1px solid ${ui.border}` : 'none', animation: `fh-mi-in .45s cubic-bezier(.2,.8,.2,1) ${Math.min(i, 6) * 70 + 80}ms both` } },
+            E('div', { style: { font: font(500, 12.5), color: ui.fg3 || ui.fg2, marginBottom: 5 } }, `${L.fbYou} · ${L['fbK_' + x.kind] || ''} · ${dfmt(x.at)}`),
+            E('div', { style: { whiteSpace: 'pre-wrap', padding: '10px 13px', borderRadius: 12, background: ui.field || ui.hover, font: font(400, 14.5), color: ui.fg2 } }, x.msg),
+            E('div', { style: { font: font(600, 12.5), color: accUi, margin: '12px 0 5px', display: 'flex', alignItems: 'center', gap: 5 } }, E('span', { style: { ...ICON, fontSize: 16 } }, 'mark_chat_unread'), `${L.fbDev} · ${dfmt(x.replyAt)}`),
+            E('div', { style: { whiteSpace: 'pre-wrap', padding: '11px 14px', borderRadius: 12, background: hexA(s.accent, dark ? 0.22 : 0.14), font: font(400, 15.5) } }, x.reply))));
+        } else {
+          const kinds = E('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(118px, 1fr))', gap: 10 } }, FB_KINDS.map(([k, icon], i) => { const on = f.kind === k; return E('button', { key: k, type: 'button', className: 'fh-btn', 'aria-pressed': on, onClick: () => { this.fbSet({ kind: k, err: null }); setTimeout(() => { const t = document.getElementById('fh-fb-msg'); if (t) t.focus(); }, 30); },
+            style: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, padding: '13px 13px 12px', borderRadius: 16, border: 0, textAlign: 'left', cursor: 'pointer', color: ui.fg, background: on ? hexA(s.accent, dark ? 0.3 : 0.2) : ui.field || ui.hover, boxShadow: on ? `inset 0 0 0 2px ${accUi}` : `inset 0 0 0 1px ${ui.border}`, transition: 'background .2s, box-shadow .2s', animation: `fh-mi-in .45s cubic-bezier(.2,.8,.2,1) ${i * 60 + 80}ms both` } },
+            E('span', { style: { ...ICON, fontSize: 26, color: on ? accUi : ui.fg2 } }, icon), E('span', { style: { font: font(650, 15.5) } }, L['fbK_' + k]), E('span', { style: { font: font(400, 12.5), color: ui.fg2 } }, L['fbD_' + k])); }));
+          body = E('div', { style: { padding: '4px 26px 6px', overflowY: 'auto', overscrollBehavior: 'contain' } }, kinds,
+            f.kind ? E('div', { key: 'form', style: { marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10, animation: 'fh-mi-in .4s cubic-bezier(.2,.8,.2,1) both' } },
+              E('textarea', { id: 'fh-fb-msg', value: f.msg, maxLength: 3000, rows: 5, placeholder: L['fbPh_' + f.kind], onChange: (e) => this.fbSet({ msg: e.target.value, err: null }), onKeyDown: (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) this.fbSend(); }, style: { ...field, resize: 'vertical', minHeight: 120 } }),
+              E('input', { type: 'email', value: f.email, maxLength: 120, placeholder: L.fbMail, autoComplete: 'email', onChange: (e) => this.fbSet({ email: e.target.value, err: null }), style: field }),
+              E('input', { type: 'text', name: 'website', tabIndex: -1, autoComplete: 'off', 'aria-hidden': true, value: f.hp, onChange: (e) => this.fbSet({ hp: e.target.value }), style: { position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 } }),
+              E('div', { style: { font: font(400, 12.5), color: ui.fg3 || ui.fg2 } }, L.fbPriv),
+              f.err ? E('div', { role: 'alert', style: { display: 'flex', gap: 8, alignItems: 'center', padding: '9px 12px', borderRadius: 12, background: 'rgba(229,72,77,.14)', color: dark ? '#ffb3b5' : '#b42328', font: font(500, 14) } }, E('span', { style: { ...ICON, fontSize: 19 } }, 'error'), L['fbE_' + f.err] || L.fbE_network) : null) : null);
+        }
+        const foot = f.view === 'done' ? [btn(L.fbClose, this.fbClose, true)]
+          : f.view === 'replies' ? [btn(L.fbWrite, () => this.fbSet({ view: 'form' }), false, false, 'edit'), btn(L.fbClose, this.fbClose, true)]
+          : [st.fbItems.length ? E('button', { key: 'see', type: 'button', className: 'fh-btn', onClick: () => { this.fbSet({ view: 'replies' }); this.fbRead(); }, style: { marginRight: 'auto', border: 0, background: 'transparent', color: accUi, font: font(600, 14.5), cursor: 'pointer', padding: '0 4px' } }, `${L.fbSee} (${st.fbItems.length})`) : null,
+            btn(L.fbCancel, this.fbClose), btn(f.busy ? L.fbSending : L.fbSend, this.fbSend, true, f.busy || !f.kind || f.msg.trim().length < 5, 'send')];
+        fbEls.push(E('div', { key: 'fbmodal', 'data-menu': 'none', onClick: (e) => { stop(e); if (e.target === e.currentTarget) this.fbClose(); }, onPointerDown: stop, style: { position: 'absolute', inset: 0, zIndex: 74, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, boxSizing: 'border-box', background: 'rgba(8,6,14,.55)', animation: 'fh-bar-fadein .3s ease both' } },
+          E('div', { role: 'dialog', 'aria-modal': true, 'aria-label': L.fbT, style: { width: 'min(600px, 100%)', maxHeight: 'min(720px, calc(100vh - 32px))', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', borderRadius: 24, background: dark ? 'rgba(28,26,31,.97)' : 'rgba(251,250,248,.98)', border: `1px solid ${ui.border}`, boxShadow: ui.shadow, color: ui.fg, overflow: 'hidden', position: 'relative' } },
+            f.view === 'done' ? null : E('div', { style: { padding: '24px 26px 14px', display: 'flex', alignItems: 'center', gap: 14 } },
+              E('span', { style: { ...ICON, fontSize: 30, color: accUi, animation: 'fh-tabpop .8s .2s cubic-bezier(.3,1.5,.5,1) both' } }, f.view === 'replies' ? 'mark_chat_unread' : 'contact_support'),
+              E('div', null, E('div', { style: { font: font(650, 22) } }, f.view === 'replies' ? L.fbReplies : L.fbT), f.view === 'replies' ? null : E('div', { style: { marginTop: 3, font: font(400, 14), color: ui.fg2 } }, L.fbSub))),
+            body,
+            E('div', { style: { padding: '14px 26px 22px', display: 'flex', justifyContent: f.view === 'done' ? 'center' : 'flex-end', alignItems: 'center', gap: 10, flexWrap: 'wrap' } }, foot))));
+      }
+    }
     // mode « site ou image »
     let showEl = null, showing = false;
     if (mode === 'mind') { showing = true; showEl = this.mindView(E, st, L, f, bgL < 0.4); }
@@ -5309,7 +5416,7 @@ class Component extends DCLogic {
           E('button', { type: 'button', className: 'fh-btn', 'data-tour': 'bgpic-del', title: L.bgPicDel, onClick: this.dropBgPic, style: { display: 'inline-flex', alignItems: 'center', gap: 5, height: 28, padding: '0 12px 0 9px', borderRadius: 999, border: 0, background: '#e5484d', color: '#fff', font: '600 13px/1 Geist, system-ui, sans-serif', cursor: 'pointer' } },
             E('span', { style: { ...ICON, fontSize: 17 } }, 'delete'), L.bgPicDel)) };
       })(),
-      news: { show: !!newsEl, el: newsEl }, mm: (() => { const a = this.mindMenusEl(E, st, L, ui, dark, accUi), b = this.gameDDEl(E, st, L, ui, dark, accUi), el = [...(a || []), ...(b ? [b] : [])]; return { show: el.length > 0, el: el.length ? el : null }; })(),
+      news: { show: !!newsEl || fbEls.length > 0, el: [newsEl, ...fbEls].filter(Boolean) }, mm: (() => { const a = this.mindMenusEl(E, st, L, ui, dark, accUi), b = this.gameDDEl(E, st, L, ui, dark, accUi), el = [...(a || []), ...(b ? [b] : [])]; return { show: el.length > 0, el: el.length ? el : null }; })(),
       toast: { show: !!st.toast, msg: st.toast ? st.toast.msg : '', hasUndo: !!(st.toast && st.toast.undo), undo: () => { if (st.toast && st.toast.undo) st.toast.undo(); } },
       dragOver: st.dragOver, fileRef: this.fileRef, onFiles: this.onFiles, pickFiles: this.pickFiles,
       surprise: this.surprise, toggleFs: this.toggleFs, reset: this.reset, closePanel: this.closePanel, onStage: this.onStage, barEnter: this.barEnter, barLeave: this.barLeave,
