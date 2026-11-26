@@ -2344,6 +2344,7 @@ class Component extends DCLogic {
   fbCheck = async () => {
     const v = this.fbData();
     if (!v.uid || !v.last || Date.now() - v.last > 180 * 864e5 || document.hidden) return;
+    this.fbAt = Date.now();
     try {
       const r = await fetch('./api/avis?u=' + v.uid, { cache: 'no-store' }); if (!r.ok) return;
       const items = ((await r.json()).items || []).filter(x => x && x.reply).sort((a, b) => b.replyAt - a.replyAt), seen = v.seen || [];
@@ -2374,7 +2375,10 @@ class Component extends DCLogic {
     const s = this.state.s;
     this.ensureFonts([s.font, s.dateFont]);
     this.warmT = setTimeout(() => (window.requestIdleCallback || setTimeout)(this.warmThemes), 1000);
-    this.fbT = setTimeout(this.fbCheck, 2500); this.fbI = setInterval(this.fbCheck, 15 * 60 * 1000);
+    this.fbT = setTimeout(this.fbCheck, 1500); this.fbI = setInterval(this.fbCheck, 15 * 60 * 1000);
+    // revient sur l'onglet (ou sur la fenêtre) : on regarde tout de suite s'il y a une réponse (au plus une fois par minute)
+    this.fbWake = () => { if (!document.hidden && Date.now() - (this.fbAt || 0) > 60000) this.fbCheck(); };
+    document.addEventListener('visibilitychange', this.fbWake); window.addEventListener('focus', this.fbWake);
     const loop = () => { this.tick(); this.tmr = setTimeout(loop, 1000 - (Date.now() % 1000) + 10); };
     this.tmr = setTimeout(loop, 1000 - (Date.now() % 1000) + 10);
     const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); this.offs.push(() => t.removeEventListener(ev, fn, o)); };
@@ -2418,7 +2422,7 @@ class Component extends DCLogic {
     }).catch(() => this.setState({ mediaReady: true }));
     this.measure();
   }
-  componentWillUnmount() { clearTimeout(this.fbT); clearInterval(this.fbI); this.closePip(); cancelAnimationFrame(this.depthRaf); [this.tmr, this.idleT, this.toastT, this.prevT, this.noteT, this.tourT, this.ringT, this.testT, this.fontT, this.warmT].forEach(clearTimeout); clearInterval(this.fastT); this.cancelPlan(); this.gridStop(); this.sndStop(true); this.offs.forEach(f => f()); this.state.media.forEach(m => URL.revokeObjectURL(m.url)); }
+  componentWillUnmount() { clearTimeout(this.fbT); clearInterval(this.fbI); document.removeEventListener('visibilitychange', this.fbWake); window.removeEventListener('focus', this.fbWake); this.closePip(); cancelAnimationFrame(this.depthRaf); [this.tmr, this.idleT, this.toastT, this.prevT, this.noteT, this.tourT, this.ringT, this.testT, this.fontT, this.warmT].forEach(clearTimeout); clearInterval(this.fastT); this.cancelPlan(); this.gridStop(); this.sndStop(true); this.offs.forEach(f => f()); this.state.media.forEach(m => URL.revokeObjectURL(m.url)); }
   // pastille de l'onglet actif de la barre du haut : elle glisse d'un mode à l'autre (et s'étire à la bonne largeur)
   modePillRef = (el) => { this.pillEl = el; if (el) requestAnimationFrame(() => this.placeModePill()); };
   placeModePill = () => {
