@@ -630,6 +630,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.32.1', d: '2026-11-26', items: ['Site plus réactif aux clics, surtout sur les ordinateurs anciens.|The site responds faster to clicks, especially on older computers.'] },
   { v: '2.32.0', d: '2026-11-26', items: ['Nouveau bouton « ? » en bas à droite : envoyez un avis, une question, un bug ou une idée au créateur du site, et recevez sa réponse ici.|New “?” button at the bottom right: send feedback, a question, a bug or an idea to the site’s creator, and get the reply right here.'] },
   { v: '2.31.0', d: '2026-11-21', items: ['Verger : Isaac Newton lit, adossé au grand pommier. Touchez l’arbre au-dessus de lui (ou Newton) : la pomme lui tombe sur la tête… et il se pose la grande question.|Orchard: Isaac Newton is reading against the big apple tree. Tap the tree above him (or Newton): the apple falls on his head… and he asks the big question.'] },
   { v: '2.30.0', d: '2026-11-21', items: ['Paramètres réorganisés : des rubriques à gauche (Horloge, Date, Langue et région, À l’écran, Thèmes, Police, Couleurs, Fond, Effets, Interface), une seule affichée à la fois.|Settings reorganized: sections on the left (Clock, Date, Language & region, On screen, Themes, Font, Colors, Background, Effects, Interface), one shown at a time.'] },
@@ -2352,7 +2353,13 @@ class Component extends DCLogic {
       this.setState({ fbItems: items, fbUnread: unread, fbTip: unread > this.state.fbUnread ? true : this.state.fbTip });
     } catch (e) {}
   };
-  fbOpen = () => { this.closeMenu(); if (this.state.tab) this.setState({ tab: null }); const rep = this.state.fbUnread > 0; this.setState({ fb: { view: rep ? 'replies' : 'form', kind: null, msg: '', email: this.fbData().email || '', hp: '', busy: false, err: null } }); if (rep) this.fbRead(); };
+  fbOpen = () => {
+    clearTimeout(this.menuT);
+    const rep = this.state.fbUnread > 0, v = this.fbData();
+    const up = { menu: null, tab: null, fb: { view: rep ? 'replies' : 'form', kind: null, msg: '', email: v.email || '', hp: '', busy: false, err: null } };
+    if (rep) { v.seen = [...new Set([...(v.seen || []), ...this.state.fbItems.map(this.fbKey)])].slice(-200); this.fbSave(v); up.fbUnread = 0; up.fbTip = false; }
+    this.setState(up);
+  };
   fbClose = () => { this.setState({ fb: null }); this.activity(); };
   fbSet = (o) => this.setState(st => (st.fb ? { fb: { ...st.fb, ...o } } : null));
   fbRead = () => { const v = this.fbData(); v.seen = [...new Set([...(v.seen || []), ...this.state.fbItems.map(this.fbKey)])].slice(-200); this.fbSave(v); this.setState({ fbUnread: 0, fbTip: false }); };
@@ -2375,6 +2382,8 @@ class Component extends DCLogic {
     const s = this.state.s;
     this.ensureFonts([s.font, s.dateFont]);
     this.warmT = setTimeout(() => (window.requestIdleCallback || setTimeout)(this.warmThemes), 1000);
+    this.onInput = () => { this.lastInput = performance.now(); };
+    window.addEventListener('pointerdown', this.onInput, true); window.addEventListener('keydown', this.onInput, true);
     this.fbT = setTimeout(this.fbCheck, 1500); this.fbI = setInterval(this.fbCheck, 15 * 60 * 1000);
     // revient sur l'onglet (ou sur la fenêtre) : on regarde tout de suite s'il y a une réponse (au plus une fois par minute)
     this.fbWake = () => { if (!document.hidden && Date.now() - (this.fbAt || 0) > 60000) this.fbCheck(); };
@@ -2422,9 +2431,16 @@ class Component extends DCLogic {
     }).catch(() => this.setState({ mediaReady: true }));
     this.measure();
   }
-  componentWillUnmount() { clearTimeout(this.fbT); clearInterval(this.fbI); document.removeEventListener('visibilitychange', this.fbWake); window.removeEventListener('focus', this.fbWake); this.closePip(); cancelAnimationFrame(this.depthRaf); [this.tmr, this.idleT, this.toastT, this.prevT, this.noteT, this.tourT, this.ringT, this.testT, this.fontT, this.warmT].forEach(clearTimeout); clearInterval(this.fastT); this.cancelPlan(); this.gridStop(); this.sndStop(true); this.offs.forEach(f => f()); this.state.media.forEach(m => URL.revokeObjectURL(m.url)); }
+  componentWillUnmount() { window.removeEventListener('pointerdown', this.onInput, true); window.removeEventListener('keydown', this.onInput, true); clearTimeout(this.fbT); clearInterval(this.fbI); document.removeEventListener('visibilitychange', this.fbWake); window.removeEventListener('focus', this.fbWake); this.closePip(); cancelAnimationFrame(this.depthRaf); [this.tmr, this.idleT, this.toastT, this.prevT, this.noteT, this.tourT, this.ringT, this.testT, this.fontT, this.warmT].forEach(clearTimeout); clearInterval(this.fastT); this.cancelPlan(); this.gridStop(); this.sndStop(true); this.offs.forEach(f => f()); this.state.media.forEach(m => URL.revokeObjectURL(m.url)); }
   // pastille de l'onglet actif de la barre du haut : elle glisse d'un mode à l'autre (et s'étire à la bonne largeur)
-  modePillRef = (el) => { this.pillEl = el; if (el) requestAnimationFrame(() => this.placeModePill()); };
+  modePillRef = (el) => {
+    this.pillEl = el;
+    if (this.pillRO) { this.pillRO.disconnect(); this.pillRO = null; }
+    if (!el) return;
+    requestAnimationFrame(() => this.placeModePill());
+    // la barre change de taille (libellés, langue, police, fenêtre) : on replace la pastille, sans forcer de calcul à chaque rendu
+    if (window.ResizeObserver && el.parentElement) { this.pillRO = new ResizeObserver(() => { this.pillAt = null; this.placeModePill(); }); this.pillRO.observe(el.parentElement); [...el.parentElement.children].forEach(c => { if (c !== el) this.pillRO.observe(c); }); }
+  };
   placeModePill = () => {
     const el = this.pillEl; if (!el || !el.isConnected) return;
     const cp = !!(this.state.idle && this.state.s.autoHide && this.state.s.barHide === 'icons');
@@ -2447,7 +2463,7 @@ class Component extends DCLogic {
     this.placeMenu();
     this.depthSync(); this.placeReflect();
     this.runFlip();
-    this.placeModePill();
+    { const pk = s.mode + '|' + !!(st.idle && s.autoHide && s.barHide === 'icons') + '|' + st.vw; if (pk !== this.pillKey || !window.ResizeObserver) { this.pillKey = pk; this.placeModePill(); } }
     this.tourMeasure();
     // carte mentale : dès que les bulles changent de place, les traits les suivent jusqu'à l'arrivée
     if (s.mode === 'mind' && this.mindPos) {
@@ -4226,7 +4242,10 @@ class Component extends DCLogic {
     if (this.thumbBusy || !(this.thumbQ || []).length) return;
     this.thumbBusy = true;
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 30));
-    const next = () => (this.thumbFast ? setTimeout(one, 0) : idle(one, { timeout: 400 }));
+    // en arrière-plan, on n'attaque une vignette (un gros dessin à réduire, ~30-60 ms) qu'après une seconde sans clic ni touche :
+    // sinon un clic tombé au même moment attendrait la fin du dessin (réactivité « INP »)
+    const calm = () => performance.now() - (this.lastInput || 0) > 1000;
+    const next = () => (this.thumbFast ? setTimeout(one, 0) : idle(function go(d) { if (this.thumbFast || (calm() && (!d || d.timeRemaining() > 8 || d.didTimeout))) one(); else setTimeout(() => idle(go.bind(this), { timeout: 3000 }), 400); }.bind(this), { timeout: 3000 }));
     const done = () => { this.thumbBusy = false; this.thumbFast = false; this.setState(st => ({ thumbsV: (st.thumbsV || 0) + 1 })); };
     const one = () => {
       const ps = this.thumbQ.shift(); if (!ps) { done(); return; }
@@ -4814,10 +4833,16 @@ class Component extends DCLogic {
     setTimeout(() => b.remove(), 2500);
   };
   // petite main au survol d'un objet qui réagit
+  // survol : le curseur devient une main sur les objets du décor. Vérifié au plus une fois par image (pas à chaque mouvement)
   onStageMove = (e) => {
     if (e.pointerType && e.pointerType !== 'mouse') return;
-    const on = this.onBg(e) && !this.clockHit(e.clientX, e.clientY) && !!(this.objHit(e.clientX, e.clientY) || this.decoHit(e.clientX, e.clientY));
-    if (on !== !!this.hotOn) { this.hotOn = on; e.currentTarget.style.cursor = on ? 'pointer' : ''; }
+    this.hoverEv = { x: e.clientX, y: e.clientY, bg: this.onBg(e), el: e.currentTarget };
+    if (this.hoverRaf) return;
+    this.hoverRaf = requestAnimationFrame(() => {
+      this.hoverRaf = 0; const h = this.hoverEv; if (!h) return;
+      const on = h.bg && !this.clockHit(h.x, h.y) && !!(this.objHit(h.x, h.y) || this.decoHit(h.x, h.y));
+      if (on !== !!this.hotOn) { this.hotOn = on; h.el.style.cursor = on ? 'pointer' : ''; }
+    });
   };
   L() { const li = Math.max(0, LANGS.indexOf(this.state.s.uiLang)); if (this._li !== li) { this._li = li; const o = {}; for (const k in T) o[k] = T[k][li]; this._L = o; } return this._L; }
   cardText(ps) {
