@@ -1,0 +1,502 @@
+1|I am grey, I have a trunk and big ears, and I am the largest animal living on land. What am I?|an elephant|elephants|I live in Africa and Asia.
+1|I have a mane, I roar very loudly, and people call me the king of the animals. What am I?|a lion|lions;lioness|I live on the savannah.
+1|I have a very long neck and brown spots, and I eat leaves from the tops of trees. What am I?|a giraffe|giraffes|I am the tallest animal in the world.
+1|I am black and white, I live in China and I eat bamboo all day long. What am I?|a panda|giant panda;pandas|I look like a big cuddly bear.
+1|I have black and white stripes and I look like a horse. What am I?|a zebra|zebras|I live in Africa.
+1|I am orange with black stripes, and I am the biggest of all the cats. What am I?|a tiger|tigers;tigress|I live in Asia.
+1|I hop very high and I carry my baby in a pouch on my tummy. What am I?|a kangaroo|kangaroos;wallaby|I live in Australia.
+1|I say "moo" and I give milk. What am I?|a cow|cows|I live on a farm and eat grass.
+1|I say "quack" and I love swimming in the pond. What am I?|a duck|ducks;duckling|I have a flat beak and webbed feet.
+1|I say "cock-a-doodle-doo" every morning. What am I?|a rooster|cockerel;cock|I am the hen's husband.
+1|I purr when I am happy and I chase mice. What am I?|a cat|kitten;cats|I usually land on my feet.
+1|I wag my tail when I am happy and I bark. What am I?|a dog|puppy;dogs|I am man's best friend.
+1|I have long ears, I hop, and I love carrots. What am I?|a rabbit|bunny;hare|I live in a burrow.
+1|I am tiny, I have a long tail and I love cheese. What am I?|a mouse|mice|The cat chases me.
+1|I carry my house on my back and I move very slowly. What am I?|a snail|snails;slug|I come out when it rains.
+1|I am green, I jump in the pond and I say "ribbit". What am I?|a frog|toad;frogs|I used to be a tadpole.
+1|I have eight legs and I spin a web to catch flies. What am I?|a spider|spiders|I am not an insect.
+1|I make honey and I live in a hive. What am I?|a bee|bees;honeybee|I visit flowers all day.
+1|I used to be a caterpillar, and now I have beautiful colourful wings. What am I?|a butterfly|butterflies;moth|I fly from flower to flower.
+1|I am red with black spots and I eat greenflies. What am I?|a ladybird|ladybug;ladybirds|Some people say I bring good luck.
+1|I have spines on my back and I roll into a ball when I am scared. What am I?|a hedgehog|hedgehogs;porcupine|I come out mostly at night.
+1|I live in water, I have fins and scales, and I breathe with gills. What am I?|a fish|fishes|You might keep me in a bowl.
+1|I am the biggest animal in the world and I live in the ocean. What am I?|a whale|blue whale;whales|I blow water out of a hole on my head.
+1|I am very clever, I jump out of the water and I talk with clicks and whistles. What am I?|a dolphin|dolphins|I am a sea mammal.
+1|I have eight arms and I squirt ink when I am scared. What am I?|an octopus|octopuses;octopi|I have three hearts.
+1|I walk sideways and I have two claws. What am I?|a crab|crabs|You can find me on the beach.
+1|I have a very hard shell and I can live for a very, very long time. What am I?|a tortoise|turtle;tortoises|I pull my head in when I am scared.
+1|I am a black and white bird. I cannot fly, but I swim very well in icy water. What am I?|a penguin|penguins|I live in Antarctica.
+1|I am white, I live on the sea ice and I hunt seals. What am I?|a polar bear|polar bears;white bear|My skin is black under my fur.
+1|I sleep upside down all day and I fly at night. What am I?|a bat|bats|I am the only mammal that can really fly.
+1|I hoot at night and I can turn my head almost all the way round. What am I?|an owl|owls|I have big round eyes.
+1|I am sly, I have red fur and a bushy tail. What am I?|a fox|foxes;vixen|In stories I often trick other animals.
+1|I howl at the moon and I live in a pack. What am I?|a wolf|wolves|In a fairy tale I wanted to eat Little Red Riding Hood.
+1|I climb trees, I have a bushy tail and I hide nuts for the winter. What am I?|a squirrel|squirrels|I am often red or grey.
+1|I sleep all winter in my cave and I love honey. What am I?|a bear|bears;teddy bear|I am big and furry.
+1|I say "hee-haw" and I have long ears. What am I?|a donkey|donkeys;mule|I am a cousin of the horse.
+1|People ride me, I gallop and I neigh. What am I?|a horse|pony;horses;mare|I have a mane and hooves.
+1|I say "baa" and my wool is used to make jumpers. What am I?|a sheep|lamb;ewe|I live in a flock.
+1|I am pink, I have a curly tail and I love rolling in the mud. What am I?|a pig|piglet;pigs;hog|I say "oink oink".
+1|I lay eggs and I say "cluck cluck". What am I?|a hen|chicken;hens|I live in a henhouse.
+1|I have one or two humps and I can walk for days in the desert without drinking. What am I?|a camel|dromedary;camels|People ride me across the sand.
+1|I am a big reptile with lots of teeth and I live in rivers. What am I?|a crocodile|alligator;crocodiles;croc|I can stay still for a very long time.
+1|I have no legs, I slither and I hiss. What am I?|a snake|snakes;serpent|I shed my skin as I grow.
+1|I change colour to hide, and my eyes can look in two different directions. What am I?|a chameleon|chameleons|I catch insects with my very long tongue.
+1|I am a pink bird that often stands on one leg. What am I?|a flamingo|flamingos|My colour comes from what I eat.
+1|I can talk and repeat the words I hear, and I have feathers of many colours. What am I?|a parrot|parrots;budgie|I am a bird.
+1|I am huge, I live in African rivers and I yawn with an enormous mouth. What am I?|a hippo|hippopotamus;hippos|My name means "river horse".
+1|I have one or two horns on my nose and very thick skin. What am I?|a rhino|rhinoceros;rhinos|Poachers put me in danger.
+1|I swing from branch to branch and I love bananas. What am I?|a monkey|monkeys;chimpanzee;ape|I look a bit like a person.
+1|I am the biggest of the apes and I beat my chest. What am I?|a gorilla|gorillas|I live in the forests of Africa.
+1|I am the fastest animal on land. What am I?|a cheetah|cheetahs|I am a spotted big cat.
+1|I am a bird that cannot fly, but I run very fast and I lay the biggest eggs. What am I?|an ostrich|ostriches;emu|People say I hide my head in the sand.
+1|I build dams with branches and I have a flat tail. What am I?|a beaver|beavers|My big teeth can gnaw through wood.
+1|I am a dangerous fish with several rows of teeth. What am I?|a shark|sharks|You can see my fin above the water.
+1|I am see-through, I float in the sea and I sting if you touch me. What am I?|a jellyfish|jellyfishes;jelly fish|I have no brain and no heart.
+1|I have five pointy arms, I live on the seabed, and I am named after something that shines in the night sky. What am I?|a starfish|sea star;starfishes|If I lose an arm, it grows back.
+1|I am a small pet that runs in a wheel in its cage. What am I?|a hamster|hamsters;guinea pig;gerbil|I keep food in my cheeks.
+1|I am a small orange fish that swims round and round in a bowl. What am I?|a goldfish|goldfishes|People say I have a very short memory.
+1|I am a bird that taps on trees with my beak. What am I?|a woodpecker|woodpeckers|I look for insects under the bark.
+1|I am a tiny insect, I work hard and I live in a colony with a queen. What am I?|an ant|ants|I can carry much more than my own weight.
+1|I buzz at night and I bite to drink blood. What am I?|a mosquito|mosquitoes;mozzie|I leave itchy bumps.
+1|I glow in the grass on summer nights. What am I?|a firefly|fireflies;glow-worm;glowworm|My tail lights up.
+1|I am long, soft and pink, I have no legs, and I dig through the soil in the garden. What am I?|an earthworm|worm;worms;earthworms|Birds love to eat me.
+1|I am a bird that comes back in spring and builds my nest under the roof. What am I?|a swallow|swallows;swift;house martin|I have a forked tail.
+1|I have huge wings, I live in the mountains and I am a bird of prey. I am the symbol of several countries. What am I?|an eagle|eagles;golden eagle;bald eagle|I have very sharp eyesight.
+1|I am a white bird with a long neck that glides on lakes. What am I?|a swan|swans|When I was young, people called me an ugly duckling.
+1|I am a big forest animal with large antlers. What am I?|a deer|stag;deers;moose;elk|My antlers fall off and grow back every year.
+1|I pull Santa's sleigh. What am I?|a reindeer|reindeers;caribou|The most famous one of us has a red nose.
+1|I am a tiny creature that jumps and lives in the fur of dogs and cats. What am I?|a flea|fleas|I jump very high for my size.
+1|I am a big fish that swims up rivers to lay eggs. My flesh is pink. What am I?|a salmon|salmons|Bears catch me in waterfalls.
+1|I live in the water and on the beach, I have whiskers, and I balance a ball on my nose at the zoo. What am I?|a sea lion|seal;sea lions|I clap my flippers.
+1|I am an Australian animal who sleeps nearly all day in eucalyptus trees. What am I?|a koala|koalas;koala bear|I look like a little grey bear.
+1|I lay eggs but feed my babies with milk, I have a beak like a duck and I live in Australia. What am I?|a platypus|platypuses|I am a very strange mammal.
+1|I am a very slow animal that spends my life hanging upside down in trees. What am I?|a sloth|sloths|My name means "lazy".
+1|I am a big blue bird and I spread my tail like a fan. What am I?|a peacock|peacocks;peafowl|My tail feathers have eye patterns.
+1|I am a bird that swims well, I eat fish, and I hold them in a big pouch under my beak. What am I?|a pelican|pelicans|You often see me near the sea.
+1|I am a big striped insect that buzzes and stings, but I don't make honey. What am I?|a wasp|wasps;hornet|I love jam and sweet drinks.
+1|I am a reptile that loses its tail to escape and grows a new one. What am I?|a lizard|lizards;gecko|I love lying in the sun.
+1|I am the biggest member of the deer family and I live in Canada. What am I?|a moose|elk;mooses|I have huge flat antlers.
+2|I dig tunnels under the lawn and I can hardly see. What am I?|a mole|moles|I leave little piles of earth behind.
+2|I am a rodent who lives in the mountains and whistles to warn the others about danger. What am I?|a marmot|marmots;groundhog|I sleep for a long time in winter.
+2|I live in a family in the African desert and I stand on my back legs to keep watch. What am I?|a meerkat|meerkats|I dig burrows.
+2|I am a bird who lays my eggs in other birds' nests, and I sing my own name. What am I?|a cuckoo|cuckoos|People hear me in spring.
+2|I have black and white stripes and I smell terrible when I am scared. What am I?|a skunk|skunks;polecat|I live in America.
+2|I am a snake that shakes the end of my tail to make a warning noise. What am I?|a rattlesnake|rattler|I live in American deserts.
+2|I am a fish that puffs up like a balloon when I am scared. What am I?|a pufferfish|puffer fish;blowfish;fugu|Sometimes I am covered in spikes.
+2|I am a fish that looks like a small horse, and the dad carries the babies. What am I?|a seahorse|sea horse;seahorses|I swim upright.
+2|I am a bird that can hover and even fly backwards, beating my wings very fast. What am I?|a hummingbird|humming bird;hummingbirds|I am the smallest bird in the world.
+2|I am an insect that looks like a twig so I can hide. What am I?|a stick insect|stick insects;walking stick|People mistake me for a bit of wood.
+2|I am a green insect that holds my front legs together as if I were praying. What am I?|a praying mantis|mantis|The female sometimes eats the male.
+2|I roll balls of dung and the ancient Egyptians thought I was sacred. What am I?|a dung beetle|scarab;beetle;scarab beetle|I push my ball with my back legs.
+2|I spin a cocoon and give a precious thread used to make fabric. What am I?|a silkworm|silk worm;silkworms|I eat mulberry leaves.
+2|I am a mammal covered in scales who rolls into a ball and eats ants. What am I?|a pangolin|pangolins|I am one of the most trafficked animals.
+2|I have a very long sticky tongue and a long snout, and I eat ants and termites. What am I?|an anteater|anteaters;aardvark|I don't have any teeth.
+2|I am a bird that cannot fly, I live in New Zealand, and I share my name with a fruit. What am I?|a kiwi|kiwis|I am New Zealand's national symbol.
+2|I am a spotted animal of the savannah and people say I laugh at night. What am I?|a hyena|hyenas|People say I eat the lion's leftovers.
+2|I am a large bird that circles above dead animals. What am I?|a vulture|vultures;condor|My head often has no feathers.
+2|I live in rivers, I have brown fur and I float on my back to eat. What am I?|an otter|otters;sea otter|I hold hands with friends while I sleep.
+2|I am a white Arctic animal with a long spiral tusk, like a sea unicorn. What am I?|a narwhal|narwhals|My tusk is really a long tooth.
+2|I am a plump bird of the far north, and my brown feathers turn completely white in winter. What am I?|a ptarmigan|ptarmigans;grouse|I even have feathers on my feet.
+1|You open me when it rains and close me when the sun comes out. What am I?|an umbrella|umbrellas;brolly|I keep the drops off your head.
+1|I go "tick-tock" and tell you the time. What am I?|a clock|watch;clocks|I have a face and hands.
+1|I ring in the morning to wake you up. What am I?|an alarm clock|alarm|I often sit on the bedside table.
+1|I show you your reflection. What am I?|a mirror|looking glass;mirrors|A wicked queen in a fairy tale talks to me.
+1|Teachers used me to write on blackboards, and I leave white dust behind. What am I?|chalk|a piece of chalk;chalks|Whiteboard pens replaced me in many classrooms.
+1|I remove mistakes made in pencil. What am I?|a rubber|eraser;rubbers|I get smaller and smaller.
+1|You sharpen me so I can write. What am I?|a pencil|pencils;crayon|I have lead inside, made of graphite.
+1|I have two blades and I cut paper. What am I?|scissors|a pair of scissors;scissor|Be careful with your fingers!
+1|I am flat with numbers on my edge, and I help you draw straight lines. What am I?|a ruler|rulers|I measure in centimetres or inches.
+1|I come in a stick or a bottle and I make two sheets of paper stay together. What am I?|glue|glue stick;paste|I am sticky.
+1|You carry me on your back to school, full of books. What am I?|a schoolbag|backpack;rucksack;school bag;bag|I am sometimes very heavy.
+1|I have pages and words, and I tell stories. What am I?|a book|books;novel|You keep me on a shelf.
+1|I am a colourful rubber skin full of air, and I float away if you let go of my string. What am I?|a balloon|balloons|I can pop with a bang!
+1|You blow me out to make a wish on your birthday cake. What am I?|a candle|candles|I have a small flame.
+1|I keep food cold in the kitchen. What am I?|a fridge|refrigerator;fridges|A little light turns on when you open me.
+1|I wash clothes by spinning them around very fast. What am I?|a washing machine|washer|I make a lot of noise when I spin.
+1|I heat up food in a few minutes and go "ding" when it is ready. What am I?|a microwave|microwave oven|Never put metal inside me.
+1|You sit on me; I have four legs and a back. What am I?|a chair|chairs;seat|You push me under the table.
+1|You sleep in me at night. What am I?|a bed|beds|I have a pillow and a duvet.
+1|I have a lock and I close the house. What am I?|a door|doors|You knock on me before coming in.
+1|I open doors, but I am small enough to fit in your pocket. What am I?|a key|keys|People lose me all the time.
+1|I am made of glass and you look outside through me. What am I?|a window|windows;windowpane|You open me to let fresh air in.
+1|You wear me on your feet to walk outside. What am I?|shoes|shoe;trainers;sneakers;boots|I often have laces.
+1|I keep your neck warm in winter. What am I?|a scarf|scarves|I am often made of wool.
+1|I keep your hands warm in winter, with a space for your thumb but not for each finger. What am I?|mittens|mitten;gloves|I look like a glove without separate fingers.
+1|You wear me on your head to keep the sun out of your eyes. What am I?|a cap|hat;baseball cap|I have a peak at the front.
+1|You brush us twice a day with a little paste. What are we?|teeth|tooth|We are in your mouth.
+1|I make bubbles and smell nice, and you use me to wash your hands. What am I?|soap|bar of soap|I am slippery when I am wet.
+1|I am a white drink that comes from cows. What am I?|milk||Babies drink a lot of me.
+1|I am yellow and curved, and monkeys love me. What am I?|a banana|bananas|You peel me before eating me.
+1|I am red or green, and they say eating one of me a day keeps the doctor away. What am I?|an apple|apples|Snow White bit a poisoned one of me.
+1|I am a fruit named after my own colour. What am I?|an orange|oranges|People squeeze me for juice.
+1|I am a red fruit with tiny seeds on my skin. What am I?|a strawberry|strawberries|People eat me with cream at Wimbledon.
+1|I am an orange vegetable that rabbits love. What am I?|a carrot|carrots|People say I help you see in the dark.
+1|I make you cry when you cut me. What am I?|an onion|onions|I am a vegetable with lots of layers.
+1|I am red and round, you put me in salads, and I am really a fruit. What am I?|a tomato|tomatoes|Ketchup is made from me.
+1|I am big and green outside, red and juicy inside, and full of black seeds. What am I?|a watermelon|watermelons;melon|I am very refreshing in summer.
+1|I am a very sour yellow fruit. What am I?|a lemon|lemons;lime|People squeeze me on fish.
+1|People plant me in the ground and later I become chips or mash. What am I?|a potato|potatoes;spud|I grow under the soil.
+1|I am small, green and round, and I grow in a pod. What am I?|a pea|peas|I am often frozen.
+1|I am a grain that is turned into flour to make bread. What am I?|wheat||I grow in golden ears.
+1|I am round and cold and sweet, and I melt in my cone in the sun. What am I?|ice cream|icecream;ice-cream;gelato|I come in every flavour.
+1|I am brown and sweet, and people eat me in bars. What am I?|chocolate|chocolates|I come from cocoa beans.
+1|I am a round flat bread covered in tomato and cheese, and I come from Italy. What am I?|a pizza|pizzas|People cut me into triangles.
+1|I am thin and round, people flip me in a pan, and they eat me with lemon and sugar. What am I?|a pancake|pancakes;crepe|There is a special day for me before Lent.
+1|Bees make me, and I am golden and sweet. What am I?|honey||Bears love me.
+1|I am white and sweet, and people put me in tea and cakes. What am I?|sugar||I dissolve in water.
+1|People crack me open to make an omelette. What am I?|an egg|eggs|I have a shell, a white and a yolk.
+1|I am made from milk, I can be hard or soft, and mice love me. What am I?|cheese|cheeses|Cheddar is one famous kind.
+1|I am a hot drink made by soaking leaves in water. What am I?|tea|a cup of tea|In Britain, people drink me with milk.
+1|I grow in bunches, I am purple or green, and I can be dried into raisins. What am I?|grapes|grape|People also make wine with me.
+1|I am a toy that goes up and down on a string. What am I?|a yo-yo|yoyo;yo yo|You hold me by your finger.
+1|I fly high in the sky on a long string when it is windy. What am I?|a kite|kites|People fly me on the beach.
+1|I am a toy that spins on its point. What am I?|a spinning top|top;tops|I fall over when I slow down.
+2|I am a hairy brown fruit outside and green inside. What am I?|a kiwi|kiwi fruit;kiwifruit|I share my name with a bird.
+2|I have a crown of leaves and a spiky skin. What am I?|a pineapple|pineapples|I grow in hot countries.
+2|I am a green vegetable that looks like a little tree. What am I?|broccoli|cauliflower|I am full of vitamins.
+2|I am hollow inside and at Halloween people carve a face in me. What am I?|a pumpkin|pumpkins;jack-o'-lantern|In Cinderella, I become a coach.
+2|I pop in a hot pan and people eat me at the cinema. What am I?|popcorn|pop corn|I am made from corn.
+2|I am a brown hot drink that helps grown-ups wake up. What am I?|coffee|espresso|I come from roasted beans.
+2|I have a screen and buttons, and you hold me to call people. What am I?|a phone|mobile;smartphone;telephone;mobile phone|I ring when someone wants to talk to you.
+2|I have a screen and a keyboard, and people work and play on me. What am I?|a computer|laptop;PC|I need electricity.
+2|I change the channel so you don't have to get up from the sofa. What am I?|a remote control|remote|I often hide between the cushions.
+2|I take pictures. What am I?|a camera|cameras|People say "cheese" in front of me.
+2|I always point north, wherever you go. What am I?|a compass|compasses|My needle is magnetic.
+2|I help you see stars that are very far away. What am I?|a telescope|telescopes|Astronomers use me.
+2|I make small things look much bigger. What am I?|a magnifying glass|magnifier;microscope|Detectives use me to look for clues.
+2|I measure temperature. What am I?|a thermometer|thermometers|People put me in their mouth when they have a fever.
+2|I tell you the date and you turn my pages every month. What am I?|a calendar|calendars;diary|I show the holidays.
+2|You stick me on an envelope to send it. What am I?|a stamp|stamps;postage stamp|I cost a little money.
+2|I am a board with 64 black and white squares. What am I?|a chessboard|chess;chess board;draughts board|Kings and queens battle on me.
+2|I have six faces covered with dots and you throw me to play. What am I?|a dice|die;dices|I usually give a number from 1 to 6.
+2|I am a game made of small pieces you fit together to make a picture. What am I?|a jigsaw|jigsaw puzzle;puzzle|It's best to start with my edges.
+2|You use me to bang in nails. What am I?|a hammer|hammers;mallet|Watch your thumb!
+2|I turn screws. What am I?|a screwdriver|screwdrivers|I can be flat or cross-shaped.
+2|I water the flowers in the garden. What am I?|a watering can|hose;watering-can|I have a long spout.
+2|I gather dead leaves into a pile in the garden. What am I?|a rake|rakes|I have lots of teeth.
+2|I dig holes in the ground. What am I?|a spade|shovel;spades|I am also a beach toy.
+2|I cut bread and meat in the kitchen. What am I?|a knife|knives|I have a blade and a handle.
+2|I have prongs and you spear food with me. What am I?|a fork|forks|I go with the knife.
+2|You eat soup with me. What am I?|a spoon|spoons;teaspoon|I can be big or small.
+2|People fry eggs in me. What am I?|a frying pan|pan;frying-pan;skillet|I have a long handle.
+2|I whistle or click when the water is hot. What am I?|a kettle|kettles|People use me to make tea.
+2|I suck up the dust in the house. What am I?|a vacuum cleaner|hoover;vacuum|I am very noisy.
+2|I make creased clothes smooth again. What am I?|an iron|irons|I am very hot.
+2|I turn bread brown and crunchy, and I pop it up when it is ready. What am I?|a toaster|toasters|You put slices of bread in my slots.
+2|I am a box in front of the house where letters arrive. What am I?|a letterbox|mailbox;letter box;postbox|The postman fills me.
+2|I am a big book where you look up the meaning of words. What am I?|a dictionary|dictionaries|My words are in alphabetical order.
+2|I am a picture of the whole world on a ball that spins. What am I?|a globe|globes|You can find every country on me.
+2|I am a soft cushion for your head in bed. What am I?|a pillow|pillows|You might have a fight with me.
+2|I cover you and keep you warm in bed. What am I?|a duvet|blanket;quilt;comforter|You shake me out in the morning.
+2|I am a small light you hold in your hand, with batteries inside. What am I?|a torch|flashlight;torches|You use me in a power cut.
+2|I have handles, I can be made of cloth or plastic, and you fill me at the supermarket. What am I?|a shopping bag|bag;carrier bag;basket|You can reuse me.
+2|I stop you getting lost and show the streets of a town. What am I?|a map|maps;street map|I fold up.
+2|I come as coins and notes, and you swap me for things in shops. What am I?|money|cash;coins;notes|You keep me in a wallet.
+2|I tell you how heavy you are. What am I?|scales|scale;bathroom scales|You stand on me in the bathroom.
+2|I am a sandwich with sausage in a long bun. What am I?|a hot dog|hotdog;hot-dog|People eat me with mustard.
+2|I am a round bun with a flat patty of minced beef inside. What am I?|a hamburger|burger;cheeseburger;beefburger|I often come with fries.
+1|I shine in the sky during the day and I warm the Earth. What am I?|the sun|sun|I am a star.
+1|I shine at night and my shape changes during the month. What am I?|the moon|moon|I can be full or a crescent.
+1|I fall from the sky in drops. What am I?|rain|rainfall;shower|Take your umbrella!
+1|I am white and cold and I fall in flakes in winter. What am I?|snow|snowflakes;snowflake|You can build a man out of me.
+1|I have seven colours and appear when sun and rain come at the same time. What am I?|a rainbow|rainbows|People say there is gold at my end.
+1|I rumble in the sky during a storm. What am I?|thunder|thunderstorm;storm|I always come after the lightning.
+1|I am a flash of light during a storm. What am I?|lightning|a lightning bolt;bolt|I can strike tall trees.
+1|I blow and make the leaves move, but nobody can see me. What am I?|the wind|wind;breeze;gale|I help kites fly.
+1|I float in the sky, I am white or grey, and sometimes I bring rain. What am I?|a cloud|clouds|I am made of tiny drops of water.
+1|I am the season when it is hot and people go on holiday. What am I?|summer|the summer|I come after spring.
+1|I am the season when the leaves fall off the trees. What am I?|autumn|fall;the autumn|I come after summer.
+1|I am the season when flowers grow and birds come back. What am I?|spring|the spring|Easter often falls during me.
+1|I am the coldest season of the year. What am I?|winter|the winter|Christmas comes during me.
+1|I am very tall and my top is often covered in snow. What am I?|a mountain|mountains;mount;peak|People ski on me.
+1|I am huge and salty and full of waves. What am I?|the sea|sea;ocean|People swim in me in summer.
+1|I flow from the mountains down to the sea. What am I?|a river|rivers;stream|I have two banks.
+1|I am a big area of fresh water with land all around me. What am I?|a lake|lakes;pond|People go boating on me.
+1|I am land with water all around me. What am I?|an island|islands;isle|Robinson Crusoe lived on me.
+1|I am a very dry place full of sand where it hardly ever rains. What am I?|a desert|deserts|Camels live in me.
+1|I am a place full of trees. What am I?|a forest|wood;woods;jungle|Little Red Riding Hood walked through me.
+1|I spit out fire and lava. What am I?|a volcano|volcanoes|I am a mountain that can wake up.
+1|I am the planet you live on. What am I?|the Earth|earth;planet earth|People call me the blue planet.
+1|I am the red planet. What am I?|Mars|planet mars|Robots drive around on me.
+1|I am the biggest planet in the solar system. What am I?|Jupiter||I have a great red spot.
+1|I am a planet with beautiful rings around me. What am I?|Saturn||I am the sixth planet.
+1|I have a trunk and branches, and sometimes I give fruit. What am I?|a tree|trees|My leaves may fall in autumn.
+1|I am a tall flower that turns to follow the sun. What am I?|a sunflower|sunflowers|My seeds make oil.
+1|I am a red flower with thorns on my stem. What am I?|a rose|roses|People give me on Valentine's Day.
+1|I am green and prickly and I live in the desert. What am I?|a cactus|cacti;cactuses|I store water inside me.
+1|I beat in your chest and never stop. What am I?|the heart|heart|I pump blood.
+1|I think and I control your whole body. What am I?|the brain|brain|I am inside your head.
+1|You have two of us and we help you see. What are we?|eyes|eye|You close us to sleep.
+1|You have two of us and we help you hear. What are we?|ears|ear|You put headphones over us.
+1|I am in the middle of your face and I smell things. What am I?|the nose|nose|I run when you have a cold.
+1|I have five fingers and I help you hold things. What am I?|a hand|hands|You wash me before eating.
+1|I am in your mouth and I taste if things are sweet or salty. What am I?|the tongue|tongue|You stick me out to pull a face.
+1|I look after sick people. What am I?|a doctor|nurse;doctors|I use a stethoscope.
+1|I put out fires. What am I?|a firefighter|fireman;firefighters;fire fighter|My engine is red.
+1|I teach you to read and count. What am I?|a teacher|teachers;teaching assistant|I work at school.
+1|I make bread very early in the morning. What am I?|a baker|bakers|I work in a bakery.
+1|I bring letters to your house. What am I?|a postman|postwoman;postal worker;mail carrier;postie|I come almost every day.
+1|I fly a plane. What am I?|a pilot|pilots;aviator|I sit in the cockpit.
+1|I travel into space in a rocket. What am I?|an astronaut|cosmonaut;astronauts|I wear a special suit.
+1|I look after sick animals. What am I?|a vet|veterinarian;vets|Dogs and cats come to see me.
+1|I cook meals in a restaurant. What am I?|a chef|cook;chefs|I wear a tall white hat.
+1|I cut people's hair. What am I?|a hairdresser|barber;hairdressers|I use scissors and a hairdryer.
+1|I grow crops and look after animals. What am I?|a farmer|farmers|I drive a tractor.
+1|I catch thieves. What am I?|a police officer|policeman;policewoman;police|I wear a uniform.
+1|I have two wheels and pedals. What am I?|a bicycle|bike;bikes|I have handlebars and a bell.
+1|I run on rails and carry lots of passengers. What am I?|a train|trains|I stop at stations.
+1|I fly in the sky and carry passengers. What am I?|a plane|aeroplane;airplane;jet|I take off and land at the airport.
+1|I float on water and carry people or goods. What am I?|a boat|ship;boats|I have an anchor.
+1|I blast off into space with a huge cloud of fire. What am I?|a rocket|rockets;spaceship|I can go to the Moon or Mars.
+1|I can hover in the air thanks to my spinning blades. What am I?|a helicopter|helicopters;chopper|I can land almost anywhere.
+1|I travel under the ground in big cities. What am I?|the underground|tube;subway;metro|London has a very old one.
+1|You play me with a round ball, and only the goalkeeper may touch the ball with their hands. What am I?|football|soccer|There are eleven players per team.
+1|I am a sport where you must throw the ball through a high hoop. What am I?|basketball||The players are often very tall.
+1|You play me with a racket and a yellow ball over a net. What am I?|tennis||Wimbledon is a famous tournament.
+1|I am a sport where you slide down snowy mountains on two long boards. What am I?|skiing|ski|You take a chairlift to get up.
+1|I am an instrument with black and white keys. What am I?|a piano|keyboard;pianos|I have 88 keys.
+1|I am an instrument with six strings that you strum. What am I?|a guitar|guitars;electric guitar|Rock stars love me.
+1|I am an instrument you hit with sticks. What am I?|a drum|drums;drum kit|I go "boom boom".
+1|You blow into me and cover my holes with your fingers. What am I?|a recorder|flute|Many children learn me at school.
+1|I am an instrument with strings that you play with a bow. What am I?|a violin|violins;cello;fiddle|I sit under your chin.
+2|I am a brass instrument with three valves, played in brass bands. What am I?|a trumpet|trumpets;cornet|You blow very hard into me.
+2|I am a big instrument shaped like a triangle with many strings, often played by angels in pictures. What am I?|a harp|harps|You pluck me with both hands.
+2|I am the place where you borrow books. What am I?|a library|libraries|You must speak quietly in me.
+2|I am a place where you see animals from all over the world. What am I?|a zoo|zoos;safari park|The animals live in enclosures.
+2|I am a place where you see paintings and sculptures. What am I?|a museum|museums;gallery;art gallery|The British one is very famous.
+2|I am the place where sick people are looked after. What am I?|a hospital|hospitals;clinic|Ambulances arrive here.
+2|I am the place where you watch a film on a giant screen. What am I?|a cinema|movie theater;cinemas;movies|People eat popcorn here.
+2|I am the place where planes take off and land. What am I?|an airport|airports|You go through security with your suitcase.
+2|I am a big stone building with towers and walls where kings and queens lived. What am I?|a castle|castles;palace;fortress|I sometimes have a moat.
+2|I am a famous clock tower in London. What am I?|Big Ben|big ben;elizabeth tower|My bell bongs every hour.
+2|I am the country of pyramids and pharaohs. What am I?|Egypt||The Nile flows through me.
+2|I am the biggest ocean on the planet. What am I?|the Pacific Ocean|pacific;pacific ocean|My name means "peaceful".
+2|I am the longest river in the United Kingdom. What am I?|the Severn|severn;river severn|I flow from Wales into England.
+2|I am the capital city of Italy. What am I?|Rome||People say all roads lead to me.
+2|I am the capital city of France. What am I?|Paris||The Eiffel Tower stands in me.
+2|I am the coldest continent, right at the bottom of the world. What am I?|Antarctica|antarctic;the antarctic|Penguins live on me.
+2|I am the continent with the Sahara and lions. What am I?|Africa||I have more than fifty countries.
+2|I make electricity from the wind with my big blades. What am I?|a wind turbine|windmill;wind turbines|I look like a modern windmill.
+2|I am a giant wave caused by an earthquake under the sea. What am I?|a tsunami|tsunamis;tidal wave|My name is Japanese.
+2|I am a huge block of ice floating in the sea, and you only see my tip. What am I?|an iceberg|icebergs|The Titanic hit one of me.
+2|I am the gas you breathe in to stay alive. What am I?|oxygen|air|Trees make a lot of me.
+2|I am the bone that protects your brain. What am I?|the skull|skull|Pirates put me on their flag.
+2|I am the red liquid that flows round your body. What am I?|blood||I travel through your veins.
+2|I am the part of your body that lets you breathe. What am I?|the lungs|lungs;lung|You have two of me in your chest.
+2|I join your leg to your foot. What am I?|the ankle|ankle;ankles|I sometimes get twisted when you run.
+2|I design houses and buildings. What am I?|an architect|architects|I draw plans before the builders start.
+2|I study dinosaurs by digging up fossils. What am I?|a palaeontologist|paleontologist;palaeontologists;fossil hunter|I dig carefully with little brushes.
+2|I look after your teeth. What am I?|a dentist|dentists|I often say "open wide".
+2|I make people laugh at the circus with my red nose. What am I?|a clown|clowns|I have big shoes.
+2|I defend people in court. What am I?|a lawyer|solicitor;barrister;attorney|In Britain I may wear a wig.
+2|I repair cars. What am I?|a mechanic|mechanics;garage|I work in a garage.
+2|I make wooden furniture. What am I?|a carpenter|joiner;carpenters|I use a saw and a hammer.
+2|I deliver babies and look after new mums. What am I?|a midwife|midwives|I work in maternity wards.
+2|I am the sport where you run, jump and throw at a stadium. What am I?|athletics|track and field|I am the heart of the Olympics.
+2|I am a race of 42 kilometres. What am I?|a marathon|marathons|My name comes from a Greek town.
+2|I am a sport played on horseback with long mallets. What am I?|polo|horse polo|Princes sometimes play me.
+2|I lose my glass slipper when I run away from the ball at midnight. Who am I?|Cinderella||My fairy godmother helps me.
+2|My nose grows longer every time I tell a lie. Who am I?|Pinocchio||I am a wooden puppet.
+2|I fall asleep for a hundred years after pricking my finger on a spindle. Who am I?|Sleeping Beauty|aurora;briar rose|A prince wakes me up.
+2|I have very long hair and I live locked at the top of a tower with no door. Who am I?|Rapunzel||People climb up my hair.
+2|I live in the forest with seven dwarfs. Who am I?|Snow White|snow-white|A poisoned apple sends me to sleep.
+2|I am a boy who never wants to grow up, and I fly to Neverland. Who am I?|Peter Pan||Tinker Bell is my friend.
+2|I come from a tiny planet and I ask a pilot to draw me a sheep. Who am I?|the Little Prince|little prince|I love a rose.
+2|I am a young wizard with glasses and a lightning-shaped scar. Who am I?|Harry Potter|harry|I go to Hogwarts.
+2|I am a detective who smokes a pipe and lives at 221B Baker Street. Who am I?|Sherlock Holmes|sherlock|My friend is Doctor Watson.
+2|I steal from the rich to give to the poor, hiding in Sherwood Forest. Who am I?|Robin Hood||I am an excellent archer.
+2|I am a green ogre who lives in a swamp with a very talkative donkey. Who am I?|Shrek||I fall in love with Fiona.
+2|I am a famous mouse with big round ears and red shorts. Who am I?|Mickey Mouse|mickey|My girlfriend is Minnie.
+2|I fall down a rabbit hole and find a land full of strange wonders. Who am I?|Alice|alice in wonderland|I meet a grinning cat.
+2|I am a mermaid who dreams of living on land with humans. Who am I?|the Little Mermaid|ariel;little mermaid|I give my voice to a sea witch.
+2|I wear a red hooded cape and take a basket of food to my grandmother. Who am I?|Little Red Riding Hood|red riding hood|A wolf waits for me in the bed.
+2|I am a bear who loves honey and lives in the Hundred Acre Wood. Who am I?|Winnie-the-Pooh|winnie the pooh;pooh;pooh bear|My friend Piglet is very small.
+2|I am a boy who climbs a giant beanstalk up to a castle in the clouds. Who am I?|Jack|jack and the beanstalk|I swapped a cow for magic beans.
+2|I am a girl who walks into the house of three bears and eats their porridge. Who am I?|Goldilocks||One bowl was just right.
+2|I was a French emperor and I lost the Battle of Waterloo. Who am I?|Napoleon|napoleon bonaparte;bonaparte|I was rather short, people say.
+2|I was the first person to walk on the Moon, in 1969. Who am I?|Neil Armstrong|armstrong|I said "That's one small step for man".
+2|I sailed across the Atlantic in 1492 and reached America while looking for India. Who am I?|Christopher Columbus|columbus|My ships were the Niña, the Pinta and the Santa María.
+2|I painted the Mona Lisa and drew flying machines. Who am I?|Leonardo da Vinci|da vinci;leonardo|I was an Italian genius of the Renaissance.
+2|I discovered radium with my husband Pierre and won two Nobel Prizes. Who am I?|Marie Curie|curie|I was born in Poland.
+2|I was a famous English playwright who wrote Romeo and Juliet. Who am I?|William Shakespeare|shakespeare|I was born in Stratford-upon-Avon.
+2|I was the queen of the United Kingdom for seventy years. Who am I?|Queen Elizabeth II|elizabeth;elizabeth ii;the queen|I loved corgis.
+2|I am a huge stone tomb shaped like a triangle, built for the pharaohs. What am I?|a pyramid|pyramids|The most famous ones are at Giza.
+2|I am a giant reptile that died out 66 million years ago. What am I?|a dinosaur|dinosaurs|People find my bones as fossils.
+2|I am a huge meat-eating dinosaur with tiny arms and enormous teeth. What am I?|Tyrannosaurus rex|t-rex;t rex;tyrannosaurus|My name means "tyrant lizard king".
+2|I am the country shaped like a boot. What am I?|Italy||People eat pasta and pizza here.
+2|People call me the Land of the Rising Sun. What am I?|Japan||My capital is Tokyo.
+2|I am the biggest country in the world by size. What am I?|Russia||I stretch across Europe and Asia.
+2|I am the highest mountain in the world. What am I?|Mount Everest|everest|I am in the Himalayas.
+2|I am the biggest hot desert in the world, in Africa. What am I?|the Sahara|sahara;sahara desert|My sand dunes are enormous.
+2|I am the country of kangaroos and koalas. What am I?|Australia||I am also a continent.
+2|I am an Italian city built on water, full of canals and gondolas. What am I?|Venice|venezia|People get around by boat.
+2|I am the longest river in Africa and I flow through Egypt. What am I?|the Nile|nile;river nile|The pharaohs lived on my banks.
+2|I am the country of the Great Wall. What am I?|China||Giant pandas live here.
+2|I am a giant green statue holding a torch at the entrance to New York. What am I?|the Statue of Liberty|statue of liberty;lady liberty|France gave me to the USA.
+2|I am water that has turned solid because of the cold. What am I?|ice|ice cube|I melt in the sun.
+2|I am the invisible force that makes things fall to the ground. What am I?|gravity|gravitation|Newton understood me thanks to an apple.
+2|I am the planet closest to the Sun. What am I?|Mercury||I am also the smallest planet.
+2|I have three sides and three corners. What am I?|a triangle|triangles|I can be equilateral.
+2|I have four equal sides and four right angles. What am I?|a square|squares|I am a special kind of rectangle.
+2|I am a perfectly round shape with no beginning and no end. What am I?|a circle|circles;ring|You draw me with a compass.
+2|I am the number of legs a spider has. What am I?|eight|8|It is also the number of arms an octopus has.
+2|I am the number of days in a year that is not a leap year. What am I?|365|three hundred and sixty-five;three hundred sixty five|A leap year has one more.
+2|I am the number of players in a football team on the pitch. What am I?|eleven|11|Including the goalkeeper.
+2|I have a cap but no head, a stem but no flower, and I pop up in the woods after rain. What am I?|a mushroom|mushrooms;toadstool|Some of us are poisonous!
+2|I have sails but I never go to sea, and I turn in the wind to grind grain. What am I?|a windmill|windmills;mill|Don Quixote thought I was a giant.
+2|I have an eye but I cannot see, and I always drag a thread behind me. What am I?|a needle|needles;sewing needle|I help you sew.
+2|I have a head and a tail, but no body. What am I?|a coin|coins;penny|You toss me to decide.
+2|I have a neck but no head, and you drink what is inside my belly. What am I?|a bottle|bottles|You close me with a cap or a cork.
+2|I am full of holes but I can still hold water. What am I?|a sponge|sponges|You squeeze me to empty me.
+2|I have lots of keys but I cannot open a single lock. What am I?|a keyboard|piano;computer keyboard|You type on me.
+2|I measure time with sand that slowly falls. What am I?|an hourglass|sand timer;egg timer|You turn me over to start again.
+2|The more you take away from me, the bigger I get. What am I?|a hole|holes|You dig me with a spade.
+2|You can catch me, but you can never throw me. What am I?|a cold|cold;the flu;flu|I make you sneeze.
+2|I have a thumb and four fingers, but I am not alive. What am I?|a glove|gloves|I keep your hand warm.
+2|I follow you everywhere when the sun shines, but I disappear in the dark. What am I?|your shadow|shadow|I am dark and shaped like you.
+2|I get up in the morning without an alarm and go down at night without a bed. What am I?|the sun|sun|I rise in the east.
+2|What colour is a white horse?|white||The answer is in the question.
+2|Which is heavier: a kilo of feathers or a kilo of bricks?|neither, they weigh the same|neither;the same;same;both;they weigh the same|A kilo is a kilo.
+2|I am a box with no hinges, key or lid, yet golden treasure is hidden inside. What am I?|an egg|egg|The treasure is the yolk.
+2|I run but I have no legs, I have a bed but never sleep, and a mouth but never eat. What am I?|a river|river;stream|I flow to the sea.
+2|I am a small red fruit with a stone, and I often hang in pairs on my stalk. What am I?|a cherry|cherries|People hang me over their ears like earrings.
+2|I twinkle in the night sky and sometimes I shoot across it. What am I?|a star|shooting star;stars|You make a wish when I shoot.
+2|I bring the news every morning in black and white print. What am I?|a newspaper|newspapers;paper|You can buy me at the newsagent.
+2|I am a long line of cars stuck on the road. What am I?|a traffic jam|jam;traffic;tailback|It happens a lot at rush hour.
+2|I am a dance performed in a tutu on the tips of your toes. What am I?|ballet|ballet dancing|Swan Lake is danced like this.
+2|I am a famous bike race around France every July. What am I?|the Tour de France|tour de france|The leader wears a yellow jersey.
+2|I am the festival when children hunt for chocolate eggs. What am I?|Easter||A bunny brings the eggs.
+2|I am the day you blow out candles and open presents. What am I?|a birthday|birthday;birthdays|I come once a year.
+2|I am the shortest month of the year. What am I?|February||I have only 28 or 29 days.
+2|I am the first month of the year. What am I?|January||I start with New Year's Day.
+2|I am the day after Wednesday. What am I?|Thursday||I am the fourth day of the week.
+2|I am a language that people speak with their hands. What am I?|sign language|bsl;asl;british sign language|Deaf people often use me.
+2|I am a writing system of raised dots that blind people read with their fingers. What am I?|Braille|braille|I am named after a young Frenchman.
+2|I am a big shop where you can buy almost anything, pushing a trolley. What am I?|a supermarket|supermarkets;shop|You pay at the checkout.
+2|I am the room in the house where you cook. What am I?|the kitchen|kitchen|The oven is here.
+2|I am the place at school where you play at break time. What am I?|the playground|playground;yard|The bell rings when it's over.
+2|I am the language the ancient Romans spoke. What am I?|Latin|latin|Many English words come from me.
+2|I lead the orchestra, but I play no instrument: I only wave a small stick. Who am I?|a conductor|conductors|The musicians watch me.
+2|I am the money used in the United Kingdom. What am I?|the pound|pound;pounds;pound sterling;sterling|My sign is £.
+2|I am the country whose capital is Madrid. What am I?|Spain||People dance flamenco here.
+2|I am the tree whose leaf is on the flag of Canada. What am I?|the maple|maple;maple tree|People make sweet syrup from my sap.
+2|I am the colour you get when you mix blue and yellow. What am I?|green||I am the colour of grass.
+2|I am the colour you get when you mix red and white. What am I?|pink||I am the colour of candyfloss.
+2|I am the opposite of day. What am I?|night|the night|You can see stars during me.
+2|I am the planet that is famous for spinning on its side. What am I?|Uranus||I am an ice giant, seventh from the Sun.
+2|I am a big cat with spots that climbs trees and drags my prey up into the branches. What am I?|a leopard|leopards;jaguar|I live in Africa and Asia.
+2|I am a famous dragon-like creature said to live in a Scottish lake. What am I?|the Loch Ness Monster|nessie;loch ness monster|Many people say they have seen me, but nobody can prove it.
+2|I am a horse with a single horn on my forehead, and I only exist in legends. What am I?|a unicorn|unicorns|I am the national animal of Scotland.
+2|I am a tall tower on the coast with a bright light that warns ships at night. What am I?|a lighthouse|lighthouses|My light turns round and round.
+2|I am the person who drives a train. What am I?|a train driver|engine driver;driver|I sit at the front of the train.
+2|I am a famous wheel by the River Thames in London. What am I?|the London Eye|london eye;millennium wheel|I take half an hour to go round once.
+2|I am a hat with a wide brim, worn on ranches in the Wild West. What am I?|a cowboy hat|stetson|I keep the sun off on the ranch.
+3|What gets wetter the more it dries?|a towel|towel;towels|You use it after a bath.
+3|What has to be broken before you can use it?|an egg|eggs|You crack it into a pan.
+3|I am tall when I am young and short when I am old. What am I?|a candle|candles|I melt as I burn.
+3|What question can you never honestly answer "yes" to?|are you asleep|are you asleep?;are you sleeping;are you dead|You would have to be unconscious.
+3|I am always in front of you, but you can never see me. What am I?|the future|future;tomorrow|Nobody knows me in advance.
+3|There is a one-storey house where everything is yellow: yellow walls, yellow doors, yellow furniture. What colour are the stairs?|there are no stairs|no stairs;none;there aren't any|It only has one floor.
+3|What can you break, even if you never pick it up or touch it?|a promise|promise;your word|You should always keep it.
+3|What goes up but never comes down?|your age|age|It grows on every birthday.
+3|A man walked in the rain for an hour without an umbrella or a hat, but not a single hair on his head got wet. How?|he was bald|bald;he is bald;he had no hair|Look at his head.
+3|I have branches, but no fruit, no trunk and no leaves. What am I?|a bank|bank;banks|You keep money in me.
+3|I can't talk, but I reply when you speak to me, especially in the mountains. What am I?|an echo|echo|I repeat your last words.
+3|The more of me there is, the less you can see. What am I?|darkness|the dark;dark;fog|Switch on a light to chase me away.
+3|David's parents have three sons: Snap, Crackle and … ?|David|david|Read the beginning again.
+3|What has lots of teeth but can't bite?|a comb|comb;combs;saw|It tidies your hair.
+3|What has words but never speaks?|a book|book;books|It has pages.
+3|What runs all the way around the garden but never moves?|a fence|fence;wall;hedge|It keeps the dog in.
+3|Where does today come before yesterday?|in the dictionary|dictionary;the dictionary|Think about alphabetical order.
+3|If you have me, you want to share me. If you share me, you no longer have me. What am I?|a secret|secret;secrets|Whisper it carefully.
+3|I can fill a whole room but I take up no space at all. What am I?|light|the light|Flick the switch.
+3|The more you take, the more you leave behind. What am I?|footsteps|steps;footprints;footstep|You leave them on the beach.
+3|What has legs but never walks?|a table|table;chair;tables|You eat your dinner on it.
+3|What belongs to you, but other people use it more than you do?|your name|name;my name|People call you by it.
+3|I have cities but no houses, forests but no trees, and water but no fish. What am I?|a map|map;maps;atlas|You unfold me to find your way.
+3|What is so fragile that just saying its name breaks it?|silence|the silence|Shhh!
+3|I have thirteen hearts but no other organs. What am I?|a deck of cards|deck;cards;pack of cards|You shuffle me before playing.
+3|What kind of band never plays any music?|a rubber band|rubber band;elastic band;elastic|It holds things together.
+3|What tastes better than it smells?|a tongue|tongue;your tongue|It is in your mouth.
+3|What has four wheels and flies?|a rubbish truck|bin lorry;garbage truck;dustcart;bin truck|Flies love its smell.
+3|I go through towns and fields, but I never move. What am I?|a road|road;path;street|Cars drive on me.
+3|What has its bottom at the top?|your legs|legs;leg|Your bottom sits on top of them.
+3|Which building has the most storeys?|a library|library;libraries|Think of a different kind of story.
+3|What starts with T, ends with T, and has T in it?|a teapot|teapot;teapots|You pour a drink from it.
+3|What word becomes shorter when you add two letters to it?|short|the word short|Add "er".
+3|What begins with E, ends with E, and only contains one letter?|an envelope|envelope|The letter is inside.
+3|What is black when it is clean and white when it is dirty?|a blackboard|blackboard;chalkboard|Teachers write on it.
+3|I am as light as a feather, yet the strongest person can't hold me for five minutes. What am I?|your breath|breath|Try not to breathe.
+3|Forward I am heavy, but backwards I am not. What am I?|ton|the word ton|Read me backwards.
+3|Which word is always spelled incorrectly in every dictionary?|incorrectly|the word incorrectly|The answer is in the question.
+3|What has one head, one foot and four legs?|a bed|bed;beds|You sleep in it.
+3|What can you hold in your right hand, but never in your left hand?|your left hand|left hand;your left elbow;left elbow|Try it!
+3|What comes once in a minute, twice in a moment, but never in a thousand years?|the letter M|m;letter m|Count the letters.
+3|What is at the end of a rainbow?|the letter W|w;letter w|Spell it.
+3|What is the end of everything?|the letter G|g;letter g|Spell "everything".
+3|What do you call a bear with no teeth?|a gummy bear|gummy bear;gummy|It's also a sweet.
+3|What is orange and sounds like a parrot?|a carrot|carrot|Say the two words out loud.
+3|What goes up and down the stairs without moving?|a carpet|carpet;stair carpet;banister|It covers the steps.
+3|What can be cracked, made, told and played?|a joke|joke;jokes|It makes you laugh.
+3|What is easy to get into, but hard to get out of?|trouble|bed;trouble|Try not to get into it!
+3|What two things can you never eat for breakfast?|lunch and dinner|lunch;dinner;lunch and supper|Think about meals.
+3|Mr Blue lives in the blue house, Mr Pink in the pink house, Mr Brown in the brown house. Who lives in the White House?|the President|president;the us president;american president|It's in Washington.
+3|A rooster lays an egg on the very top of a barn roof. Which way does the egg roll?|it doesn't, roosters don't lay eggs|roosters don't lay eggs;nowhere;it doesn't;no egg;none|Think about who lays eggs.
+3|If there are three apples and you take away two, how many do you have?|two|2|Count the ones you took.
+3|A farmer has 17 sheep and all but 9 run away. How many are left?|nine|9|Read "all but" carefully.
+3|How many animals of each kind did Moses take on the ark?|none|zero;0;no animals|It wasn't Moses.
+3|If you overtake the person in second place in a race, what place are you in?|second|2nd;second place;2|You take their place.
+3|What can you put in a bucket to make it lighter?|a hole|hole;holes|Then the water leaks out.
+3|Which letter of the alphabet has the most water?|the letter C|c;letter c|It sounds like "sea".
+3|What has three feet but can't walk?|a yardstick|yard;yard stick;ruler|Think of a measurement.
+3|What travels faster: heat or cold?|heat|hot|You can catch a cold!
+3|Poor people have it, rich people need it, and if you eat it you will die. What is it?|nothing|nothing at all|Think of the word itself.
+3|What is always coming, but never arrives?|tomorrow|the future|When it arrives, it's today.
+3|What has lots of eyes but can't see?|a potato|potato;potatoes|It grows under the ground.
+3|What kind of room has no doors and no windows?|a mushroom|mushroom;mushrooms|It grows in the woods.
+3|You throw me out when you need me and bring me back in when you don't. What am I?|an anchor|anchor|I hold boats in place.
+3|Feed me and I live; give me a drink and I die. What am I?|fire|a fire;flame|I eat wood.
+3|Which two keys can't open any door?|a donkey and a monkey|donkey;monkey;monkey and donkey|They are animals.
+3|What has a bark, but no bite?|a tree|tree;trees|Its bark is on its trunk.
+3|I am an odd number. Take away one letter and I become even. What am I?|seven|7|Remove the first letter.
+3|What do you get if you multiply all the numbers on a phone keypad?|zero|0;nothing|One of the keys is special.
+3|What is the next number: 1, 1, 2, 3, 5, 8, …?|13|thirteen|Add the last two numbers together.
+3|I am a three-digit number. My tens digit is five more than my ones digit, and my hundreds digit is eight less than my tens digit. What am I?|194|one hundred and ninety-four|Start with the tens digit.
+3|My first is in cup but not in pup, my second is in hat but not in hot, my third is in ten but not in hen. I like to chase mice. What am I?|cat|a cat|Find each letter.
+3|My first is in dig but not in pig, my second is in hot but not in hat, my third is in bag but not in bat. I bark. What am I?|dog|a dog|Find each letter.
+3|My first is in sit but not in bit, my second is in cup but not in cap, my third is in pen but not in pet. I shine in the day. What am I?|sun|the sun|Find each letter.
+3|My first is in fan but not in can, my second is in pin but not in pan, my third is in sad but not in mad, my fourth is in hat but not in cat. I swim. What am I?|fish|a fish|Find each letter.
+3|My first is in bat but not in cat, my second is in hot but not in hit, my third is in dog but not in dig, my fourth is in kit but not in sit. You read me. What am I?|book|a book|Find each letter.
+3|I am always hungry and I must always be fed. The finger I lick will soon turn red. What am I?|fire|fire;flames|Don't touch me!
+3|I have a head like a cat and feet like a cat, but I am not a cat. What am I?|a kitten|kitten;kittens|I am very young.
+3|What can go up a chimney down, but not down a chimney up?|an umbrella|umbrella|Think open and closed.
+3|I shrink every time I take a bath. What am I?|a bar of soap|soap;soap bar|I make bubbles.
+3|What breaks but never falls, and what falls but never breaks?|day and night|daybreak and nightfall;day;night|Think about dawn and dusk.
+3|What has a neck and no head, two arms and no hands?|a shirt|shirt;jumper;t-shirt|You wear it.
+3|What has one foot on each side and one in the middle?|a yardstick|yardstick;ruler;a ruler|Think of a three-foot measure.
+3|What has many needles, but doesn't sew?|a pine tree|pine;fir tree;christmas tree;pine tree;cactus|It stays green all winter.
+3|What goes around the world but stays in a corner?|a stamp|stamp;postage stamp|It sits on an envelope.
+3|I am made of water, but if you put me into water I will die. What am I?|an ice cube|ice;ice cube;ice cubes|I melt.
+3|What can you catch, but not throw, and makes you go "atishoo"?|a cold|cold;the flu|Wrap up warm!
+3|What has a face that does not frown, and hands that do not wave?|a clock|clock;watch|Its hands move round.
+3|What can you keep after giving it to someone?|your word|word;a promise;promise|Keep it!
+3|What has a ring but no finger?|a telephone|phone;telephone;doorbell|Old ones go "brring".
+3|What has a tail and a head, and is worth a lot more than a penny?|a pound coin|pound;coin|It is shiny and round.
+3|What gets sharper the more you use it?|your brain|brain;mind|Use it to solve riddles.
+3|What room do ghosts avoid?|the living room|living room;lounge|Ghosts aren't alive.
+3|What word looks the same backwards and upside down?|SWIMS|swims|Write it in capitals.
+3|What is the longest word in the English dictionary?|smiles|the word smiles|There is a "mile" between its first and last letters.
+3|What has no beginning, no end and nothing in the middle?|a doughnut|donut;ring;doughnut|It has a hole.
+3|What do you call a fish with no eyes?|a fsh|fsh|Take the "i" out.
+3|I fly without wings and I cry without eyes. What am I?|a cloud|cloud;clouds;rain cloud|When I cry, it rains.
+3|I have lots of teeth, I never eat, but I cut through wood. What am I?|a saw|saw;saws|Carpenters use me.
+3|I get smaller every time I do my job, and I rub out your mistakes. What am I?|an eraser|rubber;eraser|I live in your pencil case.
+3|You can see me in water, but I never get wet. What am I?|a reflection|reflection;your reflection|Look into a still pond.
+3|I have four legs and a back, but no body, and you sit on me. What am I?|a chair|chair;chairs;stool|Pull me up to the table.
+3|What has a spine but no bones, and pages but no voice?|a dictionary|dictionary|You look up words in me.
+3|I read the same forwards and backwards, and I am a boat paddled by Inuit hunters. What am I?|a kayak|kayak|My word is a palindrome.
+3|I read the same forwards and backwards, and I am the middle of the day. What am I?|noon|midday|Look at the clock at twelve.
+3|I read the same forwards and backwards, and I am what you call your mother. What am I?|mum|mom;mam;ma|Three little letters.
+3|I read the same forwards and backwards, and I am an instrument that finds planes in the sky. What am I?|radar|radar|Five letters, both ways.
+3|What has many keys but no locks, many hammers but no nails, and many strings but no kite?|a piano|piano;grand piano|You play it with your fingers.

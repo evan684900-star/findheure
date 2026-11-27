@@ -71,6 +71,21 @@ const TOOLS = [
     },
   },
   {
+    name: 'create_riddle',
+    description: 'Create one riddle for the class to solve together: a short riddle text, its answer, other accepted answers and a hint.',
+    parametersJsonSchema: {
+      type: 'object',
+      properties: {
+        riddle: { type: 'string', description: 'The riddle itself, in the words language, 1 to 4 short sentences (max 300 characters), often ending with a question such as "Who am I?" / "What am I?". It must have one clear, fair answer and must not contain the answer or any part of it.' },
+        answer: { type: 'string', description: 'The answer: one word or a very short phrase (max 40 characters), in the words language, spelled exactly as in a dictionary with all its accents, without article.' },
+        alternatives: { type: 'array', description: 'Up to 6 other answers that should also count as correct (synonyms, singular/plural, common spellings), without articles. Empty if none.', items: { type: 'string' } },
+        hint: { type: 'string', description: 'A short hint (max 15 words), in the words language, that helps without giving the answer away and without containing it.' },
+      },
+      required: ['riddle', 'answer', 'alternatives', 'hint'],
+      additionalProperties: false,
+    },
+  },
+  {
     name: 'cannot_create',
     description: 'Use only when the request is not suitable for a school classroom, or impossible to turn into this game.',
     parametersJsonSchema: {
@@ -84,7 +99,7 @@ const TOOLS = [
 
 const system = (kind, ui, wl) => `You help a teacher create a game that will be projected on the classroom board (pupils from about 6 to 15 years old).
 The teacher writes a short request; you answer by calling exactly one tool.
-${kind === 'hang' ? 'The teacher chose the hangman game: call create_hangman.' : kind === 'match' ? 'The teacher chose the emoji matching game: call create_match.' : 'Pick the tool that fits the request.'}
+${kind === 'hang' ? 'The teacher chose the hangman game: call create_hangman.' : kind === 'match' ? 'The teacher chose the emoji matching game: call create_match.' : kind === 'riddle' ? 'The teacher chose the riddle game: call create_riddle with ONE riddle on the requested topic (classic wordplay riddle or a "Who am I?" description). It must be fair: a pupil who thinks carefully can find it, and only one answer really fits.' : 'Pick the tool that fits the request.'}
 Call cannot_create instead only if the request is not suitable for children at school, or cannot become this game.
 Interface language (titles, hints, reasons): ${LANG_NAME[ui]}.
 Words language: ${LANG_NAME[wl]}, unless the request clearly asks for another language (for example "in English", "en espagnol").
@@ -132,6 +147,16 @@ export function clean(name, input) {
     if (pairs.length < 3) return { error: 'empty' };
     return { kind: 'match', title: tidy(input.title, 40) || '✨', pairs };
   }
+  if (name === 'create_riddle') {
+    const q = tidy(input.riddle, 300), a = tidy(input.answer, 40).replace(/[.!?]+$/, '');
+    if (q.length < 10 || !a) return { error: 'empty' };
+    const key = (x) => norm(x).replace(/[^a-z0-9]+/g, '');
+    // une devinette qui contient sa réponse ne vaut rien
+    if (key(a).length >= 3 && key(q).includes(key(a))) return { error: 'empty' };
+    const alts = [...new Set((Array.isArray(input.alternatives) ? input.alternatives : []).map(x => tidy(x, 40)).filter(x => x && key(x) !== key(a)))].slice(0, 6);
+    let h = tidy(input.hint, 120); if (key(a).length >= 3 && key(h).includes(key(a))) h = '';
+    return { kind: 'riddle', q, a, alts, h };
+  }
   if (name === 'cannot_create') return { error: 'refused', reason: tidy(input.reason, 240) };
   return { error: 'empty' };
 }
@@ -155,14 +180,14 @@ export default async function handler(req, res) {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   body = body || {};
-  const prompt = tidy(body.prompt, 300), kind = ['hang', 'match'].includes(body.kind) ? body.kind : 'auto';
+  const prompt = tidy(body.prompt, 300), kind = ['hang', 'match', 'riddle'].includes(body.kind) ? body.kind : 'auto';
   const ui = LANG_NAME[body.ui] ? body.ui : 'fr', wl = LANG_NAME[body.wl] ? body.wl : ui;
   if (prompt.length < 3) return res.status(400).json({ error: 'prompt' });
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'inconnue';
   if (tooMany(ip)) return res.status(429).json({ error: 'limit' });
 
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  const allowed = kind === 'hang' ? ['create_hangman', 'cannot_create'] : kind === 'match' ? ['create_match', 'cannot_create'] : TOOLS.map(t => t.name);
+  const allowed = kind === 'hang' ? ['create_hangman', 'cannot_create'] : kind === 'match' ? ['create_match', 'cannot_create'] : kind === 'riddle' ? ['create_riddle', 'cannot_create'] : TOOLS.map(t => t.name);
   let lastErr = null;
   // offre gratuite : quand Google est très demandé, il répond « saturé » (503) aux comptes gratuits ;
   // on essaie l'autre modèle, puis on retente le premier après une courte pause

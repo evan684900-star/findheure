@@ -1,0 +1,502 @@
+1|Soy gris, tengo trompa y orejas muy grandes, y soy el animal más grande que vive en tierra. ¿Quién soy?|el elefante|elefante;elefantes|Vivo en África y en Asia.
+1|Tengo melena, rujo muy fuerte y me llaman el rey de los animales. ¿Quién soy?|el león|leon;leona|Vivo en la sabana.
+1|Tengo el cuello muy largo y manchas marrones, y como las hojas de lo alto de los árboles. ¿Quién soy?|la jirafa|jirafa|Soy el animal más alto del mundo.
+1|Soy blanco y negro, vivo en China y como bambú todo el día. ¿Quién soy?|el panda|oso panda;panda gigante|Parezco un gran oso de peluche.
+1|Tengo rayas blancas y negras y me parezco a un caballo. ¿Quién soy?|la cebra|cebra|Vivo en África.
+1|Soy naranja con rayas negras y soy el más grande de los felinos. ¿Quién soy?|el tigre|tigre;tigresa|Vivo en Asia.
+1|Salto muy alto y llevo a mi bebé en una bolsa en la barriga. ¿Quién soy?|el canguro|canguro|Vivo en Australia.
+1|Hago «mu» y doy leche. ¿Quién soy?|la vaca|vaca|Vivo en la granja y como hierba.
+1|Hago «cuac» y me encanta nadar en el estanque. ¿Quién soy?|el pato|pato;pata|Tengo el pico plano y patas palmeadas.
+1|Canto «quiquiriquí» todas las mañanas. ¿Quién soy?|el gallo|gallo|Soy el marido de la gallina.
+1|Ronroneo cuando estoy contento y cazo ratones. ¿Quién soy?|el gato|gato;gata;gatito|Casi siempre caigo de pie.
+1|Muevo la cola cuando estoy contento y ladro. ¿Quién soy?|el perro|perro;perra;cachorro|Soy el mejor amigo del hombre.
+1|Tengo orejas largas, salto y me encantan las zanahorias. ¿Quién soy?|el conejo|conejo;conejito;liebre|Vivo en una madriguera.
+1|Soy muy pequeño, tengo la cola larga y me encanta el queso. ¿Quién soy?|el ratón|raton;ratoncito|El gato me persigue.
+1|Llevo mi casa a cuestas y camino muy despacio. ¿Quién soy?|el caracol|caracol|Salgo cuando llueve.
+1|Soy verde, salto en el charco y hago «croac». ¿Quién soy?|la rana|rana;sapo|Antes era un renacuajo.
+1|Tengo ocho patas y tejo una tela para atrapar moscas. ¿Quién soy?|la araña|araña;arana|No soy un insecto.
+1|Hago miel y vivo en una colmena. ¿Quién soy?|la abeja|abeja|Visito las flores todo el día.
+1|Antes era una oruga y ahora tengo alas de colores. ¿Quién soy?|la mariposa|mariposa|Vuelo de flor en flor.
+1|Soy roja con puntos negros y me como los pulgones. ¿Quién soy?|la mariquita|mariquita;catarina|Dicen que traigo buena suerte.
+1|Tengo púas en la espalda y me hago una bola cuando tengo miedo. ¿Quién soy?|el erizo|erizo|Salgo sobre todo de noche.
+1|Vivo en el agua, tengo aletas y escamas, y respiro con branquias. ¿Quién soy?|el pez|pez;peces|Puedes tenerme en una pecera.
+1|Soy el animal más grande del mundo y vivo en el océano. ¿Quién soy?|la ballena|ballena;ballena azul|Echo agua por un agujero en la cabeza.
+1|Soy muy listo, salto fuera del agua y hablo con silbidos. ¿Quién soy?|el delfín|delfin|Soy un mamífero marino.
+1|Tengo ocho brazos y echo tinta cuando tengo miedo. ¿Quién soy?|el pulpo|pulpo|Tengo tres corazones.
+1|Camino de lado y tengo dos pinzas. ¿Quién soy?|el cangrejo|cangrejo|Me encuentras en la playa.
+1|Tengo un caparazón muy duro y puedo vivir muchísimos años. ¿Quién soy?|la tortuga|tortuga|Escondo la cabeza cuando tengo miedo.
+1|Soy un ave blanca y negra; no vuelo, pero nado muy bien en el agua helada. ¿Quién soy?|el pingüino|pinguino;pingüino|Vivo en la Antártida.
+1|Soy blanco, vivo en el hielo del Ártico y cazo focas. ¿Quién soy?|el oso polar|oso polar;oso blanco|Mi piel es negra debajo del pelo.
+1|Duermo boca abajo todo el día y vuelo de noche. ¿Quién soy?|el murciélago|murcielago|Soy el único mamífero que vuela de verdad.
+1|Ululo de noche y puedo girar la cabeza casi entera. ¿Quién soy?|el búho|buho;lechuza|Tengo los ojos grandes y redondos.
+1|Soy astuto, tengo el pelo rojizo y la cola muy peluda. ¿Quién soy?|el zorro|zorro;zorra|En las fábulas engaño a los demás animales.
+1|Aúllo a la luna y vivo en manada. ¿Quién soy?|el lobo|lobo;loba|En un cuento quería comerme a Caperucita.
+1|Trepo a los árboles, tengo la cola peluda y escondo nueces para el invierno. ¿Quién soy?|la ardilla|ardilla|Suelo ser rojiza o gris.
+1|Duermo todo el invierno en mi cueva y me encanta la miel. ¿Quién soy?|el oso|oso;osa;osito|Soy grande y peludo.
+1|Hago «iii-aaa» y tengo las orejas largas. ¿Quién soy?|el burro|burro;asno|Soy primo del caballo.
+1|La gente me monta, galopo y relincho. ¿Quién soy?|el caballo|caballo;yegua;poni|Tengo crin y cascos.
+1|Hago «beee» y mi lana sirve para hacer jerséis. ¿Quién soy?|la oveja|oveja;cordero|Vivo en un rebaño.
+1|Soy rosa, tengo la cola en espiral y me encanta revolcarme en el barro. ¿Quién soy?|el cerdo|cerdo;cerdito;chancho;puerco|Hago «oinc oinc».
+1|Pongo huevos y hago «cocoró». ¿Quién soy?|la gallina|gallina|Vivo en el gallinero.
+1|Tengo una o dos jorobas y puedo cruzar el desierto sin beber durante días. ¿Quién soy?|el camello|camello;dromedario|La gente me monta en la arena.
+1|Soy un reptil grande con muchos dientes y vivo en los ríos. ¿Quién soy?|el cocodrilo|cocodrilo;caimán;caiman|Puedo quedarme quieto mucho tiempo.
+1|No tengo patas, me arrastro y silbo. ¿Quién soy?|la serpiente|serpiente;culebra;víbora|Cambio de piel al crecer.
+1|Cambio de color para esconderme y mis ojos miran cada uno por su lado. ¿Quién soy?|el camaleón|camaleon|Atrapo insectos con mi lengua larguísima.
+1|Soy un ave rosa que a menudo se queda sobre una sola pata. ¿Quién soy?|el flamenco|flamenco|Mi color viene de lo que como.
+1|Hablo y repito las palabras que oigo, y tengo plumas de muchos colores. ¿Quién soy?|el loro|loro;papagayo;cotorra|Soy un ave.
+1|Soy enorme, vivo en los ríos de África y bostezo con una boca gigante. ¿Quién soy?|el hipopótamo|hipopotamo|Mi nombre quiere decir «caballo de río».
+1|Tengo uno o dos cuernos en la nariz y la piel muy gruesa. ¿Quién soy?|el rinoceronte|rinoceronte|Los cazadores furtivos me ponen en peligro.
+1|Salto de rama en rama y me encantan los plátanos. ¿Quién soy?|el mono|mono;mona;chimpancé|Me parezco un poco a las personas.
+1|Soy el más grande de los simios y me golpeo el pecho. ¿Quién soy?|el gorila|gorila|Vivo en las selvas de África.
+1|Soy el animal más rápido en tierra. ¿Quién soy?|el guepardo|guepardo;chita|Soy un felino con manchas.
+1|Soy un ave que no vuela, pero corro muy rápido y pongo los huevos más grandes. ¿Quién soy?|el avestruz|avestruz|Dicen que escondo la cabeza en la arena.
+1|Construyo presas con ramas y tengo la cola plana. ¿Quién soy?|el castor|castor|Mis dientes grandes roen la madera.
+1|Soy un pez peligroso con varias filas de dientes. ¿Quién soy?|el tiburón|tiburon|Mi aleta asoma sobre el agua.
+1|Soy transparente, floto en el mar y pico si me tocas. ¿Quién soy?|la medusa|medusa;aguamala|No tengo cerebro ni corazón.
+1|Tengo cinco brazos en punta, vivo en el fondo del mar y me llamo como lo que brilla en el cielo de noche. ¿Quién soy?|la estrella de mar|estrella de mar|Si pierdo un brazo, me vuelve a crecer.
+1|Soy una mascota pequeña que corre en una rueda dentro de su jaula. ¿Quién soy?|el hámster|hamster;cobaya;jerbo|Guardo comida en mis mejillas.
+1|Soy un pajarito que da golpes en los árboles con el pico. ¿Quién soy?|el pájaro carpintero|pajaro carpintero;carpintero|Busco insectos bajo la corteza.
+1|Soy pequeñita, trabajo mucho y vivo en una colonia con una reina. ¿Quién soy?|la hormiga|hormiga|Puedo cargar mucho más que mi peso.
+1|Zumbo de noche y pico para beber sangre. ¿Quién soy?|el mosquito|mosquito;zancudo|Dejo granitos que pican.
+1|Brillo en la hierba las noches de verano. ¿Quién soy?|la luciérnaga|luciernaga|Mi barriga da luz.
+1|Soy largo, blando y rosado, no tengo patas y cavo la tierra del jardín. ¿Quién soy?|la lombriz|lombriz;gusano|Los pájaros me comen.
+1|Soy un ave que vuelve en primavera y hace su nido bajo los tejados. ¿Quién soy?|la golondrina|golondrina|Tengo la cola en forma de horquilla.
+1|Tengo alas enormes, vivo en las montañas y soy un ave rapaz. ¿Quién soy?|el águila|aguila|Tengo una vista muy aguda.
+1|Soy un ave blanca de cuello largo que se desliza por los lagos. ¿Quién soy?|el cisne|cisne|De pequeño me llamaron patito feo.
+1|Soy un gran animal del bosque con astas en la cabeza. ¿Quién soy?|el ciervo|ciervo;venado;cierva;alce|Mis astas se caen y vuelven a crecer cada año.
+1|Tiro del trineo de Papá Noel. ¿Quién soy?|el reno|reno;caribú|El más famoso de nosotros tiene la nariz roja.
+1|Soy un bichito que salta y vive en el pelo de perros y gatos. ¿Quién soy?|la pulga|pulga|Salto muy alto para mi tamaño.
+1|Soy un pez grande que sube los ríos para poner huevos. Mi carne es rosada. ¿Quién soy?|el salmón|salmon|Los osos me atrapan en las cascadas.
+1|Vivo en el agua y en la playa, tengo bigotes y en el zoo hago equilibrios con una pelota en la nariz. ¿Quién soy?|el león marino|leon marino;foca;lobo marino|Aplaudo con mis aletas.
+1|Soy un animal de Australia que duerme casi todo el día en los eucaliptos. ¿Quién soy?|el koala|koala|Parezco un osito gris.
+1|Pongo huevos pero doy leche a mis crías, tengo pico de pato y vivo en Australia. ¿Quién soy?|el ornitorrinco|ornitorrinco|Soy un mamífero muy raro.
+1|Soy un animal muy lento que pasa la vida colgado de los árboles. ¿Quién soy?|el perezoso|perezoso|Mi nombre lo dice todo.
+1|Soy un ave grande y azul que abre la cola como un abanico. ¿Quién soy?|el pavo real|pavo real|Mis plumas tienen dibujos como ojos.
+1|Soy un insecto con rayas que zumba y pica, pero no hago miel. ¿Quién soy?|la avispa|avispa|Me encantan las bebidas dulces.
+1|Soy un reptil que pierde la cola para escapar y le crece otra. ¿Quién soy?|la lagartija|lagartija;lagarto;salamanquesa|Me encanta tomar el sol.
+1|Soy un pez pequeño y naranja que da vueltas en una pecera. ¿Quién soy?|el pez dorado|pez dorado;pececito|Dicen que tengo poca memoria.
+1|Soy un ave que nada, como peces y los guardo en una bolsa bajo el pico. ¿Quién soy?|el pelícano|pelicano|Me ves cerca del mar.
+2|Cavo túneles bajo el césped y casi no veo. ¿Quién soy?|el topo|topo|Dejo montoncitos de tierra.
+2|Soy un roedor de las montañas que silba para avisar del peligro. ¿Quién soy?|la marmota|marmota|Duermo muchísimo en invierno.
+2|Vivo en familia en el desierto de África y me pongo de pie para vigilar. ¿Quién soy?|la suricata|suricata|Cavo madrigueras.
+2|Soy un ave que pone sus huevos en nidos ajenos y canto mi propio nombre. ¿Quién soy?|el cuco|cuco;cuclillo|Me oyes en primavera.
+2|Tengo rayas blancas y negras y huelo fatal cuando tengo miedo. ¿Quién soy?|la mofeta|mofeta;zorrillo|Vivo en América.
+2|Soy una serpiente que agita la punta de la cola para hacer ruido. ¿Quién soy?|la serpiente de cascabel|cascabel;crótalo|Vivo en los desiertos de América.
+2|Soy un pez que se hincha como una pelota cuando tiene miedo. ¿Quién soy?|el pez globo|pez globo;fugu|A veces estoy cubierto de pinchos.
+2|Soy un pez que parece un caballito y el papá lleva a los bebés. ¿Quién soy?|el caballito de mar|caballito de mar;hipocampo|Nado de pie.
+2|Soy el pájaro más pequeño del mundo; puedo quedarme quieto en el aire e incluso volar hacia atrás. ¿Quién soy?|el colibrí|colibri;picaflor|Bato las alas rapidísimo.
+2|Soy un insecto que parece una ramita para esconderme. ¿Quién soy?|el insecto palo|insecto palo;fásmido|Me confunden con un trozo de madera.
+2|Soy un insecto verde que junta las patas delanteras como si rezara. ¿Quién soy?|la mantis religiosa|mantis|La hembra a veces se come al macho.
+2|Hago bolas de excremento y los egipcios me creían sagrado. ¿Quién soy?|el escarabajo pelotero|escarabajo;escarabajo pelotero|Empujo mi bola con las patas de atrás.
+2|Hago un capullo y doy un hilo muy valioso para hacer telas. ¿Quién soy?|el gusano de seda|gusano de seda|Como hojas de morera.
+2|Tengo una lengua muy larga y pegajosa y como hormigas y termitas. ¿Quién soy?|el oso hormiguero|oso hormiguero|No tengo dientes.
+2|Soy un ave que no vuela, vivo en Nueva Zelanda y me llamo como una fruta. ¿Quién soy?|el kiwi|kiwi|Soy el símbolo de Nueva Zelanda.
+2|Soy un animal con manchas de la sabana y dicen que me río por la noche. ¿Quién soy?|la hiena|hiena|Dicen que como las sobras del león.
+2|Soy un ave grande que vuela en círculos sobre los animales muertos. ¿Quién soy?|el buitre|buitre;cóndor|Mi cabeza suele no tener plumas.
+2|Vivo en los ríos, tengo el pelo marrón y floto boca arriba para comer. ¿Quién soy?|la nutria|nutria|Me agarro de la mano con mis amigas para dormir.
+2|Soy un animal del Ártico con un largo colmillo en espiral, como un unicornio del mar. ¿Quién soy?|el narval|narval|Mi colmillo es en realidad un diente.
+2|Vivo en los Andes, escupo cuando me enfado y mi lana es muy suave. Me llamo igual que el fuego que arde. ¿Quién soy?|la llama|llama;alpaca;vicuña|Vivo en Perú y Bolivia.
+2|Soy un ave nocturna que dicen que es muy sabia, aunque en realidad no soy más lista que otras. ¿Quién soy?|la lechuza|lechuza;búho|Tengo la cara en forma de corazón.
+1|Me abres cuando llueve y me cierras cuando sale el sol. ¿Qué soy?|el paraguas|paraguas;sombrilla|Te protejo de las gotas.
+1|Hago «tic-tac» y te digo la hora. ¿Qué soy?|el reloj|reloj;relojes|Tengo agujas.
+1|Sueno por la mañana para despertarte. ¿Qué soy?|el despertador|despertador|Estoy en la mesilla de noche.
+1|Te enseño tu reflejo. ¿Qué soy?|el espejo|espejo|Una reina malvada de un cuento habla conmigo.
+1|Los maestros me usaban para escribir en la pizarra y dejo polvo blanco. ¿Qué soy?|la tiza|tiza;gis|Ahora a menudo me cambian por rotuladores.
+1|Borro los errores hechos con lápiz. ¿Qué soy?|la goma de borrar|goma;borrador|Cada vez me hago más pequeña.
+1|Me sacan punta para poder escribir. ¿Qué soy?|el lápiz|lapiz;lápices|Tengo una mina dentro.
+1|Tengo dos hojas de metal y corto el papel. ¿Qué soy?|las tijeras|tijeras;tijera|¡Cuidado con los dedos!
+1|Soy plana, tengo números y te ayudo a trazar líneas rectas. ¿Qué soy?|la regla|regla|Mido en centímetros.
+1|Vengo en barra o en bote y hago que dos papeles se queden juntos. ¿Qué soy?|el pegamento|pegamento;cola;goma de pegar|Soy pegajoso.
+1|Me llevas a la espalda al colegio, lleno de libros. ¿Qué soy?|la mochila|mochila;cartera|A veces peso muchísimo.
+1|Tengo páginas y palabras, y cuento historias. ¿Qué soy?|el libro|libro;libros;cuento|Me guardas en una estantería.
+1|Soy de goma, de colores y lleno de aire; si me sueltas, me voy volando. ¿Qué soy?|el globo|globo;globos|Puedo explotar con un «¡pum!».
+1|Me soplas para pedir un deseo en la tarta de cumpleaños. ¿Qué soy?|la vela|vela;velas|Tengo una llamita.
+1|Guardo la comida fría en la cocina. ¿Qué soy?|la nevera|nevera;frigorífico;refrigerador;heladera|Una lucecita se enciende cuando me abres.
+1|Lavo la ropa dándole vueltas muy rápido. ¿Qué soy?|la lavadora|lavadora|Hago mucho ruido al centrifugar.
+1|Caliento la comida en pocos minutos y hago «ding» cuando está lista. ¿Qué soy?|el microondas|microondas|Nunca metas metal dentro de mí.
+1|Te sientas en mí, tengo cuatro patas y respaldo. ¿Qué soy?|la silla|silla;sillas|Me metes debajo de la mesa.
+1|Duermes en mí por la noche. ¿Qué soy?|la cama|cama|Tengo almohada y edredón.
+1|Tengo cerradura y cierro la casa. ¿Qué soy?|la puerta|puerta|Llamas en mí antes de entrar.
+1|Abro puertas, pero soy tan pequeña que quepo en el bolsillo. ¿Qué soy?|la llave|llave;llaves|La gente me pierde todo el tiempo.
+1|Soy de cristal y miras afuera a través de mí. ¿Qué soy?|la ventana|ventana|Me abres para que entre aire fresco.
+1|Me pones en los pies para andar por la calle. ¿Qué soy?|los zapatos|zapatos;zapato;zapatillas;botas|A menudo tengo cordones.
+1|Abrigo tu cuello en invierno. ¿Qué soy?|la bufanda|bufanda|Suelo ser de lana.
+1|Abrigo tus manos en invierno, con un hueco para el pulgar y otro para los demás dedos juntos. ¿Qué soy?|las manoplas|manoplas;manopla;guantes|Parezco un guante sin dedos separados.
+1|Me pones en la cabeza para protegerte del sol. ¿Qué soy?|la gorra|gorra;sombrero|Tengo visera.
+1|Nos cepillas dos veces al día con un poco de pasta. ¿Qué somos?|los dientes|dientes;diente|Estamos en tu boca.
+1|Hago espuma, huelo bien y te lavas las manos conmigo. ¿Qué soy?|el jabón|jabon|Resbalo cuando estoy mojado.
+1|Me usas para secarte después de la ducha. ¿Qué soy?|la toalla|toalla|Soy suave y absorbo el agua.
+1|Soy una bebida blanca que viene de la vaca. ¿Qué soy?|la leche|leche|Los bebés beben mucha.
+1|Soy amarillo y curvado y a los monos les encanto. ¿Qué soy?|el plátano|platano;banana;banano|Me pelas antes de comerme.
+1|Soy roja o verde y dicen que si comes una al día no irás al médico. ¿Qué soy?|la manzana|manzana|Blancanieves mordió una envenenada.
+1|Soy una fruta que se llama igual que mi color. ¿Qué soy?|la naranja|naranja|Me exprimen para hacer zumo.
+1|Soy una fruta roja con semillitas en la piel. ¿Qué soy?|la fresa|fresa;fresas;frutilla|Me comen con nata.
+1|Soy una hortaliza naranja que encanta a los conejos. ¿Qué soy?|la zanahoria|zanahoria|Dicen que ayudo a ver bien.
+1|Te hago llorar cuando me cortas. ¿Qué soy?|la cebolla|cebolla|Tengo muchas capas.
+1|Soy roja y redonda, me pones en la ensalada y en realidad soy una fruta. ¿Qué soy?|el tomate|tomate|Conmigo hacen el kétchup.
+1|Soy grande y verde por fuera, roja y jugosa por dentro y llena de pepitas negras. ¿Qué soy?|la sandía|sandia;melón|Soy muy refrescante en verano.
+1|Soy una fruta amarilla muy ácida. ¿Qué soy?|el limón|limon;lima|Me exprimen sobre el pescado.
+1|Me plantan en la tierra, crezco bajo el suelo y luego me convierto en tortilla, puré o fritas. ¿Qué soy?|la patata|patata;papa|Crezco bajo tierra.
+1|Soy pequeño, verde y redondo, y crezco en una vaina. ¿Qué soy?|el guisante|guisante;guisantes;arveja;chícharo|A menudo me congelan.
+1|Soy un cereal que se convierte en harina para hacer pan. ¿Qué soy?|el trigo|trigo|Crezco en espigas doradas.
+1|Soy larga y crujiente y me compras en la panadería. ¿Qué soy?|la barra de pan|pan;barra;baguette|Me comes en el desayuno con tomate.
+1|Soy fría y dulce y me derrito al sol en mi cucurucho. ¿Qué soy?|el helado|helado;helados|Existo de todos los sabores.
+1|Soy marrón y dulce y me comes en tableta. ¿Qué soy?|el chocolate|chocolate|Vengo del cacao.
+1|Soy una masa redonda con tomate y queso y vengo de Italia. ¿Qué soy?|la pizza|pizza|Me cortan en porciones triangulares.
+1|Soy redonda y de huevo y patata, y soy muy famosa en España. ¿Qué soy?|la tortilla de patatas|tortilla;tortilla española;tortilla de patata|A veces llevo cebolla, ¡qué debate!
+1|Las abejas me fabrican y soy dorada y dulce. ¿Qué soy?|la miel|miel|A los osos les encanto.
+1|Soy blanco y dulce y me echan en el café y en los pasteles. ¿Qué soy?|el azúcar|azucar|Me disuelvo en el agua.
+1|Me rompen para hacer una tortilla. ¿Qué soy?|el huevo|huevo;huevos|Tengo cáscara, clara y yema.
+1|Me hacen con leche, puedo ser duro o blando y a los ratones les encanto. ¿Qué soy?|el queso|queso|El manchego es muy famoso.
+1|Soy una bebida caliente que se hace con hojas en agua. ¿Qué soy?|el té|te;infusión|En Inglaterra me toman con leche.
+1|Crezco en racimos, soy morada o verde, y me comen en Nochevieja con las campanadas. ¿Qué soy?|la uva|uvas;uva|Se comen doce de mí.
+1|Soy un juguete que sube y baja colgado de un hilo. ¿Qué soy?|el yoyó|yoyo;yo-yo|Me sujetas con el dedo.
+1|Vuelo alto en el cielo atada a un hilo largo cuando hace viento. ¿Qué soy?|la cometa|cometa;papalote;barrilete|Me haces volar en la playa.
+1|Soy un juguete que gira sobre su punta. ¿Qué soy?|la peonza|peonza;trompo;perinola|Me caigo cuando voy despacio.
+2|Soy una fruta peluda y marrón por fuera y verde por dentro. ¿Qué soy?|el kiwi|kiwi|Me llamo como un ave.
+2|Tengo una corona de hojas y la piel que pincha. ¿Qué soy?|la piña|piña;pina;ananá|Crezco en países cálidos.
+2|Soy una verdura verde que parece un arbolito. ¿Qué soy?|el brócoli|brocoli;coliflor|Tengo muchas vitaminas.
+2|Estoy hueca por dentro y en Halloween me tallan una cara. ¿Qué soy?|la calabaza|calabaza|En Cenicienta me convierto en carroza.
+2|Exploto en la sartén y me comen en el cine. ¿Qué soy?|las palomitas|palomitas;palomitas de maíz;pochoclo;cotufas|Soy maíz.
+2|Soy una bebida marrón y caliente que ayuda a los mayores a despertarse. ¿Qué soy?|el café|cafe|Vengo de granos tostados.
+2|Tengo pantalla y botones y me usas para llamar. ¿Qué soy?|el teléfono|telefono;móvil;celular|Sueno cuando alguien quiere hablar contigo.
+2|Tengo pantalla y teclado, y la gente trabaja y juega conmigo. ¿Qué soy?|el ordenador|ordenador;computadora;portátil|Necesito electricidad.
+2|Cambio de canal para que no te levantes del sofá. ¿Qué soy?|el mando a distancia|mando;control remoto|Me escondo entre los cojines.
+2|Hago fotos. ¿Qué soy?|la cámara|camara;cámara de fotos|Delante de mí dices «patata».
+2|Siempre señalo el norte, vayas donde vayas. ¿Qué soy?|la brújula|brujula|Mi aguja es magnética.
+2|Te ayudo a ver estrellas que están lejísimos. ¿Qué soy?|el telescopio|telescopio|Los astrónomos me usan.
+2|Hago que las cosas pequeñas se vean mucho más grandes. ¿Qué soy?|la lupa|lupa;microscopio|Los detectives me usan para buscar pistas.
+2|Mido la temperatura. ¿Qué soy?|el termómetro|termometro|Me pones bajo el brazo cuando tienes fiebre.
+2|Te digo la fecha y pasas mis hojas cada mes. ¿Qué soy?|el calendario|calendario;agenda|Marco los días de fiesta.
+2|Me pegas en un sobre para enviarlo. ¿Qué soy?|el sello|sello;estampilla;timbre|Cuesto un poco de dinero.
+2|Soy un tablero con 64 casillas blancas y negras. ¿Qué soy?|el tablero de ajedrez|ajedrez;tablero|El rey y la reina luchan sobre mí.
+2|Tengo seis caras con puntos y me tiras para jugar. ¿Qué soy?|el dado|dado;dados|Suelo dar un número del 1 al 6.
+2|Soy un juego de piezas pequeñas que encajas para formar una imagen. ¿Qué soy?|el puzle|puzle;rompecabezas;puzzle|Mejor empezar por los bordes.
+2|Me usas para clavar clavos. ¿Qué soy?|el martillo|martillo|¡Cuidado con el pulgar!
+2|Giro los tornillos. ¿Qué soy?|el destornillador|destornillador;desarmador|Puedo ser plano o de estrella.
+2|Riego las flores del jardín. ¿Qué soy?|la regadera|regadera;manguera|Tengo un pitorro largo.
+2|Junto las hojas secas en un montón. ¿Qué soy?|el rastrillo|rastrillo|Tengo muchos dientes.
+2|Cavo agujeros en la tierra. ¿Qué soy?|la pala|pala|También soy un juguete de playa.
+2|Corto el pan y la carne en la cocina. ¿Qué soy?|el cuchillo|cuchillo|Tengo hoja y mango.
+2|Tengo púas y pinchas la comida conmigo. ¿Qué soy?|el tenedor|tenedor|Voy con el cuchillo.
+2|Te tomas la sopa conmigo. ¿Qué soy?|la cuchara|cuchara;cucharita|Puedo ser grande o pequeña.
+2|Fríes los huevos en mí. ¿Qué soy?|la sartén|sarten|Tengo un mango largo.
+2|Silbo o hago clic cuando el agua está caliente. ¿Qué soy?|la tetera|tetera;hervidor|La gente me usa para hacer té.
+2|Aspiro el polvo de la casa. ¿Qué soy?|la aspiradora|aspiradora|Hago muchísimo ruido.
+2|Dejo lisa la ropa arrugada. ¿Qué soy?|la plancha|plancha|Estoy muy caliente.
+2|Tuesto el pan y lo hago saltar cuando está listo. ¿Qué soy?|la tostadora|tostadora|Metes las rebanadas en mis ranuras.
+2|Soy una caja delante de la casa donde llegan las cartas. ¿Qué soy?|el buzón|buzon|El cartero me llena.
+2|Soy un libro grande donde buscas el significado de las palabras. ¿Qué soy?|el diccionario|diccionario|Mis palabras están en orden alfabético.
+2|Soy un dibujo del mundo entero sobre una bola que gira. ¿Qué soy?|el globo terráqueo|globo terraqueo;bola del mundo|En mí encuentras todos los países.
+2|Soy un cojín blandito para tu cabeza en la cama. ¿Qué soy?|la almohada|almohada|A veces te peleas conmigo.
+2|Te tapo y te doy calor en la cama. ¿Qué soy?|la manta|manta;edredón;colcha;frazada|Por la mañana me sacudes.
+2|Soy una lucecita que llevas en la mano, con pilas dentro. ¿Qué soy?|la linterna|linterna|Me usas cuando se va la luz.
+2|Te muestro las calles de una ciudad para que no te pierdas. ¿Qué soy?|el mapa|mapa;plano|Me doblo.
+2|Vengo en monedas y billetes y me cambias por cosas en las tiendas. ¿Qué soy?|el dinero|dinero;plata|Me guardas en la cartera.
+2|Te digo cuánto pesas. ¿Qué soy?|la báscula|bascula;balanza;pesa|Te subes a mí en el baño.
+2|Soy una sopa fría de tomate, pepino y pimiento, típica del verano andaluz. ¿Qué soy?|el gazpacho|gazpacho;salmorejo|Me tomas bien fresquito.
+2|Soy un plato de arroz amarillo con mariscos o pollo, típico de Valencia. ¿Qué soy?|la paella|paella|Me cocinan en una sartén enorme.
+2|Soy masa frita y alargada que se moja en chocolate caliente. ¿Qué soy?|los churros|churro;churros;porras|Mucha gente me desayuna los domingos.
+1|Brillo en el cielo de día y caliento la Tierra. ¿Qué soy?|el sol|sol|Soy una estrella.
+1|Brillo de noche y cambio de forma durante el mes. ¿Qué soy?|la luna|luna|Puedo ser llena o creciente.
+1|Caigo del cielo en gotas. ¿Qué soy?|la lluvia|lluvia;llovizna|¡Coge el paraguas!
+1|Soy blanca y fría y caigo en copos en invierno. ¿Qué soy?|la nieve|nieve|Con ella haces muñecos.
+1|Tengo siete colores y aparezco cuando hay sol y lluvia a la vez. ¿Qué soy?|el arcoíris|arcoiris;arco iris|Dicen que al final hay un tesoro.
+1|Retumbo en el cielo durante la tormenta. ¿Qué soy?|el trueno|trueno;tormenta|Siempre llego después del relámpago.
+1|Soy un destello de luz muy rápido durante la tormenta. ¿Qué soy?|el relámpago|relampago;rayo|Puedo caer en los árboles altos.
+1|Soplo y muevo las hojas, pero nadie me ve. ¿Qué soy?|el viento|viento;brisa|Ayudo a volar a las cometas.
+1|Floto en el cielo, soy blanca o gris y a veces traigo lluvia. ¿Qué soy?|la nube|nube;nubes|Estoy hecha de gotitas de agua.
+1|Soy la estación en la que hace calor y la gente se va de vacaciones. ¿Qué soy?|el verano|verano|Llego después de la primavera.
+1|Soy la estación en la que se caen las hojas de los árboles. ¿Qué soy?|el otoño|otono|Llego después del verano.
+1|Soy la estación en la que crecen las flores y vuelven los pájaros. ¿Qué soy?|la primavera|primavera|Empiezo en marzo.
+1|Soy la estación más fría del año. ¿Qué soy?|el invierno|invierno|La Navidad llega conmigo.
+1|Soy muy alta y mi cima suele estar nevada. ¿Qué soy?|la montaña|montana;monte;sierra|La gente esquía en mí.
+1|Soy enorme, salada y llena de olas. ¿Qué soy?|el mar|mar;océano|La gente se baña en mí en verano.
+1|Bajo de las montañas hasta el mar. ¿Qué soy?|el río|rio;arroyo|Tengo dos orillas.
+1|Soy agua dulce con tierra alrededor. ¿Qué soy?|el lago|lago;laguna|La gente pasea en barca por mí.
+1|Soy tierra rodeada de agua por todas partes. ¿Qué soy?|la isla|isla;islote|Robinson Crusoe vivió en mí.
+1|Soy un lugar muy seco y lleno de arena donde casi nunca llueve. ¿Qué soy?|el desierto|desierto|Los camellos viven en mí.
+1|Soy un lugar lleno de árboles. ¿Qué soy?|el bosque|bosque;selva|Caperucita lo atravesó.
+1|Escupo fuego y lava. ¿Qué soy?|el volcán|volcan|Soy una montaña que puede despertarse.
+1|Soy el planeta donde vives. ¿Qué soy?|la Tierra|tierra|Me llaman el planeta azul.
+1|Soy el planeta rojo. ¿Qué soy?|Marte|el planeta marte|Unos robots se pasean por mí.
+1|Soy el planeta más grande del sistema solar. ¿Qué soy?|Júpiter|jupiter|Tengo una gran mancha roja.
+1|Soy un planeta con unos anillos preciosos. ¿Qué soy?|Saturno|saturno|Soy el sexto planeta.
+1|Tengo tronco y ramas, y a veces doy fruta. ¿Qué soy?|el árbol|arbol;árboles|Mis hojas pueden caer en otoño.
+1|Soy una flor alta que gira para seguir al sol. ¿Qué soy?|el girasol|girasol;girasoles|Con mis pipas hacen aceite.
+1|Soy una flor roja con espinas en el tallo. ¿Qué soy?|la rosa|rosa;rosas|Me regalan en San Valentín.
+1|Soy verde, pincho y vivo en el desierto. ¿Qué soy?|el cactus|cactus;nopal|Guardo agua dentro de mí.
+1|Lato en tu pecho sin parar nunca. ¿Qué soy?|el corazón|corazon|Bombeo la sangre.
+1|Pienso y controlo todo tu cuerpo. ¿Qué soy?|el cerebro|cerebro|Estoy dentro de tu cabeza.
+1|Tienes dos y te sirven para ver. ¿Qué son?|los ojos|ojos;ojo|Los cierras para dormir.
+1|Tienes dos y te sirven para oír. ¿Qué son?|las orejas|orejas;oídos;oreja|Te pones auriculares sobre ellas.
+1|Estoy en medio de tu cara y huelo las cosas. ¿Qué soy?|la nariz|nariz|Me goteo cuando estás resfriado.
+1|Tengo cinco dedos y te ayudo a agarrar cosas. ¿Qué soy?|la mano|mano;manos|Me lavas antes de comer.
+1|Estoy en tu boca y noto si algo es dulce o salado. ¿Qué soy?|la lengua|lengua|Me sacas para hacer burla.
+1|Curo a las personas enfermas. ¿Quién soy?|el médico|medico;médica;doctor;doctora;enfermero;enfermera|Uso un estetoscopio.
+1|Apago los incendios. ¿Quién soy?|el bombero|bombero;bombera|Mi camión es rojo.
+1|Te enseño a leer y a contar. ¿Quién soy?|el maestro|maestra;profesor;profesora;profe|Trabajo en el colegio.
+1|Hago el pan muy temprano por la mañana. ¿Quién soy?|el panadero|panadera;panadero|Trabajo en una panadería.
+1|Llevo las cartas a tu casa. ¿Quién soy?|el cartero|cartera;cartero|Vengo casi todos los días.
+1|Conduzco un avión desde la cabina. ¿Quién soy?|el piloto|piloto;pilota;aviador|El comandante soy yo.
+1|Viajo al espacio en un cohete. ¿Quién soy?|el astronauta|astronauta;cosmonauta|Llevo un traje especial.
+1|Curo a los animales enfermos. ¿Quién soy?|el veterinario|veterinario;veterinaria|Los perros y los gatos vienen a verme.
+1|Cocino en un restaurante. ¿Quién soy?|el cocinero|cocinero;cocinera;chef|Llevo un gorro alto y blanco.
+1|Corto el pelo. ¿Quién soy?|el peluquero|peluquero;peluquera;barbero|Uso tijeras y secador.
+1|Cultivo la tierra y cuido animales. ¿Quién soy?|el agricultor|agricultor;agricultora;granjero;granjera;campesino|Conduzco un tractor.
+1|Atrapo a los ladrones. ¿Quién soy?|el policía|policia;policía;agente|Llevo uniforme.
+1|Tengo dos ruedas y pedales. ¿Qué soy?|la bicicleta|bicicleta;bici|Tengo manillar y timbre.
+1|Voy sobre raíles y llevo a muchos viajeros. ¿Qué soy?|el tren|tren;AVE|Paro en las estaciones.
+1|Vuelo por el cielo y llevo pasajeros. ¿Qué soy?|el avión|avion|Despego y aterrizo en el aeropuerto.
+1|Floto en el agua y llevo personas o mercancías. ¿Qué soy?|el barco|barco;buque;barca|Tengo ancla.
+1|Despego hacia el espacio con una enorme nube de fuego. ¿Qué soy?|el cohete|cohete|Puedo ir a la Luna o a Marte.
+1|Me quedo quieto en el aire gracias a mis aspas que giran. ¿Qué soy?|el helicóptero|helicoptero|Puedo aterrizar casi en cualquier sitio.
+1|Viajo bajo tierra en las grandes ciudades. ¿Qué soy?|el metro|metro;subte|Madrid tiene uno muy grande.
+1|Se juega con un balón redondo y solo el portero puede tocarlo con las manos. ¿Qué soy?|el fútbol|futbol;soccer|Cada equipo tiene once jugadores.
+1|Soy un deporte en el que hay que meter el balón por un aro alto. ¿Qué soy?|el baloncesto|baloncesto;básquet;basquetbol|Los jugadores suelen ser muy altos.
+1|Se juega con raqueta y una pelota amarilla por encima de una red. ¿Qué soy?|el tenis|tenis|Rafa Nadal es una leyenda en mí.
+1|Soy un deporte en el que bajas montañas nevadas con dos tablas largas en los pies. ¿Qué soy?|el esquí|esqui|Subes en telesilla.
+1|Soy un instrumento con teclas blancas y negras. ¿Qué soy?|el piano|piano;teclado|Tengo 88 teclas.
+1|Soy un instrumento de seis cuerdas que se rasguea, y soy muy española. ¿Qué soy?|la guitarra|guitarra|Me tocan en el flamenco.
+1|Soy un instrumento que se golpea con baquetas. ¿Qué soy?|el tambor|tambor;batería|Hago «pom pom».
+1|Soplas en mí y tapas mis agujeros con los dedos. ¿Qué soy?|la flauta|flauta;flauta dulce|Muchos niños me aprenden en el colegio.
+1|Soy un instrumento de cuerda que se toca con un arco. ¿Qué soy?|el violín|violin;violonchelo;viola|Me apoyas bajo la barbilla.
+2|Soy un instrumento de metal con tres pistones que suena en las bandas. ¿Qué soy?|la trompeta|trompeta|Soplas muy fuerte en mí.
+2|Soy dos piezas de madera que chocan en tu mano mientras bailas sevillanas. ¿Qué soy?|las castañuelas|castañuelas;castanuelas|Hago «clac, clac».
+2|Soy el lugar donde tomas libros prestados. ¿Qué soy?|la biblioteca|biblioteca|Hay que hablar bajito.
+2|Soy el lugar donde ves animales de todo el mundo. ¿Qué soy?|el zoo|zoo;zoológico|Los animales viven en recintos.
+2|Soy el lugar donde ves cuadros y esculturas. ¿Qué soy?|el museo|museo|El del Prado es muy famoso.
+2|Soy el lugar donde cuidan a los enfermos. ¿Qué soy?|el hospital|hospital;clínica|Llegan las ambulancias.
+2|Soy el lugar donde ves una película en una pantalla gigante. ¿Qué soy?|el cine|cine|La gente come palomitas en mí.
+2|Soy el lugar donde despegan y aterrizan los aviones. ¿Qué soy?|el aeropuerto|aeropuerto|Pasas el control con tu maleta.
+2|Soy un gran edificio de piedra con torres y murallas donde vivían reyes. ¿Qué soy?|el castillo|castillo;palacio;fortaleza|A veces tengo foso.
+2|Soy una gran basílica de Barcelona que lleva más de cien años en obras. ¿Qué soy?|la Sagrada Familia|sagrada familia|Me diseñó Gaudí.
+2|Soy el país de las pirámides y los faraones. ¿Qué soy?|Egipto|egipto|El Nilo me atraviesa.
+2|Soy el océano más grande del planeta. ¿Qué soy?|el océano Pacífico|pacífico;pacifico|Mi nombre quiere decir «tranquilo».
+2|Soy el río más largo de España. ¿Qué soy?|el Tajo|tajo|Paso por Toledo y llego a Lisboa.
+2|Soy la capital de Italia. ¿Qué soy?|Roma|roma|Dicen que todos los caminos llevan a mí.
+2|Soy la capital de Francia. ¿Qué soy?|París|paris|La Torre Eiffel está en mí.
+2|Soy el continente más frío, abajo del todo del mundo. ¿Qué soy?|la Antártida|antartida;antártica|Los pingüinos viven en mí.
+2|Soy el continente del Sáhara y de los leones. ¿Qué soy?|África|africa|Tengo más de cincuenta países.
+2|Hago electricidad con el viento gracias a mis grandes aspas. ¿Qué soy?|el aerogenerador|molino de viento;aerogenerador;molino|Parezco un molino moderno.
+2|Soy una ola gigante causada por un terremoto bajo el mar. ¿Qué soy?|el tsunami|tsunami;maremoto|Mi nombre es japonés.
+2|Soy un enorme bloque de hielo que flota en el mar y solo se ve mi punta. ¿Qué soy?|el iceberg|iceberg|El Titanic chocó con uno.
+2|Soy el gas que respiras para vivir. ¿Qué soy?|el oxígeno|oxigeno;aire|Los árboles fabrican mucho.
+2|Soy el hueso que protege tu cerebro. ¿Qué soy?|el cráneo|craneo;calavera|Los piratas me ponen en su bandera.
+2|Soy el líquido rojo que recorre tu cuerpo. ¿Qué soy?|la sangre|sangre|Viajo por las venas.
+2|Soy la parte del cuerpo que te deja respirar. ¿Qué soy?|los pulmones|pulmones;pulmón|Tienes dos en el pecho.
+2|Uno la pierna con el pie. ¿Qué soy?|el tobillo|tobillo|A veces me tuerzo al correr.
+2|Diseño casas y edificios. ¿Quién soy?|el arquitecto|arquitecto;arquitecta|Dibujo los planos antes de que empiecen las obras.
+2|Estudio los dinosaurios desenterrando fósiles. ¿Quién soy?|el paleontólogo|paleontologo;paleontóloga|Excavo con pinceles pequeños.
+2|Cuido tus dientes. ¿Quién soy?|el dentista|dentista;odontólogo|Suelo decir «abre bien la boca».
+2|Hago reír en el circo con mi nariz roja. ¿Quién soy?|el payaso|payaso;payasa|Llevo zapatos enormes.
+2|Defiendo a las personas en un juicio. ¿Quién soy?|el abogado|abogado;abogada|Trabajo en los tribunales.
+2|Arreglo los coches. ¿Quién soy?|el mecánico|mecanico;mecánica|Trabajo en un taller.
+2|Soy el deporte en el que corres, saltas y lanzas en un estadio. ¿Qué soy?|el atletismo|atletismo|Soy el corazón de los Juegos Olímpicos.
+2|Soy una carrera de 42 kilómetros. ¿Qué soy?|el maratón|maraton|Mi nombre viene de una ciudad griega.
+2|Soy una gran carrera ciclista de tres semanas por toda España. ¿Qué soy?|la Vuelta|vuelta a españa;la vuelta|El líder lleva un maillot rojo.
+2|Soy un baile andaluz con taconeo, palmas y guitarra. ¿Qué soy?|el flamenco|flamenco|Soy patrimonio de la humanidad.
+2|Pierdo mi zapatito de cristal al salir corriendo del baile a medianoche. ¿Quién soy?|Cenicienta|cenicienta|Mi hada madrina me ayuda.
+2|Me crece la nariz cada vez que digo una mentira. ¿Quién soy?|Pinocho|pinocho|Soy una marioneta de madera.
+2|Me quedo dormida cien años después de pincharme el dedo con un huso. ¿Quién soy?|la Bella Durmiente|bella durmiente;aurora|Un príncipe me despierta.
+2|Tengo el pelo larguísimo y vivo encerrada en lo alto de una torre sin puerta. ¿Quién soy?|Rapunzel|rapunzel|La gente sube trepando por mi pelo.
+2|Vivo en el bosque con siete enanitos. ¿Quién soy?|Blancanieves|blancanieves|Una manzana envenenada me hace dormir.
+2|Soy un niño que no quiere crecer nunca y vuela hasta el País de Nunca Jamás. ¿Quién soy?|Peter Pan|peter pan|Campanilla es mi amiga.
+2|Vengo de un planeta diminuto y le pido a un aviador que me dibuje un cordero. ¿Quién soy?|el Principito|principito|Amo a una rosa.
+2|Soy un joven mago con gafas y una cicatriz en forma de rayo. ¿Quién soy?|Harry Potter|harry|Voy a Hogwarts.
+2|Soy un caballero de La Mancha que lucha contra molinos creyendo que son gigantes. ¿Quién soy?|Don Quijote|don quijote;quijote;el quijote|Mi escudero se llama Sancho Panza.
+2|Robo a los ricos para dar a los pobres, escondido en el bosque de Sherwood. ¿Quién soy?|Robin Hood|robin hood|Soy un arquero excelente.
+2|Soy un ogro verde que vive en un pantano con un burro que no para de hablar. ¿Quién soy?|Shrek|shrek|Me enamoro de Fiona.
+2|Soy un ratón famosísimo con orejas grandes y redondas y pantalón rojo. ¿Quién soy?|Mickey Mouse|mickey;mickey mouse|Mi novia se llama Minnie.
+2|Me caigo por la madriguera de un conejo blanco y llego a un país lleno de maravillas. ¿Quién soy?|Alicia|alicia;alicia en el país de las maravillas|Conozco a un gato que sonríe.
+2|Soy una sirena que sueña con vivir en tierra con los humanos. ¿Quién soy?|la Sirenita|sirenita;ariel|Le doy mi voz a una bruja del mar.
+2|Llevo una capa roja con capucha y le llevo una cesta a mi abuelita. ¿Quién soy?|Caperucita Roja|caperucita|El lobo me espera en la cama.
+2|Soy una niña que entra en la casa de tres osos y se come su papilla. ¿Quién soy?|Ricitos de Oro|ricitos de oro;ricitos|Una papilla estaba en su punto.
+2|Fui un emperador francés y perdí la batalla de Waterloo. ¿Quién soy?|Napoleón|napoleon;napoleón bonaparte;bonaparte|Dicen que era bajito.
+2|Fui el primer hombre en pisar la Luna, en 1969. ¿Quién soy?|Neil Armstrong|armstrong|Dije: «Es un pequeño paso para el hombre».
+2|Crucé el Atlántico en 1492 y llegué a América buscando la India. ¿Quién soy?|Cristóbal Colón|colon;colón;cristobal colon|Mis barcos eran la Niña, la Pinta y la Santa María.
+2|Pinté la Mona Lisa y dibujé máquinas voladoras. ¿Quién soy?|Leonardo da Vinci|da vinci;leonardo|Fui un genio italiano del Renacimiento.
+2|Descubrí el radio con mi marido Pierre y gané dos premios Nobel. ¿Quién soy?|Marie Curie|curie;marie curie|Nací en Polonia.
+2|Escribí Don Quijote de la Mancha. ¿Quién soy?|Miguel de Cervantes|cervantes|Me llaman «el manco de Lepanto».
+2|Fui un pintor malagueño que pintó el Guernica. ¿Quién soy?|Pablo Picasso|picasso|Inventé el cubismo con Braque.
+2|Fui un pintor surrealista español con un bigote enorme que pintó relojes blandos. ¿Quién soy?|Salvador Dalí|dali;dalí|Nací en Figueres.
+2|Soy una enorme tumba de piedra en forma de triángulo construida para los faraones. ¿Qué soy?|la pirámide|piramide;pirámides|Las más famosas están en Guiza.
+2|Soy un reptil gigante que desapareció hace 66 millones de años. ¿Qué soy?|el dinosaurio|dinosaurio;dinosaurios|Encuentran mis huesos como fósiles.
+2|Soy un dinosaurio carnívoro enorme, con bracitos muy cortos y dientes gigantes. ¿Qué soy?|el tiranosaurio|tiranosaurio;t-rex;tiranosaurio rex|Mi nombre quiere decir «lagarto tirano».
+2|Soy el país con forma de bota. ¿Qué soy?|Italia|italia|Allí se come pasta y pizza.
+2|Me llaman el país del sol naciente. ¿Qué soy?|Japón|japon|Mi capital es Tokio.
+2|Soy el país más grande del mundo. ¿Qué soy?|Rusia|rusia|Estoy entre Europa y Asia.
+2|Soy la montaña más alta del mundo. ¿Qué soy?|el Everest|everest;monte everest|Estoy en el Himalaya.
+2|Soy el desierto cálido más grande del mundo, en África. ¿Qué soy?|el Sáhara|sahara;sáhara|Mis dunas son enormes.
+2|Soy el país de los canguros y los koalas. ¿Qué soy?|Australia|australia|También soy un continente.
+2|Soy una ciudad italiana construida sobre el agua, llena de canales y góndolas. ¿Qué soy?|Venecia|venecia|La gente va en barca.
+2|Soy el río más largo de África y atravieso Egipto. ¿Qué soy?|el Nilo|nilo|Los faraones vivían en mis orillas.
+2|Soy el país de la Gran Muralla. ¿Qué soy?|China|china|Allí viven los pandas.
+2|Soy una estatua verde gigante con una antorcha a la entrada de Nueva York. ¿Qué soy?|la Estatua de la Libertad|estatua de la libertad|Francia me regaló a Estados Unidos.
+2|Soy la ciudad de la Alhambra. ¿Qué soy?|Granada|granada|También me llamo como una fruta llena de granos rojos.
+2|Soy el agua cuando se vuelve sólida por el frío. ¿Qué soy?|el hielo|hielo;cubito|Me derrito al sol.
+2|Soy la fuerza invisible que hace caer las cosas al suelo. ¿Qué soy?|la gravedad|gravedad;gravitación|Newton me entendió gracias a una manzana.
+2|Soy el planeta más cercano al Sol. ¿Qué soy?|Mercurio|mercurio|También soy el más pequeño.
+2|Tengo tres lados y tres esquinas. ¿Qué soy?|el triángulo|triangulo|Puedo ser equilátero.
+2|Tengo cuatro lados iguales y cuatro ángulos rectos. ¿Qué soy?|el cuadrado|cuadrado|Soy un rectángulo especial.
+2|Soy una figura redonda, sin principio ni final. ¿Qué soy?|el círculo|circulo;circunferencia|Me dibujas con un compás.
+2|Soy el número de patas que tiene una araña. ¿Qué soy?|ocho|8|También son los brazos del pulpo.
+2|Soy el número de días de un año que no es bisiesto. ¿Qué soy?|365|trescientos sesenta y cinco|El bisiesto tiene uno más.
+2|Tengo sombrero pero no cabeza, pie pero no zapato, y salgo en el bosque después de la lluvia. ¿Qué soy?|la seta|seta;champiñón;hongo|¡Algunas somos venenosas!
+2|Tengo aspas pero no vuelo, y giro con el viento para moler el grano. ¿Qué soy?|el molino|molino;molino de viento|Don Quijote creía que era un gigante.
+2|Tengo un ojo pero no veo, y siempre arrastro un hilo. ¿Qué soy?|la aguja|aguja|Te ayudo a coser.
+2|Tengo cara y cruz, pero no tengo cuerpo. ¿Qué soy?|la moneda|moneda;monedas|Me tiras al aire para decidir.
+2|Tengo cuello pero no cabeza, y bebes lo que llevo en la barriga. ¿Qué soy?|la botella|botella|Me cierras con un tapón.
+2|Estoy llena de agujeros y aun así guardo el agua. ¿Qué soy?|la esponja|esponja|Me aprietas para vaciarme.
+2|Cuanto más me quitas, más grande me hago. ¿Qué soy?|el agujero|agujero;hoyo|Me cavas con una pala.
+2|Me puedes coger pero no lanzar. ¿Qué soy?|el resfriado|resfriado;catarro;gripe|Te hago estornudar.
+2|Tengo pulgar y cuatro dedos, pero no estoy vivo. ¿Qué soy?|el guante|guante;guantes|Te abrigo la mano.
+2|Te sigo a todas partes cuando hace sol, pero desaparezco en la oscuridad. ¿Qué soy?|tu sombra|sombra|Soy oscura y tengo tu forma.
+2|¿De qué color es el caballo blanco de Santiago?|blanco|blanca|La respuesta está en la pregunta.
+2|¿Qué pesa más, un kilo de plumas o un kilo de hierro?|pesan lo mismo|lo mismo;igual;ninguno;los dos|Un kilo es un kilo.
+2|Oro parece, plata no es. El que no lo adivine bien tonto es. ¿Qué es?|el plátano|platano;plátano;banana|Mira bien las palabras.
+2|Blanco por dentro, verde por fuera. Si quieres que te lo diga, espera. ¿Qué es?|la pera|pera|Lee la última palabra.
+2|Agua pasa por mi casa, cate de mi corazón. ¿Qué es?|el aguacate|aguacate;palta|Junta las primeras palabras.
+2|Una señorita muy aseñorada, siempre va en coche y siempre está mojada. ¿Qué es?|la lengua|lengua|Vive dentro de tu boca.
+2|Tengo agujas y no sé coser, tengo números y no sé leer. ¿Qué soy?|el reloj|reloj|Doy la hora.
+2|Cien amigos tengo, todos en una tabla; si no los tocas, no te dicen nada. ¿Qué es?|el piano|piano;teclado|Tiene teclas.
+2|En el campo me crie, atada con verdes lazos; aquel que llora por mí me está partiendo a pedazos. ¿Qué es?|la cebolla|cebolla|Hace llorar al cortarla.
+2|Redondo, redondo, barril sin fondo. ¿Qué es?|el anillo|anillo|Se lleva en el dedo.
+2|Vuela sin alas, silba sin boca, pega sin manos y no lo ves ni lo tocas. ¿Qué es?|el viento|viento;aire|Mueve las hojas.
+2|Lana sube, lana baja. ¿Qué es?|la navaja|navaja|Junta las palabras y escucha.
+2|Sale de la sala, entra en la cocina, meneando la cola como una gallina. ¿Qué es?|la escoba|escoba|Sirve para barrer.
+2|Tiene ojos y no ve, tiene agua y no la bebe, tiene carne y no la come, tiene barba y no es hombre. ¿Qué es?|el coco|coco|Es una fruta tropical muy dura.
+2|Te digo y te repito que si no lo adivinas no vales un pito. ¿Qué es?|el té|te|Está escondido en la primera palabra.
+2|Pequeño como un ratón y guarda la casa como un león. ¿Qué es?|la llave|llave;candado|Cierra la puerta.
+2|Soy un aparato que muestra películas en tu salón. ¿Qué soy?|la televisión|television;tele;televisor|Tengo mando a distancia.
+2|Soy una larga fila de coches parados en la carretera que no avanza. ¿Qué soy?|el atasco|atasco;embotellamiento;tráfico|Pasa mucho en hora punta.
+2|Soy un baile con tutú sobre la punta de los pies. ¿Qué soy?|el ballet|ballet;danza clásica|El lago de los cisnes se baila así.
+2|Soy la fiesta en la que los Reyes Magos traen regalos a los niños. ¿Qué soy?|el Día de Reyes|reyes;dia de reyes;epifanía|Es el 6 de enero.
+2|Soy el día en el que soplas velas y abres regalos. ¿Qué soy?|el cumpleaños|cumpleaños;cumpleanos|Llego una vez al año.
+2|Soy el mes más corto del año. ¿Qué soy?|febrero|febrero|Solo tengo 28 o 29 días.
+2|Soy el primer mes del año. ¿Qué soy?|enero|enero|Empiezo con el Año Nuevo.
+2|Soy el día que va después del miércoles. ¿Qué soy?|jueves|el jueves|Soy el cuarto día de la semana.
+2|Soy una lengua que se habla con las manos. ¿Qué soy?|la lengua de signos|lengua de signos;lengua de señas|La usan muchas personas sordas.
+2|Soy una escritura de puntitos en relieve que las personas ciegas leen con los dedos. ¿Qué soy?|el braille|braille|Me inventó un joven francés.
+2|Soy una gran tienda donde compras casi de todo con un carrito. ¿Qué soy?|el supermercado|supermercado;súper|Pagas en la caja.
+2|Soy la habitación de la casa donde se preparan las comidas. ¿Qué soy?|la cocina|cocina|Allí está el horno.
+2|Soy el lugar del colegio donde juegas en el recreo. ¿Qué soy?|el patio|patio|El timbre suena cuando se acaba.
+2|Soy la lengua que hablaban los antiguos romanos. ¿Qué soy?|el latín|latin|El español viene de mí.
+2|Dirijo la orquesta, pero no toco ningún instrumento: solo muevo una batuta. ¿Quién soy?|el director de orquesta|director;directora|Los músicos me miran.
+2|Soy la moneda que se usa en España. ¿Qué soy?|el euro|euro;euros|Mi símbolo es €.
+2|Soy el país cuya capital es Lisboa. ¿Qué soy?|Portugal|portugal|Soy vecino de España.
+2|Soy el árbol cuya hoja está en la bandera de Canadá. ¿Qué soy?|el arce|arce|Con mi savia hacen un jarabe dulce.
+2|Soy el color que sale al mezclar azul y amarillo. ¿Qué soy?|el verde|verde|Soy el color de la hierba.
+2|Soy el color que sale al mezclar rojo y blanco. ¿Qué soy?|el rosa|rosa|Soy el color del algodón de azúcar.
+2|Soy lo contrario del día. ¿Qué soy?|la noche|noche|Es cuando ves las estrellas.
+2|Soy el animal que, según la leyenda, vive en un lago de Escocia. ¿Qué soy?|el monstruo del lago Ness|nessie;monstruo del lago ness|Muchos dicen haberme visto.
+2|Soy un caballo con un cuerno en la frente que solo existe en las leyendas. ¿Qué soy?|el unicornio|unicornio|Soy el animal nacional de Escocia.
+2|Soy una torre en la costa con una luz que avisa a los barcos de noche. ¿Qué soy?|el faro|faro|Mi luz da vueltas.
+3|Todos me pisan a mí, pero yo no piso a nadie; todos preguntan por mí, yo no pregunto por nadie. ¿Qué soy?|la calle|calle;camino;acera|Tiene nombre en una placa.
+3|Cuatro patas tiene y no puede andar; también cabecera, sin saber hablar. ¿Qué es?|la cama|cama|Duermes en ella.
+3|Una vieja larga y seca, a la que le escurre la manteca. ¿Qué es?|la vela|vela|Tiene una llamita.
+3|Cuanto más grande es, menos se ve. ¿Qué es?|la oscuridad|oscuridad;la noche;tinieblas|Enciende la luz y desaparece.
+3|Vence al tigre, vence al león, vence al toro embravecido; vence a señores y reyes, que a sus pies caen rendidos. ¿Qué es?|el sueño|sueno;sueño|Llega por la noche.
+3|Tiene dientes y no come, tiene barbas y no es hombre. ¿Qué es?|el ajo|ajo|Huele muy fuerte en la cocina.
+3|En lo alto vive, en lo alto mora, en lo alto teje la tejedora. ¿Qué es?|la araña|arana;araña|Fabrica una tela.
+3|Largo, larguero, Martín Caballero, sin patas ni manos y corre ligero. ¿Qué es?|el río|rio;arroyo|Llega hasta el mar.
+3|Doce señoritas en un mirador; todas tienen medias, pero zapatos no. ¿Qué son?|las horas del reloj|horas;las horas;reloj|Piensa en «y media».
+3|Mi madre es tartamuda, mi padre es buen cantor; tengo blanco mi vestido y amarillo el corazón. ¿Qué es?|el huevo|huevo|Mis padres son la gallina y el gallo.
+3|Es la reina de los mares, su dentadura es muy buena, y por no ir nunca vacía, siempre dicen que va llena. ¿Qué es?|la ballena|ballena|Junta «va» y «llena».
+3|Tiene corona y no es rey, tiene escamas y no es pez. ¿Qué es?|la piña|pina;piña;ananá|Es una fruta tropical.
+3|Aunque tengo cuatro patas, yo nunca puedo correr; tengo la comida encima y no la puedo comer. ¿Qué soy?|la mesa|mesa|Pones el mantel sobre mí.
+3|Me rascan continuamente de forma muy placentera; mi voz es muy bien timbrada y mi cuerpo de madera. ¿Qué soy?|la guitarra|guitarra|Tengo seis cuerdas.
+3|Tengo hojas sin ser árbol, te hablo sin tener voz; si me abres no me quejo. Adivina quién soy yo.|el libro|libro|Tengo páginas.
+3|Es pequeña como una pera, pero alumbra la casa entera. ¿Qué es?|la bombilla|bombilla;foco;bombillo;ampolleta|Se enrosca en la lámpara.
+3|Muchas lamparitas muy bien colgaditas, siempre encendidas y nadie las mira. ¿Qué son?|las estrellas|estrellas;estrella|Salen de noche.
+3|Dos hermanos sonrosados, juntos en silencio están, pero siempre necesitan separarse para hablar. ¿Qué son?|los labios|labios|Están en tu boca.
+3|Treinta y dos sillitas blancas en un viejo comedor, y una vieja parlanchina que las pisa sin temor. ¿Qué es?|los dientes y la lengua|dientes;la boca;boca;lengua|Está todo dentro de tu boca.
+3|Mi picadura es muy dolorosa, mi cuerpo es insignificante, pero lo que fabrico es delicioso y muy importante. ¿Qué soy?|la abeja|abeja|Hago miel.
+3|Del cielo cayó un pañuelo bordado de mil colores, y no hay ningún bordador que lo borde mejor. ¿Qué es?|el arcoíris|arcoiris;arco iris|Sale cuando hay sol y lluvia.
+3|Tiene ojos de gato y no es gato, orejas de gato y no es gato, patas de gato y no es gato, rabo de gato y no es gato. ¿Qué es?|la gata|gata;gatita|Es su mujer.
+3|Soy redonda como el mundo; al morir me despedazan, me reducen a pellejo y todo el jugo me sacan. ¿Qué soy?|la naranja|naranja|Me exprimen en el desayuno.
+3|Tito, tito, capotito, sube al cielo y pega un grito. ¿Qué es?|el cohete|cohete;petardo|Explota en las fiestas.
+3|Una cajita llena de soldaditos, todos con la cabeza colorada. ¿Qué es?|las cerillas|cerillas;fósforos;fosforos|Con ellas se enciende el fuego.
+3|Soy un señor encumbrado, ando mejor que un reloj; me levanto muy temprano y me acuesto a la oración. ¿Qué soy?|el sol|sol|Salgo por el este.
+3|Tengo cabeza redonda, sin nariz, ojos ni frente, y mi cuerpo se compone tan solo de blancos dientes. ¿Qué soy?|el ajo|ajo|Espanta a los vampiros.
+3|Sube llena y baja vacía, y si no se da prisa, la sopa se enfría. ¿Qué es?|la cuchara|cuchara|La llevas a la boca.
+3|El padre de María tiene cinco hijas: Lala, Lele, Lili, Lolo… ¿Cómo se llama la quinta?|María|maria|Vuelve a leer el principio.
+3|Si adelantas al segundo en una carrera, ¿en qué puesto quedas?|segundo|2;el segundo;segunda;2º|Ocupas su sitio.
+3|¿Cuántos meses del año tienen 28 días?|todos|12;doce;todos los meses|Febrero no es el único.
+3|Un pastor tiene 17 ovejas y se le mueren todas menos 9. ¿Cuántas le quedan?|nueve|9|Lee bien «todas menos».
+3|¿Cuántos animales de cada especie llevó Moisés en el arca?|ninguno|cero;0;ninguna|No fue Moisés.
+3|Soy un número: multiplícame por cualquier número y siempre saldré yo. ¿Quién soy?|cero|0|Solo no valgo nada.
+3|¿Cuántas veces puedes restar 5 de 25?|una vez|una;1;una sola vez|Después ya no es 25.
+3|Hay tres manzanas y coges dos. ¿Cuántas tienes?|dos|2|Cuenta las que has cogido.
+3|Si tres gatos cazan tres ratones en tres minutos, ¿cuánto tardan cien gatos en cazar cien ratones?|tres minutos|3 minutos;3;tres|Cada gato caza su ratón.
+3|Un caracol sube un muro de 10 metros. Cada día sube 3 metros y cada noche resbala 2. ¿En cuántos días llega arriba?|8 días|8;ocho;ocho días|El último día ya no baja.
+3|¿Qué se moja mientras seca?|la toalla|toalla|La usas después del baño.
+3|¿Qué palabra está siempre mal escrita en el diccionario?|mal|la palabra mal|La respuesta está en la pregunta.
+3|Me rompo en cuanto alguien me nombra. ¿Qué soy?|el silencio|silencio|¡Chist!
+3|Es tuyo, pero los demás lo usan mucho más que tú. ¿Qué es?|tu nombre|nombre;mi nombre|Te llaman con él.
+3|Lleno una habitación entera sin ocupar ningún espacio. ¿Qué soy?|la luz|luz|Llego cuando pulsas el interruptor.
+3|Siempre está delante de ti, pero nunca lo puedes ver. ¿Qué es?|el futuro|futuro;el porvenir;mañana|Nadie lo conoce de antemano.
+3|Tengo ciudades sin casas, bosques sin árboles y ríos sin agua. ¿Qué soy?|el mapa|mapa;atlas;plano|Me despliegas para no perderte.
+3|Cuanto más caminas, más dejas atrás. ¿Qué son?|las huellas|huellas;pasos;pisadas|Se ven en la arena.
+3|Puedo dar la vuelta al mundo quedándome siempre en una esquina. ¿Qué soy?|el sello|sello;estampilla|Voy pegado en un sobre.
+3|Tengo trece corazones pero ningún otro órgano. ¿Qué soy?|la baraja|baraja;cartas;baraja de cartas|Me mezclas antes de jugar.
+3|Tengo lengua pero no hablo, y voy contigo a todas partes. ¿Qué soy?|el zapato|zapato;zapatilla|Me atas los cordones.
+3|Siempre tengo hambre y hay que alimentarme; si me das de beber, me muero. ¿Qué soy?|el fuego|fuego;llama|Me como la leña.
+3|Tengo ojos pero no veo nada, y crezco bajo la tierra. ¿Qué soy?|la patata|patata;papa|Mis ojos son mis brotes.
+3|Una casa roja está hecha de ladrillos rojos y una casa azul de ladrillos azules. ¿De qué está hecho un invernadero?|de cristal|cristal;vidrio;de vidrio|Allí crecen las plantas.
+3|Por la mañana soy larga, a mediodía corta y por la tarde otra vez larga. ¿Qué soy?|la sombra|sombra|Depende de dónde esté el sol.
+3|Se puede tener sin tocarla nunca, y no hay que romperla. ¿Qué es?|una promesa|promesa;la palabra|Cúmplela siempre.
+3|Cae todas las tardes y nunca se hace daño. ¿Qué es?|la noche|noche|Después llega el día.
+3|Estoy en medio de París y al principio de Roma. ¿Qué soy?|la letra R|r;letra r|Fíjate bien en cómo se escriben.
+3|Estoy una vez en «minuto», dos veces en «momento» y ninguna en «cien años». ¿Qué soy?|la letra M|m;letra m|Deletrea despacio.
+3|Estoy al principio del agua y al final de la playa. ¿Qué soy?|la letra A|a;letra a|Deletrea las palabras.
+3|Me leo igual al derecho y al revés, y detecto los aviones en el cielo. ¿Qué soy?|el radar|radar|Soy una palabra capicúa.
+3|Me leo igual al derecho y al revés, y sirvo para ver. ¿Qué soy?|el ojo|ojo|Tienes dos.
+3|Me leo igual al derecho y al revés, y duermo en invierno en mi cueva. ¿Qué soy?|el oso|oso|Me encanta la miel.
+3|Me leo igual al derecho y al revés, y soy un nombre de niña muy corto. ¿Quién soy?|Ana|ana|Tengo tres letras.
+3|Soy dos palabras unidas: la primera es lo contrario de meter y la segunda son los extremos afilados. Dejo tus lápices listos. ¿Qué soy?|el sacapuntas|sacapuntas|Se usa en el colegio.
+3|Soy dos palabras unidas: lo contrario de meter y lo que tapa las botellas de vino. ¿Qué soy?|el sacacorchos|sacacorchos|Tengo forma de espiral.
+3|Si me partes en dos, una mitad da vueltas y la otra brilla en el cielo de día. ¿Qué soy?|el girasol|girasol|Soy una flor amarilla.
+3|Detengo los golpes: protejo el coche por delante y por detrás. ¿Qué soy?|el parachoques|parachoques;paragolpes|Mi nombre lo dice todo.
+3|Lavo los platos y los vasos sin manos. ¿Qué soy?|el lavavajillas|lavavajillas;lavaplatos|Estoy en la cocina.
+3|Me pones cuando no sabes nadar y mi nombre dice que guardo lo más valioso. ¿Qué soy?|el salvavidas|salvavidas;flotador|Soy redondo y floto.
+3|Soy una frase difícil que se enreda en la boca: «Tres tristes tigres comen trigo…». ¿Qué soy?|un trabalenguas|trabalenguas|Intenta decirme rápido.
+3|Asusto a las aves en el campo, vestido con ropa vieja y relleno de paja. ¿Qué soy?|el espantapájaros|espantapajaros|Mi nombre lo explica.
+3|Soy tan alto que parece que araño el cielo. ¿Qué soy?|el rascacielos|rascacielos|Hay muchos en Nueva York.
+3|Suelto el líquido poco a poco, como si contara cada gota. ¿Qué soy?|el cuentagotas|cuentagotas|Me usan con las medicinas.
+3|¿Qué va de pueblo en pueblo sin moverse nunca?|el camino|camino;carretera|Los coches van por él.
+3|¿Qué sube cuando baja la lluvia?|el paraguas|paraguas|Lo abres sobre tu cabeza.
+3|¿Qué es lo que siempre sube y nunca baja?|la edad|edad;tu edad|Crece en cada cumpleaños.
+3|Un hombre pasea una hora bajo la lluvia sin paraguas ni gorro, y no se le moja ni un pelo. ¿Por qué?|es calvo|calvo;porque es calvo;no tiene pelo|Mira su cabeza.
+3|¿Qué pregunta nunca se puede contestar con un «sí» verdadero?|¿estás dormido?|estas dormido;estás dormido;estás durmiendo|Tendrías que estar inconsciente.
+3|¿Dónde viene el jueves antes que el miércoles?|en el diccionario|diccionario;el diccionario|Piensa en el orden alfabético.
+3|Por la mañana anda a cuatro patas, al mediodía con dos y por la tarde con tres. ¿Qué es?|el ser humano|hombre;el hombre;persona;humano|Es el enigma de la Esfinge: al final se ayuda de un bastón.
+3|Hablo sin boca y oigo sin oídos, y te contesto en la montaña. ¿Qué soy?|el eco|eco|Repito tus últimas palabras.
+3|Cuanto más caliente está, más fresco es. ¿Qué es?|el pan|pan;barra|Se compra por la mañana.
+3|Me tiran cuando me necesitan y me suben cuando ya no. ¿Qué soy?|el ancla|ancla|Sujeto los barcos.
+3|Es negro cuando lo compras, rojo cuando lo usas y gris cuando lo tiras. ¿Qué es?|el carbón|carbon|Arde en la barbacoa.
+3|Soy ligero como una pluma, pero ni la persona más fuerte puede aguantarme mucho tiempo. ¿Qué soy?|el aliento|aliento;la respiración;el aire|Intenta no respirar.
+3|Me encojo cada vez que me bañan. ¿Qué soy?|el jabón|jabon;pastilla de jabón|Hago burbujas.
+3|Tengo dientes y nunca muerdo, y desenredo tu pelo. ¿Qué soy?|el peine|peine|Me pasas por la cabeza.
+3|Tengo agujas, pero no coso ni doy la hora, y sigo verde en pleno invierno. ¿Qué soy?|el pino|pino;abeto|Me decoran en Navidad.
+3|Me ponen en la mesa, me cortan y me reparten, pero nunca me comen. ¿Qué soy?|la baraja|baraja;cartas|Se juega al mus conmigo.
+3|Vuelo sin alas y lloro sin ojos. ¿Qué soy?|la nube|nube;nubes|Cuando lloro, llueve.
+3|Tengo muchos dientes y no como nada, pero corto la madera. ¿Qué soy?|la sierra|sierra;serrucho|El carpintero me usa.
+3|Estoy frente a ti cuando te miras, pero hago todo al revés. ¿Qué soy?|tu reflejo|reflejo|Vivo en el espejo.
+3|Tengo cuatro patas, cabecera y a veces plumas, pero nunca vuelo. ¿Qué soy?|la cama|cama|Las plumas están en la almohada.
+3|Cada vez que trabajo me hago más pequeña. ¿Qué soy?|la vela|vela;goma;tiza;jabón|Me derrito al alumbrar.
+3|Tengo páginas pero no soy un cuento, y viñetas pero no soy un cuadro. ¿Qué soy?|el cómic|comic;tebeo;historieta;manga|Mis personajes hablan en bocadillos.
+3|Tengo brazos pero no manos, respaldo pero no espalda, y te sientas en mí. ¿Qué soy?|el sillón|sillon;butaca;sofá|Soy más cómodo que una silla.
+3|Creen que tengo mil patas, pero tengo muchas menos. Soy largo y me escondo bajo las piedras. ¿Qué soy?|el ciempiés|ciempies;milpiés;milpies|Mi nombre exagera.
+3|Me leo igual al derecho y al revés y soy una pequeña barca que se mueve con un remo doble. ¿Qué soy?|el kayak|kayak|Los inuit me inventaron.
+3|¿Qué es lo que todo el mundo hace a la vez, sin poder parar?|envejecer|crecer;respirar;hacerse mayor|Cada segundo cuenta.
+3|Soy un número: si me pones boca abajo, valgo tres más. ¿Qué soy?|seis|6|Boca abajo parezco un nueve.
+3|Me leo igual al derecho y al revés, y significo darte cuenta de que ya conocías a alguien. ¿Qué palabra soy?|reconocer|reconocer|Soy un verbo de nueve letras.
+3|Tengo cuello y no cabeza, brazos y no manos, y me abrocho con botones. ¿Qué soy?|la camisa|camisa;camiseta;blusa|Me pones por la mañana.
+3|Un árbol con doce ramas; cada rama tiene cuatro nidos, cada nido siete pájaros, y cada pájaro su nombre. ¿Qué es?|el año|ano;año|Las ramas son los meses.
+3|¿Qué es algo y nada a la vez?|el pez|pez;un pez|«Nada» también puede venir del verbo nadar.
+2|Mi nombre empieza por «tele» y llevo tu voz muy lejos. ¿Qué soy?|el teléfono|telefono;móvil|Suena cuando te llaman.
+3|Soy un animal que lleva en su nombre las cinco vocales. ¿Quién soy?|el murciélago|murcielago|Vuelo de noche.
+3|Tengo cabeza de hierro y cuerpo de madera, y si te pillo un dedo, ¡menudo grito das! ¿Qué soy?|el martillo|martillo;mazo|Clavo clavos.
+3|Somos muchos hermanitos que en una casa vivimos; si nos rascan la cabeza, al instante morimos. ¿Qué somos?|las cerillas|cerillas;fósforos;fosforos|Damos fuego.
+3|Me llegan las cartas y no sé leer; me meten papeles y no los sé comer. ¿Qué soy?|el buzón|buzon|Estoy en la puerta de casa.

@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Griffy&family=Caveat:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add,add_photo_alternate,air,animation,apps,arrow_back,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,bug_report,calendar_today,casino,chat,check,check_circle,chevron_right,close,close_fullscreen,contact_support,delete,edit,error,event,exposure_zero,flag,flip_to_front,format_color_fill,format_italic,format_size,fullscreen,fullscreen_exit,gradient,grid_view,help,hourglass_top,hub,image,landscape,lightbulb,link,mark_chat_unread,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,picture_in_picture_alt,pie_chart,play_arrow,public,push_pin,rate_review,remove,reorder,replay,restart_alt,save,schedule,search,send,settings,sports_esports,star,sticky_note_2,stop,support,swap_horiz,text_fields,timer,title,toll,touch_app,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add,add_photo_alternate,air,animation,apps,arrow_back,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,bug_report,calendar_today,casino,chat,check,check_circle,chevron_right,close,close_fullscreen,contact_support,delete,done_all,edit,error,event,exposure_zero,flag,flip_to_front,format_color_fill,format_italic,format_size,fullscreen,fullscreen_exit,gradient,grid_view,help,hourglass_top,hub,image,keep,keep_off,landscape,lightbulb,link,mark_chat_unread,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,picture_in_picture_alt,pie_chart,play_arrow,public,push_pin,rate_review,remove,reorder,replay,restart_alt,save,schedule,search,send,settings,sports_esports,star,sticky_note_2,stop,support,swap_horiz,text_fields,timer,title,toll,touch_app,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
 <style>
 html,body{margin:0;height:100%;background:#05020a;overflow:hidden}
 a{color:inherit}a:hover{opacity:.8}
@@ -107,6 +107,9 @@ a{color:inherit}a:hover{opacity:.8}
  /* boîte à jeux */
 .fh-g-btn:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
 .fh-g-btn{transition:transform .2s cubic-bezier(.3,1.5,.5,1),filter .2s}
+@keyframes fh-r-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.fh-r-no{animation:fh-r-fade .5s ease both}@keyframes fh-r-fade{from{opacity:1}to{opacity:.62}}
+.fh-r-ok{animation:fh-tabpop .6s cubic-bezier(.3,1.5,.5,1) both}
 .fh-g-card,.fh-g-cat{transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .2s}
 .fh-g-card:hover,.fh-g-cat:hover{transform:translateY(-2px) scale(1.02)}
 .fh-g-key:not(:disabled):hover{transform:translateY(-2px)}
@@ -630,6 +633,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.33.0', d: '2026-11-27', items: ['Nouveau jeu Devinettes : plus de 500 devinettes par langue (français, anglais, espagnol), une devinette du jour qui ne revient jamais deux fois, trois niveaux, un indice, et la création avec l’IA.|New Riddles game: over 500 riddles per language (French, English, Spanish), a riddle of the day that never repeats, three levels, a hint, and AI creation.', 'Créez vos propres devinettes, et épinglez la devinette du jour sur l’écran de l’heure.|Write your own riddles, and pin the riddle of the day to the clock screen.'] },
   { v: '2.32.1', d: '2026-11-26', items: ['Site plus réactif aux clics, surtout sur les ordinateurs anciens.|The site responds faster to clicks, especially on older computers.'] },
   { v: '2.32.0', d: '2026-11-26', items: ['Nouveau bouton « ? » en bas à droite : envoyez un avis, une question, un bug ou une idée au créateur du site, et recevez sa réponse ici.|New “?” button at the bottom right: send feedback, a question, a bug or an idea to the site’s creator, and get the reply right here.'] },
   { v: '2.31.0', d: '2026-11-21', items: ['Verger : Isaac Newton lit, adossé au grand pommier. Touchez l’arbre au-dessus de lui (ou Newton) : la pomme lui tombe sur la tête… et il se pose la grande question.|Orchard: Isaac Newton is reading against the big apple tree. Tap the tree above him (or Newton): the apple falls on his head… and he asks the big question.'] },
@@ -747,6 +751,30 @@ const MKEY = 'findheure:mind:v1';
 const GKEY = 'findheure:games:v1', GOKEY = 'findheure:gameopts:v1', HANG_MAX = 10;
 // créations par l'IA : compteur du jour (5 par jour et par navigateur) et listes de mots du pendu qu'elle a faites
 const IAKEY = 'findheure:ia:v1', HLKEY = 'findheure:hanglists:v1', IA_MAX = 5;
+// devinettes : les textes (fr, en, es) sont dans devinettes/<langue>.txt, chargés seulement quand on ouvre le jeu.
+// Une ligne = niveau (1-3) | devinette | réponse | autres réponses acceptées (séparées par ;) | indice
+const RKEY = 'findheure:riddles:v1', RMKEY = 'findheure:myriddles:v1', RIDDLES = {};
+const rNorm = (x, lang) => {
+  let t = String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’`´]/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const art = { fr: /^(c'est |ce sont |c est |je suis |tu es |il s'agit d'|il s'agit de |le |la |les |l'|un |une |des |du |de la |de l'|d'|de )+/, en: /^(it's |it is |its |you are |you're |i am |a |an |the |some )+/, es: /^(es |soy |eres |son |el |la |los |las |lo |un |una |unos |unas |del |de )+/ }[lang] || /^$/;
+  for (let k = 0; k < 3; k++) t = t.replace(art, '');
+  return t.replace(/'/g, ' ').replace(/\s+/g, ' ').trim();
+};
+const rStem = (w) => (w.length > 3 ? w.replace(/(es|s|x)$/, '') : w);
+const rLev = (a, b) => { if (Math.abs(a.length - b.length) > 1) return 2; const d = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
+// la proposition est-elle la bonne réponse ? (accents, articles, pluriel et une petite faute de frappe tolérés)
+const rMatch = (guess, r, lang) => {
+  const g = rNorm(guess, lang); if (!g) return false;
+  const gs = g.split(' ').map(rStem).join(' ');
+  return [r.a, ...r.alts].some(ans => {
+    const a = rNorm(ans, lang); if (!a) return false;
+    const as = a.split(' ').map(rStem).join(' ');
+    if (gs === as) return true;
+    if (as.length >= 5 && rLev(gs, as) <= 1) return true;
+    // « c'est sûrement le temps » : la réponse est dans une phrase courte
+    return (' ' + gs + ' ').includes(' ' + as + ' ') && gs.split(' ').length <= as.split(' ').length + 3;
+  });
+};
 const FBKEY = 'findheure:avis:v1', FB_KINDS = [['avis', 'rate_review'], ['aide', 'support'], ['bug', 'bug_report'], ['idee', 'lightbulb']];
 const GDATA = () => window.FHGames || { cats: [] };
 const gShuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -980,6 +1008,16 @@ const T_RAW = {
   coinBroke: "Pièce brisée !|Coin broken!|¡Moneda rota!|Münze zerbrochen!", coinBrokeSub: "Pas de surprise aujourd’hui 😉|No surprise today 😉|Hoy no hay sorpresa 😉|Heute keine Überraschung 😉", coinMenu: "Ce que veut dire chaque côté|What each side means|Qué significa cada lado|Was jede Seite bedeutet", coinPh: "à écrire (facultatif)|type here (optional)|escribe aquí (opcional)|hier eintippen (optional)", coinAir: "La pièce est en l’air…|The coin is in the air…|La moneda está en el aire…|Die Münze fliegt…", coinSound: "Son de la pièce|Coin sound|Sonido de la moneda|Münzgeräusch",
   md_show: "Site ou image|Website or image|Sitio o imagen|Website oder Bild",
   md_mind: "Carte mentale|Mind map|Mapa mental|Mindmap",
+  gRAiSub: "Décrivez le sujet, l’IA invente une devinette|Describe the topic, the AI makes up a riddle|Describa el tema, la IA inventa una adivinanza|Beschreibe das Thema, die KI erfindet ein Rätsel",
+  gRiddle: "Devinettes|Riddles|Adivinanzas|Rätsel", gRMine: "Mes devinettes|My riddles|Mis adivinanzas|Meine Rätsel", gRMake: "Créer ma devinette|Make my own riddle|Crear mi adivinanza|Eigenes Rätsel erstellen", gRMakeSub: "Écrivez la question, la réponse et un indice|Write the question, the answer and a hint|Escriba la pregunta, la respuesta y una pista|Frage, Antwort und Hinweis eingeben",
+  gREdT: "Ma devinette|My riddle|Mi adivinanza|Mein Rätsel", gREdQ: "La devinette|The riddle|La adivinanza|Das Rätsel", gREdQPh: "Ex. : Je suis plein de trous et pourtant je garde l’eau. Qui suis-je ?|E.g. I am full of holes but I still hold water. What am I?|Ej.: Estoy lleno de agujeros y aun así guardo el agua. ¿Qué soy?|Z. B. Ich bin voller Löcher und halte trotzdem Wasser. Was bin ich?", gREdA: "La réponse|The answer|La respuesta|Die Antwort", gREdAPh: "Ex. : une éponge|E.g. a sponge|Ej.: una esponja|Z. B. ein Schwamm", gREdAlts: "Autres réponses acceptées (facultatif, séparées par des virgules)|Other accepted answers (optional, separated by commas)|Otras respuestas aceptadas (opcional, separadas por comas)|Weitere akzeptierte Antworten (optional, durch Kommas getrennt)", gREdAltsPh: "Ex. : éponges, une éponge de mer|E.g. sponges, a sea sponge|Ej.: esponjas, una esponja de mar|Z. B. Schwämme", gREdH: "Un indice (facultatif)|A hint (optional)|Una pista (opcional)|Ein Hinweis (optional)", gREdHPh: "Ex. : On s’en sert pour faire la vaisselle.|E.g. You use it to wash the dishes.|Ej.: Se usa para fregar los platos.|Z. B. Man benutzt ihn zum Abwaschen.", gREdErr: "Il faut au moins la devinette et sa réponse.|You need at least the riddle and its answer.|Hacen falta al menos la adivinanza y su respuesta.|Mindestens das Rätsel und seine Antwort sind nötig.", gREdHelp: "Elle est enregistrée sur cet ordinateur.|It is saved on this computer.|Se guarda en este ordenador.|Es wird auf diesem Computer gespeichert.",
+  gRKeep: "Garder dans mes devinettes|Keep in my riddles|Guardar en mis adivinanzas|In meinen Rätseln behalten", gRKept: "Ajoutée à vos devinettes|Added to your riddles|Añadida a sus adivinanzas|Zu Ihren Rätseln hinzugefügt", gRPin: "Épingler sur l’écran d’accueil|Pin to the home screen|Fijar en la pantalla principal|Auf dem Startbildschirm anheften", gRPinned: "Devinette du jour épinglée sur l’écran de l’heure|Riddle of the day pinned to the clock screen|Adivinanza del día fijada en la pantalla del reloj|Rätsel des Tages auf dem Uhrbildschirm angeheftet", gRUnpin: "Retirer de l’écran d’accueil|Remove from the home screen|Quitar de la pantalla principal|Vom Startbildschirm entfernen", gRReveal: "Voir la réponse|Show the answer|Ver la respuesta|Antwort zeigen", gRHide: "Cacher la réponse|Hide the answer|Ocultar la respuesta|Antwort verbergen", gRPlay: "Jouer|Play|Jugar|Spielen", gREdit: "Modifier|Edit|Editar|Bearbeiten", gRiddleSub: "Une devinette par jour, à résoudre ensemble|A riddle a day, to solve together|Una adivinanza al día, para resolver juntos|Ein Rätsel pro Tag, gemeinsam lösen",
+  gRDay: "Devinette du jour|Riddle of the day|Adivinanza del día|Rätsel des Tages", gRDaySub: "Une nouvelle chaque jour, jamais la même deux fois|A new one every day, never the same twice|Una nueva cada día, nunca la misma dos veces|Jeden Tag ein neues, nie zweimal dasselbe", gRDayDone: "Déjà jouée aujourd’hui : on la revoit ?|Already played today: see it again?|Ya jugada hoy: ¿la vemos otra vez?|Heute schon gespielt: noch einmal ansehen?",
+  gROther: "Une autre devinette|Another riddle|Otra adivinanza|Ein anderes Rätsel", gROtherSub: "Tirée au hasard parmi celles pas encore vues|Picked at random among the ones not seen yet|Al azar entre las que aún no se han visto|Zufällig aus den noch nicht gesehenen",
+  gRLevel: "Niveau|Level|Nivel|Stufe", gRL0: "Mélange|Mixed|Mezcla|Gemischt", gRL1: "Facile|Easy|Fácil|Leicht", gRL2: "Moyen|Medium|Medio|Mittel", gRL3: "Difficile|Hard|Difícil|Schwer",
+  gRSeen: "{n} / {t} déjà vues|{n} / {t} already seen|{n} / {t} ya vistas|{n} / {t} schon gesehen", gRLoading: "Chargement des devinettes…|Loading riddles…|Cargando adivinanzas…|Rätsel werden geladen…", gRLoadErr: "Impossible de charger les devinettes. Vérifiez la connexion.|Couldn’t load the riddles. Check the connection.|No se pudieron cargar las adivinanzas. Revise la conexión.|Rätsel konnten nicht geladen werden. Verbindung prüfen.",
+  gRGuessPh: "Votre réponse…|Your answer…|Su respuesta…|Ihre Antwort…", gRAdd: "Proposer|Add|Proponer|Vorschlagen", gRCheck: "Valider|Check|Validar|Prüfen", gRProps: "Propositions|Guesses|Propuestas|Vorschläge", gRPropsEmpty: "Tapez une idée puis Entrée : elle s’affiche ici. Ajoutez-en autant que vous voulez, puis Valider.|Type an idea and press Enter: it shows up here. Add as many as you like, then Check.|Escriba una idea y pulse Intro: aparece aquí. Añada las que quiera y luego Validar.|Idee eingeben und Enter drücken: sie erscheint hier. Beliebig viele hinzufügen, dann Prüfen.",
+  gRHint: "Un indice ?|A hint?|¿Una pista?|Ein Hinweis?", gRShow: "Voir la réponse|Show the answer|Ver la respuesta|Antwort zeigen", gRAnswer: "La réponse|The answer|La respuesta|Die Antwort", gRFound: "Bravo, c’est ça !|Well done, that’s it!|¡Bien hecho, es eso!|Super, das ist es!", gRNope: "Pas encore… Essayez autre chose !|Not yet… Try something else!|Todavía no… ¡Pruebe otra cosa!|Noch nicht… Versucht etwas anderes!", gRNext: "Une autre|Another one|Otra|Noch eins", gRAiEx: "Ex. : une devinette sur les planètes, niveau CM2|E.g. a riddle about planets, for 10-year-olds|Ej.: una adivinanza sobre los planetas, para 10 años|Z. B. ein Rätsel über Planeten, für 10-Jährige",
   fbBtn: "Un avis, une question ?|Feedback or a question?|¿Una opinión, una pregunta?|Feedback oder eine Frage?", fbT: "Écrire au créateur du site|Write to the site’s creator|Escribir al creador del sitio|Dem Ersteller der Seite schreiben", fbSub: "Précisez votre demande :|What is it about?|Especifique su solicitud:|Worum geht es?",
   fbK_avis: "Avis|Feedback|Opinión|Feedback", fbD_avis: "Ce que vous aimez, ou moins|What you like, or don’t|Lo que le gusta, o no tanto|Was Ihnen gefällt oder nicht", fbK_aide: "Aide|Help|Ayuda|Hilfe", fbD_aide: "Une question, un blocage|A question, something stuck|Una pregunta, un bloqueo|Eine Frage, ein Problem",
   fbK_bug: "Bug|Bug|Error|Fehler", fbD_bug: "Quelque chose ne marche pas|Something doesn’t work|Algo no funciona|Etwas funktioniert nicht", fbK_idee: "Idée|Idea|Idea|Idee", fbD_idee: "Une envie, une suggestion|A wish, a suggestion|Un deseo, una sugerencia|Ein Wunsch, ein Vorschlag",
@@ -2030,7 +2068,7 @@ const BASE = {
   pos: 'c', datePos: 'below', gap: 100, msg: 'none', msgText: '', cities: [], progress: false, uiTheme: 'auto', autoHide: true, barHide: 'hide', hideDelay: 4, hideCursor: true,
   weird: 'none', weirdSpeed: 50, gridLit: '#4ade80', gridLine: '#ffffff', gridSize: 56, gridTilt: 52, gridTurn: -16, gridTrail: 50, gridIdle: true, mode: 'clock',
   coinFace: '', coinPile: '', coinSound: true, quality: 'medium', keys: true, decoTap: true, sky: 'auto', clockType: 'digital', anaNums: true, anaMins: false, anaColor: false, anaSec: true,
-  scene: 'winter', autoTheme: false, autoId: '', tmVisual: true, pinTimer: false, pinSw: false, pinSnd: false, pinPos: {}, pinScale: {}, showType: '', showUrl: '', showMedia: '', showPos: null, showSize: 64, sndThr: 65, sndSens: 50, sndBeep: false, alarmSnd: 'chime', alarmVol: 90,
+  scene: 'winter', autoTheme: false, autoId: '', tmVisual: true, pinTimer: false, pinSw: false, pinSnd: false, pinRiddle: false, pinPos: {}, pinScale: {}, showType: '', showUrl: '', showMedia: '', showPos: null, showSize: 64, sndThr: 65, sndSens: 50, sndBeep: false, alarmSnd: 'chime', alarmVol: 90,
 };
 // Thème par défaut : Halloween
 const HALLOWEEN = { font: 'Creepster', dateFont: 'Griffy', weight: 400, letterSpacing: 3, color: '#ff7a18', dateColor: '#f1e4ff', dateOpacity: 80, accent: '#a855f7', sepAccent: true, gradText: true, grad1: '#ffc35c', grad2: '#ff4a00', glow: 0, glowColor: '#ff5a00', shadow: 30, anim: 'melt', bgType: 'spooky', bgColor: '#05020a', bg1: '#2a0e45', bg2: '#05020a', bg3: '#ff6a00', vignette: 50, grain: 16 };
@@ -3551,7 +3589,7 @@ class Component extends DCLogic {
   gameTabLeave = () => { clearTimeout(this.gdOpenT); };
   gamePick = (kind) => { this.gameDDClose(); this.gameOptsSet({ kind }); this.setState({ game: { kind, phase: 'setup' }, gDrag: null }); this.setMode('games'); };
   // réglages gardés d'une fois sur l'autre : dernier jeu, dessin du pendu, nombre de paires, langue des mots
-  gameOpts = (() => { const o = loadJSON(GOKEY, {}) || {}; return { kind: o.kind === 'match' ? 'match' : 'hang', style: o.style === 'balloons' ? 'balloons' : 'classic', pairs: [6, 8, 12].includes(o.pairs) ? o.pairs : 8, wl: ['en', 'fr', 'es'].includes(o.wl) ? o.wl : 'en' }; })();
+  gameOpts = (() => { const o = loadJSON(GOKEY, {}) || {}; return { kind: ['match', 'riddle'].includes(o.kind) ? o.kind : 'hang', rl: [0, 1, 2, 3].includes(o.rl) ? o.rl : 0, style: o.style === 'balloons' ? 'balloons' : 'classic', pairs: [6, 8, 12].includes(o.pairs) ? o.pairs : 8, wl: ['en', 'fr', 'es'].includes(o.wl) ? o.wl : 'en' }; })();
   gameOptsSet = (patch) => { this.gameOpts = { ...this.gameOpts, ...patch }; try { localStorage.setItem(GOKEY, JSON.stringify(this.gameOpts)); } catch (e) {} this.forceUpdate(); };
   gameNow = (st) => (st || this.state).game || { kind: this.gameOpts.kind, phase: 'setup' };
   gSet = (patch) => this.setState(st => ({ game: { ...this.gameNow(st), ...(typeof patch === 'function' ? patch(this.gameNow(st)) : patch) } }));
@@ -3610,6 +3648,7 @@ class Component extends DCLogic {
     if (err) { this.gSet({ aiBusy: false, aiErr: err, aiReason: (r && r.reason) || '' }); return; }
     this.iaUse();
     // l'IA a fini : le jeu s'ouvre dans l'éditeur pour être vérifié (rien n'est enregistré tant qu'on n'a pas validé)
+    if (r.kind === 'riddle') { this.gSet({ aiBusy: false }); this.rPlay({ id: -1, lv: 0, q: r.q, a: r.a, alts: r.alts || [], h: r.h || '', lang: ui }, 'ai'); return; }
     if (r.kind === 'match') this.gSet({ aiBusy: false, phase: 'edit', ed: { id: null, name: r.title, rows: r.pairs.map(x => ({ e: x.e, img: null, w: x.w })), err: false, ai: true, fresh: true } });
     else this.gSet({ aiBusy: false, phase: 'hedit', hed: { id: null, title: r.title, rows: r.words.map(x => ({ w: x.w, h: x.h || '' })), err: false, ai: true, fresh: true } });
   };
@@ -3696,6 +3735,87 @@ class Component extends DCLogic {
   };
   mSlotClick = (slot) => { const g = this.gameNow(); if (g.sel) this.mDrop(g.sel, slot); };
   mAgain = () => { const g = this.gameNow(); this.mStart(g.src); };
+  // ---------- devinettes ----------
+  rLoad = (lang) => {
+    if (RIDDLES[lang] && RIDDLES[lang].list) return Promise.resolve(RIDDLES[lang].list);
+    if (RIDDLES[lang] && RIDDLES[lang].p) return RIDDLES[lang].p;
+    const p = fetch(`./devinettes/${lang}.txt`).then(r => { if (!r.ok) throw new Error('http'); return r.text(); }).then(txt => {
+      const list = txt.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map((l, id) => { const [lv, q, a, alts, h] = l.split('|'); return { id, lv: +lv || 1, q: (q || '').trim(), a: (a || '').trim(), alts: (alts || '').split(';').map(x => x.trim()).filter(Boolean), h: (h || '').trim() }; }).filter(r => r.q && r.a);
+      RIDDLES[lang] = { list }; this.forceUpdate(); return list;
+    }).catch(() => { RIDDLES[lang] = null; this.forceUpdate(); throw new Error('load'); });
+    RIDDLES[lang] = { p }; return p;
+  };
+  rMem = () => { const v = loadJSON(RKEY, {}); return v && typeof v === 'object' ? v : {}; };
+  rMemSet = (v) => { try { localStorage.setItem(RKEY, JSON.stringify(v)); } catch (e) {} };
+  // tirage sans répétition : on retient les numéros déjà vus (par langue) ; quand tout est vu, on recommence
+  rDraw = (list, lang, lv) => {
+    const v = this.rMem(), seen = new Set((v.seen && v.seen[lang]) || []);
+    let pool = list.filter(r => (!lv || r.lv === lv) && !seen.has(r.id));
+    if (!pool.length) { const keep = [...seen].filter(id => { const r = list[id]; return r && lv && r.lv !== lv; }); v.seen = { ...(v.seen || {}), [lang]: keep }; pool = list.filter(r => !lv || r.lv === lv); }
+    const r = pool[Math.floor(Math.random() * pool.length)];
+    v.seen = { ...(v.seen || {}), [lang]: [...new Set([...((v.seen && v.seen[lang]) || []), r.id])] }; this.rMemSet(v);
+    return r;
+  };
+  rToday = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  rStart = async (which) => {
+    const lang = this.gameLang();
+    this.gSet({ kind: 'riddle', phase: 'load', loadErr: false });
+    let list; try { list = await this.rLoad(lang); } catch (e) { this.gSet({ phase: 'setup', loadErr: true }); return; }
+    if (!list.length) { this.gSet({ phase: 'setup', loadErr: true }); return; }
+    let r;
+    if (which === 'day') {
+      const v = this.rMem(), d = v.day && v.day[lang];
+      if (d && d.date === this.rToday() && list[d.id]) r = list[d.id];
+      else { r = this.rDraw(list, lang, 0); const m = this.rMem(); m.day = { ...(m.day || {}), [lang]: { date: this.rToday(), id: r.id } }; this.rMemSet(m); }
+    } else r = this.rDraw(list, lang, this.gameOpts.rl);
+    this.rPlay({ ...r, lang }, which);
+  };
+  rPlay = (r, src) => this.gSet({ kind: 'riddle', phase: 'play', r, src, props: [], draft: '', hint: false, show: false, found: false, tried: false, flash: 0, kept: false });
+  rAdd = () => {
+    const g = this.gameNow(), t = String(g.draft || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!t || g.found) return;
+    if (g.props.some(p => rNorm(p.t, g.r.lang) === rNorm(t, g.r.lang))) { this.gSet({ draft: '' }); return; }
+    this.gSet({ props: [...g.props, { t, st: null, k: Date.now() }].slice(-14), draft: '' });
+  };
+  rDel = (k) => this.gSet(g => ({ props: g.props.filter(p => p.k !== k || p.st) }));
+  rCheck = () => {
+    const g0 = this.gameNow(); if (String(g0.draft || '').trim()) this.rAdd();
+    const g = this.gameNow(); if (g.found || !g.props.some(p => !p.st)) return;
+    let found = false;
+    const props = g.props.map(p => { if (p.st) return p; const ok = rMatch(p.t, g.r, g.r.lang); if (ok) found = true; return { ...p, st: ok ? 'ok' : 'no' }; });
+    this.gSet({ props, found, tried: true, flash: (g.flash || 0) + 1 });
+    if (found && g.src === 'day') { const m = this.rMem(); if (m.day && m.day[g.r.lang]) { m.day[g.r.lang].done = true; this.rMemSet(m); } }
+  };
+  rAgain = () => { const g = this.gameNow(); if (g.src === 'ai') this.gSet({ phase: 'ai', aiErr: null }); else if (g.src === 'mine') { const M = this.rMine(), i = M.findIndex(m => m.id === g.r.id); if (M.length > 1) this.rPlay({ ...M[(i + 1) % M.length], lang: g.r.lang }, 'mine'); else this.gSet({ phase: 'setup' }); } else this.rStart('other'); };
+  // ---------- mes devinettes (enregistrées sur cet ordinateur) ----------
+  rMine = () => { if (!this._rMine) { const v = loadJSON(RMKEY, []); this._rMine = Array.isArray(v) ? v.filter(x => x && x.id && x.q && x.a) : []; } return this._rMine; };
+  rMineSet = (list) => { this._rMine = list; try { localStorage.setItem(RMKEY, JSON.stringify(list)); } catch (e) { this.toast(this.L().gFull); } this.forceUpdate(); };
+  rEdOpen = (id) => { const x = id && this.rMine().find(m => m.id === id); this.gSet({ kind: 'riddle', phase: 'redit', red: x ? { id: x.id, q: x.q, a: x.a, alts: (x.alts || []).join(', '), h: x.h || '', lv: x.lv || 1, err: false } : { id: null, q: '', a: '', alts: '', h: '', lv: 1, err: false } }); };
+  rEdSet = (patch) => this.gSet(g => ({ red: { ...g.red, ...patch, err: false } }));
+  rEdSave = (play) => {
+    const d = this.gameNow().red; if (!d) return;
+    const q = d.q.replace(/\s+/g, ' ').trim().slice(0, 320), a = d.a.replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (q.length < 5 || !a) { this.gSet(g => ({ red: { ...g.red, err: true } })); return; }
+    const x = { id: d.id || 'r' + Date.now().toString(36), q, a, alts: d.alts.split(/[,;]/).map(t => t.trim().slice(0, 40)).filter(Boolean).slice(0, 8), h: d.h.trim().slice(0, 140), lv: d.lv || 1, at: Date.now() };
+    this.rMineSet([x, ...this.rMine().filter(m => m.id !== x.id)].slice(0, 200));
+    if (play) this.rPlay({ ...x, lang: this.gameLang() }, 'mine'); else this.gSet({ phase: 'setup', red: null });
+  };
+  rMineDel = (id) => { const before = this.rMine(); this.rMineSet(before.filter(x => x.id !== id)); this.toast(this.L().gDeleted, () => { this.rMineSet(before); this.setState({ toast: null }); }); };
+  rMinePlay = (id) => { const x = this.rMine().find(m => m.id === id); if (x) this.rPlay({ ...x, lang: this.gameLang() }, 'mine'); };
+  // la devinette créée par l'IA : on peut la garder
+  rKeep = () => { const g = this.gameNow(), r = g.r; if (!r || g.kept) return; this.rMineSet([{ id: 'r' + Date.now().toString(36), q: r.q, a: r.a, alts: r.alts || [], h: r.h || '', lv: r.lv || 2, at: Date.now(), ai: true }, ...this.rMine()].slice(0, 200)); this.gSet({ kept: true }); this.toast(this.L().gRKept); };
+  // ---------- devinette du jour épinglée sur l'écran de l'heure ----------
+  rDayGet = (lang) => { const R = RIDDLES[lang], list = R && R.list, d = (this.rMem().day || {})[lang]; return list && d && d.date === this.rToday() ? list[d.id] || null : null; };
+  rDayEnsure = async (lang) => {
+    if (this.rDayBusy) return; this.rDayBusy = true;
+    try { const list = await this.rLoad(lang); if (!this.rDayGet(lang) && list.length) { const r = this.rDraw(list, lang, 0), m = this.rMem(); m.day = { ...(m.day || {}), [lang]: { date: this.rToday(), id: r.id } }; this.rMemSet(m); } } catch (e) {}
+    this.rDayBusy = false; this.forceUpdate();
+  };
+  rPin = () => {
+    const L = this.L();
+    if (this.state.s.pinRiddle) { this.setS({ pinRiddle: false }); return; }
+    this.rDayEnsure(this.gameLang()); this.setState({ pinRAns: false }); this.setS({ pinRiddle: true, mode: 'clock' }); this.toast(L.gRPinned);
+  };
   // ---------- créer son propre jeu : emojis ou images de l'ordinateur ----------
   edOpen = (id) => {
     const gm = id && this.gMineGet().find(x => x.id === id);
@@ -3738,6 +3858,7 @@ class Component extends DCLogic {
     if (g.kind === 'hang' && g.phase === 'play' && e.key.length === 1 && this.hIsL(e.key)) { e.preventDefault(); this.hGuess(e.key); return true; }
     if (g.kind === 'hang' && g.phase === 'play' && e.key.length === 1 && /\S/.test(e.key)) return true;
     if (g.phase === 'end' && e.key === 'Enter') { e.preventDefault(); if (g.kind === 'hang') this.hAgain(); else this.mAgain(); return true; }
+    if (g.kind === 'riddle' && g.phase === 'play' && g.found && e.key === 'Enter') { e.preventDefault(); this.rAgain(); return true; }
     return false;
   };
   // ---------- le petit menu sous l'onglet ----------
@@ -3752,6 +3873,7 @@ class Component extends DCLogic {
     return E('div', { key: 'gdd', className: 'fh-menu', 'data-menu': 'none', 'data-game-dd': '', role: 'menu', style: { position: 'fixed', left: x, top: D.y, zIndex: 72, width: w, boxSizing: 'border-box', padding: 6, borderRadius: 14, background: panelBg, border: `1px solid ${ui.border}`, boxShadow: ui.shadow, animation: 'fh-pop .3s cubic-bezier(.2,.9,.3,1.2) both', transformOrigin: 'top center' } },
       row('hang', '🔤', L.gHang, L.gHangSub, () => this.gamePick('hang'), cur === 'hang'),
       row('match', '🧩', L.gMatch, L.gMatchSub, () => this.gamePick('match'), cur === 'match'),
+      row('riddle', '🧠', L.gRiddle, L.gRiddleSub, () => this.gamePick('riddle'), cur === 'riddle'),
       E('div', { key: 'sep', style: { height: 1, margin: '5px 8px', background: ui.border } }),
       row('soon', '✨', L.gSoon, null, null, false));
   };
@@ -3812,9 +3934,9 @@ class Component extends DCLogic {
 
     // ==================== CRÉER AVEC L'IA (les deux jeux) ====================
     if (g.phase === 'ai') {
-      const left = this.iaLeft(), busy = !!g.aiBusy, ex = g.kind === 'hang' ? L.gAiExHang : L.gAiExMatch;
+      const left = this.iaLeft(), busy = !!g.aiBusy, ex = g.kind === 'hang' ? L.gAiExHang : g.kind === 'riddle' ? L.gRAiEx : L.gAiExMatch;
       const errTxt = { limit: L.gAiLimit, no_key: L.gAiOff, network: L.gAiNet, busy: L.gAiBusyErr, refused: g.aiReason || L.gAiRefused }[g.aiErr] || (g.aiErr ? L.gAiFail : '');
-      return wrap([head(g.kind === 'hang' ? '🔤' : '🧩', `✨ ${L.gAiChoice}`, E('span', { key: 'left', 'data-g': 'ialeft', style: { font: ui(600, 13.5), color: left ? ink2 : '#e5484d' } }, L.gAiLeft.replace('{n}', left)), () => this.gSet({ phase: 'setup' })),
+      return wrap([head(g.kind === 'hang' ? '🔤' : g.kind === 'riddle' ? '🧠' : '🧩', `✨ ${L.gAiChoice}`, E('span', { key: 'left', 'data-g': 'ialeft', style: { font: ui(600, 13.5), color: left ? ink2 : '#e5484d' } }, L.gAiLeft.replace('{n}', left)), () => this.gSet({ phase: 'setup' })),
         E('textarea', { key: 'p', autoFocus: true, rows: 3, maxLength: 300, value: g.aiDraft || '', disabled: busy, placeholder: ex, 'data-g': 'aiprompt', onChange: (e) => this.gSet({ aiDraft: e.target.value, aiErr: null }), onKeyDown: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.iaGo(); } },
           style: { width: '100%', boxSizing: 'border-box', padding: '14px 16px', borderRadius: 16, border: 0, outline: 0, resize: 'none', font: ui(500, 17), color: ink, background: field, boxShadow: `inset 0 0 0 1.5px ${g.aiErr ? '#e5484d' : line}` } }),
         g.kind === 'match' ? E('div', { key: 'wl', style: { marginTop: 12 } }, seg('wl', L.gLangW, [['en', 'English'], ['fr', 'Français'], ['es', 'Español']], this.gameOpts.wl, (v) => this.gameOptsSet({ wl: v }))) : null,
@@ -3823,6 +3945,81 @@ class Component extends DCLogic {
           btn('ai', busy ? L.gAiMaking : L.gAiGo, this.iaGo, { primary: true, icon: 'auto_awesome', dg: 'aigo', disabled: busy || !left || String(g.aiDraft || '').trim().length < 3 }))], { w: 700 });
     }
 
+
+    // ==================== DEVINETTES ====================
+    if (g.kind === 'riddle') {
+      const R = RIDDLES[lang], list = R && R.list;
+      if (g.phase !== 'play' && g.phase !== 'redit') {
+        if (!list && R !== null && !(R && R.p)) this.rLoad(lang).catch(() => {});
+        const v = this.rMem(), seenN = ((v.seen && v.seen[lang]) || []).length, d = v.day && v.day[lang], playedToday = !!(d && d.date === this.rToday());
+        const lv = this.gameOpts.rl, busy = g.phase === 'load' || (!list && R !== null);
+        return wrap([head('🧠', L.gRiddle, list ? E('span', { key: 'seen', 'data-g': 'rseen', style: { font: ui(600, 13.5), color: ink2 } }, L.gRSeen.replace('{n}', Math.min(seenN, list.length)).replace('{t}', list.length)) : null),
+          E('div', { key: 'ch', style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 } },
+            choice('day', '📅', L.gRDay, playedToday ? L.gRDayDone : L.gRDaySub, () => this.rStart('day'), 'rday'),
+            choice('other', '🎲', L.gROther, L.gROtherSub, () => this.rStart('other'), 'rother'),
+            choice('mine', '✏️', L.gRMake, L.gRMakeSub, () => this.rEdOpen(null), 'rmake'),
+            choice('ai', '✨', L.gAiChoice, L.gRAiSub, () => this.gSet({ phase: 'ai', aiErr: null }), 'rai')),
+          E('div', { key: 'lv', style: { marginTop: 18, display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' } }, seg('lv', L.gRLevel, [[0, L.gRL0], [1, L.gRL1], [2, L.gRL2], [3, L.gRL3]], lv, (x) => this.gameOptsSet({ rl: x })),
+            E('div', { style: { flex: 1 } }), btn('pin', th.pinRiddle ? L.gRUnpin : L.gRPin, this.rPin, { icon: th.pinRiddle ? 'keep_off' : 'keep', h: 40, fs: 14, dg: 'rpin' })),
+          this.rMine().length ? E('div', { key: 'mine', 'data-g': 'rmine', style: { marginTop: 22 } },
+            E('div', { style: { font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 10 } }, `${L.gRMine} · ${this.rMine().length}`),
+            E('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } }, ...this.rMine().map(m => E('div', { key: m.id, 'data-rmine': m.id, style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 10px 10px 14px', borderRadius: 14, background: field, boxShadow: `inset 0 0 0 1px ${line}` } },
+              E('span', { style: { fontSize: 20 } }, m.ai ? '✨' : '✏️'),
+              E('span', { style: { flex: 1, minWidth: 0, font: ui(500, 14.5), color: ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, title: m.q }, m.q),
+              btn('p' + m.id, L.gRPlay, () => this.rMinePlay(m.id), { icon: 'play_arrow', h: 36, fs: 13.5, primary: true }),
+              btn('e' + m.id, '', () => this.rEdOpen(m.id), { icon: 'edit', h: 36, title: L.gREdit }),
+              btn('d' + m.id, '', () => this.rMineDel(m.id), { icon: 'delete', h: 36, title: L.gDelete }))))) : null,
+          busy || g.loadErr || R === null ? E('div', { key: 'st', 'data-g': 'rstate', style: { marginTop: 14, font: ui(500, 14), color: g.loadErr || R === null ? '#e5484d' : ink3 } }, g.loadErr || R === null ? L.gRLoadErr : L.gRLoading) : null], { w: 1080 });
+      }
+      if (g.phase === 'redit') {
+        const d = g.red || { q: '', a: '', alts: '', h: '', lv: 1 };
+        const inp = { width: '100%', boxSizing: 'border-box', padding: '12px 14px', borderRadius: 14, border: 0, outline: 0, font: ui(500, 16), color: ink, background: field, boxShadow: `inset 0 0 0 1px ${line}` };
+        const lab = (t) => E('div', { style: { font: ui(600, 13), color: ink2, margin: '14px 0 6px' } }, t);
+        return wrap([head('✏️', L.gREdT, null, () => this.gSet({ phase: 'setup', red: null })),
+          lab(L.gREdQ), E('textarea', { key: 'q', autoFocus: true, rows: 3, maxLength: 320, value: d.q, placeholder: L.gREdQPh, 'data-g': 'redq', onChange: (e) => this.rEdSet({ q: e.target.value }), style: { ...inp, resize: 'vertical', font: ui(600, 18), boxShadow: `inset 0 0 0 ${d.err && d.q.trim().length < 5 ? 2 : 1}px ${d.err && d.q.trim().length < 5 ? '#e5484d' : line}` } }),
+          lab(L.gREdA), E('input', { key: 'a', type: 'text', maxLength: 40, value: d.a, placeholder: L.gREdAPh, 'data-g': 'reda', onChange: (e) => this.rEdSet({ a: e.target.value }), style: { ...inp, font: titleF(20), boxShadow: `inset 0 0 0 ${d.err && !d.a.trim() ? 2 : 1}px ${d.err && !d.a.trim() ? '#e5484d' : line}` } }),
+          lab(L.gREdAlts), E('input', { key: 'alts', type: 'text', maxLength: 200, value: d.alts, placeholder: L.gREdAltsPh, 'data-g': 'redalts', onChange: (e) => this.rEdSet({ alts: e.target.value }), style: inp }),
+          lab(L.gREdH), E('input', { key: 'h', type: 'text', maxLength: 140, value: d.h, placeholder: L.gREdHPh, 'data-g': 'redh', onChange: (e) => this.rEdSet({ h: e.target.value }), style: inp }),
+          E('div', { key: 'lv', style: { marginTop: 14 } }, seg('lv', L.gRLevel, [[1, L.gRL1], [2, L.gRL2], [3, L.gRL3]], d.lv, (x) => this.rEdSet({ lv: x }))),
+          E('div', { key: 'foot', style: { display: 'flex', alignItems: 'center', gap: 10, marginTop: 20, flexWrap: 'wrap' } },
+            E('div', { style: { flex: 1, minWidth: 200, font: ui(500, 13.5), color: d.err ? '#e5484d' : ink3 } }, d.err ? L.gREdErr : L.gREdHelp),
+            btn('save', L.gSave, () => this.rEdSave(false), { icon: 'save' }),
+            btn('saveplay', L.gSavePlay, () => this.rEdSave(true), { icon: 'play_arrow', primary: true, dg: 'redsave' }))], { w: 760, top: true });
+      }
+      const r = g.r, wide = vw > 860, qpx = Math.round(Math.max(22, Math.min(40, vw * 0.026)) * (r.q.length > 160 ? 0.8 : 1));
+      const lvl = r.lv ? ['', L.gRL1, L.gRL2, L.gRL3][r.lv] : '✨';
+      const chip = (p) => {
+        const ok = p.st === 'ok', no = p.st === 'no';
+        return E('div', { key: p.k, 'data-rprop': p.st || 'new', className: ok ? 'fh-r-ok' : no ? 'fh-r-no' : 'fh-r-new', style: { position: 'relative', display: 'flex', alignItems: 'center', gap: 8, padding: '9px 12px 9px 14px', borderRadius: 14, background: ok ? 'rgba(47,158,68,.16)' : field, boxShadow: ok ? 'inset 0 0 0 3px #2f9e44, 0 0 0 4px rgba(47,158,68,.18)' : `inset 0 0 0 1px ${line}`, color: no ? ink3 : ink, font: titleF(20) } },
+          ok ? E('span', { style: { ...ICON, fontSize: 22, color: '#2f9e44' } }, 'check_circle') : no ? E('span', { style: { ...ICON, fontSize: 20, color: '#e5484d' } }, 'close') : null,
+          E('span', { style: { flex: 1, minWidth: 0, overflowWrap: 'anywhere', textDecoration: no ? 'line-through' : 'none', textDecorationColor: '#e5484d', textDecorationThickness: '3px' } }, p.t),
+          p.st ? null : E('button', { type: 'button', className: 'fh-btn', 'aria-label': L.gDelete, onClick: () => this.rDel(p.k), style: { width: 28, height: 28, padding: 0, border: 0, borderRadius: 99, background: 'transparent', color: ink3, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, E('span', { style: { ...ICON, fontSize: 18 } }, 'close')));
+      };
+      const pending = g.props.some(p => !p.st) || String(g.draft || '').trim();
+      const left = E('div', { key: 'q', style: { flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 } },
+        E('div', { style: { display: 'flex', alignItems: 'center', gap: 8, font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em' } }, g.src === 'day' ? '📅 ' + L.gRDay : g.src === 'ai' ? '✨ ' + L.gAiChoice : g.src === 'mine' ? '✏️ ' + L.gRMine : '🎲 ' + L.gRiddle, E('span', { style: { padding: '3px 9px', borderRadius: 99, background: field, textTransform: 'none', letterSpacing: 0 } }, lvl)),
+        E('div', { 'data-g': 'rq', style: { font: ui(650, qpx), lineHeight: 1.32, color: ink, whiteSpace: 'pre-line', textWrap: 'pretty' } }, r.q),
+        g.hint && r.h ? E('div', { key: 'hint', 'data-g': 'rhint', style: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 16, background: hexA(acc, dk ? 0.18 : 0.12), boxShadow: `inset 0 0 0 1px ${hexA(acc, 0.4)}`, font: ui(500, 17), color: ink, animation: 'fh-mi-in .45s cubic-bezier(.2,.8,.2,1) both' } }, E('span', { style: { fontSize: 22, lineHeight: 1 } }, '💡'), r.h) : null,
+        g.found || g.show ? E('div', { key: 'ans', 'data-g': 'rans', style: { display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '14px 18px', borderRadius: 18, background: g.found ? 'rgba(47,158,68,.14)' : field, boxShadow: g.found ? 'inset 0 0 0 2px #2f9e44' : `inset 0 0 0 1px ${line}`, animation: 'fh-tabpop .6s cubic-bezier(.3,1.5,.5,1) both' } },
+          E('span', { style: { font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em' } }, g.found ? '🎉 ' + L.gRFound : L.gRAnswer), E('span', { style: { font: titleF(28), color: ink } }, r.a)) : null,
+        g.found || g.show ? null : E('div', { key: 'in', style: { display: 'flex', gap: 10, flexWrap: 'wrap' } },
+          E('input', { type: 'text', value: g.draft || '', maxLength: 40, placeholder: L.gRGuessPh, autoFocus: true, 'data-g': 'rin', onChange: (e) => this.gSet({ draft: e.target.value }), onKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); if (e.ctrlKey || e.metaKey) this.rCheck(); else this.rAdd(); } },
+            style: { flex: '1 1 220px', minWidth: 0, height: 52, padding: '0 18px', borderRadius: 16, border: 0, outline: 0, font: titleF(22), color: ink, background: field, boxShadow: `inset 0 0 0 1.5px ${line}`, boxSizing: 'border-box' } }),
+          btn('add', L.gRAdd, this.rAdd, { icon: 'add', h: 52, disabled: !String(g.draft || '').trim() }),
+          btn('check', L.gRCheck, this.rCheck, { icon: 'done_all', h: 52, primary: true, dg: 'rcheck', disabled: !pending })),
+        g.tried && !g.found && !g.show ? E('div', { key: 'nope', className: 'fh-r-nope', 'data-g': 'rnope', style: { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', font: ui(600, 15), color: ink2 } }, E('span', { key: g.flash, style: { animation: 'fh-r-shake .5s ease both' } }, L.gRNope),
+          r.h && !g.hint ? btn('hint', L.gRHint, () => this.gSet({ hint: true }), { icon: 'lightbulb', h: 40, fs: 14, dg: 'rhintbtn' }) : null,
+          btn('show', L.gRShow, () => this.gSet({ show: true }), { icon: 'visibility', h: 40, fs: 14, dg: 'rshow' })) : null,
+        E('div', { key: 'foot', style: { display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 4 } },
+          back(() => this.gSet({ phase: 'setup' })),
+          g.found || g.show ? btn('next', L.gRNext, this.rAgain, { icon: 'casino', primary: true, h: 44, dg: 'rnext' }) : !g.tried ? btn('show0', L.gRShow, () => this.gSet({ show: true }), { icon: 'visibility', h: 40, fs: 14 }) : null,
+          g.src === 'ai' ? btn('keep', g.kept ? L.gRKept : L.gRKeep, this.rKeep, { icon: g.kept ? 'check' : 'bookmark_add', h: 40, fs: 14, disabled: g.kept, dg: 'rkeep' }) : null,
+          g.src === 'day' ? btn('pin', th.pinRiddle ? L.gRUnpin : L.gRPin, this.rPin, { icon: th.pinRiddle ? 'keep_off' : 'keep', h: 40, fs: 14, dg: 'rpin2' }) : null));
+      const side = E('div', { key: 'side', style: { flex: wide ? '0 0 300px' : '1 1 100%', display: 'flex', flexDirection: 'column', gap: 8, padding: 16, borderRadius: 20, background: field, boxShadow: `inset 0 0 0 1px ${line}`, alignSelf: 'stretch', minHeight: wide ? 260 : 0 } },
+        E('div', { style: { font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 2 } }, `${L.gRProps}${g.props.length ? ' · ' + g.props.length : ''}`),
+        g.props.length ? E('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } }, ...g.props.map(chip)) : E('div', { style: { font: ui(400, 14), color: ink3, lineHeight: 1.45 } }, L.gRPropsEmpty));
+      return wrap([E('div', { key: 'grid', style: { display: 'flex', gap: 22, flexWrap: 'wrap', alignItems: 'flex-start' } }, left, side)], { w: 1120, outside: [g.found ? this.gConfetti(E, pal) : null] });
+    }
     // ==================== LE PENDU ====================
     if (g.kind === 'hang') {
       if (g.phase === 'setup') {
@@ -5457,7 +5654,7 @@ class Component extends DCLogic {
 
     // minuteur / chrono / sonomètre épinglés : cartes déplaçables et redimensionnables sur l'écran de l'heure
     let pinsEl = null;
-    if (pinView(mode) && (s.pinTimer || s.pinSw || s.pinSnd)) {
+    if (pinView(mode) && (s.pinTimer || s.pinSw || s.pinSnd || s.pinRiddle)) {
       const ink = ui.fg, acc = s.accent, accInk = bestInk(acc), ff = stack(f);
       const pinPos = s.pinPos || {}, kOf = (id) => Math.max(PIN_K[0], Math.min(PIN_K[1], +(s.pinScale || {})[id] || 1));
       const right = !/r$/.test(s.pos), top = s.pos[0] === 'b';
@@ -5500,8 +5697,17 @@ class Component extends DCLogic {
           st.snd.err || (st.snd.on ? `${L.md_snd} · ${L[sZone[0]]}` : L.sndAsk),
           [st.snd.on ? null : ib('mic', 'mic', L.sndOn, this.sndStart, true, k), ib('open', 'open_in_full', L.openFull, () => this.setMode('sound'), false, k), ib('x', 'close', L.unpin, () => this.setS({ pinSnd: false }), false, k)], st.snd.alert));
       }
+      if (s.pinRiddle) {
+        const k = kOf('pr'), rl = this.gameLang(), rd = this.rDayGet(rl);
+        if (!rd && !this.rDayBusy) setTimeout(() => this.rDayEnsure(rl), 0);
+        const txt = E('div', { 'data-g': 'pinrq', style: { font: `600 ${Math.round(16 * k)}px/1.35 Geist, system-ui, sans-serif`, whiteSpace: 'normal', width: Math.round(300 * k), maxWidth: '60vw', textWrap: 'pretty' } }, rd ? rd.q : L.gRLoading,
+          rd && st.pinRAns ? E('div', { 'data-g': 'pinra', style: { marginTop: Math.round(8 * k), padding: `${Math.round(6 * k)}px ${Math.round(10 * k)}px`, borderRadius: Math.round(10 * k), background: hexA(acc, 0.18), font: `700 ${Math.round(18 * k)}px/1.2 ${ff}`, color: ink, display: 'block', width: 'fit-content' } }, rd.a) : null);
+        cards.push(card('pr', k, disk(k, E('span', { style: { fontSize: Math.round(28 * k) } }, '🧠'), { background: hexA(acc, 0.18) }), txt, L.gRDay,
+          [rd ? ib('ans', st.pinRAns ? 'visibility_off' : 'visibility', st.pinRAns ? L.gRHide : L.gRReveal, () => this.setState({ pinRAns: !st.pinRAns }), true, k) : null,
+            ib('open', 'open_in_full', L.openFull, () => { this.setMode('games'); this.rStart('day'); }, false, k), ib('x', 'close', L.gRUnpin, () => this.setS({ pinRiddle: false }), false, k)]));
+      }
       // un seul conteneur plein écran : les cartes « rangées » s'empilent dans le coin, les autres sont posées où on les a lâchées
-      pinsEl = E('div', { style: { position: 'absolute', inset: 0, zIndex: 6, display: 'flex', flexDirection: 'column', justifyContent: top ? 'flex-start' : 'flex-end', alignItems: right ? 'flex-end' : 'flex-start', gap: 10, padding: top ? '72px 18px 0' : '0 18px 34px', boxSizing: 'border-box', pointerEvents: 'none' } }, cards);
+      pinsEl = E('div', { style: { position: 'absolute', inset: 0, zIndex: 6, display: 'flex', flexDirection: 'column', justifyContent: top ? 'flex-start' : 'flex-end', alignItems: right ? 'flex-end' : 'flex-start', gap: 10, padding: top ? '72px 18px 0' : right ? '0 18px 80px' : '0 18px 34px', boxSizing: 'border-box', pointerEvents: 'none' } }, cards);
     }
 
     // ---------- menus « clic droit » : une liste simple, des sous-menus en cascade ----------

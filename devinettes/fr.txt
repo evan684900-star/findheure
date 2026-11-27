@@ -1,0 +1,505 @@
+1|Je suis gris, j'ai une trompe et de grandes oreilles. Je suis le plus gros animal qui vit sur la terre ferme. Qui suis-je ?|un éléphant||On me trouve en Afrique et en Asie.
+1|J'ai une crinière, je rugis très fort et on m'appelle le roi des animaux. Qui suis-je ?|un lion||Je vis dans la savane.
+1|J'ai un très long cou et des taches brunes. Je mange les feuilles en haut des arbres. Qui suis-je ?|une girafe||Je suis l'animal le plus grand du monde.
+1|Je suis noir et blanc, je vis en Chine et je mange du bambou toute la journée. Qui suis-je ?|un panda|panda géant|Je ressemble à un gros ours en peluche.
+1|J'ai des rayures noires et blanches et je ressemble à un cheval. Qui suis-je ?|un zèbre||Je vis en Afrique.
+1|Je suis orange avec des rayures noires. Je suis le plus grand des félins. Qui suis-je ?|un tigre||On me trouve en Asie.
+1|Je saute très haut et je porte mon bébé dans une poche sur mon ventre. Qui suis-je ?|un kangourou||Je vis en Australie.
+1|Je fais « meuh » et je donne du lait. Qui suis-je ?|une vache||Je vis à la ferme et je mange de l'herbe.
+1|Je fais « coin-coin » et j'aime nager dans la mare. Qui suis-je ?|un canard|cane|J'ai un bec plat et des pattes palmées.
+1|Je fais « cocorico » tous les matins. Qui suis-je ?|un coq||Je suis le mari de la poule.
+1|Je ronronne quand je suis content et je chasse les souris. Qui suis-je ?|un chat|chatte;chaton|Je retombe souvent sur mes pattes.
+1|Je remue la queue quand je suis content et j'aboie. Qui suis-je ?|un chien|chienne;chiot|Je suis le meilleur ami de l'homme.
+1|J'ai de longues oreilles, je saute et j'adore les carottes. Qui suis-je ?|un lapin||Je vis dans un terrier.
+1|Je suis tout petit, j'ai une longue queue et j'adore le fromage. Qui suis-je ?|une souris|souriceau|Le chat me court après.
+1|Je porte ma maison sur mon dos et j'avance très lentement. Qui suis-je ?|un escargot|limace|Je sors quand il pleut.
+1|Je suis vert, je saute dans la mare et je fais « coâ ». Qui suis-je ?|une grenouille|crapaud|Avant, j'étais un têtard.
+1|J'ai huit pattes et je tisse une toile pour attraper les mouches. Qui suis-je ?|une araignée||Je ne suis pas un insecte.
+1|Je fabrique du miel et je vis dans une ruche. Qui suis-je ?|une abeille||Je butine les fleurs.
+1|J'étais une chenille, maintenant j'ai de jolies ailes colorées. Qui suis-je ?|un papillon||Je vole de fleur en fleur.
+1|Je suis rouge avec des points noirs et je porte bonheur. Qui suis-je ?|une coccinelle||Je mange les pucerons.
+1|J'ai des piquants sur le dos et je me roule en boule quand j'ai peur. Qui suis-je ?|un hérisson||Je sors surtout la nuit.
+1|Je vis dans l'eau, j'ai des nageoires et des écailles. Qui suis-je ?|un poisson||Je respire avec des branchies.
+1|Je suis le plus gros animal du monde et je vis dans l'océan. Qui suis-je ?|une baleine|baleine bleue|Je souffle de l'eau par un trou sur ma tête.
+1|Je suis très intelligent, je saute hors de l'eau et je siffle pour parler. Qui suis-je ?|un dauphin||Je suis un mammifère marin.
+1|J'ai huit bras et je crache de l'encre quand j'ai peur. Qui suis-je ?|une pieuvre|poulpe|J'ai trois cœurs.
+1|Je marche de côté et j'ai deux pinces. Qui suis-je ?|un crabe||On me trouve sur la plage.
+1|J'ai une carapace très dure et je peux vivre très, très longtemps. Qui suis-je ?|une tortue||Je rentre ma tête quand j'ai peur.
+1|Je suis un oiseau noir et blanc, je ne vole pas mais je nage très bien dans l'eau glacée. Qui suis-je ?|un manchot|pingouin|Je vis en Antarctique.
+1|Je suis blanc, je vis sur la banquise et je chasse les phoques. Qui suis-je ?|un ours polaire|ours blanc|J'ai la peau noire sous mes poils.
+1|Je dors toute la journée la tête en bas et je vole la nuit. Qui suis-je ?|une chauve-souris||Je suis le seul mammifère qui vole vraiment.
+1|Je hulule la nuit et je peux tourner la tête presque complètement. Qui suis-je ?|une chouette|hibou|J'ai de grands yeux ronds.
+1|Je suis rusé, j'ai le pelage roux et une queue touffue. Qui suis-je ?|un renard|renarde|Dans les fables, je trompe le corbeau.
+1|Je hurle à la lune et je vis en meute. Qui suis-je ?|un loup|louve|Dans les contes, je mange le Petit Chaperon rouge.
+1|Je grimpe aux arbres, j'ai une queue touffue et je cache des noisettes pour l'hiver. Qui suis-je ?|un écureuil||Je suis souvent roux.
+1|Je dors tout l'hiver dans ma grotte et j'adore le miel. Qui suis-je ?|un ours|ourse;ourson|Je suis grand et poilu.
+1|Je fais « hi-han » et j'ai de longues oreilles. Qui suis-je ?|un âne|ânesse|Je suis le cousin du cheval.
+1|On me monte, je galope et je hennis. Qui suis-je ?|un cheval|jument;poney|J'ai une crinière et des sabots.
+1|Je fais « bêê » et ma laine sert à faire des pulls. Qui suis-je ?|un mouton|brebis;agneau|Je vis en troupeau.
+1|Je suis rose, j'ai une queue en tire-bouchon et j'aime me rouler dans la boue. Qui suis-je ?|un cochon|porc;truie|Je fais « groin-groin ».
+1|Je ponds des œufs et je fais « cot-cot ». Qui suis-je ?|une poule||Je vis dans un poulailler.
+1|J'ai une bosse ou deux, et je peux marcher longtemps dans le désert sans boire. Qui suis-je ?|un chameau|dromadaire|On dit que je stocke de la graisse dans ma bosse.
+1|Je suis un grand reptile avec beaucoup de dents et je vis dans les rivières. Qui suis-je ?|un crocodile|alligator;caïman|Je peux rester immobile très longtemps.
+1|Je n'ai pas de pattes, je rampe et je siffle. Qui suis-je ?|un serpent|vipère;couleuvre|Je change de peau en grandissant.
+1|Je change de couleur pour me cacher et mes yeux bougent chacun de leur côté. Qui suis-je ?|un caméléon||J'attrape les insectes avec ma très longue langue.
+1|Je suis un oiseau rose qui se tient souvent sur une seule patte. Qui suis-je ?|un flamant rose|flamant|Ma couleur vient de ce que je mange.
+1|Je parle et je répète les mots qu'on me dit. J'ai des plumes de toutes les couleurs. Qui suis-je ?|un perroquet|perruche|Je suis un oiseau.
+1|Je suis très gros, je vis dans les rivières d'Afrique et je bâille avec une bouche énorme. Qui suis-je ?|un hippopotame||Mon nom veut dire « cheval de rivière ».
+1|J'ai une corne sur le nez, ou deux, et une peau très épaisse. Qui suis-je ?|un rhinocéros||Je suis en danger à cause des braconniers.
+1|Je me balance de branche en branche et j'adore les bananes. Qui suis-je ?|un singe|guenon;chimpanzé|Je ressemble un peu à l'homme.
+1|Je suis le plus grand des singes et je me tape sur la poitrine. Qui suis-je ?|un gorille||Je vis dans les forêts d'Afrique.
+1|Je suis le plus rapide des animaux sur terre. Qui suis-je ?|un guépard||Je suis un félin tacheté.
+1|Je suis un oiseau, je ne vole pas, mais je cours très vite et je ponds les plus gros œufs. Qui suis-je ?|une autruche||On dit que je mets ma tête dans le sable.
+1|Je vis dans l'eau, je construis des barrages avec des branches et j'ai une queue plate. Qui suis-je ?|un castor||J'ai de grandes dents qui rongent le bois.
+1|Je suis un poisson très dangereux avec plusieurs rangées de dents. Qui suis-je ?|un requin||Mon aileron dépasse de l'eau.
+1|Je suis transparente, je flotte dans la mer et je pique quand on me touche. Qui suis-je ?|une méduse||Je n'ai ni cerveau ni cœur.
+1|J'ai cinq bras en pointe, je vis au fond de la mer et je ressemble à un astre qui brille dans le ciel. Qui suis-je ?|une étoile de mer||Si je perds un bras, il repousse.
+1|Je suis un petit animal de compagnie qui court dans une roue dans sa cage. Qui suis-je ?|un hamster|cochon d'Inde;gerbille|Je garde la nourriture dans mes joues.
+1|Je suis un petit poisson orange qui tourne en rond dans un bocal. Qui suis-je ?|un poisson rouge||On dit que j'ai très peu de mémoire.
+1|Je suis un oiseau qui tape sur les arbres avec mon bec. Qui suis-je ?|un pic|pic-vert;pivert|Je cherche des insectes sous l'écorce.
+1|Je suis un oiseau noir, je croasse, et dans la fable je perds mon fromage. Qui suis-je ?|un corbeau|corneille|Le renard m'a flatté.
+1|Je suis un insecte qui chante tout l'été, et la fourmi refuse de m'aider en hiver. Qui suis-je ?|une cigale||Je vis dans le Sud.
+1|Je suis toute petite, je travaille dur et je vis dans une colonie avec une reine. Qui suis-je ?|une fourmi||Je peux porter bien plus lourd que moi.
+1|Je suis un insecte qui fait « bzzz » la nuit et qui pique pour boire du sang. Qui suis-je ?|un moustique||Je laisse des boutons qui grattent.
+1|Je brille la nuit dans l'herbe en été. Qui suis-je ?|une luciole|ver luisant|Mon ventre fait de la lumière.
+1|Je suis long, mou et tout rose, je n'ai pas de pattes et je creuse le sol du jardin pour aider les plantes à pousser. Qui suis-je ?|un ver de terre|lombric|Je sors quand il pleut beaucoup.
+1|Je suis un oiseau qui revient au printemps et je construis mon nid sous les toits. Qui suis-je ?|une hirondelle||On dit que je ne fais pas le printemps toute seule.
+1|J'ai de grandes ailes, je vis en montagne et je suis un rapace. Je suis le symbole de plusieurs pays. Qui suis-je ?|un aigle||J'ai une vue perçante.
+1|Je suis un oiseau blanc au long cou qui glisse sur l'eau des lacs. Qui suis-je ?|un cygne||Petit, j'étais un vilain petit canard gris.
+1|Je suis un grand animal de la forêt avec de grands bois sur la tête. Qui suis-je ?|un cerf|biche;élan|Mes bois tombent et repoussent chaque année.
+1|Je tire le traîneau du Père Noël. Qui suis-je ?|un renne|caribou|Le plus célèbre d'entre nous a le nez rouge.
+1|Je suis une petite bête qui saute et qui vit dans les poils des chiens et des chats. Qui suis-je ?|une puce||Je saute très haut pour ma taille.
+1|Je suis un poisson plat qui se cache dans le sable, avec les deux yeux du même côté. Qui suis-je ?|une sole|limande;turbot;plie|On me mange souvent au restaurant.
+1|Je suis un gros poisson qui remonte les rivières pour pondre. Ma chair est rose. Qui suis-je ?|un saumon||Les ours m'attrapent dans les cascades.
+1|Je suis un animal qui vit dans l'eau et sur la plage, avec des moustaches, et je fais le clown au zoo. Qui suis-je ?|une otarie|phoque|Je joue avec un ballon sur le nez.
+1|Je suis un mammifère de l'Australie qui dort presque toute la journée dans les eucalyptus. Qui suis-je ?|un koala||Je ressemble à un petit ours gris.
+1|Je ponds des œufs mais j'allaite mes petits, j'ai un bec de canard et je vis en Australie. Qui suis-je ?|un ornithorynque||Je suis un mammifère très étrange.
+1|Je suis un animal très lent qui passe sa vie suspendu dans les arbres. Qui suis-je ?|un paresseux||Mon nom dit bien que je n'aime pas me presser.
+1|Je suis un grand oiseau bleu qui fait la roue avec sa queue. Qui suis-je ?|un paon||Ma queue a des dessins en forme d'yeux.
+2|Je creuse des galeries sous la pelouse et je suis presque aveugle. Qui suis-je ?|une taupe||Je laisse des petits tas de terre.
+2|Je suis un rongeur qui vit en groupe dans les prairies et je siffle pour prévenir du danger. On dit que je dors beaucoup. Qui suis-je ?|une marmotte||Je vis en montagne.
+2|Je vis en famille dans le désert d'Afrique et je me tiens debout sur mes pattes arrière pour surveiller les alentours. Qui suis-je ?|un suricate|suricates|Je creuse des terriers.
+2|Je suis un oiseau qui pond ses œufs dans le nid des autres et qui chante mon propre nom. Qui suis-je ?|un coucou||On m'entend au printemps dans les bois.
+2|Je suis un animal à rayures noires et blanches qui sent très mauvais quand il a peur. Qui suis-je ?|une mouffette|moufette;sconse|Je vis en Amérique.
+2|Je suis un serpent qui fait du bruit avec le bout de ma queue pour avertir. Qui suis-je ?|un serpent à sonnette|crotale|Je vis dans les déserts d'Amérique.
+2|Je ressemble à un petit dragon, je vis aux Galápagos et je nage dans la mer. Qui suis-je ?|un iguane marin|iguane|Je mange des algues.
+2|Je suis un poisson qui se gonfle comme un ballon quand il a peur. Qui suis-je ?|un poisson-globe|fugu;poisson-ballon|Je suis parfois couvert de piquants.
+2|Je suis un poisson qui ressemble à un cheval et c'est le papa qui porte les bébés. Qui suis-je ?|un hippocampe||Je nage debout.
+2|Je suis un oiseau qui peut voler sur place et même en arrière, et je bats des ailes très vite. Qui suis-je ?|un colibri|oiseau-mouche|Je suis le plus petit oiseau du monde.
+2|J'ai de longues oreilles, je vis dans le Grand Nord et mon pelage brun devient tout blanc en hiver. Qui suis-je ?|un lièvre arctique|lièvre;lièvre variable|Je ressemble à un gros lapin.
+2|Je suis un insecte qui ressemble à une brindille pour me cacher. Qui suis-je ?|un phasme||On me prend pour un morceau de bois.
+2|Je suis un insecte vert qui joint ses pattes avant comme pour prier. Qui suis-je ?|une mante religieuse|mante|La femelle mange parfois le mâle.
+2|Je suis un insecte qui roule des boules de crottes. Qui suis-je ?|un bousier|scarabée|Les Égyptiens me trouvaient sacré.
+2|Je fabrique un cocon et je donne un fil précieux pour faire des tissus. Qui suis-je ?|un ver à soie|bombyx|Je mange des feuilles de mûrier.
+2|Je suis un mammifère couvert d'écailles qui se roule en boule. Qui suis-je ?|un pangolin||Je mange des fourmis.
+2|Je suis un animal à longue langue qui mange des fourmis et des termites. Qui suis-je ?|un fourmilier|tamanoir|J'ai un long museau.
+2|Je suis un oiseau qui ne vole pas et qui vit en Nouvelle-Zélande. J'ai aussi donné mon nom à un fruit. Qui suis-je ?|un kiwi||Je suis le symbole de la Nouvelle-Zélande.
+2|Je suis un grand animal tacheté qui rit la nuit dans la savane. Qui suis-je ?|une hyène||On dit que je mange les restes du lion.
+2|Je suis un grand oiseau qui tourne au-dessus des animaux morts. Qui suis-je ?|un vautour|charognard|J'ai souvent la tête sans plumes.
+2|Je vis dans les rivières, j'ai un pelage brun et je joue en glissant sur les berges. Qui suis-je ?|une loutre||Je flotte sur le dos pour manger.
+1|On m'ouvre quand il pleut et on me ferme quand il fait beau. Qui suis-je ?|un parapluie|parasol|Je te protège des gouttes.
+1|J'ai des aiguilles mais je ne couds pas. Je fais tic-tac. Qui suis-je ?|une horloge|montre;pendule;réveil|Je donne l'heure.
+1|Je sonne le matin pour te réveiller. Qui suis-je ?|un réveil|réveille-matin|Je suis souvent sur la table de nuit.
+1|J'ai des dents mais je ne mange jamais. Je démêle les cheveux. Qui suis-je ?|un peigne|brosse|On me passe dans les cheveux.
+1|Je te montre ton reflet. Qui suis-je ?|un miroir|glace|Blanche-Neige connaît une reine qui me parle.
+1|On m'utilise pour écrire au tableau à l'école et je laisse de la poussière blanche. Qui suis-je ?|une craie||Je suis de moins en moins utilisée, remplacée par le feutre.
+1|J'efface les erreurs faites au crayon. Qui suis-je ?|une gomme||Je deviens de plus en plus petite.
+1|On me taille pour que je puisse écrire. Qui suis-je ?|un crayon|crayon à papier;crayon de couleur|J'ai une mine.
+1|Je coupe le papier avec mes deux lames. Qui suis-je ?|des ciseaux|ciseau;paire de ciseaux|Attention à tes doigts !
+1|Je suis plate, graduée, et je t'aide à tracer des traits droits. Qui suis-je ?|une règle|double décimètre|Je mesure en centimètres.
+1|Je suis dans un tube ou en bâton, et je sers à faire tenir deux feuilles ensemble. Qui suis-je ?|la colle|bâton de colle;tube de colle|Je peux être en bâton ou en tube.
+1|On me met sur le dos pour aller à l'école, avec des livres dedans. Qui suis-je ?|un cartable|sac à dos;sac|Je suis parfois très lourd.
+1|J'ai des pages et des mots, et je raconte des histoires. Qui suis-je ?|un livre|roman;album|On me range dans une bibliothèque.
+1|Je suis une boule de couleur pleine d'air et je m'envole si on me lâche. Qui suis-je ?|un ballon|ballon de baudruche|Je peux éclater avec un « boum » !
+1|On me souffle dessus pour faire un vœu, sur le gâteau d'anniversaire. Qui suis-je ?|une bougie|bougies|J'ai une petite flamme.
+1|Je fais de la lumière quand il fait noir, il suffit d'appuyer sur un bouton. Qui suis-je ?|une lampe|lampe de poche;ampoule|On m'allume et on m'éteint.
+1|Je garde les aliments au frais dans la cuisine. Qui suis-je ?|un réfrigérateur|frigo;frigidaire|Il y a une petite lumière qui s'allume quand on m'ouvre.
+1|Je lave le linge en tournant très vite. Qui suis-je ?|une machine à laver|lave-linge|Je fais du bruit quand j'essore.
+1|Je réchauffe les plats en quelques minutes et je fais « ding » quand c'est prêt. Qui suis-je ?|un micro-ondes|four à micro-ondes|On ne met pas de métal dans moi.
+1|On s'assoit sur moi, j'ai quatre pieds et un dossier. Qui suis-je ?|une chaise|fauteuil|On me range sous la table.
+1|On dort dedans la nuit. Qui suis-je ?|un lit||J'ai un oreiller et une couette.
+1|Je suis douce et je te tiens chaud la nuit dans ton lit. Qui suis-je ?|une couette|couverture|On me secoue le matin.
+1|J'ai une serrure et je ferme la maison. Qui suis-je ?|une porte||On toque sur moi avant d'entrer.
+1|J'ouvre les portes, mais je suis toute petite et je tiens dans la poche. Qui suis-je ?|une clé|clef;clés|On me perd souvent.
+1|Je suis en verre et on regarde dehors à travers moi. Qui suis-je ?|une fenêtre|vitre|On m'ouvre pour aérer.
+1|Je monte et je descends sans jamais bouger, et on peut me prendre à pied. Qui suis-je ?|un escalier|escaliers|J'ai des marches.
+1|On me met aux pieds pour marcher dehors. Qui suis-je ?|des chaussures|chaussure;baskets;souliers|J'ai souvent des lacets.
+1|Je tiens chaud au cou en hiver. Qui suis-je ?|une écharpe|cache-nez|Je suis souvent en laine.
+1|Je tiens chaud aux mains en hiver, avec un doigt pour le pouce seulement. Qui suis-je ?|des moufles|moufle;gants|Je ressemble à un gant sans doigts séparés.
+1|On me porte sur la tête pour se protéger du soleil. Qui suis-je ?|une casquette|chapeau|J'ai une visière.
+1|Je protège les yeux du soleil. Qui suis-je ?|des lunettes de soleil|lunettes|J'ai des verres foncés.
+1|On me brosse deux fois par jour avec un peu de pâte. Qui suis-je ?|les dents|dent|Je suis dans ta bouche.
+1|Je mousse et je sens bon, on me prend pour se laver les mains. Qui suis-je ?|le savon|savonnette|Je glisse quand je suis mouillé.
+1|On m'utilise pour se sécher après la douche. Qui suis-je ?|une serviette|serviette de bain|Je suis douce et je bois l'eau.
+1|Je suis une boisson blanche qui vient de la vache. Qui suis-je ?|le lait||Les bébés en boivent beaucoup.
+1|Je suis jaune, courbée, et les singes m'adorent. Qui suis-je ?|une banane||On m'épluche avant de me manger.
+1|Je suis un fruit rouge ou vert, et on dit qu'en manger une par jour éloigne le médecin. Qui suis-je ?|une pomme||Blanche-Neige a croqué dans une de mes cousines empoisonnée.
+1|Je suis un fruit qui porte le nom de ma couleur. Qui suis-je ?|une orange||On me presse pour faire du jus.
+1|Je suis un fruit rouge avec des petits grains sur ma peau. Qui suis-je ?|une fraise|fraises|On me mange avec de la crème chantilly.
+1|Je suis un légume orange que les lapins adorent. Qui suis-je ?|une carotte||On dit que je rends aimable.
+1|Je fais pleurer quand on me coupe. Qui suis-je ?|un oignon|oignons|Je suis un légume avec plein de couches.
+1|Je suis rouge, ronde, on me met dans la salade, et je suis en fait un fruit. Qui suis-je ?|une tomate||On fait du ketchup avec moi.
+1|Je suis un gros fruit vert à l'extérieur et rouge à l'intérieur, plein de pépins noirs. Qui suis-je ?|une pastèque|melon d'eau|Je suis très rafraîchissante en été.
+1|Je suis un fruit jaune très acide. Qui suis-je ?|un citron||On me presse sur le poisson.
+1|On me plante en terre et je deviens une frite. Qui suis-je ?|une pomme de terre|patate|On peut aussi faire de la purée avec moi.
+1|Je suis petit, vert et rond, et je pousse dans une cosse. Qui suis-je ?|un petit pois|pois;petits pois|On me trouve souvent avec des carottes.
+1|Je suis une céréale qu'on transforme en farine pour faire du pain. Qui suis-je ?|le blé||Je pousse en épis dorés.
+1|Je suis long et croustillant, et on m'achète à la boulangerie. Qui suis-je ?|une baguette|pain|Je suis un symbole de la France.
+1|Je suis un gâteau rond avec un trou au milieu, souvent couvert de sucre. Qui suis-je ?|un beignet|donut;doughnut|Les policiers des films en mangent beaucoup.
+1|Je suis froide, sucrée, et je fonds au soleil dans mon cornet. Qui suis-je ?|une glace|crème glacée;sorbet|J'existe à tous les parfums.
+1|Je suis marron, sucré, et on me croque en tablette ou en carré. Qui suis-je ?|le chocolat||Je viens de la fève de cacao.
+1|Je suis une galette ronde garnie de tomate et de fromage, et je viens d'Italie. Qui suis-je ?|une pizza||On me coupe en parts triangulaires.
+1|Je suis plate et ronde, on me fait sauter dans la poêle et on me mange avec du sucre ou de la confiture. Qui suis-je ?|une crêpe|crêpes|On me mange à la Chandeleur.
+1|Je suis fait par les abeilles et je suis doré et sucré. Qui suis-je ?|le miel||Les ours m'adorent.
+1|Je suis blanc, on me met dans le café et dans les gâteaux. Qui suis-je ?|le sucre||Je fonds dans l'eau.
+1|Je suis blanc, on me met sur les frites et dans la soupe, mais pas dans le café. Qui suis-je ?|le sel||Je viens souvent de la mer.
+1|On me casse pour faire une omelette. Qui suis-je ?|un œuf|oeuf;œufs|J'ai une coquille, un blanc et un jaune.
+1|Je suis fait avec du lait, je peux être dur ou mou, et la souris m'adore. Qui suis-je ?|le fromage||La France en fabrique des centaines de sortes.
+1|Je suis une boisson chaude faite avec des feuilles qu'on laisse infuser. Qui suis-je ?|le thé|tisane|Les Anglais me boivent à cinq heures.
+1|Je suis un fruit violet ou vert qui pousse en grappes et qui sert à faire du vin. Qui suis-je ?|le raisin|raisins|Séché, je deviens tout ridé.
+2|Je suis un fruit tout poilu à l'extérieur et vert à l'intérieur. Qui suis-je ?|un kiwi||Je porte le nom d'un oiseau.
+2|Je suis un fruit avec une couronne de feuilles et une peau qui pique. Qui suis-je ?|un ananas||Je pousse dans les pays chauds.
+2|Je suis un légume vert qui ressemble à un petit arbre. Qui suis-je ?|un brocoli|chou-fleur|Je suis plein de vitamines.
+2|Je suis creuse en dedans et à Halloween on me sculpte un visage. Qui suis-je ?|une citrouille|potiron|Dans Cendrillon, je deviens un carrosse.
+2|Je suis un fruit sec à coquille dure qu'on ouvre avec un petit outil en forme de pince. Qui suis-je ?|une noix|noisette|Ma coquille ressemble à un petit cerveau.
+2|Je suis un grain qui explose dans la casserole et qu'on mange au cinéma. Qui suis-je ?|le pop-corn|popcorn;maïs soufflé|Je suis du maïs.
+2|Je suis une boisson brune et chaude qui aide les adultes à se réveiller. Qui suis-je ?|le café||Je viens d'une graine qu'on fait griller.
+2|J'ai un écran et des touches, et on me tient dans la main pour appeler. Qui suis-je ?|un téléphone|portable;smartphone|Je sonne quand quelqu'un veut te parler.
+2|J'ai un écran et un clavier, on travaille et on joue sur moi. Qui suis-je ?|un ordinateur|ordi;PC|On me branche sur le courant.
+2|On m'allume pour regarder des films et des dessins animés. Qui suis-je ?|une télévision|télé;TV|J'ai une télécommande.
+2|Je change de chaîne sans qu'on se lève du canapé. Qui suis-je ?|une télécommande||Je me cache souvent entre les coussins.
+2|Je prends des photos. Qui suis-je ?|un appareil photo|appareil-photo|On dit « cheese » devant moi.
+2|Je montre le nord, quelle que soit la direction où l'on va. Qui suis-je ?|une boussole||Mon aiguille est aimantée.
+2|J'aide à voir les étoiles de très loin. Qui suis-je ?|un télescope|lunette astronomique|Les astronomes m'utilisent.
+2|Je rends les petites choses beaucoup plus grandes. Qui suis-je ?|une loupe|microscope|Les détectives m'utilisent pour chercher des indices.
+2|Je mesure la température. Qui suis-je ?|un thermomètre||On me met sous le bras quand on a de la fièvre.
+2|Je pèse les choses et les gens. Qui suis-je ?|une balance|pèse-personne|On monte sur moi dans la salle de bain.
+2|Je donne la date du jour et on tourne mes pages chaque mois. Qui suis-je ?|un calendrier|agenda|Je montre les jours fériés.
+2|Je suis une boîte où l'on reçoit les lettres devant la maison. Qui suis-je ?|une boîte aux lettres|boîte à lettres|Le facteur passe me remplir.
+2|On me colle sur une enveloppe pour l'envoyer. Qui suis-je ?|un timbre||Je coûte un peu d'argent.
+2|Je suis un jeu avec 64 cases noires et blanches. Qui suis-je ?|un échiquier|échecs;jeu d'échecs;damier|Le roi et la reine se battent sur moi.
+2|J'ai six faces avec des points, et on me lance pour jouer. Qui suis-je ?|un dé|dés|Le plus souvent, je donne un nombre de 1 à 6.
+2|Je suis un jeu fait de petites pièces qu'il faut assembler pour faire une image. Qui suis-je ?|un puzzle|casse-tête|Il faut souvent commencer par les bords.
+2|Je tourne sur moi-même quand on me lance avec une ficelle. Qui suis-je ?|une toupie|yo-yo|Je finis par tomber quand je ralentis.
+2|Je monte et je descends au bout d'une ficelle. Qui suis-je ?|un yo-yo|yoyo|On me tient par le doigt.
+2|Je vole dans le ciel au bout d'une longue ficelle quand il y a du vent. Qui suis-je ?|un cerf-volant||On me fait voler sur la plage.
+2|On m'utilise pour planter des clous. Qui suis-je ?|un marteau|maillet|Attention à ne pas taper sur les doigts !
+2|Je tourne les vis. Qui suis-je ?|un tournevis|visseuse|Je peux être plat ou cruciforme.
+2|J'arrose les fleurs du jardin. Qui suis-je ?|un arrosoir|tuyau d'arrosage|J'ai une pomme mais je ne suis pas un fruit.
+2|Je pousse les feuilles mortes en tas dans le jardin. Qui suis-je ?|un râteau|balai|J'ai des dents.
+2|Je creuse des trous dans la terre. Qui suis-je ?|une pelle|bêche|Je suis aussi un jouet pour la plage.
+2|Je suis en caoutchouc et je rebondis. Qui suis-je ?|une balle|ballon|On joue avec moi au tennis ou au ping-pong.
+2|Je sers à ouvrir les bouteilles de vin. Qui suis-je ?|un tire-bouchon|tirebouchon|Je suis en forme de spirale.
+2|Je coupe le pain et la viande dans la cuisine. Qui suis-je ?|un couteau||J'ai une lame et un manche.
+2|J'ai des dents et on pique les aliments avec moi. Qui suis-je ?|une fourchette||Je vais avec le couteau.
+2|On boit la soupe avec moi. Qui suis-je ?|une cuillère|cuiller|Je peux être grande ou petite.
+2|On fait cuire les œufs au plat dans moi. Qui suis-je ?|une poêle|poêle à frire|J'ai un long manche.
+2|Je siffle quand l'eau est chaude. Qui suis-je ?|une bouilloire||On m'utilise pour faire le thé.
+2|J'aspire la poussière de la maison. Qui suis-je ?|un aspirateur||Je fais beaucoup de bruit.
+2|Je repasse les vêtements froissés. Qui suis-je ?|un fer à repasser|fer|Je suis très chaud.
+1|Je brille dans le ciel le jour et je réchauffe la Terre. Qui suis-je ?|le soleil||Je suis une étoile.
+1|Je brille la nuit et je change de forme au fil du mois. Qui suis-je ?|la lune||Je peux être pleine ou en croissant.
+1|Je tombe du ciel en gouttes. Qui suis-je ?|la pluie|averse|Prends ton parapluie !
+1|Je suis blanche et froide, je tombe en flocons en hiver. Qui suis-je ?|la neige||On fait des bonshommes avec moi.
+1|J'ai sept couleurs et j'apparais quand il y a du soleil et de la pluie en même temps. Qui suis-je ?|un arc-en-ciel|arc en ciel|On dit qu'il y a un trésor à mon pied.
+1|Je gronde dans le ciel pendant l'orage. Qui suis-je ?|le tonnerre|orage|J'arrive toujours après l'éclair.
+1|Je suis un trait de lumière très rapide pendant l'orage. Qui suis-je ?|un éclair|foudre|Je peux tomber sur les arbres.
+1|Je souffle, je fais bouger les feuilles, mais on ne me voit pas. Qui suis-je ?|le vent|brise;tempête|Je fais voler les cerfs-volants.
+1|Je flotte dans le ciel, je suis blanc ou gris, et parfois je donne de la pluie. Qui suis-je ?|un nuage|nuages|Je suis fait de minuscules gouttes d'eau.
+1|Je suis une saison où il fait chaud et où l'on part souvent en vacances. Qui suis-je ?|l'été|ete|Je commence en juin.
+1|Je suis la saison où les feuilles des arbres tombent. Qui suis-je ?|l'automne|automne|Je viens après l'été.
+1|Je suis la saison où les fleurs poussent et où les oiseaux reviennent. Qui suis-je ?|le printemps||Je commence en mars.
+1|Je suis la saison la plus froide de l'année. Qui suis-je ?|l'hiver|hiver|Noël arrive pendant moi.
+1|Je suis très haute, avec un sommet souvent couvert de neige. Qui suis-je ?|une montagne|mont;sommet|On fait du ski sur moi.
+1|Je suis immense, salée, et pleine de vagues. Qui suis-je ?|la mer|océan|On s'y baigne en été.
+1|Je coule de la montagne jusqu'à la mer. Qui suis-je ?|une rivière|fleuve;ruisseau|J'ai deux rives.
+1|Je suis une grande étendue d'eau douce entourée de terre. Qui suis-je ?|un lac|étang|On peut y faire du bateau.
+1|Je suis une terre entourée d'eau de tous les côtés. Qui suis-je ?|une île|ile;îlot|Robinson Crusoé a vécu sur moi.
+1|Je suis un endroit très sec, plein de sable, où il ne pleut presque jamais. Qui suis-je ?|un désert||Les chameaux y vivent.
+1|Je suis un endroit plein d'arbres. Qui suis-je ?|une forêt|bois|Le Petit Chaperon rouge s'y promène.
+1|Je crache du feu et de la lave. Qui suis-je ?|un volcan||Je suis une montagne qui peut se réveiller.
+1|Je suis la planète où tu vis. Qui suis-je ?|la Terre|terre|On m'appelle la planète bleue.
+1|Je suis la planète rouge. Qui suis-je ?|Mars|planète Mars|Des robots se promènent sur moi.
+1|Je suis la plus grande planète du système solaire. Qui suis-je ?|Jupiter||J'ai une grande tache rouge.
+1|Je suis une planète entourée de magnifiques anneaux. Qui suis-je ?|Saturne||Je suis la sixième planète.
+1|J'ai une queue lumineuse et je traverse l'espace. Qui suis-je ?|une comète|comete|Je suis faite de glace et de poussière.
+1|On me plante, je pousse, et je donne parfois des fruits. J'ai un tronc et des branches. Qui suis-je ?|un arbre||Mes feuilles tombent en automne.
+1|Je suis une fleur qui suit le soleil. Qui suis-je ?|un tournesol||Mes graines donnent de l'huile.
+1|Je suis une fleur rouge avec des épines sur ma tige. Qui suis-je ?|une rose||On m'offre à la Saint-Valentin.
+1|Je pousse sur le chêne. Qui suis-je ?|un gland|glands|Les écureuils me cachent pour l'hiver.
+1|Je suis vert, je pique et je vis dans le désert. Qui suis-je ?|un cactus||Je garde l'eau à l'intérieur de moi.
+1|Je bats dans ta poitrine sans m'arrêter. Qui suis-je ?|le cœur|coeur|Je pompe le sang.
+1|Je réfléchis et je commande tout ton corps. Qui suis-je ?|le cerveau|cerveaux|Je suis dans ta tête.
+1|On en a deux, ils servent à voir. Qui sont-ils ?|les yeux|oeil;œil|On les ferme pour dormir.
+1|On en a deux, elles servent à entendre. Qui sont-elles ?|les oreilles|oreille|On y met des écouteurs.
+1|Je suis au milieu de ton visage et je sens les odeurs. Qui suis-je ?|le nez||Il coule quand on est enrhumé.
+1|J'ai cinq doigts et je sers à attraper les choses. Qui suis-je ?|la main|mains|On me lave avant de manger.
+1|Je suis dans ta bouche et je sens si c'est sucré ou salé. Qui suis-je ?|la langue||On me tire pour faire des grimaces.
+1|Je soigne les malades. Qui suis-je ?|un médecin|docteur;infirmier;infirmière|J'ai un stéthoscope.
+1|J'éteins les incendies. Qui suis-je ?|un pompier|pompière;sapeur-pompier|Mon camion est rouge.
+1|Je t'apprends à lire et à compter. Qui suis-je ?|un maître|maîtresse;professeur;prof;enseignant;instituteur;institutrice|Je travaille à l'école.
+1|Je fais le pain tôt le matin. Qui suis-je ?|un boulanger|boulangère|Je travaille dans une boulangerie.
+1|J'apporte les lettres dans les boîtes aux lettres. Qui suis-je ?|un facteur|factrice|Je passe tous les jours.
+1|Je conduis un avion. Qui suis-je ?|un pilote|pilote d'avion;aviateur|Je suis dans le cockpit.
+1|Je voyage dans l'espace à bord d'une fusée. Qui suis-je ?|un astronaute|cosmonaute;spationaute|Je porte une combinaison spéciale.
+1|Je soigne les animaux. Qui suis-je ?|un vétérinaire|véto|Les chiens et les chats viennent me voir.
+1|Je prépare les repas au restaurant. Qui suis-je ?|un cuisinier|chef;cuisinière;chef cuisinier|Je porte une grande toque blanche.
+1|Je coupe les cheveux. Qui suis-je ?|un coiffeur|coiffeuse|J'ai des ciseaux et un séchoir.
+1|Je cultive la terre et j'élève des animaux. Qui suis-je ?|un agriculteur|fermier;paysan;agricultrice;fermière|Je conduis un tracteur.
+1|J'arrête les voleurs. Qui suis-je ?|un policier|policière;gendarme;agent de police|Je porte un uniforme.
+1|J'ai deux roues et des pédales. Qui suis-je ?|un vélo|bicyclette|J'ai un guidon et une sonnette.
+1|Je roule sur des rails et je transporte beaucoup de voyageurs. Qui suis-je ?|un train|TGV|Je m'arrête dans les gares.
+1|Je vole dans le ciel et je transporte des passagers. Qui suis-je ?|un avion||Je décolle et j'atterris à l'aéroport.
+1|Je flotte sur l'eau et je transporte des gens ou des marchandises. Qui suis-je ?|un bateau|navire;paquebot|J'ai une ancre.
+1|Je suis un bus qui emmène les enfants à l'école. Qui suis-je ?|le car scolaire|bus scolaire;autobus;car;bus|Je suis souvent jaune en Amérique.
+1|Je décolle vers l'espace avec un énorme nuage de feu. Qui suis-je ?|une fusée|fusee|Je pars pour la Lune ou pour Mars.
+1|Je vole sur place grâce à mes pales qui tournent. Qui suis-je ?|un hélicoptère|helico;hélico|Je peux me poser presque partout.
+1|Je roule sous la terre dans les grandes villes. Qui suis-je ?|le métro|metro|Paris en a un très ancien.
+1|On joue à ce sport avec un ballon rond et on n'a pas le droit de toucher la balle avec les mains. Qui suis-je ?|le football|foot;soccer|Il y a un gardien de but.
+1|Je suis un sport où l'on doit mettre le ballon dans un panier. Qui suis-je ?|le basket|basket-ball;basketball|Les joueurs sont souvent très grands.
+1|On joue à ce sport avec une raquette et une balle jaune, au-dessus d'un filet. Qui suis-je ?|le tennis||Roland-Garros est un grand tournoi.
+1|Je suis un sport où l'on glisse sur la neige avec deux planches aux pieds. Qui suis-je ?|le ski|ski alpin|On prend un télésiège pour monter.
+1|Je suis un sport où l'on glisse sur la glace avec des lames sous les pieds. Qui suis-je ?|le patinage|patin à glace;patinage artistique|On peut faire des pirouettes.
+1|Je suis un instrument avec des touches noires et blanches. Qui suis-je ?|un piano|clavier;synthétiseur|J'ai 88 touches.
+1|Je suis un instrument à six cordes qu'on gratte. Qui suis-je ?|une guitare|guitare électrique|Les rockeurs m'adorent.
+1|Je suis un instrument sur lequel on tape avec des baguettes. Qui suis-je ?|un tambour|batterie|Je fais « boum boum ».
+1|On souffle dans moi et j'ai des trous qu'on bouche avec les doigts. Qui suis-je ?|une flûte|flute;flûte à bec|On m'apprend souvent au collège.
+1|Je suis un instrument avec des cordes qu'on frotte avec un archet. Qui suis-je ?|un violon|violoncelle;alto|Je me tiens sous le menton.
+2|Je suis un instrument en cuivre qu'on joue dans les fanfares, avec trois pistons. Qui suis-je ?|une trompette|clairon|On souffle très fort dans moi.
+2|Je suis un instrument en forme de grand triangle avec des cordes, joué par les anges. Qui suis-je ?|une harpe||On me pince des deux mains.
+2|Je suis l'endroit où l'on emprunte des livres. Qui suis-je ?|une bibliothèque|médiathèque|Il faut y parler doucement.
+2|Je suis l'endroit où l'on voit des animaux du monde entier. Qui suis-je ?|un zoo|parc zoologique|Les animaux y vivent dans des enclos.
+2|Je suis l'endroit où l'on voit des tableaux et des sculptures. Qui suis-je ?|un musée|musee|Le Louvre est le plus célèbre de France.
+2|Je suis l'endroit où l'on soigne les malades. Qui suis-je ?|un hôpital|hopital;clinique|Les ambulances y arrivent.
+2|Je suis l'endroit où l'on regarde un film sur un très grand écran. Qui suis-je ?|un cinéma|cinema|On y mange souvent du pop-corn.
+2|Je suis le lieu où les avions décollent et atterrissent. Qui suis-je ?|un aéroport|aeroport|On y passe la sécurité avec ses valises.
+2|Je suis le lieu où les trains s'arrêtent. Qui suis-je ?|une gare|gares|On y attend sur le quai.
+2|Je suis un grand bâtiment avec des tours et des remparts où vivaient les rois. Qui suis-je ?|un château|chateau;palais;forteresse|J'ai parfois un pont-levis.
+2|Je suis une tour de fer très célèbre à Paris. Qui suis-je ?|la tour Eiffel|tour eiffel|J'ai été construite pour une exposition en 1889.
+2|Je suis le pays des pyramides et des pharaons. Qui suis-je ?|l'Égypte|egypte|Le Nil me traverse.
+2|Je suis le plus grand océan de la planète. Qui suis-je ?|l'océan Pacifique|pacifique|Mon nom veut dire « calme ».
+2|Je suis le plus long fleuve de France. Qui suis-je ?|la Loire|loire|On trouve de nombreux châteaux sur mes rives.
+2|Je suis la capitale de l'Italie. Qui suis-je ?|Rome||On dit que tous les chemins mènent à moi.
+2|Je suis la capitale de l'Angleterre. Qui suis-je ?|Londres|london|Big Ben sonne chez moi.
+2|Je suis le continent le plus froid, tout au sud. Qui suis-je ?|l'Antarctique|antarctique;antarctica|Les manchots y vivent.
+2|Je suis le continent où se trouvent le Sahara et les lions. Qui suis-je ?|l'Afrique|afrique|Je compte plus de 50 pays.
+2|Je fais tourner l'électricité avec le vent grâce à mes grandes pales. Qui suis-je ?|une éolienne|eolienne|Je ressemble à un moulin moderne.
+2|Je suis une grande vague géante provoquée par un tremblement de terre sous la mer. Qui suis-je ?|un tsunami|raz-de-marée;raz de marée|Mon nom est japonais.
+2|Je suis une grosse boule de glace qui flotte dans la mer et dont on ne voit que le sommet. Qui suis-je ?|un iceberg||Le Titanic m'a heurté.
+2|Je suis le gaz que tu respires pour vivre. Qui suis-je ?|l'oxygène|oxygene;l'air;air|Les arbres en fabriquent.
+2|Je suis un os qui protège ton cerveau. Qui suis-je ?|le crâne|crane|Les pirates me mettent sur leur drapeau.
+2|Je suis le liquide rouge qui circule dans ton corps. Qui suis-je ?|le sang||Je passe dans les veines.
+2|Je suis l'organe qui te permet de respirer. Qui suis-je ?|les poumons|poumon|J'en ai deux dans la poitrine.
+2|Je suis la partie du corps qui relie la jambe au pied. Qui suis-je ?|la cheville|chevilles|Je me tords parfois en courant.
+2|Je dessine les plans des maisons. Qui suis-je ?|un architecte|architectes|Je travaille avant les maçons.
+2|J'étudie les dinosaures grâce aux fossiles. Qui suis-je ?|un paléontologue|paleontologue|Je creuse avec un petit pinceau.
+2|Je soigne les dents. Qui suis-je ?|un dentiste|dentistes|Je dis souvent « ouvrez grand ».
+2|Je fais rire au cirque avec mon nez rouge. Qui suis-je ?|un clown|clowns|J'ai de grandes chaussures.
+2|Je défends ou j'accuse au tribunal. Qui suis-je ?|un avocat|avocate|Je porte une robe noire.
+2|Je répare les voitures. Qui suis-je ?|un garagiste|mécanicien;mecanicien|Je travaille dans un garage.
+2|Je perds ma pantoufle de verre en quittant le bal à minuit. Qui suis-je ?|Cendrillon|cendrillon|Ma marraine est une fée.
+2|Mon nez s'allonge chaque fois que je mens. Qui suis-je ?|Pinocchio||Je suis une marionnette en bois.
+2|Je m'endors pendant cent ans après m'être piqué le doigt sur un fuseau. Qui suis-je ?|la Belle au bois dormant|aurore;belle au bois dormant|Un prince me réveille.
+2|J'ai de très longs cheveux et je vis enfermée en haut d'une tour sans porte. Qui suis-je ?|Raiponce||On grimpe le long de mes cheveux.
+2|Je sème des petits cailloux blancs pour retrouver le chemin de la maison. Qui suis-je ?|le Petit Poucet|petit poucet;poucet|Je suis le plus petit de sept frères.
+2|Je suis un chat très malin qui porte de belles bottes. Qui suis-je ?|le Chat botté|chat botté|J'aide mon maître à devenir marquis.
+2|Je vis dans la forêt avec sept nains. Qui suis-je ?|Blanche-Neige|blanche neige|Une pomme empoisonnée me fait dormir.
+2|Je suis un garçon qui ne veut jamais grandir et je vole jusqu'au Pays imaginaire. Qui suis-je ?|Peter Pan||La fée Clochette m'accompagne.
+2|Je viens d'une toute petite planète et je demande à un aviateur de me dessiner un mouton. Qui suis-je ?|le Petit Prince|petit prince|J'aime une rose.
+2|Je suis un jeune sorcier à lunettes avec une cicatrice en forme d'éclair sur le front. Qui suis-je ?|Harry Potter|harry|Je vais à l'école de Poudlard.
+2|Je suis un petit Gaulois très fort grâce à la potion magique. Qui suis-je ?|Astérix|asterix|Mon meilleur ami livre des menhirs.
+2|Je suis un détective anglais qui fume la pipe et vit au 221B Baker Street. Qui suis-je ?|Sherlock Holmes|sherlock|Mon ami s'appelle Watson.
+2|Je vole aux riches pour donner aux pauvres, caché dans la forêt de Sherwood. Qui suis-je ?|Robin des Bois|robin hood|Je tire très bien à l'arc.
+2|Je suis un jeune reporter avec une houppette et un chien blanc qui s'appelle Milou. Qui suis-je ?|Tintin||Le capitaine Haddock est mon ami.
+2|Je suis un ogre vert qui vit dans un marais avec un âne qui parle beaucoup. Qui suis-je ?|Shrek||Je suis amoureux de Fiona.
+2|Je suis une souris très célèbre avec de grandes oreilles rondes et une culotte rouge. Qui suis-je ?|Mickey|mickey mouse|Ma fiancée s'appelle Minnie.
+2|Je suis une petite fille qui tombe dans le terrier d'un lapin blanc et entre dans un pays plein de merveilles. Qui suis-je ?|Alice||Je rencontre un chat qui sourit.
+2|Je suis une sirène qui rêve de vivre sur la terre avec les humains. Qui suis-je ?|la Petite Sirène|ariel;petite sirène|Je donne ma voix à une sorcière.
+2|Je porte une cape rouge et j'apporte une galette et un petit pot de beurre à ma grand-mère. Qui suis-je ?|le Petit Chaperon rouge|chaperon rouge|Le loup m'attend dans le lit.
+2|J'ai été empereur des Français et j'ai perdu la bataille de Waterloo. Qui suis-je ?|Napoléon|napoleon bonaparte;bonaparte|On me représente souvent la main dans mon gilet.
+2|Je suis une jeune paysanne qui a entendu des voix et a mené l'armée contre les Anglais. Qui suis-je ?|Jeanne d'Arc|jeanne|On m'appelle la Pucelle d'Orléans.
+2|J'ai été le premier homme à marcher sur la Lune, en 1969. Qui suis-je ?|Neil Armstrong|armstrong|J'ai dit : « C'est un petit pas pour l'homme ».
+2|J'ai traversé l'océan Atlantique en 1492 et je suis arrivé en Amérique en croyant être en Inde. Qui suis-je ?|Christophe Colomb|colomb|Mes bateaux s'appelaient la Santa María, la Pinta et la Niña.
+2|J'ai peint La Joconde et j'ai dessiné des machines volantes. Qui suis-je ?|Léonard de Vinci|leonard de vinci;de vinci;leonardo|J'étais un génie italien de la Renaissance.
+2|J'ai découvert le vaccin contre la rage. Qui suis-je ?|Louis Pasteur|pasteur|Un institut porte mon nom.
+2|J'ai découvert le radium avec mon mari Pierre et j'ai reçu deux prix Nobel. Qui suis-je ?|Marie Curie|curie|J'étais d'origine polonaise.
+2|On m'appelait le Roi-Soleil et j'ai fait construire le château de Versailles. Qui suis-je ?|Louis XIV|louis 14;louis quatorze|J'ai régné plus de 72 ans.
+2|Je suis une immense tombe de pierre en forme de triangle construite pour les pharaons. Qui suis-je ?|une pyramide|pyramides|Les plus célèbres sont à Gizeh.
+2|Je suis un grand reptile qui a disparu il y a 66 millions d'années. Qui suis-je ?|un dinosaure|dinosaures|On retrouve mes os sous forme de fossiles.
+2|Je suis un dinosaure carnivore géant, avec de tout petits bras et d'énormes dents. Qui suis-je ?|le tyrannosaure|t-rex;tyrannosaurus;tyrannosaure rex|Mon nom veut dire « lézard tyran ».
+2|Je suis le pays qui a la forme d'une botte. Qui suis-je ?|l'Italie|italie|On y mange des pâtes et des pizzas.
+2|On m'appelle le pays du Soleil-Levant. Qui suis-je ?|le Japon|japon|Ma capitale est Tokyo.
+2|Je suis le plus grand pays du monde par la taille. Qui suis-je ?|la Russie|russie|Je suis à cheval sur l'Europe et l'Asie.
+2|Je suis la plus haute montagne du monde. Qui suis-je ?|l'Everest|everest;mont everest|Je suis dans l'Himalaya.
+2|Je suis le plus haut sommet des Alpes, entre la France et l'Italie. Qui suis-je ?|le mont Blanc|mont blanc|Mon nom vient de ma couleur.
+2|Je suis le plus grand désert chaud du monde, en Afrique. Qui suis-je ?|le Sahara|sahara|Mes dunes de sable sont immenses.
+2|Je suis le pays des kangourous et des koalas. Qui suis-je ?|l'Australie|australie|Je suis aussi un continent.
+2|Je suis une ville italienne construite sur l'eau, pleine de canaux et de gondoles. Qui suis-je ?|Venise|venezia|On y circule en bateau.
+2|Je suis le plus long fleuve d'Afrique, il traverse l'Égypte. Qui suis-je ?|le Nil|nil|Les pharaons vivaient sur mes rives.
+2|Je suis le pays de la Grande Muraille. Qui suis-je ?|la Chine|chine|Je suis le pays où vivent les pandas.
+2|Je suis une immense statue verte qui tient une torche, à l'entrée de New York. Qui suis-je ?|la statue de la Liberté|statue de la liberte|La France l'a offerte aux États-Unis.
+2|Je suis l'eau quand elle devient solide à cause du froid. Qui suis-je ?|la glace|glaçon|Je fonds au soleil.
+2|Je suis la force invisible qui fait tomber les objets vers le sol. Qui suis-je ?|la gravité|pesanteur;gravitation|Newton m'a comprise grâce à une pomme.
+2|Je suis la planète la plus proche du Soleil. Qui suis-je ?|Mercure||Je suis aussi la plus petite planète.
+2|J'ai trois côtés et trois angles. Qui suis-je ?|un triangle|triangles|Je peux être équilatéral.
+2|J'ai quatre côtés égaux et quatre angles droits. Qui suis-je ?|un carré|carre|Je suis un rectangle un peu spécial.
+2|Je suis une figure toute ronde, sans début ni fin. Qui suis-je ?|un cercle|rond|On me trace avec un compas.
+2|Je suis le nombre de pattes d'une araignée. Qui suis-je ?|huit|8|C'est aussi le nombre de bras de la pieuvre.
+2|Je suis le nombre de jours dans une année qui n'est pas bissextile. Qui suis-je ?|365|trois cent soixante-cinq;trois cent soixante cinq|Les années bissextiles en ont un de plus.
+2|Je suis le nombre de continents qu'on compte le plus souvent à l'école en France. Qui suis-je ?|cinq|5|Ils sont représentés par les anneaux olympiques.
+2|J'ai un chapeau mais pas de tête, un pied mais pas de chaussure, et je pousse dans les bois après la pluie. Qui suis-je ?|un champignon|champignons|Certains sont mortels, attention !
+2|J'ai des ailes mais je ne vole pas, et je tourne avec le vent pour moudre le grain. Qui suis-je ?|un moulin|moulin à vent|Don Quichotte me prenait pour un géant.
+2|J'ai des branches, mais pas de feuilles. On me pose sur le nez. Qui suis-je ?|des lunettes|lunette|J'ai deux verres.
+2|J'ai un œil mais je ne vois rien, et je traîne toujours un fil derrière moi. Qui suis-je ?|une aiguille|aiguille à coudre|Je sers à coudre.
+2|J'ai une tête et une queue, mais pas de corps. Qui suis-je ?|une pièce de monnaie|pièce;piece;pile ou face|On me lance pour choisir.
+2|J'ai un cou mais pas de tête, et on boit ce qu'il y a dans mon ventre. Qui suis-je ?|une bouteille|bouteilles|On me bouche avec un bouchon.
+2|Je suis plein de trous et pourtant je garde l'eau. Qui suis-je ?|une éponge|eponge|On me presse pour me vider.
+2|J'ai beaucoup de touches mais je n'ouvre aucune porte. Qui suis-je ?|un clavier|piano;clavier d'ordinateur|On tape sur moi.
+2|Je mesure le temps avec du sable qui coule. Qui suis-je ?|un sablier|sabliers|Il faut me retourner.
+2|Plus on m'enlève de terre, plus je deviens grand. Qui suis-je ?|un trou|trous|On me creuse avec une pelle.
+2|On m'attrape mais on ne peut jamais me lancer. Qui suis-je ?|un rhume|rhume;la grippe|Je fais éternuer.
+2|J'ai un pouce et quatre doigts, mais je ne suis pas vivant. Qui suis-je ?|un gant|gants|Je tiens chaud à la main.
+2|Je te suis partout quand il fait beau, mais je disparais dans le noir. Qui suis-je ?|ton ombre|ombre|Je suis noire et j'ai ta forme.
+2|Je me lève le matin sans réveil et je me couche le soir sans lit. Qui suis-je ?|le soleil|soleil|Je me lève à l'est.
+2|Quelle est la couleur du cheval blanc d'Henri IV ?|blanc|blanche|La réponse est dans la question.
+2|Qu'est-ce qui est le plus lourd : un kilo de plumes ou un kilo de plomb ?|aucun, ils pèsent pareil|pareil;les deux;aucun;même poids;ils pèsent pareil;la même chose;egal|Un kilo, c'est un kilo.
+2|Je suis une boîte sans charnière, sans clé ni couvercle, et pourtant un trésor doré est caché à l'intérieur. Qui suis-je ?|un œuf|oeuf;œuf|Le trésor, c'est le jaune.
+2|Je cours sans jambes, j'ai un lit mais je ne dors jamais, et j'ai une embouchure mais je ne mange pas. Qui suis-je ?|une rivière|fleuve;riviere|Je vais jusqu'à la mer.
+2|Je suis un petit fruit rouge avec un noyau, et je pends souvent par deux au bout de ma queue. Qui suis-je ?|une cerise|cerises|On me met parfois aux oreilles comme des boucles.
+2|On me trouve dans le ciel la nuit, je scintille et je peux filer. Qui suis-je ?|une étoile|étoile filante;etoile|On fait un vœu quand je file.
+2|Je suis blanc et noir, je me lis, et j'apporte les nouvelles chaque matin. Qui suis-je ?|un journal|journaux;quotidien|On me trouve au kiosque.
+2|Je suis une longue file de voitures arrêtées sur la route. Qui suis-je ?|un embouteillage|bouchon;bouchons|Cela arrive souvent pendant les départs en vacances.
+2|Je suis une danse en tutu, sur la pointe des pieds. Qui suis-je ?|la danse classique|ballet;danse classique|On danse sur Le Lac des cygnes.
+2|Je suis le sport où l'on court, saute et lance, au stade. Qui suis-je ?|l'athlétisme|athletisme|Je suis la reine des Jeux olympiques.
+2|Je suis une grande course à vélo à travers la France, en juillet. Qui suis-je ?|le Tour de France|tour de france|Le premier porte un maillot jaune.
+2|Je suis une fête où l'on se déguise et où l'on lance des confettis. Qui suis-je ?|le carnaval|mardi gras|On y défile dans la rue.
+2|Je suis la fête où les enfants cherchent des œufs en chocolat dans le jardin. Qui suis-je ?|Pâques|paques|Les cloches reviennent de Rome.
+2|Je suis le jour où l'on souffle ses bougies et où l'on reçoit des cadeaux. Qui suis-je ?|un anniversaire|anniversaire|Je reviens une fois par an.
+2|Je suis le mois le plus court de l'année. Qui suis-je ?|février|fevrier|Je n'ai que 28 ou 29 jours.
+2|Je suis le premier mois de l'année. Qui suis-je ?|janvier||Je commence par le jour de l'An.
+2|Je suis le jour qui vient après mercredi. Qui suis-je ?|jeudi||Je suis le quatrième jour de la semaine.
+2|Je suis une langue qu'on parle avec les mains. Qui suis-je ?|la langue des signes|langue des signes;LSF|Les personnes sourdes l'utilisent.
+2|Je suis l'écriture en petits points en relief que les aveugles lisent avec les doigts. Qui suis-je ?|le braille|braille|Mon nom vient de mon inventeur, un jeune Français.
+2|Je suis un grand bâtiment où l'on vend de tout, avec des caddies. Qui suis-je ?|un supermarché|supermarche;hypermarché;magasin|On y passe à la caisse.
+2|Je suis la pièce de la maison où l'on prépare à manger. Qui suis-je ?|la cuisine|cuisines|On y trouve le four.
+2|Je suis l'endroit de l'école où l'on joue pendant la récréation. Qui suis-je ?|la cour de récréation|cour;cour de récré;préau|La cloche sonne quand c'est fini.
+2|Je suis la langue que parlaient les Romains. Qui suis-je ?|le latin|latin|Beaucoup de mots français viennent de moi.
+2|Je suis l'instrument qui donne le « la » à tout l'orchestre au début du concert. Qui suis-je ?|le hautbois|hautbois|Je suis un instrument à vent en bois.
+2|Je dirige tous les musiciens, mais je ne joue d'aucun instrument : j'agite seulement une petite baguette. Qui suis-je ?|un chef d'orchestre|chef d'orchestre|Les musiciens me regardent.
+2|Je suis l'ancien nom de la monnaie de la France, avant l'euro. Qui suis-je ?|le franc|franc;francs|On l'a utilisé jusqu'en 2002.
+2|Je suis le pays qui a pour capitale Madrid. Qui suis-je ?|l'Espagne|espagne|On y danse le flamenco.
+2|Je suis l'oiseau qui est le symbole de la France. Qui suis-je ?|le coq|coq gaulois|On me voit sur les maillots des équipes de France.
+2|Je suis l'arbre dont les feuilles sont sur le drapeau du Canada. Qui suis-je ?|l'érable|erable|On fait un sirop sucré avec ma sève.
+2|Je suis la couleur qu'on obtient en mélangeant du bleu et du jaune. Qui suis-je ?|le vert|vert|C'est la couleur de l'herbe.
+2|Je suis la couleur qu'on obtient en mélangeant du rouge et du blanc. Qui suis-je ?|le rose|rose|C'est la couleur de la barbe à papa.
+2|Je suis le contraire du jour. Qui suis-je ?|la nuit|nuit|On voit les étoiles pendant moi.
+3|Plus j'ai de gardiens, moins je suis gardé. Qui suis-je ?|un secret|secrets|On le confie à quelqu'un de confiance.
+3|Je commence la nuit et je termine le matin. Qui suis-je ?|la lettre N|n;lettre n|Regarde bien l'écriture des mots.
+3|On me trouve une fois dans une minute, deux fois dans un moment, et jamais dans cent ans. Qui suis-je ?|la lettre M|m;lettre m|Compte les lettres.
+3|J'ai des villes sans maisons, des forêts sans arbres et des rivières sans eau. Qui suis-je ?|une carte|carte géographique;plan;atlas|On me déplie pour trouver son chemin.
+3|Je disparais dès qu'on prononce mon nom. Qui suis-je ?|le silence|silence|Chut !
+3|Je t'appartiens, mais les autres l'utilisent beaucoup plus que toi. Qui suis-je ?|ton prénom|prenom;nom;mon prénom|On t'appelle avec.
+3|Je peux remplir une pièce entière sans prendre aucune place. Qui suis-je ?|la lumière|lumiere|J'arrive quand on appuie sur l'interrupteur.
+3|Je suis toujours devant toi, mais tu ne peux jamais me voir. Qui suis-je ?|l'avenir|futur;le futur;demain|Personne ne me connaît à l'avance.
+3|Plus il y en a, moins on voit. Qui suis-je ?|l'obscurité|obscurite;le noir;la nuit;les ténèbres;brouillard|Allume la lumière pour me chasser.
+3|Je monte, je monte, mais je ne redescends jamais. Qui suis-je ?|l'âge|age;mon âge|Je grandis à chaque anniversaire.
+3|Le matin je marche à quatre pattes, à midi sur deux, et le soir sur trois. Qui suis-je ?|l'homme|humain;l'être humain;homme|C'est l'énigme du Sphinx : le soir, on s'aide d'une canne.
+3|Je parle sans bouche et j'entends sans oreilles, et je réponds dans la montagne. Qui suis-je ?|l'écho|echo|Je répète tes derniers mots.
+3|Plus je suis chaud, plus je suis frais. Qui suis-je ?|le pain|pain;baguette|On m'achète le matin.
+3|Je fais le tour de la maison sans jamais bouger. Qui suis-je ?|le mur|mur;la clôture;cloture;haie;barrière|Je suis tout autour.
+3|On me jette quand on a besoin de moi et on me remonte quand on n'a plus besoin de moi. Qui suis-je ?|une ancre|ancre|Je retiens les bateaux.
+3|Je suis noir quand on m'achète, rouge quand on m'utilise et gris quand on me jette. Qui suis-je ?|le charbon|charbon|Je brûle dans le poêle.
+3|J'ai des milliers d'oreilles mais je n'entends rien. Qui suis-je ?|un champ de blé|blé;champ de ble;ble|Mes oreilles s'appellent des épis.
+3|Je suis léger comme une plume, mais même la personne la plus forte ne peut pas me retenir longtemps. Qui suis-je ?|le souffle|respiration;l'air;souffle|Essaie de ne pas respirer.
+3|Plus tu en fais, plus tu en laisses derrière toi. Qui suis-je ?|des pas|pas;les pas;empreintes;traces|On en laisse dans le sable.
+3|Je peux faire le tour du monde en restant toujours dans un coin. Qui suis-je ?|un timbre|timbres|Je suis collé sur une enveloppe.
+3|J'ai treize cœurs mais aucun organe. Qui suis-je ?|un jeu de cartes|cartes;jeu de carte|On me mélange avant de jouer.
+3|J'ai une langue mais je ne parle pas, et je vais partout où tu vas. Qui suis-je ?|une chaussure|chaussures;soulier;basket|On me lace.
+3|J'ai toujours faim et il faut me nourrir sans cesse, mais si tu me donnes à boire, je meurs. Qui suis-je ?|le feu|feu;flamme|Je mange du bois.
+3|Je n'ai jamais été vivante, et pourtant je peux mourir. Qui suis-je ?|une pile|pile;batterie|On me recharge parfois.
+3|Je passe devant le soleil sans jamais faire d'ombre. Qui suis-je ?|le vent|vent;l'air|On ne me voit pas.
+3|J'ai des yeux mais je ne vois rien, et je pousse sous la terre. Qui suis-je ?|une pomme de terre|patate;pommes de terre|Mes yeux sont mes germes.
+3|De quoi est faite une serre, si une maison rouge est faite de briques rouges et une maison bleue de briques bleues ?|de verre|verre;du verre|On y fait pousser des plantes.
+3|Je suis grande le matin, petite à midi et de nouveau grande le soir. Qui suis-je ?|l'ombre|ombre;mon ombre|Tout dépend de la place du soleil.
+3|On peut me tenir sans jamais me toucher. Qui suis-je ?|une promesse|promesse;sa parole;parole|Il ne faut pas la trahir.
+3|Je tombe chaque soir sans jamais me faire mal. Qui suis-je ?|la nuit|nuit|Ensuite, vient le jour.
+3|Le père de Marie a cinq filles : Lala, Lélé, Lili, Lolo… Comment s'appelle la cinquième ?|Marie|marie|Relis le début.
+3|Si tu dépasses le deuxième dans une course, à quelle place es-tu ?|deuxième|2;second;seconde;2e;deuxieme|Tu prends sa place, pas celle du premier.
+3|Combien de mois de l'année ont 28 jours ?|tous les mois|12;douze;tous|Février n'est pas le seul…
+3|Un berger a 17 moutons. Tous meurent sauf 9. Combien lui en reste-t-il ?|9|neuf|Lis bien « tous sauf ».
+3|Je suis un nombre : multiplie-moi par n'importe quel nombre, le résultat sera toujours moi. Qui suis-je ?|zéro|0;zero|Je ne vaux rien tout seul.
+3|Combien de fois peut-on enlever 5 de 25 ?|une seule fois|une fois;1;une|Après, ce n'est plus 25.
+3|Qu'est-ce qui commence par E, finit par E et ne contient qu'une seule lettre ?|une enveloppe|enveloppe|La lettre est dedans.
+3|Quel mot est toujours mal écrit dans le dictionnaire ?|mal|le mot mal|La réponse est dans la question.
+3|Un avion s'écrase exactement sur la frontière entre la France et l'Espagne. Où enterre-t-on les survivants ?|nulle part|on ne les enterre pas;nul part;aucun endroit|Ils sont vivants !
+3|Combien d'animaux de chaque espèce Moïse a-t-il emmenés dans l'arche ?|aucun|zéro;0;aucun animal;personne|Ce n'est pas lui qui a construit l'arche.
+3|Deux pères et deux fils vont à la pêche, mais ils ne sont que trois. Comment est-ce possible ?|grand-père, père et fils|grand-père;grand pere;grand-pere;trois générations|Un des pêcheurs est à la fois père et fils.
+3|Je suis enfermée dans du bois et pourtant tout le monde m'utilise pour écrire. Qui suis-je ?|la mine du crayon|mine;graphite;mine de crayon|On me taille.
+3|Qu'est-ce qui monte quand la pluie tombe ?|un parapluie|parapluies|On l'ouvre au-dessus de sa tête.
+3|Je suis toujours mouillée quand je sèche. Qui suis-je ?|une serviette|serviette de bain;serviettes|On s'en sert après le bain.
+3|J'ai des racines que personne ne voit, je suis plus haute que les arbres, et pourtant je ne pousse jamais. Qui suis-je ?|une montagne|montagnes;mont|On grimpe jusqu'à mon sommet.
+3|J'ai un pied, mais pas de chaussure ; un dos, mais je ne m'allonge jamais. On s'assoit sur moi. Qui suis-je ?|une chaise|chaises;tabouret|J'ai souvent quatre pieds.
+3|Mon premier est un métal précieux, mon second est un habitant du ciel avec des ailes, et mon tout est un fruit. Qui suis-je ?|une orange|orange|or + ange
+3|Mon premier est un rongeur, mon second est le contraire de tard, et mon tout ramasse les feuilles. Qui suis-je ?|un râteau|rateau|rat + tôt
+3|Mon premier miaule, mon second est le contraire de tard, et mon tout est la maison des rois. Qui suis-je ?|un château|chateau|chat + tôt
+3|Mon premier miaule, mon second recouvre tout ton corps, et mon tout se porte sur la tête. Qui suis-je ?|un chapeau|chapeau|chat + peau
+3|Mon premier sert à boire, mon second est la cloche qui sonne pour les morts, et mon tout rend les routes glissantes. Qui suis-je ?|le verglas|verglas|verre + glas
+3|Mon premier fait la roue, mon second est derrière ta chaussure, et mon tout se porte sur les jambes. Qui suis-je ?|un pantalon|pantalon|paon + talon
+3|Mon premier est blanc et se boit, mon second vient du verbe tuer, et mon tout se mange en salade. Qui suis-je ?|une laitue|laitue;salade|lait + tue
+3|Mon premier est un petit légume vert et rond, mon second s'entend avec les oreilles, et mon tout vit dans l'eau. Qui suis-je ?|un poisson|poisson|pois + son
+3|Mon premier est salé et plein de vagues, mon second est un article, et mon tout est un oiseau noir au bec jaune. Qui suis-je ?|un merle|merle|mer + le
+3|Mon premier transporte des voyageurs sur la route, mon second a quatre pieds, et mon tout se porte sur le dos pour aller à l'école. Qui suis-je ?|un cartable|cartable|car + table
+3|Mon premier est une ancienne petite pièce de monnaie, mon second vient du verbe rire, et mon tout adore le fromage. Qui suis-je ?|une souris|souris|sou + ri
+3|Mon premier sert à dormir, mon second est un pronom, et mon tout est le roi des animaux. Qui suis-je ?|un lion|lion|lit + on
+3|Mon premier est un rongeur, mon second vient du verbe dire, et mon tout est un petit légume rouge et piquant. Qui suis-je ?|un radis|radis|rat + dis
+3|Mon premier se lance au jeu de l'oie, mon second vient du verbe servir, et mon tout est plein de sable. Qui suis-je ?|le désert|desert|dé + sert
+3|Mon premier est un oiseau qui aime ce qui brille, mon second vient du verbe mentir, et mon tout brûle la bouche. Qui suis-je ?|un piment|piment|pie + ment
+3|Mon premier relie la tête au corps, mon second est le contraire de tard, et mon tout coupe la viande. Qui suis-je ?|un couteau|couteau|cou + tôt
+3|Mon premier n'est pas dur, mon second est un adjectif possessif, et mon tout fait « bêê ». Qui suis-je ?|un mouton|mouton|mou + ton
+3|Mon premier est un petit insecte qui vit dans les cheveux, mon second est un article, et mon tout pond des œufs. Qui suis-je ?|une poule|poule|pou + le
+3|Mon premier est un champ d'herbe, mon second vient du verbe sentir, et mon tout est un cadeau. Qui suis-je ?|un présent|present;cadeau|pré + sent
+3|Mon premier est le contraire de haut, mon second est la façon dont on parle, et mon tout sert de canne. Qui suis-je ?|un bâton|baton|bas + ton
+3|Mon premier assaisonne les plats, mon second vient du verbe rire, et mon tout est un légume vert qu'on croque. Qui suis-je ?|le céleri|celeri|sel + ri
+3|Je suis à la fois un fruit, une couleur et une ville du sud de la France. Qui suis-je ?|une orange|Orange|Ma ville a un célèbre théâtre romain.
+3|Je suis un nombre : si tu m'ajoutes à moi-même, tu obtiens la même chose que si tu me multiplies par moi-même. Qui suis-je ?|deux|2;zéro;0|Essaie avec de tout petits nombres.
+3|J'ai des feuilles mais je ne suis pas un arbre, j'ai un dos mais pas de jambes. Qui suis-je ?|un livre|livres;cahier|On me tourne les pages.
+3|J'ai des mains mais je ne peux pas applaudir. Qui suis-je ?|une horloge|pendule;montre|Mes mains s'appellent des aiguilles.
+3|Je vais et je viens, je passe partout, mais je ne bouge jamais. Qui suis-je ?|une route|chemin;rue;route|Les voitures roulent sur moi.
+3|On me prend avant de me donner. Qui suis-je ?|la parole|parole|On lève le doigt pour me demander en classe.
+3|Je suis un instrument que l'on entend mais qu'on ne peut ni voir ni toucher. Qui suis-je ?|la voix|voix|On s'en sert pour chanter.
+3|Qu'est-ce qui a un tronc mais pas de feuilles, et qui part en voyage ?|une valise|valises;malle|Le mot « tronc » ne veut pas dire arbre ici : pense à une grosse malle.
+3|Qu'est-ce qui est à l'envers quand il est à l'endroit ?|le reflet|reflet;image dans le miroir;miroir|Regarde dans la glace.
+3|Qu'est-ce qui a une tête et un pied, mais pas de corps ?|un lit|lit|On pose la tête d'un côté et les pieds de l'autre.
+3|Plus on me lave, plus je suis sale. Qui suis-je ?|l'eau du bain|eau;l'eau|Je finis grise dans la baignoire.
+3|Qu'est-ce qui peut se briser sans même être touché ?|le cœur|coeur;une promesse;silence|Quand on est triste en amour…
+3|Je suis le fils de ta grand-mère, mais je ne suis pas ton oncle. Qui suis-je ?|ton père|papa;mon père;pere|Il est ton parent.
+3|Il y a trois pommes et tu en prends deux. Combien en as-tu ?|deux|2|Compte celles que tu as prises, pas celles qui restent.
+3|Un escargot monte un mur de 10 mètres. Chaque jour il monte de 3 mètres et chaque nuit il glisse de 2 mètres. En combien de jours arrive-t-il en haut ?|8 jours|8;huit;huit jours|Le dernier jour, il ne redescend pas.
+3|Si trois chats attrapent trois souris en trois minutes, combien de temps faut-il à cent chats pour attraper cent souris ?|trois minutes|3 minutes;3;trois|Chaque chat attrape sa souris.
+3|J'ai deux pieds, je ne marche pas, et je porte une grosse tête de lumière. Qui suis-je ?|un lampadaire|lampadaire;réverbère;reverbere|On me trouve dans les rues.
+3|Je suis au milieu de Paris et au tout début de Rome. Qui suis-je ?|la lettre R|r;lettre r|Regarde les lettres des mots.
+3|Je suis deux fois dans « année », une fois dans « semaine », et pas du tout dans « jour ». Qui suis-je ?|la lettre N|n;lettre n|Épelle les mots.
+3|Je suis au début de l'école et à la fin de la classe. Qui suis-je ?|la lettre E|e;lettre e;é|Épelle les deux mots.
+3|Je suis un chiffre : si on me retourne la tête en bas, je vaux trois de plus. Qui suis-je ?|six|6|Retourné, je ressemble à un neuf.
+3|J'ai des aiguilles mais je ne couds pas, je ne donne pas l'heure, et je reste vert en plein hiver. Qui suis-je ?|un sapin|sapin;pin|On me décore à Noël.
+3|On me pose sur la table, on me coupe et on me distribue, mais on ne me mange jamais. Qui suis-je ?|un jeu de cartes|cartes;paquet de cartes|On joue à la bataille avec moi.
+3|Je suis le seul endroit où jeudi arrive avant mercredi. Qui suis-je ?|le dictionnaire|dictionnaire;l'ordre alphabétique|Tout y est rangé par ordre alphabétique.
+3|Qu'est-ce que tout le monde fait en même temps, sans pouvoir s'arrêter ?|vieillir|grandir;respirer;prendre de l'âge|Chaque seconde compte.
+3|Je vole sans avoir d'ailes et je pleure sans avoir d'yeux. Qui suis-je ?|un nuage|nuages;nuage de pluie|Quand je pleure, il pleut.
+3|J'ai beaucoup de dents, je ne mange jamais, mais je coupe le bois. Qui suis-je ?|une scie|scies|Le menuisier m'utilise.
+3|Je suis en face de toi quand tu te regardes, mais je fais tout à l'envers. Qui suis-je ?|ton reflet|reflet|Je vis dans le miroir.
+3|J'ai quatre pieds, une tête et souvent des plumes, mais je ne vole jamais. Qui suis-je ?|un lit|lits|Les plumes sont dans mon oreiller.
+3|Je deviens plus petite à chaque fois que je travaille. Qui suis-je ?|une bougie|bougies;crayon;savon;gomme|Je fonds en éclairant.
+3|On dit que je suis à moitié vide ou à moitié plein, selon que tu es triste ou joyeux. Qui suis-je ?|un verre|verres|On boit dans moi.
+3|J'ai des pages mais je ne suis pas un roman, et des cases mais je ne suis pas un damier. Qui suis-je ?|une bande dessinée|bd;bédé;manga;bande dessinee|Mes personnages parlent dans des bulles.
+3|J'ai une bouche mais je ne mange jamais, et les rats se promènent sous moi dans la ville. Qui suis-je ?|une bouche d'égout|bouche d'egout;égout;egout|Je suis ronde et en métal, dans la rue.
+3|J'ai des bras mais pas de mains, un dos mais pas de ventre, et on s'assoit dans moi. Qui suis-je ?|un fauteuil|fauteuils;canapé|Je suis plus confortable qu'une chaise.
+3|On croit que j'ai un millier de jambes, mais j'en ai beaucoup moins. Je suis long et je me cache sous les pierres. Qui suis-je ?|un mille-pattes|mille pattes;millepattes;scolopendre|Mon nom exagère beaucoup.
+3|Je me lis pareil de gauche à droite et de droite à gauche, et je repère les avions dans le ciel. Qui suis-je ?|un radar|radar|Je me lis dans les deux sens.
+3|Je me lis pareil dans les deux sens, et je suis un petit bateau qu'on fait avancer avec une pagaie. Qui suis-je ?|un kayak|kayak|Les Inuits m'ont inventé.
+3|Je me lis pareil dans les deux sens, et je suis la saison des grandes vacances. Qui suis-je ?|l'été|ete;été|J'ai seulement trois lettres.
+3|Mon premier est un arbre toujours vert, mon second sert à porter de l'eau, et mon tout sert à peindre. Qui suis-je ?|un pinceau|pinceau|pin + seau
+3|Mon premier est le contraire de haut, mon second est le contraire de tard, et mon tout flotte sur l'eau. Qui suis-je ?|un bateau|bateau|bas + tôt
+3|Mon premier est un mot familier pour dire « garçon », mon second est le contraire de tard, et mon tout se mange au goûter. Qui suis-je ?|un gâteau|gateau|gars + tôt
+3|Mon premier est le cinquième mois de l'année, mon second s'entend avec les oreilles, et mon tout te protège de la pluie. Qui suis-je ?|une maison|maison|mai + son
+3|Mon premier est une grande fête où l'on danse, mon second est le contraire de court, et mon tout rebondit. Qui suis-je ?|un ballon|ballon|bal + long
