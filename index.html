@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Griffy&family=Caveat:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add,add_photo_alternate,air,animation,apps,arrow_back,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,bug_report,calendar_today,casino,chat,check,check_circle,chevron_right,close,close_fullscreen,contact_support,delete,done_all,edit,error,event,exposure_zero,flag,flip_to_front,format_color_fill,format_italic,format_size,fullscreen,fullscreen_exit,gradient,grid_view,help,hourglass_top,hub,image,keep,keep_off,landscape,lightbulb,link,mark_chat_unread,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,picture_in_picture_alt,pie_chart,play_arrow,public,push_pin,rate_review,remove,reorder,replay,restart_alt,save,schedule,search,send,settings,sports_esports,star,sticky_note_2,stop,support,swap_horiz,text_fields,timer,title,toll,touch_app,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add,add_photo_alternate,air,animation,apps,arrow_back,arrow_downward,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,bug_report,calendar_today,casino,chat,check,check_circle,checklist,chevron_right,close,close_fullscreen,contact_support,content_copy,crop_landscape,crop_portrait,delete,description,done_all,download,edit,emoji_symbols,error,event,expand_more,exposure_zero,find_replace,flag,flip_to_front,format_align_center,format_align_justify,format_align_left,format_align_right,format_bold,format_clear,format_color_fill,format_color_text,format_indent_decrease,format_indent_increase,format_ink_highlighter,format_italic,format_line_spacing,format_list_bulleted,format_list_numbered,format_size,format_strikethrough,format_underlined,fullscreen,fullscreen_exit,gradient,grid_view,help,horizontal_rule,hourglass_top,hub,image,insert_page_break,keep,keep_off,landscape,lightbulb,link,mark_chat_unread,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,picture_in_picture_alt,pie_chart,play_arrow,print,public,push_pin,quiz,rate_review,redo,remove,reorder,replay,restart_alt,save,schedule,search,send,settings,sports_esports,star,sticky_note_2,stop,subscript,superscript,support,swap_horiz,table,text_fields,timer,title,toll,touch_app,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
 <style>
 html,body{margin:0;height:100%;background:#05020a;overflow:hidden}
 a{color:inherit}a:hover{opacity:.8}
@@ -107,6 +107,8 @@ a{color:inherit}a:hover{opacity:.8}
  /* boîte à jeux */
 .fh-g-btn:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
 .fh-g-btn{transition:transform .2s cubic-bezier(.3,1.5,.5,1),filter .2s}
+.fh-pc-spin{animation:fh-pc-spin .3s linear infinite}@keyframes fh-pc-spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.fh-dock-b:hover{transform:translateY(-3px)}
 @keyframes fh-r-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .fh-r-no{animation:fh-r-fade .5s ease both}@keyframes fh-r-fade{from{opacity:1}to{opacity:.62}}
 .fh-r-ok{animation:fh-tabpop .6s cubic-bezier(.3,1.5,.5,1) both}
@@ -633,6 +635,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.34.0', d: '2026-11-27', items: ['Nouvelle barre de widgets en bas de l’écran de l’heure : note, page vierge, devinette, minuteur, chrono, sonomètre et pile ou face.|New widget bar at the bottom of the clock screen: note, blank page, riddle, timer, stopwatch, sound meter and coin flip.', 'Page vierge : un vrai traitement de texte avec plusieurs documents, styles, polices, couleurs, tableaux, images, listes à cocher, rechercher-remplacer et dictée. Export en PDF, en Word ou vers Google Docs.|Blank page: a real word processor with several documents, styles, fonts, colours, tables, images, checklists, find and replace, and dictation. Export to PDF, Word or Google Docs.'] },
   { v: '2.33.0', d: '2026-11-27', items: ['Nouveau jeu Devinettes : plus de 500 devinettes par langue (français, anglais, espagnol), une devinette du jour qui ne revient jamais deux fois, trois niveaux, un indice, et la création avec l’IA.|New Riddles game: over 500 riddles per language (French, English, Spanish), a riddle of the day that never repeats, three levels, a hint, and AI creation.', 'Créez vos propres devinettes, et épinglez la devinette du jour sur l’écran de l’heure.|Write your own riddles, and pin the riddle of the day to the clock screen.'] },
   { v: '2.32.1', d: '2026-11-26', items: ['Site plus réactif aux clics, surtout sur les ordinateurs anciens.|The site responds faster to clicks, especially on older computers.'] },
   { v: '2.32.0', d: '2026-11-26', items: ['Nouveau bouton « ? » en bas à droite : envoyez un avis, une question, un bug ou une idée au créateur du site, et recevez sa réponse ici.|New “?” button at the bottom right: send feedback, a question, a bug or an idea to the site’s creator, and get the reply right here.'] },
@@ -1009,7 +1012,7 @@ const T_RAW = {
   md_show: "Site ou image|Website or image|Sitio o imagen|Website oder Bild",
   md_mind: "Carte mentale|Mind map|Mapa mental|Mindmap",
   gRAiSub: "Décrivez le sujet, l’IA invente une devinette|Describe the topic, the AI makes up a riddle|Describa el tema, la IA inventa una adivinanza|Beschreibe das Thema, die KI erfindet ein Rätsel",
-  gRiddle: "Devinettes|Riddles|Adivinanzas|Rätsel", gRMine: "Mes devinettes|My riddles|Mis adivinanzas|Meine Rätsel", gRMake: "Créer ma devinette|Make my own riddle|Crear mi adivinanza|Eigenes Rätsel erstellen", gRMakeSub: "Écrivez la question, la réponse et un indice|Write the question, the answer and a hint|Escriba la pregunta, la respuesta y una pista|Frage, Antwort und Hinweis eingeben",
+  gRiddle: "Devinettes|Riddles|Adivinanzas|Rätsel", wDock: "Widgets|Widgets|Widgets|Widgets", wNote: "Note|Note|Nota|Notiz", wDoc: "Page vierge|Blank page|Página en blanco|Leere Seite", wRiddle: "Devinette|Riddle|Adivinanza|Rätsel", wTimer: "Minuteur|Timer|Temporizador|Timer", wSw: "Chrono|Stopwatch|Cronómetro|Stoppuhr", wSnd: "Sonomètre|Noise meter|Sonómetro|Lärmmesser", wCoin: "Pile ou face|Heads or tails|Cara o cruz|Kopf oder Zahl", wDocLoad: "Chargement de la page…|Loading the page…|Cargando la página…|Seite wird geladen…", gRMine: "Mes devinettes|My riddles|Mis adivinanzas|Meine Rätsel", gRMake: "Créer ma devinette|Make my own riddle|Crear mi adivinanza|Eigenes Rätsel erstellen", gRMakeSub: "Écrivez la question, la réponse et un indice|Write the question, the answer and a hint|Escriba la pregunta, la respuesta y una pista|Frage, Antwort und Hinweis eingeben",
   gREdT: "Ma devinette|My riddle|Mi adivinanza|Mein Rätsel", gREdQ: "La devinette|The riddle|La adivinanza|Das Rätsel", gREdQPh: "Ex. : Je suis plein de trous et pourtant je garde l’eau. Qui suis-je ?|E.g. I am full of holes but I still hold water. What am I?|Ej.: Estoy lleno de agujeros y aun así guardo el agua. ¿Qué soy?|Z. B. Ich bin voller Löcher und halte trotzdem Wasser. Was bin ich?", gREdA: "La réponse|The answer|La respuesta|Die Antwort", gREdAPh: "Ex. : une éponge|E.g. a sponge|Ej.: una esponja|Z. B. ein Schwamm", gREdAlts: "Autres réponses acceptées (facultatif, séparées par des virgules)|Other accepted answers (optional, separated by commas)|Otras respuestas aceptadas (opcional, separadas por comas)|Weitere akzeptierte Antworten (optional, durch Kommas getrennt)", gREdAltsPh: "Ex. : éponges, une éponge de mer|E.g. sponges, a sea sponge|Ej.: esponjas, una esponja de mar|Z. B. Schwämme", gREdH: "Un indice (facultatif)|A hint (optional)|Una pista (opcional)|Ein Hinweis (optional)", gREdHPh: "Ex. : On s’en sert pour faire la vaisselle.|E.g. You use it to wash the dishes.|Ej.: Se usa para fregar los platos.|Z. B. Man benutzt ihn zum Abwaschen.", gREdErr: "Il faut au moins la devinette et sa réponse.|You need at least the riddle and its answer.|Hacen falta al menos la adivinanza y su respuesta.|Mindestens das Rätsel und seine Antwort sind nötig.", gREdHelp: "Elle est enregistrée sur cet ordinateur.|It is saved on this computer.|Se guarda en este ordenador.|Es wird auf diesem Computer gespeichert.",
   gRKeep: "Garder dans mes devinettes|Keep in my riddles|Guardar en mis adivinanzas|In meinen Rätseln behalten", gRKept: "Ajoutée à vos devinettes|Added to your riddles|Añadida a sus adivinanzas|Zu Ihren Rätseln hinzugefügt", gRPin: "Épingler sur l’écran d’accueil|Pin to the home screen|Fijar en la pantalla principal|Auf dem Startbildschirm anheften", gRPinned: "Devinette du jour épinglée sur l’écran de l’heure|Riddle of the day pinned to the clock screen|Adivinanza del día fijada en la pantalla del reloj|Rätsel des Tages auf dem Uhrbildschirm angeheftet", gRUnpin: "Retirer de l’écran d’accueil|Remove from the home screen|Quitar de la pantalla principal|Vom Startbildschirm entfernen", gRReveal: "Voir la réponse|Show the answer|Ver la respuesta|Antwort zeigen", gRHide: "Cacher la réponse|Hide the answer|Ocultar la respuesta|Antwort verbergen", gRPlay: "Jouer|Play|Jugar|Spielen", gREdit: "Modifier|Edit|Editar|Bearbeiten", gRiddleSub: "Une devinette par jour, à résoudre ensemble|A riddle a day, to solve together|Una adivinanza al día, para resolver juntos|Ein Rätsel pro Tag, gemeinsam lösen",
   gRDay: "Devinette du jour|Riddle of the day|Adivinanza del día|Rätsel des Tages", gRDaySub: "Une nouvelle chaque jour, jamais la même deux fois|A new one every day, never the same twice|Una nueva cada día, nunca la misma dos veces|Jeden Tag ein neues, nie zweimal dasselbe", gRDayDone: "Déjà jouée aujourd’hui : on la revoit ?|Already played today: see it again?|Ya jugada hoy: ¿la vemos otra vez?|Heute schon gespielt: noch einmal ansehen?",
@@ -2068,7 +2071,7 @@ const BASE = {
   pos: 'c', datePos: 'below', gap: 100, msg: 'none', msgText: '', cities: [], progress: false, uiTheme: 'auto', autoHide: true, barHide: 'hide', hideDelay: 4, hideCursor: true,
   weird: 'none', weirdSpeed: 50, gridLit: '#4ade80', gridLine: '#ffffff', gridSize: 56, gridTilt: 52, gridTurn: -16, gridTrail: 50, gridIdle: true, mode: 'clock',
   coinFace: '', coinPile: '', coinSound: true, quality: 'medium', keys: true, decoTap: true, sky: 'auto', clockType: 'digital', anaNums: true, anaMins: false, anaColor: false, anaSec: true,
-  scene: 'winter', autoTheme: false, autoId: '', tmVisual: true, pinTimer: false, pinSw: false, pinSnd: false, pinRiddle: false, pinPos: {}, pinScale: {}, showType: '', showUrl: '', showMedia: '', showPos: null, showSize: 64, sndThr: 65, sndSens: 50, sndBeep: false, alarmSnd: 'chime', alarmVol: 90,
+  scene: 'winter', autoTheme: false, autoId: '', tmVisual: true, pinTimer: false, pinSw: false, pinSnd: false, pinRiddle: false, pinCoin: false, pinPos: {}, pinScale: {}, showType: '', showUrl: '', showMedia: '', showPos: null, showSize: 64, sndThr: 65, sndSens: 50, sndBeep: false, alarmSnd: 'chime', alarmVol: 90,
 };
 // Thème par défaut : Halloween
 const HALLOWEEN = { font: 'Creepster', dateFont: 'Griffy', weight: 400, letterSpacing: 3, color: '#ff7a18', dateColor: '#f1e4ff', dateOpacity: 80, accent: '#a855f7', sepAccent: true, gradText: true, grad1: '#ffc35c', grad2: '#ff4a00', glow: 0, glowColor: '#ff5a00', shadow: 30, anim: 'melt', bgType: 'spooky', bgColor: '#05020a', bg1: '#2a0e45', bg2: '#05020a', bg3: '#ff6a00', vignette: 50, grain: 16 };
@@ -2863,6 +2866,22 @@ class Component extends DCLogic {
     this.setS({ [k]: true, mode: 'clock' }); this.toast(which === 'timer' ? L.pinnedT : which === 'sound' ? L.pinnedSnd : L.pinnedS);
   };
   stopEv = (e) => { e.stopPropagation(); };
+  // ---------- page vierge (traitement de texte, docs.js chargé à la demande) ----------
+  docsOpen = () => { this.closeMenu(); if (this.state.tab) this.setState({ tab: null }); this.setState({ docs: true }); };
+  docsClose = () => { if (this.docsApi) { this.docsApi.destroy(); this.docsApi = null; } this.setState({ docs: false }); this.activity(); };
+  docsHost = (el) => {
+    if (!el) { if (this.docsApi) { this.docsApi.destroy(); this.docsApi = null; } return; }
+    if (this.docsApi) return;
+    const go = () => {
+      if (!el.isConnected || this.docsApi) return;
+      const s = this.state.s, dark = (this.lastBgL != null ? this.lastBgL : 1) < 0.4;
+      this.docsApi = window.FHDocs.open(el, { lang: s.uiLang, dark, accent: s.accent, locale: undefined, onClose: this.docsClose, toast: (m) => this.toast(m), fonts: ['Lexend', 'Fredoka', 'Caveat', 'Playfair Display', 'Merriweather', 'Nunito'], ensureFont: (f) => this.ensureFont && this.ensureFont(f) });
+    };
+    if (window.FHDocs) go();
+    else { const sc = document.createElement('script'); sc.src = './docs.js'; sc.onload = go; sc.onerror = () => { this.toast(this.L().gRLoadErr); this.setState({ docs: false }); }; document.head.appendChild(sc); }
+  };
+  coinPinFlip = () => { if (this.state.pinCoinBusy) return; this.setState({ pinCoinBusy: true, pinCoinRes: null }); setTimeout(() => this.setState({ pinCoinBusy: false, pinCoinRes: Math.random() < 0.5 ? 'face' : 'pile' }), 900); };
+  dockToggle = (k) => { const L = this.L(), on = !this.state.s[k]; this.setS({ [k]: on }); if (on) this.toast({ pinTimer: L.pinnedT, pinSw: L.pinnedS, pinSnd: L.pinnedSnd, pinCoin: L.wCoin, pinRiddle: L.gRPinned }[k]); if (k === 'pinRiddle' && on) this.rDayEnsure(this.gameLang()); if (k === 'pinSnd' && on) this.sndStart(); };
 
   // ---------- menus comme le clic droit de Windows : sur l'heure, la date, le fond, une note, une image, une carte ----------
   menuEls = [];
@@ -5360,6 +5379,7 @@ class Component extends DCLogic {
 
     // chrome
     const bgL = skyNight ? 0.1 : s.bgType === 'image' ? 0.05 : s.bgType === 'solid' || s.bgType === 'grid' ? lum(s.bgColor) : (lum(s.bg1) + lum(s.bg2)) / 2;
+    this.lastBgL = bgL;
     const dark = s.uiTheme === 'dark' || (s.uiTheme === 'auto' && bgL < 0.4);
     const spooky = s.bgType === 'spooky';
     const ui0 = dark
@@ -5654,7 +5674,7 @@ class Component extends DCLogic {
 
     // minuteur / chrono / sonomètre épinglés : cartes déplaçables et redimensionnables sur l'écran de l'heure
     let pinsEl = null;
-    if (pinView(mode) && (s.pinTimer || s.pinSw || s.pinSnd || s.pinRiddle)) {
+    if (pinView(mode) && (s.pinTimer || s.pinSw || s.pinSnd || s.pinRiddle || s.pinCoin)) {
       const ink = ui.fg, acc = s.accent, accInk = bestInk(acc), ff = stack(f);
       const pinPos = s.pinPos || {}, kOf = (id) => Math.max(PIN_K[0], Math.min(PIN_K[1], +(s.pinScale || {})[id] || 1));
       const right = !/r$/.test(s.pos), top = s.pos[0] === 'b';
@@ -5705,6 +5725,12 @@ class Component extends DCLogic {
         cards.push(card('pr', k, disk(k, E('span', { style: { fontSize: Math.round(28 * k) } }, '🧠'), { background: hexA(acc, 0.18) }), txt, L.gRDay,
           [rd ? ib('ans', st.pinRAns ? 'visibility_off' : 'visibility', st.pinRAns ? L.gRHide : L.gRReveal, () => this.setState({ pinRAns: !st.pinRAns }), true, k) : null,
             ib('open', 'open_in_full', L.openFull, () => { this.setMode('games'); this.rStart('day'); }, false, k), ib('x', 'close', L.gRUnpin, () => this.setS({ pinRiddle: false }), false, k)]));
+      }
+      if (s.pinCoin) {
+        const k = kOf('pc'), busy = !!st.pinCoinBusy, res = st.pinCoinRes;
+        cards.push(card('pc', k, disk(k, E('span', { className: busy ? 'fh-pc-spin' : '', style: { fontSize: Math.round(28 * k), display: 'inline-block' } }, '🪙'), { background: hexA(acc, 0.18) }),
+          E('span', { 'data-g': 'pcres', style: { animation: res ? 'fh-tabpop .5s cubic-bezier(.3,1.5,.5,1) both' : 'none', display: 'inline-block' } }, busy ? '…' : res ? (res === 'face' ? L.coinFace : L.coinPile) : '?'), L.wCoin,
+          [ib('go', 'casino', L.coinFlip, this.coinPinFlip, true, k), ib('x', 'close', L.unpin, () => this.setS({ pinCoin: false }), false, k)]));
       }
       // un seul conteneur plein écran : les cartes « rangées » s'empilent dans le coin, les autres sont posées où on les a lâchées
       pinsEl = E('div', { style: { position: 'absolute', inset: 0, zIndex: 6, display: 'flex', flexDirection: 'column', justifyContent: top ? 'flex-start' : 'flex-end', alignItems: right ? 'flex-end' : 'flex-start', gap: 10, padding: top ? '72px 18px 0' : right ? '0 18px 80px' : '0 18px 34px', boxSizing: 'border-box', pointerEvents: 'none' } }, cards);
@@ -6048,6 +6074,14 @@ class Component extends DCLogic {
 
     // ---------- bouton « ? » en bas à droite + sa fenêtre (avis, aide, bug, idée ; réponses du dev) ----------
     const fbEls = [];
+    if (st.docs) fbEls.push(E('div', { key: 'docs', ref: this.docsHost, 'data-menu': 'none', style: { position: 'absolute', inset: 0, zIndex: 76 } }));
+    else if (mode === 'clock' && !hidden && st.tour == null && !st.fb && !st.tab) {
+      const items = [['note', 'sticky_note_2', L.wNote, () => this.addNote(), false], ['doc', 'description', L.wDoc, this.docsOpen, false], ['riddle', 'quiz', L.wRiddle, () => this.dockToggle('pinRiddle'), s.pinRiddle], ['timer', 'hourglass_top', L.wTimer, () => this.dockToggle('pinTimer'), s.pinTimer], ['sw', 'timer', L.wSw, () => this.dockToggle('pinSw'), s.pinSw], ['snd', 'mic', L.wSnd, () => this.dockToggle('pinSnd'), s.pinSnd], ['coin', 'toll', L.wCoin, () => this.dockToggle('pinCoin'), s.pinCoin]];
+      fbEls.push(E('div', { key: 'dock', 'data-menu': 'none', 'data-g': 'dock', role: 'toolbar', 'aria-label': L.wDock, onPointerDown: (e) => e.stopPropagation(), onClick: (e) => e.stopPropagation(), style: { position: 'absolute', left: '50%', bottom: 14, transform: 'translateX(-50%)', zIndex: 45, display: 'flex', gap: 4, padding: 6, borderRadius: 999, background: ui.bar || (dark ? 'rgba(28,26,31,.8)' : 'rgba(255,255,255,.8)'), border: `1px solid ${ui.border}`, boxShadow: ui.shadow, backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', animation: 'fh-bar-fadein .4s ease both' } },
+        ...items.map(([k, icon, label, act, active]) => E('button', { key: k, type: 'button', className: 'fh-btn fh-dock-b', 'data-dock': k, title: label, 'aria-label': label, 'aria-pressed': active ? true : undefined, onClick: act,
+          style: { position: 'relative', width: 46, height: 46, padding: 0, border: 0, borderRadius: 999, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: active ? accUi : ui.fg, background: active ? hexA(s.accent, dark ? 0.3 : 0.2) : 'transparent', transition: 'transform .2s cubic-bezier(.3,1.5,.5,1), background .2s' } },
+          E('span', { style: { ...ICON, fontSize: 24 } }, icon), active ? E('span', { style: { position: 'absolute', bottom: 4, width: 5, height: 5, borderRadius: 99, background: accUi } }) : null))));
+    }
     {
       const f = st.fb, stop = (e) => e.stopPropagation(), font = (w, z) => `${w} ${z}px/1.35 Geist, system-ui, sans-serif`;
       const glass = { background: ui.bar || (dark ? 'rgba(28,26,31,.8)' : 'rgba(255,255,255,.8)'), border: `1px solid ${ui.border}`, boxShadow: ui.shadow, backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' };
