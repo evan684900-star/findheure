@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Griffy&family=Caveat:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add,add_photo_alternate,air,animation,apps,arrow_back,arrow_downward,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,bug_report,calendar_today,casino,chat,check,check_circle,checklist,chevron_right,close,close_fullscreen,contact_support,content_copy,crop_landscape,crop_portrait,delete,description,done_all,download,edit,emoji_symbols,error,event,expand_more,exposure_zero,find_replace,flag,flip_to_front,format_align_center,format_align_justify,format_align_left,format_align_right,format_bold,format_clear,format_color_fill,format_color_text,format_indent_decrease,format_indent_increase,format_ink_highlighter,format_italic,format_line_spacing,format_list_bulleted,format_list_numbered,format_size,format_strikethrough,format_underlined,fullscreen,fullscreen_exit,gradient,grid_view,help,horizontal_rule,hourglass_top,hub,image,insert_page_break,keep,keep_off,landscape,lightbulb,link,mark_chat_unread,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,picture_in_picture_alt,pie_chart,play_arrow,print,public,push_pin,quiz,rate_review,redo,remove,reorder,replay,restart_alt,save,schedule,search,send,settings,sports_esports,star,sticky_note_2,stop,subscript,superscript,support,swap_horiz,table,text_fields,timer,title,toll,touch_app,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add,add_photo_alternate,air,animation,apps,arrow_back,arrow_downward,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,bug_report,calendar_today,casino,chat,check,check_circle,checklist,chevron_right,close,close_fullscreen,contact_support,content_copy,crop_16_9,crop_din,crop_landscape,crop_portrait,crop_square,delete,description,done_all,download,edit,emoji_symbols,error,event,expand_more,exposure_zero,find_replace,flag,flip_to_front,format_align_center,format_align_justify,format_align_left,format_align_right,format_bold,format_clear,format_color_fill,format_color_text,format_indent_decrease,format_indent_increase,format_ink_highlighter,format_italic,format_line_spacing,format_list_bulleted,format_list_numbered,format_size,format_strikethrough,format_underlined,fullscreen,fullscreen_exit,gradient,grid_view,help,horizontal_rule,hourglass_top,hub,image,insert_page_break,keep,keep_off,landscape,lightbulb,link,mark_chat_unread,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,picture_in_picture_alt,pie_chart,play_arrow,print,public,push_pin,quiz,rate_review,redo,remove,reorder,replay,restart_alt,save,schedule,search,send,settings,sports_esports,star,sticky_note_2,stop,subscript,superscript,support,swap_horiz,table,text_fields,timer,title,toll,touch_app,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
 <style>
 html,body{margin:0;height:100%;background:#05020a;overflow:hidden}
 a{color:inherit}a:hover{opacity:.8}
@@ -109,6 +109,8 @@ a{color:inherit}a:hover{opacity:.8}
 .fh-g-btn{transition:transform .2s cubic-bezier(.3,1.5,.5,1),filter .2s}
 .fh-pc-spin{animation:fh-pc-spin .3s linear infinite,fh-pc-toss .9s cubic-bezier(.3,.7,.5,1) both}@keyframes fh-pc-spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}@keyframes fh-pc-toss{0%{translate:0 0}45%{translate:0 -34px}100%{translate:0 0}}
 .fh-pc-land{animation:fh-pc-land .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes fh-pc-land{0%{transform:scale(1.25,.75)}60%{transform:scale(.92,1.1)}100%{transform:none}}
+@keyframes fh-shake{20%{translate:-6px 0}40%{translate:5px 0}60%{translate:-4px 0}80%{translate:2px 0}}
+.fh-tile .fh-wb{transition:transform .18s cubic-bezier(.3,1.5,.5,1)}.fh-tile .fh-wb:hover{transform:scale(1.08)}.fh-tile .fh-wb:active{transform:scale(.88)}
 @keyframes fh-pin-out{to{opacity:0;transform:translateY(14px) scale(.85)}}
 @keyframes fh-dock-out{0%{transform:none;opacity:1}28%{transform:translateY(-3px) scale(1.02,.93)}85%{opacity:1}100%{transform:translateY(calc(100% + 24px)) scale(.84,1.06);opacity:0}}
 @keyframes fh-dock-in{0%{transform:translateY(calc(100% + 24px)) scale(.84,1.1);opacity:0}14%{opacity:1}58%{transform:translateY(-6px) scale(1.035,.94)}78%{transform:translateY(2px) scale(.992,1.015)}100%{transform:none;opacity:1}}
@@ -642,6 +644,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.35.0', d: '2026-11-29', items: ['Les widgets deviennent des tuiles comme sur un téléphone : petit carré, moyen ou grand. Tirez le coin en bas à droite pour changer la taille, ou faites un clic droit.|Widgets are now tiles like on a phone: small square, medium or large. Drag the bottom-right corner to resize, or right-click.', 'On peut répondre à la devinette du jour directement dans le widget : une mauvaise réponse est barrée en rouge, la bonne est entourée en vert. En grand, il y a aussi l’indice.|You can answer the riddle of the day right in the widget: a wrong guess is crossed out in red, the right one is circled in green. In large size there is also the hint.', 'Pile ou face compte les résultats, le chrono en grand affiche les tours.|Coin flip keeps a tally, and the large stopwatch shows laps.'] },
   { v: '2.34.1', d: '2026-11-29', items: ['La barre de widgets disparaît et revient avec le même rebond que la barre du haut, et ses boutons apparaissent un par un.|The widget bar hides and returns with the same bounce as the top bar, and its buttons pop in one by one.', 'Plus d’animations : la pièce est lancée en l’air, les widgets s’effacent en douceur, la page vierge s’ouvre et se ferme avec un glissement.|More animations: the coin is tossed in the air, widgets fade out smoothly, and the blank page slides open and closed.'] },
   { v: '2.34.0', d: '2026-11-27', items: ['Nouvelle barre de widgets en bas de l’écran de l’heure : note, page vierge, devinette, minuteur, chrono, sonomètre et pile ou face.|New widget bar at the bottom of the clock screen: note, blank page, riddle, timer, stopwatch, sound meter and coin flip.', 'Page vierge : un vrai traitement de texte avec plusieurs documents, styles, polices, couleurs, tableaux, images, listes à cocher, rechercher-remplacer et dictée. Export en PDF, en Word ou vers Google Docs.|Blank page: a real word processor with several documents, styles, fonts, colours, tables, images, checklists, find and replace, and dictation. Export to PDF, Word or Google Docs.'] },
   { v: '2.33.0', d: '2026-11-27', items: ['Nouveau jeu Devinettes : plus de 500 devinettes par langue (français, anglais, espagnol), une devinette du jour qui ne revient jamais deux fois, trois niveaux, un indice, et la création avec l’IA.|New Riddles game: over 500 riddles per language (French, English, Spanish), a riddle of the day that never repeats, three levels, a hint, and AI creation.', 'Créez vos propres devinettes, et épinglez la devinette du jour sur l’écran de l’heure.|Write your own riddles, and pin the riddle of the day to the clock screen.'] },
@@ -1020,7 +1023,7 @@ const T_RAW = {
   md_show: "Site ou image|Website or image|Sitio o imagen|Website oder Bild",
   md_mind: "Carte mentale|Mind map|Mapa mental|Mindmap",
   gRAiSub: "Décrivez le sujet, l’IA invente une devinette|Describe the topic, the AI makes up a riddle|Describa el tema, la IA inventa una adivinanza|Beschreibe das Thema, die KI erfindet ein Rätsel",
-  gRiddle: "Devinettes|Riddles|Adivinanzas|Rätsel", wDock: "Widgets|Widgets|Widgets|Widgets", wNote: "Note|Note|Nota|Notiz", wDoc: "Page vierge|Blank page|Página en blanco|Leere Seite", wRiddle: "Devinette|Riddle|Adivinanza|Rätsel", wTimer: "Minuteur|Timer|Temporizador|Timer", wSw: "Chrono|Stopwatch|Cronómetro|Stoppuhr", wSnd: "Sonomètre|Noise meter|Sonómetro|Lärmmesser", wCoin: "Pile ou face|Heads or tails|Cara o cruz|Kopf oder Zahl", wDocLoad: "Chargement de la page…|Loading the page…|Cargando la página…|Seite wird geladen…", gRMine: "Mes devinettes|My riddles|Mis adivinanzas|Meine Rätsel", gRMake: "Créer ma devinette|Make my own riddle|Crear mi adivinanza|Eigenes Rätsel erstellen", gRMakeSub: "Écrivez la question, la réponse et un indice|Write the question, the answer and a hint|Escriba la pregunta, la respuesta y una pista|Frage, Antwort und Hinweis eingeben",
+  gRiddle: "Devinettes|Riddles|Adivinanzas|Rätsel", wDock: "Widgets|Widgets|Widgets|Widgets", wSzS: "Petit|Small|Pequeño|Klein", wSzM: "Moyen|Medium|Mediano|Mittel", wSzL: "Grand|Large|Grande|Groß", wSize: "Taille du widget|Widget size|Tamaño del widget|Widget-Größe", wResize: "Glisser pour changer la taille|Drag to resize|Arrastre para cambiar el tamaño|Ziehen, um die Größe zu ändern", wTries: "{n} essai(s)|{n} guess(es)|{n} intento(s)|{n} Versuch(e)", wNote: "Note|Note|Nota|Notiz", wDoc: "Page vierge|Blank page|Página en blanco|Leere Seite", wRiddle: "Devinette|Riddle|Adivinanza|Rätsel", wTimer: "Minuteur|Timer|Temporizador|Timer", wSw: "Chrono|Stopwatch|Cronómetro|Stoppuhr", wSnd: "Sonomètre|Noise meter|Sonómetro|Lärmmesser", wCoin: "Pile ou face|Heads or tails|Cara o cruz|Kopf oder Zahl", wDocLoad: "Chargement de la page…|Loading the page…|Cargando la página…|Seite wird geladen…", gRMine: "Mes devinettes|My riddles|Mis adivinanzas|Meine Rätsel", gRMake: "Créer ma devinette|Make my own riddle|Crear mi adivinanza|Eigenes Rätsel erstellen", gRMakeSub: "Écrivez la question, la réponse et un indice|Write the question, the answer and a hint|Escriba la pregunta, la respuesta y una pista|Frage, Antwort und Hinweis eingeben",
   gREdT: "Ma devinette|My riddle|Mi adivinanza|Mein Rätsel", gREdQ: "La devinette|The riddle|La adivinanza|Das Rätsel", gREdQPh: "Ex. : Je suis plein de trous et pourtant je garde l’eau. Qui suis-je ?|E.g. I am full of holes but I still hold water. What am I?|Ej.: Estoy lleno de agujeros y aun así guardo el agua. ¿Qué soy?|Z. B. Ich bin voller Löcher und halte trotzdem Wasser. Was bin ich?", gREdA: "La réponse|The answer|La respuesta|Die Antwort", gREdAPh: "Ex. : une éponge|E.g. a sponge|Ej.: una esponja|Z. B. ein Schwamm", gREdAlts: "Autres réponses acceptées (facultatif, séparées par des virgules)|Other accepted answers (optional, separated by commas)|Otras respuestas aceptadas (opcional, separadas por comas)|Weitere akzeptierte Antworten (optional, durch Kommas getrennt)", gREdAltsPh: "Ex. : éponges, une éponge de mer|E.g. sponges, a sea sponge|Ej.: esponjas, una esponja de mar|Z. B. Schwämme", gREdH: "Un indice (facultatif)|A hint (optional)|Una pista (opcional)|Ein Hinweis (optional)", gREdHPh: "Ex. : On s’en sert pour faire la vaisselle.|E.g. You use it to wash the dishes.|Ej.: Se usa para fregar los platos.|Z. B. Man benutzt ihn zum Abwaschen.", gREdErr: "Il faut au moins la devinette et sa réponse.|You need at least the riddle and its answer.|Hacen falta al menos la adivinanza y su respuesta.|Mindestens das Rätsel und seine Antwort sind nötig.", gREdHelp: "Elle est enregistrée sur cet ordinateur.|It is saved on this computer.|Se guarda en este ordenador.|Es wird auf diesem Computer gespeichert.",
   gRKeep: "Garder dans mes devinettes|Keep in my riddles|Guardar en mis adivinanzas|In meinen Rätseln behalten", gRKept: "Ajoutée à vos devinettes|Added to your riddles|Añadida a sus adivinanzas|Zu Ihren Rätseln hinzugefügt", gRPin: "Épingler sur l’écran d’accueil|Pin to the home screen|Fijar en la pantalla principal|Auf dem Startbildschirm anheften", gRPinned: "Devinette du jour épinglée sur l’écran de l’heure|Riddle of the day pinned to the clock screen|Adivinanza del día fijada en la pantalla del reloj|Rätsel des Tages auf dem Uhrbildschirm angeheftet", gRUnpin: "Retirer de l’écran d’accueil|Remove from the home screen|Quitar de la pantalla principal|Vom Startbildschirm entfernen", gRReveal: "Voir la réponse|Show the answer|Ver la respuesta|Antwort zeigen", gRHide: "Cacher la réponse|Hide the answer|Ocultar la respuesta|Antwort verbergen", gRPlay: "Jouer|Play|Jugar|Spielen", gREdit: "Modifier|Edit|Editar|Bearbeiten", gRiddleSub: "Une devinette par jour, à résoudre ensemble|A riddle a day, to solve together|Una adivinanza al día, para resolver juntos|Ein Rätsel pro Tag, gemeinsam lösen",
   gRDay: "Devinette du jour|Riddle of the day|Adivinanza del día|Rätsel des Tages", gRDaySub: "Une nouvelle chaque jour, jamais la même deux fois|A new one every day, never the same twice|Una nueva cada día, nunca la misma dos veces|Jeden Tag ein neues, nie zweimal dasselbe", gRDayDone: "Déjà jouée aujourd’hui : on la revoit ?|Already played today: see it again?|Ya jugada hoy: ¿la vemos otra vez?|Heute schon gespielt: noch einmal ansehen?",
@@ -2795,7 +2798,7 @@ class Component extends DCLogic {
   cardUp = () => { if (!this.cardDrag) return; this.cardDrag = null; const st = this.state, p = st.showDrag; if (p) this.setS({ showPos: { x: p.x / st.vw, y: p.y / st.vh } }); this.setState({ showDrag: null }); };
   // cartes épinglées : glisser pour déplacer, double-clic pour les ranger dans le coin, − / + pour la taille
   pinDown = (e, id) => {
-    if (e.button !== 0 || (e.target.closest && e.target.closest('button'))) return;
+    if (e.button !== 0 || (e.target.closest && e.target.closest('button,input,[data-rsz],[data-q]'))) return;
     const r = e.currentTarget.getBoundingClientRect(); e.preventDefault();
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
     this.pinD = { id, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height, sx: e.clientX, sy: e.clientY, moved: false };
@@ -2813,6 +2816,31 @@ class Component extends DCLogic {
     if (d.moved && p) this.setS({ pinPos: { ...(st.s.pinPos || {}), [d.id]: { x: p.x / st.vw, y: p.y / st.vh } } });
     this.setState({ pinDrag: null });
   };
+  pinRCheck = () => {
+    const st = this.state, g = String(st.pinRG || '').trim(); if (!g) return;
+    const rl = this.gameLang(), rd = this.rDayGet(rl); if (!rd) return;
+    const ok = rMatch(g, { ...rd, alts: rd.alts || [] }, rl);
+    this.setState({ pinRG: '', pinRLast: g, pinRRes: ok ? 'ok' : 'no', pinRN: (st.pinRN || 0) + 1, pinRFlash: (st.pinRFlash || 0) + 1 });
+    if (ok) { const m = this.rMem(); if (m.day && m.day[rl]) { m.day[rl].done = true; this.rMemSet(m); } }
+  };
+  pinRszDown = (e, id, u, gap) => {
+    if (e.button !== 0) return; e.preventDefault(); e.stopPropagation();
+    const card = e.currentTarget.closest('.fh-card'), r = card.getBoundingClientRect();
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
+    this.pinR = { id, u, gap, x0: r.left, y0: r.top, w0: r.width, h0: r.height, sx: e.clientX, sy: e.clientY };
+  };
+  pinRszMove = (e) => {
+    const d = this.pinR; if (!d) return;
+    const w = Math.max(d.u * 0.8, Math.min(d.u * 2.4 + d.gap, d.w0 + e.clientX - d.sx)), h = Math.max(d.u * 0.8, Math.min(d.u * 2.4 + d.gap, d.h0 + e.clientY - d.sy));
+    this.setState({ pinRsz: { id: d.id, w, h } });
+  };
+  pinRszUp = () => {
+    const d = this.pinR; if (!d) return; this.pinR = null;
+    const p = this.state.pinRsz; this.setState({ pinRsz: null }); if (!p) return;
+    const cols = p.w > d.u * 1.5 ? 2 : 1, rows = p.h > d.u * 1.5 ? 2 : 1;
+    this.pinSetSize(d.id, rows === 2 ? 'L' : cols === 2 ? 'M' : 'S');
+  };
+  pinSetSize = (id, z) => this.setS({ pinSize: { ...(this.state.s.pinSize || {}), [id]: z } });
   pinReset = (id) => { const pp = { ...(this.state.s.pinPos || {}) }; delete pp[id]; this.setS({ pinPos: pp }); };
   pinZoom = (id, d) => { const ps = { ...(this.state.s.pinScale || {}) }; ps[id] = Math.round(Math.max(PIN_K[0], Math.min(PIN_K[1], (+ps[id] || 1) + d)) * 100) / 100; this.setS({ pinScale: ps }); };
   setMode = (m) => { if (this.state.s.mode !== m) this.setS({ mode: m }); if (m === 'sound') this.sndStart(); };
@@ -2888,7 +2916,7 @@ class Component extends DCLogic {
     if (window.FHDocs) go();
     else { const sc = document.createElement('script'); sc.src = './docs.js'; sc.onload = go; sc.onerror = () => { this.toast(this.L().gRLoadErr); this.setState({ docs: false }); }; document.head.appendChild(sc); }
   };
-  coinPinFlip = () => { if (this.state.pinCoinBusy) return; this.setState({ pinCoinBusy: true, pinCoinRes: null }); setTimeout(() => this.setState({ pinCoinBusy: false, pinCoinRes: Math.random() < 0.5 ? 'face' : 'pile' }), 900); };
+  coinPinFlip = () => { if (this.state.pinCoinBusy) return; this.setState({ pinCoinBusy: true, pinCoinRes: null }); setTimeout(() => { const r = Math.random() < 0.5 ? 'face' : 'pile', n = { pile: 0, face: 0, ...(this.state.pinCoinN || {}) }; n[r]++; this.setState({ pinCoinBusy: false, pinCoinRes: r, pinCoinN: n }); }, 900); };
   dockToggle = (k) => { const L = this.L(), on = !this.state.s[k]; if (!on) { const id = { pinTimer: 'pt', pinSw: 'ps', pinSnd: 'pn', pinRiddle: 'pr', pinCoin: 'pc' }[k]; if (this.state.pinOut === id) return; this.setState({ pinOut: id }); clearTimeout(this.pinOutT); this.pinOutT = setTimeout(() => { this.setState({ pinOut: null }); this.setS({ [k]: false }); }, 260); return; } this.setS({ [k]: on }); if (on) this.toast({ pinTimer: L.pinnedT, pinSw: L.pinnedS, pinSnd: L.pinnedSnd, pinCoin: L.wCoin, pinRiddle: L.gRPinned }[k]); if (k === 'pinRiddle' && on) this.rDayEnsure(this.gameLang()); if (k === 'pinSnd' && on) this.sndStart(); };
 
   // ---------- menus comme le clic droit de Windows : sur l'heure, la date, le fond, une note, une image, une carte ----------
@@ -5686,62 +5714,104 @@ class Component extends DCLogic {
       const ink = ui.fg, acc = s.accent, accInk = bestInk(acc), ff = stack(f);
       const pinPos = s.pinPos || {}, kOf = (id) => Math.max(PIN_K[0], Math.min(PIN_K[1], +(s.pinScale || {})[id] || 1));
       const right = !/r$/.test(s.pos), top = s.pos[0] === 'b';
-      const ib = (key, icon, title, onClick, primary, k) => E('button', { key, type: 'button', className: 'fh-btn', title, onClick, style: { width: Math.round(34 * k), height: Math.round(34 * k), padding: 0, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: primary ? 0 : `1px solid ${ui.border}`, background: primary ? acc : 'transparent', color: primary ? accInk : ui.fg2, cursor: 'pointer' } }, E('span', { style: { ...ICON, fontSize: Math.round(19 * k) } }, icon));
-      const tb = (key, icon, title, onClick) => E('button', { key, type: 'button', className: 'fh-btn', title, onClick, style: { width: 28, height: 28, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: `1px solid ${ui.border}`, background: ui.panel, color: ui.fg, cursor: 'pointer', boxShadow: '0 4px 14px rgba(0,0,0,.25)' } }, E('span', { style: { ...ICON, fontSize: 16 } }, icon));
-      const card = (id, k, lead, big, label, btns, alarm) => {
+      const ib = (key, icon, title, onClick, primary, k, big) => E('button', { key, type: 'button', className: 'fh-btn fh-wb', title, 'aria-label': title, onClick, style: { width: Math.round((big ? 44 : 34) * k), height: Math.round((big ? 44 : 34) * k), padding: 0, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: primary ? 0 : `1px solid ${ui.border}`, background: primary ? acc : 'transparent', color: primary ? accInk : ui.fg2, cursor: 'pointer' } }, E('span', { style: { ...ICON, fontSize: Math.round((big ? 24 : 19) * k) } }, icon));
+      const tb = (key, icon, title, onClick) => E('button', { key, type: 'button', className: 'fh-btn', title, 'aria-label': title, onClick, style: { width: 28, height: 28, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: `1px solid ${ui.border}`, background: ui.panel, color: ui.fg, cursor: 'pointer', boxShadow: '0 4px 14px rgba(0,0,0,.25)' } }, E('span', { style: { ...ICON, fontSize: 16 } }, icon));
+      const DEF_SZ = { pt: 'M', ps: 'M', pn: 'S', pr: 'M', pc: 'S' };
+      const szOf = (id) => ({ S: 1, M: 1, L: 1 })[(s.pinSize || {})[id]] ? s.pinSize[id] : DEF_SZ[id];
+      const row = (kids, extra) => E('div', { style: { display: 'flex', alignItems: 'center', gap: 6, ...extra } }, kids);
+      const fill = { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' };
+      const bigTxt = (txt, px, extra) => E('div', { style: { font: `${clampW(f, Math.max(400, wt))} ${Math.round(px)}px/1 ${ff}`, fontFeatureSettings: '"tnum" 1', whiteSpace: 'nowrap', direction: 'ltr', ...extra } }, txt);
+      const small = (txt, px, extra) => E('div', { style: { font: `500 ${Math.max(11, Math.round(px))}px/1.25 Geist, system-ui, sans-serif`, color: ui.fg2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', ...extra } }, txt);
+      // une tuile façon widget de téléphone : petit carré, moyen (2 × 1) ou grand carré (2 × 2)
+      const tile = (id, icon, title, body, o) => {
+        o = o || {};
+        const k = kOf(id), z = szOf(id), U = Math.round(158 * k), G = Math.round(12 * k), pad = Math.round(14 * k);
+        const rs = st.pinRsz && st.pinRsz.id === id ? st.pinRsz : null;
+        const W = rs ? rs.w : z === 'S' ? U : 2 * U + G, H = rs ? rs.h : z === 'L' ? 2 * U + G : U;
         const drag = st.pinDrag && st.pinDrag.id === id ? st.pinDrag : null, saved = pinPos[id];
         const free = drag || (saved ? { x: saved.x * st.vw, y: saved.y * st.vh } : null);
-        return E('div', { key: id, 'data-tour': 'pin-' + id, 'data-menu': 'pin:' + id, className: 'fh-card', title: L.pinMoveHint, onPointerDown: (e) => this.pinDown(e, id), onPointerMove: this.pinMove, onPointerUp: this.pinUp, onPointerCancel: () => this.pinUp(null), onDoubleClick: (e) => { if (!(e.target.closest && e.target.closest('button'))) this.pinReset(id); },
-          style: { position: free ? 'absolute' : 'relative', left: free ? Math.max(0, Math.min(st.vw - 80, free.x)) : undefined, top: free ? Math.max(0, Math.min(st.vh - 40, free.y)) : undefined, zIndex: drag ? 2 : 1, display: 'flex', alignItems: 'center', gap: Math.round(12 * k), padding: `${Math.round(10 * k)}px ${Math.round(10 * k)}px ${Math.round(10 * k)}px ${Math.round(12 * k)}px`, borderRadius: Math.round(14 + 4 * k), background: ui.panel, border: `1px solid ${alarm ? '#ef4444' : ui.border}`, backdropFilter: 'blur(22px) saturate(1.5)', WebkitBackdropFilter: 'blur(22px) saturate(1.5)', boxShadow: alarm ? '0 0 0 3px rgba(239,68,68,.35), 0 18px 50px rgba(0,0,0,.35)' : ui.shadow, color: ink, pointerEvents: 'auto', cursor: drag ? 'grabbing' : 'grab', touchAction: 'none', userSelect: 'none', animation: st.pinOut === id ? 'fh-pin-out .26s cubic-bezier(.5,0,.75,.3) forwards' : alarm ? 'fh-ring .8s ease-in-out infinite' : 'fh-note-in .45s cubic-bezier(.2,.9,.3,1.25) both' } },
-          lead,
-          E('div', { style: { display: 'flex', flexDirection: 'column', gap: Math.round(4 * k), minWidth: 0 } },
-            E('div', { style: { font: `${clampW(f, Math.max(400, wt))} ${Math.round(32 * k)}px/1 ${ff}`, fontFeatureSettings: '"tnum" 1', whiteSpace: 'nowrap', direction: 'ltr' } }, big),
-            E('div', { style: { font: `500 ${Math.max(11, Math.round(12 * k))}px/1.1 Geist, system-ui, sans-serif`, color: alarm ? '#ef4444' : ui.fg2, whiteSpace: 'nowrap' } }, label)),
-          E('div', { style: { display: 'flex', gap: Math.round(4 * k), marginLeft: Math.round(4 * k) } }, btns),
-          E('div', { className: 'fh-card-tools', style: { position: 'absolute', top: -14, right: -8, display: 'flex', gap: 4 } },
-            tb('sm', 'remove', L.clkSmaller, () => this.pinZoom(id, -0.2)), tb('bg', 'add', L.clkBigger, () => this.pinZoom(id, 0.2))));
+        const alarm = o.alarm, glow = o.glow;
+        return E('div', { key: id, 'data-tour': 'pin-' + id, 'data-menu': 'pin:' + id, 'data-size': z, className: 'fh-card fh-tile', title: L.pinMoveHint, onPointerDown: (e) => this.pinDown(e, id), onPointerMove: this.pinMove, onPointerUp: this.pinUp, onPointerCancel: () => this.pinUp(null), onDoubleClick: (e) => { if (!(e.target.closest && e.target.closest('button,input,[data-rsz]'))) this.pinReset(id); },
+          style: { position: free ? 'absolute' : 'relative', left: free ? Math.max(0, Math.min(st.vw - 80, free.x)) : undefined, top: free ? Math.max(0, Math.min(st.vh - 40, free.y)) : undefined, zIndex: drag || rs ? 3 : 1, width: W, height: H, flexShrink: 0, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: Math.round(6 * k), padding: pad, borderRadius: Math.round(30 * k), background: ui.panel, border: `1px solid ${alarm ? '#ef4444' : glow === 'ok' ? '#22c55e' : ui.border}`, backdropFilter: 'blur(22px) saturate(1.5)', WebkitBackdropFilter: 'blur(22px) saturate(1.5)', boxShadow: alarm ? '0 0 0 3px rgba(239,68,68,.35), 0 18px 50px rgba(0,0,0,.35)' : glow === 'ok' ? '0 0 0 3px rgba(34,197,94,.3), ' + ui.shadow : ui.shadow, color: ink, pointerEvents: 'auto', cursor: drag ? 'grabbing' : 'grab', touchAction: 'none', userSelect: 'none', overflow: 'visible', transition: rs ? 'none' : 'width .45s cubic-bezier(.3,1.3,.5,1), height .45s cubic-bezier(.3,1.3,.5,1), border-color .3s, box-shadow .3s', animation: st.pinOut === id ? 'fh-pin-out .26s cubic-bezier(.5,0,.75,.3) forwards' : alarm ? 'fh-ring .8s ease-in-out infinite' : o.shake ? 'fh-shake .45s ease' : 'fh-note-in .45s cubic-bezier(.2,.9,.3,1.25) both' } },
+          row([E('span', { key: 'i', style: { ...ICON, fontSize: Math.round(17 * k), color: accUi } }, icon), E('span', { key: 't', style: { font: `600 ${Math.max(11, Math.round(12.5 * k))}px/1 Geist, system-ui, sans-serif`, color: o.headCol || ui.fg2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, textDecoration: o.headStrike ? 'line-through' : 'none' } }, o.head || title)], { minHeight: Math.round(18 * k) }),
+          E('div', { style: { ...fill, overflow: 'hidden' } }, body(z, k, U, W, H, pad)),
+          E('div', { className: 'fh-card-tools', style: { position: 'absolute', top: -12, right: -10, display: 'flex', gap: 4 } },
+            o.open ? tb('open', 'open_in_full', L.openFull, o.open) : null, tb('x', 'close', L.unpin, o.close)),
+          E('div', { className: 'fh-card-tools', 'data-rsz': 1, title: L.wResize, onPointerDown: (e) => this.pinRszDown(e, id, U, G), onPointerMove: this.pinRszMove, onPointerUp: this.pinRszUp, onPointerCancel: this.pinRszUp,
+            style: { position: 'absolute', right: -9, bottom: -9, width: 26, height: 26, borderRadius: 999, background: ui.panel, border: `1px solid ${ui.border}`, color: ui.fg, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'nwse-resize', touchAction: 'none', boxShadow: '0 4px 14px rgba(0,0,0,.25)' } },
+            E('span', { style: { ...ICON, fontSize: 15, transform: 'rotate(90deg)' } }, 'open_in_full')));
       };
       const cards = [], tmPaused = !tmRun && !tm.done && tm.left !== tm.dur && tm.left > 0;
-      const disk = (k, kids, extra) => E('div', { style: { width: Math.round(52 * k), height: Math.round(52 * k), flexShrink: 0, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', ...extra } }, kids);
+      const unpin = (k) => () => this.dockToggle(k);
       if (s.pinTimer) {
-        const k = kOf('pt'), go = tm.done ? (st.ringing ? ib('go', 'stop', L.stopAlarm, this.stopAlarm, true, k) : ib('go', 'replay', L.again, this.tmAgain, true, k))
-          : ib('go', tmRun ? 'pause' : 'play_arrow', tmRun ? L.pause : tmPaused ? L.resume : L.start, this.tmToggle, true, k);
-        cards.push(card('pt', k, E('div', { style: { flexShrink: 0, opacity: tmPaused ? 0.75 : 1 } }, discSvg(Math.round(52 * k), ink, false)), hms(tmLeft, true, tm.dur >= 3600000).join(tsep),
-          tm.done ? L.done : audioLocked ? L.alarmUnlock : tmRun ? `${L.md_timer} · ${L.endsAt} ${endStr}` : L.md_timer,
-          [go, ib('open', 'open_in_full', L.openFull, () => this.setMode('timer'), false, k), ib('x', 'close', L.unpin, () => this.setS({ pinTimer: false }), false, k)], tm.done && st.ringing));
+        const go = (k, big) => tm.done ? (st.ringing ? ib('go', 'stop', L.stopAlarm, this.stopAlarm, true, k, big) : ib('go', 'replay', L.again, this.tmAgain, true, k, big))
+          : ib('go', tmRun ? 'pause' : 'play_arrow', tmRun ? L.pause : tmPaused ? L.resume : L.start, this.tmToggle, true, k, big);
+        const t = hms(tmLeft, true, tm.dur >= 3600000).join(tsep), lbl = tm.done ? L.done : audioLocked ? L.alarmUnlock : tmRun ? `${L.endsAt} ${endStr}` : tmPaused ? L.pause : '';
+        cards.push(tile('pt', 'hourglass_top', L.wTimer, (z, k, U, W, H, pad) => {
+          const disc = (d) => E('div', { key: 'd', style: { flexShrink: 0, opacity: tmPaused ? 0.75 : 1, display: 'flex', justifyContent: 'center' } }, discSvg(Math.round(d), ink, z === 'L'));
+          const tf = t.length > 5 ? 0.78 : 1;
+          if (z === 'S') return [bigTxt(t, 38 * k * tf, { key: 't', textAlign: 'center', marginTop: 4 * k }), small(lbl || ' ', 12 * k, { key: 'l', textAlign: 'center', margin: `${6 * k}px 0` }), row([go(k)], { key: 'b', justifyContent: 'center' })];
+          if (z === 'M') return [row([disc(H - pad * 2 - 30 * k), E('div', { key: 'r', style: { display: 'flex', flexDirection: 'column', gap: 8 * k, minWidth: 0 } }, bigTxt(t, 42 * k * tf), small(lbl || ' ', 12.5 * k), row([go(k), ib('rs', 'replay', L.again, this.tmAgain, false, k)]))], { gap: 16 * k })];
+          return [disc(Math.min(W, H) - pad * 2 - 130 * k), bigTxt(t, 52 * k * tf, { key: 't', textAlign: 'center', marginTop: 10 * k }), small(lbl || ' ', 13 * k, { key: 'l', textAlign: 'center', margin: `${6 * k}px 0 ${10 * k}px` }), row([ib('rs', 'replay', L.again, this.tmAgain, false, k, true), go(k, true)], { key: 'b', justifyContent: 'center', gap: 10 * k })];
+        }, { alarm: tm.done && st.ringing, open: () => this.setMode('timer'), close: unpin('pinTimer') }));
       }
       if (s.pinSw) {
-        const k = kOf('ps');
-        cards.push(card('ps', k, disk(k, E('span', { style: { ...ICON, fontSize: Math.round(28 * k) } }, 'timer'), { background: hexA(acc, 0.18), color: accUi }),
-          `${hms(swEl, false, false).join(tsep)}.${num(Math.floor(swEl / 100) % 10, false)}`,
-          sw.laps.length ? `${L.md_sw} · ${L.lap} ${sw.laps.length + 1}` : L.md_sw,
-          [ib('go', sw.start ? 'pause' : 'play_arrow', sw.start ? L.pause : swEl ? L.resume : L.start, this.swToggle, true, k), sw.start ? ib('lap', 'flag', L.lap, this.swLap, false, k) : null, ib('open', 'open_in_full', L.openFull, () => this.setMode('stopwatch'), false, k), ib('x', 'close', L.unpin, () => this.setS({ pinSw: false }), false, k)], false));
+        const t = `${hms(swEl, false, false).join(tsep)}.${num(Math.floor(swEl / 100) % 10, false)}`;
+        const btns = (k, big) => row([ib('go', sw.start ? 'pause' : 'play_arrow', sw.start ? L.pause : swEl ? L.resume : L.start, this.swToggle, true, k, big), sw.start ? ib('lap', 'flag', L.lap, this.swLap, false, k, big) : null], { key: 'b', justifyContent: 'center', gap: 8 * k });
+        const laps = (n, k) => E('div', { key: 'laps', style: { display: 'flex', flexDirection: 'column', gap: 3 * k, marginTop: 8 * k, minHeight: 0, overflow: 'hidden' } }, sw.laps.slice(-n).reverse().map((v, i) => { const j = sw.laps.length - i; const prev = j > 1 ? sw.laps[j - 2] : 0; return E('div', { key: j, style: { display: 'flex', justifyContent: 'space-between', font: `500 ${Math.round(13 * k)}px/1.3 Geist, system-ui, sans-serif`, color: ui.fg2, fontFeatureSettings: '"tnum" 1', padding: `${3 * k}px 0`, borderTop: i ? `1px solid ${ui.border}` : 'none', animation: i ? 'none' : 'fh-mi-in .35s ease both' } }, E('span', null, `${L.lap} ${j}`), E('span', null, hms(v - prev, false, false).join(tsep))); }));
+        cards.push(tile('ps', 'timer', L.wSw, (z, k, U, W, H, pad) => {
+          const tf = t.length > 7 ? 0.82 : 1;
+          if (z === 'S') return [bigTxt(t, 30 * k * tf, { key: 't', textAlign: 'center', margin: `${8 * k}px 0 ${12 * k}px` }), btns(k)];
+          if (z === 'M') return [row([E('div', { key: 'l', style: { flex: 1, minWidth: 0 } }, bigTxt(t, 44 * k * tf), small(sw.laps.length ? `${L.lap} ${sw.laps.length + 1}` : ' ', 12.5 * k, { marginTop: 8 * k })), btns(k, true)], { gap: 10 * k })];
+          return [bigTxt(t, 54 * k * tf, { key: 't', textAlign: 'center', marginTop: 8 * k }), E('div', { key: 'sp', style: { height: 12 * k } }), btns(k, true), sw.laps.length ? laps(6, k) : null];
+        }, { open: () => this.setMode('stopwatch'), close: unpin('pinSw') }));
       }
       if (s.pinSnd) {
-        const k = kOf('pn'), bar = E('div', { style: { position: 'relative', width: Math.round(150 * k), height: Math.round(12 * k), margin: `${Math.round(10 * k)}px 0 ${Math.round(6 * k)}px`, borderRadius: 6 * k, background: hexA(ink, 0.15) } },
-          E('div', { ref: this.sndRefs.bar, style: { position: 'absolute', inset: 0, borderRadius: 6 * k, transformOrigin: '0 50%', transform: 'scaleX(0)', background: sCol } }),
-          E('div', { style: { position: 'absolute', top: -3, bottom: -3, left: `calc(${sThr}% - 1px)`, width: 2, borderRadius: 1, background: ink } }));
-        cards.push(card('pn', k, disk(k, st.snd.on ? sZone[1] : '🎤', { fontSize: Math.round(28 * k), background: hexA(st.snd.on ? sCol : ink, 0.18), transition: 'background .3s ease' }), bar,
-          st.snd.err || (st.snd.on ? `${L.md_snd} · ${L[sZone[0]]}` : L.sndAsk),
-          [st.snd.on ? null : ib('mic', 'mic', L.sndOn, this.sndStart, true, k), ib('open', 'open_in_full', L.openFull, () => this.setMode('sound'), false, k), ib('x', 'close', L.unpin, () => this.setS({ pinSnd: false }), false, k)], st.snd.alert));
+        cards.push(tile('pn', 'mic', L.wSnd, (z, k, U, W, H, pad) => {
+          const bw = W - pad * 2, bar = E('div', { key: 'bar', style: { position: 'relative', width: '100%', height: Math.round(12 * k), margin: `${8 * k}px 0 ${4 * k}px`, borderRadius: 6 * k, background: hexA(ink, 0.15) } },
+            E('div', { ref: this.sndRefs.bar, style: { position: 'absolute', inset: 0, borderRadius: 6 * k, transformOrigin: '0 50%', transform: 'scaleX(0)', background: sCol } }),
+            E('div', { style: { position: 'absolute', top: -3, bottom: -3, left: `calc(${sThr}% - 1px)`, width: 2, borderRadius: 1, background: ink } }));
+          const emo = (px) => E('div', { key: 'e', style: { fontSize: Math.round(px), lineHeight: 1, textAlign: 'center', transition: 'transform .3s cubic-bezier(.3,1.5,.5,1)', transform: st.snd.alert ? 'scale(1.15)' : 'none' } }, st.snd.on ? sZone[1] : '🎤');
+          const txt = st.snd.err || (st.snd.on ? L[sZone[0]] : L.sndAsk);
+          const mic = st.snd.on ? null : row([ib('mic', 'mic', L.sndOn, this.sndStart, true, k)], { key: 'm', justifyContent: 'center', marginTop: 6 * k });
+          if (z === 'M') return [row([emo(64 * k), E('div', { key: 'r', style: { flex: 1, minWidth: 0 } }, small(txt, 14 * k, { color: ink, fontWeight: 600 }), st.snd.on ? bar : mic)], { gap: 14 * k })];
+          return [emo((z === 'L' ? 110 : 46) * k), small(txt, (z === 'L' ? 16 : 12.5) * k, { key: 't', textAlign: 'center', color: ink, fontWeight: 600, marginTop: 6 * k }), st.snd.on ? bar : mic];
+        }, { alarm: st.snd.alert, open: () => this.setMode('sound'), close: unpin('pinSnd') }));
       }
       if (s.pinRiddle) {
-        const k = kOf('pr'), rl = this.gameLang(), rd = this.rDayGet(rl);
+        const rl = this.gameLang(), rd = this.rDayGet(rl), mem = this.rMem(), done = !!(rd && mem.day && mem.day[rl] && mem.day[rl].done);
         if (!rd && !this.rDayBusy) setTimeout(() => this.rDayEnsure(rl), 0);
-        const txt = E('div', { 'data-g': 'pinrq', style: { font: `600 ${Math.round(16 * k)}px/1.35 Geist, system-ui, sans-serif`, whiteSpace: 'normal', width: Math.round(300 * k), maxWidth: '60vw', textWrap: 'pretty' } }, rd ? rd.q : L.gRLoading,
-          rd && st.pinRAns ? E('div', { 'data-g': 'pinra', style: { marginTop: Math.round(8 * k), padding: `${Math.round(6 * k)}px ${Math.round(10 * k)}px`, borderRadius: Math.round(10 * k), background: hexA(acc, 0.18), font: `700 ${Math.round(18 * k)}px/1.2 ${ff}`, color: ink, display: 'block', width: 'fit-content' } }, rd.a) : null);
-        cards.push(card('pr', k, disk(k, E('span', { style: { fontSize: Math.round(28 * k) } }, '🧠'), { background: hexA(acc, 0.18) }), txt, L.gRDay,
-          [rd ? ib('ans', st.pinRAns ? 'visibility_off' : 'visibility', st.pinRAns ? L.gRHide : L.gRReveal, () => this.setState({ pinRAns: !st.pinRAns }), true, k) : null,
-            ib('open', 'open_in_full', L.openFull, () => { this.setMode('games'); this.rStart('day'); }, false, k), ib('x', 'close', L.gRUnpin, () => this.setS({ pinRiddle: false }), false, k)]));
+        const res = st.pinRRes, showA = rd && (st.pinRAns || done);
+        const head = done ? '✓ ' + L.gRFound : res === 'no' && st.pinRLast ? st.pinRLast : null;
+        const inp = (k) => rd && !done ? row([E('input', { key: 'in', 'data-g': 'pinrin', type: 'text', value: st.pinRG || '', placeholder: L.gRGuessPh, autoComplete: 'off', spellCheck: false, onChange: (e) => this.setState({ pinRG: e.target.value, pinRRes: null }), onKeyDown: (e) => { e.stopPropagation(); if (e.key === 'Enter') this.pinRCheck(); }, onPointerDown: (e) => e.stopPropagation(),
+            style: { flex: 1, minWidth: 0, height: Math.round(36 * k), padding: `0 ${12 * k}px`, borderRadius: 999, border: `1.5px solid ${res === 'no' ? '#ef4444' : ui.border}`, background: hexA(ink, 0.06), color: ink, font: `500 ${Math.round(14 * k)}px Geist, system-ui, sans-serif`, outline: 0, transition: 'border-color .2s' } }),
+          ib('ok', 'check', L.gRCheck, this.pinRCheck, true, k)], { key: 'inp', marginTop: 'auto' }) : null;
+        const ans = (k) => showA ? E('div', { key: 'a', 'data-g': 'pinra', style: { alignSelf: 'flex-start', marginTop: 8 * k, padding: `${5 * k}px ${12 * k}px`, borderRadius: 999, border: `2px solid ${done ? '#22c55e' : hexA(acc, 0.6)}`, background: done ? 'rgba(34,197,94,.14)' : hexA(acc, 0.14), font: `700 ${Math.round(16 * k)}px/1.2 ${ff}`, color: ink, animation: 'fh-tabpop .5s cubic-bezier(.3,1.5,.5,1) both' } }, rd.a) : null;
+        cards.push(tile('pr', 'quiz', L.gRDay, (z, k) => {
+          const q = E('div', { key: 'q', 'data-g': 'pinrq', style: { font: `600 ${Math.round((z === 'S' ? 13 : z === 'M' ? 14.5 : 17) * k)}px/1.32 Geist, system-ui, sans-serif`, display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: z === 'L' ? 9 : showA ? 1 : z === 'S' ? 3 : 2, overflow: 'hidden', textWrap: 'pretty', cursor: z === 'L' ? 'inherit' : 'zoom-in' }, title: rd ? rd.q : '', 'data-q': z === 'L' ? undefined : 1, onClick: z === 'L' ? undefined : () => this.pinSetSize('pr', 'L') }, rd ? rd.q : L.gRLoading);
+          if (z !== 'L') return [q, ans(k), inp(k)];
+          const hintOn = st.pinRHint && rd && rd.h;
+          return [q, hintOn ? E('div', { key: 'h', style: { marginTop: 8 * k, font: `500 ${Math.round(13.5 * k)}px/1.35 Geist, system-ui, sans-serif`, color: ui.fg2, animation: 'fh-mi-in .35s ease both' } }, '💡 ' + rd.h) : null, ans(k),
+            res === 'no' && st.pinRLast ? E('div', { key: 'n', style: { marginTop: 8 * k, font: `500 ${Math.round(13 * k)}px Geist, system-ui, sans-serif`, color: '#ef4444' } }, E('s', null, st.pinRLast), ' · ' + L.gRNope) : null,
+            E('div', { key: 'sp', style: { flex: 1 } }),
+            rd && !done ? row([rd.h && !st.pinRHint ? ib('hint', 'lightbulb', L.gRHint, () => this.setState({ pinRHint: true }), false, k) : null, ib('ans', st.pinRAns ? 'visibility_off' : 'visibility', st.pinRAns ? L.gRHide : L.gRShow, () => this.setState({ pinRAns: !st.pinRAns }), false, k), st.pinRN ? small(L.wTries.replace('{n}', st.pinRN), 12 * k, { marginLeft: 'auto' }) : null], { key: 'x', marginBottom: 8 * k }) : null,
+            inp(k)];
+        }, { head, headCol: done ? '#22c55e' : head ? '#ef4444' : null, headStrike: !done && !!head, glow: done ? 'ok' : null, shake: res === 'no' && st.pinRFlash ? st.pinRFlash : 0, open: () => { this.setMode('games'); this.rStart('day'); }, close: unpin('pinRiddle') }));
       }
       if (s.pinCoin) {
-        const k = kOf('pc'), busy = !!st.pinCoinBusy, res = st.pinCoinRes;
-        cards.push(card('pc', k, disk(k, E('span', { className: busy ? 'fh-pc-spin' : res ? 'fh-pc-land' : '', key: busy ? 'b' : 'r' + (res || ''), style: { fontSize: Math.round(28 * k), display: 'inline-block' } }, '🪙'), { background: hexA(acc, 0.18) }),
-          E('span', { 'data-g': 'pcres', style: { animation: res ? 'fh-tabpop .5s cubic-bezier(.3,1.5,.5,1) both' : 'none', display: 'inline-block' } }, busy ? '…' : res ? (res === 'face' ? L.coinFace : L.coinPile) : '?'), L.wCoin,
-          [ib('go', 'casino', L.coinFlip, this.coinPinFlip, true, k), ib('x', 'close', L.unpin, () => this.setS({ pinCoin: false }), false, k)]));
+        const busy = !!st.pinCoinBusy, res = st.pinCoinRes, n = st.pinCoinN || { pile: 0, face: 0 };
+        const coin = (px) => E('button', { key: 'c', type: 'button', className: 'fh-btn', title: L.coinFlip, 'aria-label': L.coinFlip, onClick: this.coinPinFlip, style: { border: 0, background: 'transparent', padding: 0, cursor: 'pointer', lineHeight: 1, alignSelf: 'center' } },
+          E('span', { className: busy ? 'fh-pc-spin' : res ? 'fh-pc-land' : '', key: busy ? 'b' : 'r' + (res || '') + (n.pile + n.face), style: { fontSize: Math.round(px), display: 'inline-block' } }, '🪙'));
+        const r = (px) => E('div', { key: 'r', 'data-g': 'pcres', style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round(px)}px/1.1 ${ff}`, textAlign: 'center', animation: res && !busy ? 'fh-tabpop .5s cubic-bezier(.3,1.5,.5,1) both' : 'none' } }, busy ? '…' : res ? (res === 'face' ? L.coinFace : L.coinPile) : '?');
+        const cnt = (k) => n.pile + n.face ? small(`${L.coinPile} ${n.pile} · ${L.coinFace} ${n.face}`, 12.5 * k, { key: 'n', textAlign: 'center', marginTop: 6 * k }) : null;
+        cards.push(tile('pc', 'toll', L.wCoin, (z, k) => {
+          if (z === 'S') return [coin(56 * k), r(22 * k)];
+          if (z === 'M') return [row([coin(78 * k), E('div', { key: 'x', style: { flex: 1 } }, r(34 * k), cnt(k))], { gap: 14 * k, justifyContent: 'center' })];
+          return [coin(130 * k), r(42 * k), cnt(k), row([ib('go', 'casino', L.coinFlip, this.coinPinFlip, true, k, true)], { key: 'g', justifyContent: 'center', marginTop: 14 * k })];
+        }, { close: unpin('pinCoin') }));
       }
       // un seul conteneur plein écran : les cartes « rangées » s'empilent dans le coin, les autres sont posées où on les a lâchées
-      pinsEl = E('div', { style: { position: 'absolute', inset: 0, zIndex: 6, display: 'flex', flexDirection: 'column', justifyContent: top ? 'flex-start' : 'flex-end', alignItems: right ? 'flex-end' : 'flex-start', gap: 10, padding: top ? '72px 18px 0' : right ? '0 18px 80px' : '0 18px 34px', boxSizing: 'border-box', pointerEvents: 'none' } }, cards);
+      pinsEl = E('div', { style: { position: 'absolute', inset: 0, zIndex: 6, display: 'flex', flexDirection: 'column', flexWrap: right ? 'wrap-reverse' : 'wrap', alignContent: 'flex-start', justifyContent: top ? 'flex-start' : 'flex-end', alignItems: 'flex-start', gap: 12, columnGap: 12, padding: top ? '72px 18px 0' : right ? '0 18px 80px' : '0 18px 34px', boxSizing: 'border-box', pointerEvents: 'none' } }, cards);
     }
 
     // ---------- menus « clic droit » : une liste simple, des sous-menus en cascade ----------
@@ -5846,12 +5916,13 @@ class Component extends DCLogic {
         { key: 'pf', icon: 'flip_to_front', label: L.mFront, act: () => this.patchPic(pic.id, { z: ++this.zTop }) },
         sep, { key: 'pd', icon: 'delete', label: L.picDel, danger: true, act: () => this.delPic(pic.id) }] : []);
       const pinItems = () => {
-        const which = M.id === 'pt' ? 'timer' : M.id === 'pn' ? 'sound' : 'sw', full = M.id === 'pt' ? 'timer' : M.id === 'pn' ? 'sound' : 'stopwatch';
-        return [{ key: 'kb', icon: 'zoom_in', label: L.mBigger, act: () => this.pinZoom(M.id, 0.2), keep: true },
+        const key = { pt: 'pinTimer', ps: 'pinSw', pn: 'pinSnd', pr: 'pinRiddle', pc: 'pinCoin' }[M.id], full = { pt: 'timer', ps: 'stopwatch', pn: 'sound' }[M.id];
+        const z = ({ S: 1, M: 1, L: 1 })[(s.pinSize || {})[M.id]] ? s.pinSize[M.id] : { pt: 'M', ps: 'M', pn: 'S', pr: 'M', pc: 'S' }[M.id];
+        return [head(L.wSize), ...[['S', L.wSzS, 'crop_square'], ['M', L.wSzM, 'crop_16_9'], ['L', L.wSzL, 'crop_din']].map(([v, label, icon]) => ({ key: 'z' + v, icon, label, check: z === v, act: () => this.pinSetSize(M.id, v), keep: true })), sep, { key: 'kb', icon: 'zoom_in', label: L.mBigger, act: () => this.pinZoom(M.id, 0.2), keep: true },
           { key: 'ks', icon: 'zoom_out', label: L.mSmaller, act: () => this.pinZoom(M.id, -0.2), keep: true },
           { key: 'kc', icon: 'picture_in_picture_alt', label: L.mCorner, act: () => this.pinReset(M.id) },
-          { key: 'ko', icon: 'open_in_full', label: L.mOpen, act: () => this.setMode(full) },
-          sep, { key: 'ku', icon: 'close', label: L.unpin, act: () => this.pinTool(which) }];
+          full ? { key: 'ko', icon: 'open_in_full', label: L.mOpen, act: () => this.setMode(full) } : null,
+          sep, { key: 'ku', icon: 'close', label: L.unpin, act: () => this.dockToggle(key) }].filter(Boolean);
       };
       const mmbSub = M.kind === 'mmb' && M.id !== 'title' ? this.mindSubOf(M.id) : null;
       const mmb = M.kind === 'mmb' ? (M.id === 'title' ? { id: 'title', c: st.mind.cc || '' } : mmbSub ? mmbSub[1] : st.mind.items.find(x => x.id === M.id)) : null;
