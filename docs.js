@@ -118,6 +118,27 @@
 .fhd-thumb.blank{display:flex;align-items:center;justify-content:center;color:var(--acc)}.fhd-thumb.blank .fhd-ic{font-size:64px}
 .fhd-cardt{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}.fhd-cardt b{font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fhd-cardt span{font-size:12px;color:var(--fg2)}
 .fhd-cardm{position:absolute;right:6px;bottom:8px}
+.fhd.out{animation:fhd-out .23s cubic-bezier(.5,0,.75,.3) both}
+@keyframes fhd-out{to{opacity:0;transform:translateY(18px) scale(.985)}}
+.fhd-view{display:contents}
+.fhd-top{animation:fhd-down .4s cubic-bezier(.2,.8,.2,1) both}
+.fhd-bar{animation:fhd-down .45s cubic-bezier(.2,.8,.2,1) .05s both}
+@keyframes fhd-down{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.fhd-page{animation:fhd-rise .5s cubic-bezier(.2,.8,.2,1) .08s both}
+@keyframes fhd-rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.fhd-card{animation:fhd-pop .42s cubic-bezier(.3,1.35,.5,1) both;transition:transform .2s cubic-bezier(.3,1.5,.5,1),border-color .2s,box-shadow .2s}
+.fhd-card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.fhd-card:active{transform:scale(.97)}
+.fhd-card[data-fhd=new] .fhd-ic{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.fhd-card[data-fhd=new]:hover .fhd-ic{transform:rotate(90deg) scale(1.1)}
+@keyframes fhd-pop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+.fhd-pop,.fhd-float{animation:fhd-pop2 .18s cubic-bezier(.2,.8,.2,1) both;transform-origin:top left}
+@keyframes fhd-pop2{from{opacity:0;transform:translateY(-4px) scale(.96)}to{opacity:1;transform:none}}
+.fhd-find{animation:fhd-slide .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fhd-slide{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.fhd-foot{animation:fhd-fade .5s ease .25s both}@keyframes fhd-fade{from{opacity:0}}
+.fhd-t,.fhd-b{transition:background .15s,transform .15s}.fhd-t:active,.fhd-b:active{transform:scale(.9)}
+.fhd-page ul.fhd-check>li:before{transition:background-color .2s,transform .2s cubic-bezier(.3,1.6,.5,1)}.fhd-page ul.fhd-check>li.done:before{transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.fhd,.fhd *{animation:none!important;transition:none!important}}
 @media print{.fhd{display:none}}
 `;
   let cssOn = false;
@@ -138,6 +159,8 @@
     const vars = dark ? { '--bg': '#1f1f23', '--fg': '#f1f1f3', '--fg2': '#a9a9b3', '--line': 'rgba(255,255,255,.14)', '--chip': 'rgba(255,255,255,.06)', '--hover': 'rgba(255,255,255,.1)', '--bar': '#2b2b31', '--on': 'rgba(138,180,248,.25)', '--onfg': '#d2e3fc', '--desk': '#17171a', '--pop': '#2b2b31' }
       : { '--bg': '#f9fbfd', '--fg': '#1f1f1f', '--fg2': '#5f6368', '--line': 'rgba(0,0,0,.12)', '--chip': '#ffffff', '--hover': 'rgba(60,64,67,.08)', '--bar': '#edf2fa', '--on': '#d3e3fd', '--onfg': '#0b57d0', '--desk': '#f0f4f9', '--pop': '#ffffff' };
     const root = h('div', { class: 'fhd', 'data-menu': 'none', style: { ...vars, '--acc': acc } });
+    let closing = false;
+    const doClose = () => { if (closing) return; closing = true; closePops(); root.classList.add('out'); setTimeout(() => opts.onClose && opts.onClose(), 230); };
     ['pointerdown', 'click', 'contextmenu', 'keydown', 'wheel'].forEach(ev => root.addEventListener(ev, (e) => e.stopPropagation()));
     host.appendChild(root);
     const toast = opts.toast || ((m) => alert(m));
@@ -152,13 +175,13 @@
       stopVoice(); closePops(); cur = null; root.innerHTML = '';
       const metas = metaAll().sort((a, b) => b.at - a.at);
       const fmt = (d) => { try { return new Intl.DateTimeFormat(opts.locale || undefined, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(d)); } catch (e) { return ''; } };
-      const card = (m) => {
+      const card = (m, i) => {
         const b = body(m.id), div = h('div', { class: 'fhd-thumb', html: b.html || '' });
         const menuBtn = h('button', { class: 'fhd-t fhd-cardm', title: '⋮', onclick: (e) => { e.stopPropagation(); menu(e.currentTarget, [[t('open'), 'open_in_new', () => showEdit(m.id)], [t('rename'), 'edit', () => { const v = prompt(t('rename'), m.title); if (v != null) { renameDoc(m.id, v); showList(); } }], [t('dup'), 'content_copy', () => { dupDoc(m.id); showList(); }], [t('del'), 'delete', () => { if (confirm(t('delAsk', { t: m.title }))) { delDoc(m.id); showList(); } }]]); } }, ic('more_vert'));
-        return h('div', { class: 'fhd-card', role: 'button', tabindex: '0', 'data-doc': m.id, onclick: () => showEdit(m.id), onkeydown: (e) => { if (e.key === 'Enter') showEdit(m.id); } }, div, h('div', { class: 'fhd-cardt' }, h('b', null, m.title || t('untitled')), h('span', null, t('edited', { d: fmt(m.at) }))), menuBtn);
+        return h('div', { class: 'fhd-card', style: { animationDelay: Math.min(i + 1, 12) * 40 + 'ms' }, role: 'button', tabindex: '0', 'data-doc': m.id, onclick: () => showEdit(m.id), onkeydown: (e) => { if (e.key === 'Enter') showEdit(m.id); } }, div, h('div', { class: 'fhd-cardt' }, h('b', null, m.title || t('untitled')), h('span', null, t('edited', { d: fmt(m.at) }))), menuBtn);
       };
       root.append(
-        h('div', { class: 'fhd-top' }, h('div', { class: 'fhd-logo' }, ic('description')), h('div', { style: { font: '500 20px Geist,system-ui,sans-serif' } }, t('docs')), h('div', { class: 'fhd-sp' }), h('button', { class: 'fhd-b', title: t('close'), 'data-fhd': 'close', onclick: () => opts.onClose && opts.onClose() }, ic('close'))),
+        h('div', { class: 'fhd-top' }, h('div', { class: 'fhd-logo' }, ic('description')), h('div', { style: { font: '500 20px Geist,system-ui,sans-serif' } }, t('docs')), h('div', { class: 'fhd-sp' }), h('button', { class: 'fhd-b', title: t('close'), 'data-fhd': 'close', onclick: () => doClose() }, ic('close'))),
         h('div', { class: 'fhd-list' },
           h('div', { class: 'fhd-cards', style: { maxWidth: '1100px' } }, h('button', { class: 'fhd-card', 'data-fhd': 'new', onclick: () => showEdit(createDoc()) }, h('div', { class: 'fhd-thumb blank' }, ic('add')), h('div', { class: 'fhd-cardt' }, h('b', null, t('blank'))))),
           h('div', { class: 'fhd-h' }, t('recent')),
@@ -193,7 +216,7 @@
         h('button', { class: 'fhd-b', title: t('print'), 'data-fhd': 'print', onclick: doPrint }, ic('print'), h('span', null, 'PDF')),
         h('button', { class: 'fhd-b', title: t('word'), 'data-fhd': 'docx', onclick: doDocx }, ic('download'), h('span', null, 'Word')),
         h('button', { class: 'fhd-b pri', title: t('gdoc'), 'data-fhd': 'gdoc', onclick: doGdoc }, ic('content_copy'), h('span', null, 'Google Docs')),
-        h('button', { class: 'fhd-b', title: t('close'), 'data-fhd': 'close', onclick: () => { saveNow(); opts.onClose && opts.onClose(); } }, ic('close')));
+        h('button', { class: 'fhd-b', title: t('close'), 'data-fhd': 'close', onclick: () => { saveNow(); doClose(); } }, ic('close')));
       page = h('div', { class: 'fhd-page' + (b.land ? ' land' : ''), contenteditable: 'true', spellcheck: 'true', 'data-ph': t('start'), 'data-fhd': 'page', html: b.html || '' });
       scroller = h('div', { class: 'fhd-scroll' }, page);
       footEl = h('div', { class: 'fhd-foot' });
