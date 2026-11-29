@@ -644,6 +644,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.36.0', d: '2026-11-30', items: ['Minuteur plus soigné : le disque fond avec un dégradé, des graduations qui s’éteignent, un point lumineux au bout et une couleur qui passe doucement du vert à l’orange puis au rouge.|A more polished timer: the disc melts with a gradient, ticks that fade, a glowing dot at the edge and a colour that slides smoothly from green to orange to red.', 'Nouveau cadran de montre pour le chrono : aiguille des secondes, petit cadran des minutes et une marque pour chaque tour. Le bouton montre permet de revenir aux chiffres seuls.|New watch dial for the stopwatch: second hand, small minute dial and a mark for each lap. The watch button switches back to digits only.'] },
   { v: '2.35.0', d: '2026-11-29', items: ['Les widgets deviennent des tuiles comme sur un téléphone : petit carré, moyen ou grand. Tirez le coin en bas à droite pour changer la taille, ou faites un clic droit.|Widgets are now tiles like on a phone: small square, medium or large. Drag the bottom-right corner to resize, or right-click.', 'On peut répondre à la devinette du jour directement dans le widget : une mauvaise réponse est barrée en rouge, la bonne est entourée en vert. En grand, il y a aussi l’indice.|You can answer the riddle of the day right in the widget: a wrong guess is crossed out in red, the right one is circled in green. In large size there is also the hint.', 'Pile ou face compte les résultats, le chrono en grand affiche les tours.|Coin flip keeps a tally, and the large stopwatch shows laps.'] },
   { v: '2.34.1', d: '2026-11-29', items: ['La barre de widgets disparaît et revient avec le même rebond que la barre du haut, et ses boutons apparaissent un par un.|The widget bar hides and returns with the same bounce as the top bar, and its buttons pop in one by one.', 'Plus d’animations : la pièce est lancée en l’air, les widgets s’effacent en douceur, la page vierge s’ouvre et se ferme avec un glissement.|More animations: the coin is tossed in the air, widgets fade out smoothly, and the blank page slides open and closed.'] },
   { v: '2.34.0', d: '2026-11-27', items: ['Nouvelle barre de widgets en bas de l’écran de l’heure : note, page vierge, devinette, minuteur, chrono, sonomètre et pile ou face.|New widget bar at the bottom of the clock screen: note, blank page, riddle, timer, stopwatch, sound meter and coin flip.', 'Page vierge : un vrai traitement de texte avec plusieurs documents, styles, polices, couleurs, tableaux, images, listes à cocher, rechercher-remplacer et dictée. Export en PDF, en Word ou vers Google Docs.|Blank page: a real word processor with several documents, styles, fonts, colours, tables, images, checklists, find and replace, and dictation. Export to PDF, Word or Google Docs.'] },
@@ -1125,7 +1126,7 @@ const T_RAW = {
   hSeasons: "Saisons & fêtes|Seasons & holidays|Estaciones y fiestas|Jahreszeiten & Feste", hStyles: "Autres thèmes|Other themes|Otros temas|Weitere Themen",
   autoTheme: "Changer de thème tout seul selon la date|Change theme automatically by date|Cambiar de tema solo según la fecha|Thema automatisch nach Datum wechseln",
   today: "aujourd’hui|today|hoy|heute", autoOff: "Thème automatique désactivé|Automatic theme turned off|Tema automático desactivado|Automatisches Thema ausgeschaltet",
-  autoOn: "Thème du jour :|Today’s theme:|Tema del día:|Thema des Tages:", tmVisual: "Disque visuel|Visual disc|Disco visual|Visuelle Scheibe",
+  autoOn: "Thème du jour :|Today’s theme:|Tema del día:|Thema des Tages:", tmVisual: "Disque visuel|Visual disc|Disco visual|Visuelle Scheibe", swVisual: "Cadran de montre|Watch dial|Esfera de reloj|Zifferblatt",
   help: "Aide et guide|Help and guide|Ayuda y guía|Hilfe und Anleitung",
   tourNext: "Suivant|Next|Siguiente|Weiter", tourPrev: "Précédent|Back|Anterior|Zurück", tourSkip: "Passer le tuto|Skip the tour|Saltar el tutorial|Tour überspringen", tourEnd: "C’est parti !|Let’s go!|¡Vamos!|Los geht’s!",
   tour1t: "Clique sur l’heure|Click the time|Haz clic en la hora|Klicke auf die Uhrzeit",
@@ -2082,7 +2083,7 @@ const BASE = {
   pos: 'c', datePos: 'below', gap: 100, msg: 'none', msgText: '', cities: [], progress: false, uiTheme: 'auto', autoHide: true, barHide: 'hide', hideDelay: 4, hideCursor: true,
   weird: 'none', weirdSpeed: 50, gridLit: '#4ade80', gridLine: '#ffffff', gridSize: 56, gridTilt: 52, gridTurn: -16, gridTrail: 50, gridIdle: true, mode: 'clock',
   coinFace: '', coinPile: '', coinSound: true, quality: 'medium', keys: true, decoTap: true, sky: 'auto', clockType: 'digital', anaNums: true, anaMins: false, anaColor: false, anaSec: true,
-  scene: 'winter', autoTheme: false, autoId: '', tmVisual: true, pinTimer: false, pinSw: false, pinSnd: false, pinRiddle: false, pinCoin: false, pinPos: {}, pinScale: {}, showType: '', showUrl: '', showMedia: '', showPos: null, showSize: 64, sndThr: 65, sndSens: 50, sndBeep: false, alarmSnd: 'chime', alarmVol: 90,
+  scene: 'winter', autoTheme: false, autoId: '', tmVisual: true, swVisual: true, pinTimer: false, pinSw: false, pinSnd: false, pinRiddle: false, pinCoin: false, pinPos: {}, pinScale: {}, showType: '', showUrl: '', showMedia: '', showPos: null, showSize: 64, sndThr: 65, sndSens: 50, sndBeep: false, alarmSnd: 'chime', alarmVol: 90,
 };
 // Thème par défaut : Halloween
 const HALLOWEEN = { font: 'Creepster', dateFont: 'Griffy', weight: 400, letterSpacing: 3, color: '#ff7a18', dateColor: '#f1e4ff', dateOpacity: 80, accent: '#a855f7', sepAccent: true, gradText: true, grad1: '#ffc35c', grad2: '#ff4a00', glow: 0, glowColor: '#ff5a00', shadow: 30, anim: 'melt', bgType: 'spooky', bgColor: '#05020a', bg1: '#2a0e45', bg2: '#05020a', bg3: '#ff6a00', vignette: 50, grain: 16 };
@@ -5158,7 +5159,7 @@ class Component extends DCLogic {
     // ombre de lisibilité pour les petits textes posés sur un décor chargé
     const busyBg = ['scene', 'spooky', 'image', 'grid', 'aurora'].includes(s.bgType);
     const legib = busyBg ? (lum(s.dateColor) > 0.3 ? '0 1px 2px rgba(0,0,0,.6), 0 0 .8em rgba(0,0,0,.45)' : '0 0 2px rgba(255,255,255,.9), 0 0 .8em rgba(255,255,255,.7)') : undefined;
-    const visual =(mode === 'timer' && s.tmVisual !== false) || mode === 'sound', clockPx = visual ? fontPx * 0.34 : fontPx;
+    const visual =(mode === 'timer' && s.tmVisual !== false) || (mode === 'stopwatch' && s.swVisual !== false) || mode === 'sound', clockPx = visual ? fontPx * 0.34 : fontPx;
     const anim = s.anim !== 'none' ? `fh-${s.anim} ${ANIM_DUR[s.anim] || 0.6}s cubic-bezier(.2,.75,.2,1) both` : undefined;
     const rb = s.weird === 'rainbow', wk = Math.max(0.2, (s.weirdSpeed || 50) / 50), sec = (x) => (x / wk).toFixed(2) + 's';
     const fill = s.outline || rb ? null : s.gradText ? { backgroundImage: `linear-gradient(180deg, ${s.grad1} 12%, ${s.grad2} 88%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent' } : null;
@@ -5214,16 +5215,54 @@ class Component extends DCLogic {
     // minuteur visuel : un disque qui se vide, vert → orange → rouge
     const fl = tm.dur > 0 ? Math.min(1, Math.max(0, tmLeft / tm.dur)) : 0;
     const zone = tm.done || fl <= 0.2 ? '#ef4444' : fl <= 0.5 ? '#f59e0b' : '#22c55e';
+    const mixH = (a, b, k) => '#' + hexRgb(a).split(',').map((v, i) => Math.round(+v + (+hexRgb(b).split(',')[i] - v) * k).toString(16).padStart(2, '0')).join('');
+    // couleur qui glisse en douceur : vert → orange → rouge
+    const zoneC = tm.done ? '#ef4444' : fl >= 0.5 ? mixH('#f59e0b', '#22c55e', (fl - 0.5) * 2) : fl >= 0.2 ? mixH('#ef4444', '#f59e0b', (fl - 0.2) / 0.3) : '#ef4444';
+    // minuteur « camembert qui fond » : lunette, graduations, part en dégradé, bouton central en relief
     const discSvg = (size, ink, detail) => {
-      const ang = fl * 360, R = 86, px = (a, r) => [(Math.sin(a * Math.PI / 180) * r).toFixed(2), (-Math.cos(a * Math.PI / 180) * r).toFixed(2)], [ex, ey] = px(ang, R), ticks = [];
-      if (detail) for (let i = 0; i < 60; i++) { const big = i % 5 === 0, [x1, y1] = px(i * 6, 95), [x2, y2] = px(i * 6, big ? 84 : 89); ticks.push(E('line', { key: i, x1, y1, x2, y2, stroke: hexA(ink, big ? 0.65 : 0.3), strokeWidth: big ? 2.6 : 1.3, strokeLinecap: 'round' })); }
-      const sector = fl >= 0.9995 ? E('circle', { key: 'full', r: R, fill: zone, style: { transition: 'fill .8s ease' } })
-        : fl > 0 ? E('path', { key: 'sec', d: `M0 0 L0 ${-R} A${R} ${R} 0 ${ang > 180 ? 1 : 0} 1 ${ex} ${ey} Z`, fill: zone, style: { transition: 'fill .8s ease' } }) : null;
-      return E('svg', { viewBox: '-110 -110 220 220', width: size, height: size, style: { display: 'block' } },
-        E('circle', { r: 104, fill: hexA(ink, 0.07), stroke: tm.done ? '#ef4444' : hexA(ink, 0.25), strokeWidth: detail ? 3 : 8 }),
+      const ang = fl * 360, R = 84, px = (a, r) => [(Math.sin(a * Math.PI / 180) * r).toFixed(2), (-Math.cos(a * Math.PI / 180) * r).toFixed(2)], [ex, ey] = px(ang, R), ticks = [], id = 'tmd' + (detail ? 'd' : 's');
+      const n = detail ? 60 : 12;
+      for (let i = 0; i < n; i++) { const a = i * 360 / n, big = detail ? i % 5 === 0 : true, [x1, y1] = px(a, 97), [x2, y2] = px(a, big ? 89 : 93); ticks.push(E('line', { key: i, x1, y1, x2, y2, stroke: hexA(ink, a <= ang + 0.01 && fl > 0 ? (big ? 0.85 : 0.45) : big ? 0.35 : 0.16), strokeWidth: big ? (detail ? 2.4 : 3) : 1.2, strokeLinecap: 'round' })); }
+      const sector = fl >= 0.9995 ? E('circle', { key: 'full', r: R, fill: `url(#${id}g)` })
+        : fl > 0 ? E('path', { key: 'sec', d: `M0 0 L0 ${-R} A${R} ${R} 0 ${ang > 180 ? 1 : 0} 1 ${ex} ${ey} Z`, fill: `url(#${id}g)` }) : null;
+      const [dx, dy] = px(ang, 101);
+      return E('svg', { viewBox: '-110 -110 220 220', width: size, height: size, style: { display: 'block', overflow: 'visible' } },
+        E('defs', null,
+          E('radialGradient', { id: id + 'g', cx: 0, cy: 0, r: R, gradientUnits: 'userSpaceOnUse' }, E('stop', { offset: 0, stopColor: mixH(zoneC, '#ffffff', 0.45) }), E('stop', { offset: 0.7, stopColor: zoneC }), E('stop', { offset: 1, stopColor: mixH(zoneC, '#000000', 0.18) })),
+          E('radialGradient', { id: id + 'k', cx: -4, cy: -5, r: 18, gradientUnits: 'userSpaceOnUse' }, E('stop', { offset: 0, stopColor: '#ffffff' }), E('stop', { offset: 1, stopColor: mixH('#ffffff', '#000000', 0.28) })),
+          E('linearGradient', { id: id + 'b', x1: 0, y1: -110, x2: 0, y2: 110, gradientUnits: 'userSpaceOnUse' }, E('stop', { offset: 0, stopColor: hexA(ink, 0.2) }), E('stop', { offset: 1, stopColor: hexA(ink, 0.05) }))),
+        E('circle', { r: 106, fill: hexA(ink, 0.06), stroke: tm.done ? '#ef4444' : `url(#${id}b)`, strokeWidth: detail ? 4 : 7 }),
+        E('circle', { r: R, fill: hexA(zoneC, 0.1), style: { transition: 'fill .8s ease' } }),
         sector, ...ticks,
-        detail && fl > 0 && fl < 0.9995 ? E('line', { x1: 0, y1: 0, x2: ex, y2: ey, stroke: '#ffffff', strokeOpacity: 0.85, strokeWidth: 2.4, strokeLinecap: 'round' }) : null,
-        E('circle', { r: detail ? 10 : 16, fill: hexA(ink, 0.9) }), E('circle', { r: detail ? 4 : 7, fill: zone, style: { transition: 'fill .8s ease' } }));
+        fl > 0 && fl < 0.9995 ? E('line', { x1: 0, y1: 0, x2: ex, y2: ey, stroke: '#ffffff', strokeOpacity: 0.9, strokeWidth: detail ? 2.2 : 3.5, strokeLinecap: 'round' }) : null,
+        fl > 0 && fl < 0.9995 ? E('circle', { cx: dx, cy: dy, r: detail ? 4.5 : 7, fill: '#ffffff', style: { filter: `drop-shadow(0 0 ${detail ? 4 : 6}px ${zoneC})` } }) : null,
+        E('circle', { r: detail ? 15 : 20, fill: hexA('#000000', 0.18), cy: 2 }),
+        E('circle', { r: detail ? 14 : 19, fill: `url(#${id}k)` }), E('circle', { r: detail ? 5 : 7, fill: zoneC, style: { transition: 'fill .8s ease' } }));
+    };
+    // chrono « cadran de montre » : aiguille des secondes, petit cadran des minutes, marques des tours
+    const swDial = (size, ink, detail, acc) => {
+      const sec = (swEl % 60000) / 60000 * 360, mins = (swEl / 60000) % 30, px = (a, r, cy) => [(Math.sin(a * Math.PI / 180) * r).toFixed(2), ((cy || 0) - Math.cos(a * Math.PI / 180) * r).toFixed(2)];
+      const ticks = [], nums = [], sub = [];
+      for (let i = 0; i < 60; i++) { const big = i % 5 === 0; if (!detail && !big) continue; const [x1, y1] = px(i * 6, 98), [x2, y2] = px(i * 6, big ? 88 : 93); ticks.push(E('line', { key: i, x1, y1, x2, y2, stroke: hexA(ink, big ? 0.75 : 0.3), strokeWidth: big ? 2.4 : 1.2, strokeLinecap: 'round' })); }
+      if (detail) for (let i = 1; i <= 12; i++) { const [x, y] = px(i * 30, 76); nums.push(E('text', { key: 'n' + i, x, y, textAnchor: 'middle', dominantBaseline: 'central', fill: hexA(ink, 0.8), style: { font: '600 11px Geist, system-ui, sans-serif' } }, String(i * 5))); }
+      const SC = 36, SR = 19;
+      for (let i = 0; i < 30; i++) { const big = i % 5 === 0; if (!detail && !big) continue; const [x1, y1] = px(i * 12, SR, SC), [x2, y2] = px(i * 12, big ? SR - 5 : SR - 3, SC); sub.push(E('line', { key: 's' + i, x1, y1, x2, y2, stroke: hexA(ink, big ? 0.6 : 0.3), strokeWidth: big ? 1.6 : 1, strokeLinecap: 'round' })); }
+      const laps = sw.laps.slice(-12).map((t, i) => { const [x, y] = px((t % 60000) / 60000 * 360, 103); return E('circle', { key: 'l' + i, cx: x, cy: y, r: detail ? 2.6 : 4, fill: acc, opacity: 0.85 }); });
+      const R = 103, a = sec * Math.PI / 180, ex = (Math.sin(a) * R).toFixed(2), ey = (-Math.cos(a) * R).toFixed(2);
+      return E('svg', { viewBox: '-110 -110 220 220', width: size, height: size, style: { display: 'block', overflow: 'visible' } },
+        E('defs', null, E('radialGradient', { id: 'swk' + (detail ? 'd' : 's'), cx: -3, cy: -4, r: 12, gradientUnits: 'userSpaceOnUse' }, E('stop', { offset: 0, stopColor: '#ffffff' }), E('stop', { offset: 1, stopColor: mixH(acc, '#000000', 0.2) }))),
+        E('circle', { r: 106, fill: hexA(ink, 0.06), stroke: hexA(ink, 0.22), strokeWidth: detail ? 3 : 6 }),
+        swEl > 0 ? E('path', { d: sec > 359.9 ? `M0 ${-R} A${R} ${R} 0 1 1 -0.01 ${-R}` : `M0 ${-R} A${R} ${R} 0 ${sec > 180 ? 1 : 0} 1 ${ex} ${ey}`, fill: 'none', stroke: acc, strokeOpacity: 0.55, strokeWidth: detail ? 3 : 6, strokeLinecap: 'round' }) : null,
+        ...ticks, ...nums,
+        E('circle', { cy: SC, r: SR + 3, fill: hexA(ink, 0.07), stroke: hexA(ink, 0.18), strokeWidth: 1 }), ...sub,
+        detail ? E('text', { x: 0, y: SC + 9, textAnchor: 'middle', fill: hexA(ink, 0.55), style: { font: '600 6.5px Geist, system-ui, sans-serif', letterSpacing: '.08em' } }, 'MIN') : null,
+        E('g', { transform: `rotate(${(mins / 30 * 360).toFixed(2)} 0 ${SC})` }, E('line', { x1: 0, y1: SC + 3, x2: 0, y2: SC - SR + 4, stroke: ink, strokeWidth: detail ? 2 : 3, strokeLinecap: 'round' })),
+        E('circle', { cy: SC, r: detail ? 2.6 : 3.5, fill: ink }),
+        ...laps,
+        E('g', { transform: `rotate(${sec.toFixed(2)})`, style: { filter: `drop-shadow(0 2px 3px rgba(0,0,0,.3))` } },
+          E('line', { x1: 0, y1: 20, x2: 0, y2: -90, stroke: acc, strokeWidth: detail ? 2.4 : 4, strokeLinecap: 'round' }),
+          E('circle', { cy: 20, r: detail ? 4 : 6, fill: acc })),
+        E('circle', { r: detail ? 7 : 10, fill: `url(#swk${detail ? 'd' : 's'})`, stroke: acc, strokeWidth: 1.5 }));
     };
     let disc = null;
     const sThr = +s.sndThr || 65, sLv = st.snd.on ? st.snd.lv : 0, sCol = sndColor(sLv, sThr), sZone = sndZone(sLv, sThr);
@@ -5252,6 +5291,11 @@ class Component extends DCLogic {
       const bfs0 = Math.round(Math.max(13, Math.min(dPx * 0.8, 19))), toolsH = dPx * 0.9 + bfs0 * ((tmRun ? 5 : 12.8) + (audioLocked ? 3 : 0));
       const size = Math.round(Math.max(140, Math.min(st.vh * 0.46, st.vw * 0.62, st.vh - 150 - dPx * 1.7 - clockPx * 1.32 - toolsH)));
       disc = E('div', { key: 'disc', style: { width: size, height: size, borderRadius: '50%', boxShadow: `0 20px 60px rgba(0,0,0,.28), 0 0 0 1px ${hexA(s.color, 0.12)}`, opacity: paused ? 0.75 : 1, transition: 'opacity .3s ease', animation: tm.done && st.ringing ? 'fh-ring .8s ease-in-out infinite' : undefined } }, discSvg(size, s.color, true));
+    }
+    if (visual && mode === 'stopwatch') {
+      const bfs0 = Math.round(Math.max(13, Math.min(dPx * 0.8, 19))), toolsH = dPx * 0.9 + bfs0 * (5 + Math.min(5, sw.laps.length) * 1.7 + (sw.laps.length ? 1.2 : 0));
+      const size = Math.round(Math.max(150, Math.min(st.vh * 0.5, st.vw * 0.62, st.vh - 150 - dPx * 1.7 - clockPx * 1.32 - toolsH)));
+      disc = E('div', { key: 'swdial', style: { width: size, height: size, borderRadius: '50%', boxShadow: `0 20px 60px rgba(0,0,0,.28), 0 0 0 1px ${hexA(s.color, 0.12)}`, opacity: paused ? 0.8 : 1, transition: 'opacity .3s ease' } }, swDial(size, s.color, true, s.accent));
     }
     // horloge à aiguilles (cadran en SVG : seules les aiguilles tournent)
     let ana = null;
@@ -5694,8 +5738,8 @@ class Component extends DCLogic {
           st.snd.err || (on ? `${L.sndCount} : ${num(st.snd.count, false)} · ${L.sndPrivacy}` : `${L.sndAsk} ${L.sndPrivacy}`)));
       } else {
         parts.push(row('r1', sw.start
-          ? [btn('lap', 'flag', L.lap, this.swLap, { title: L.lap + ' (L)' }), btn('go', 'pause', L.pause, this.swToggle, { primary: true }), btn('pin', 'picture_in_picture_alt', '', () => this.pinTool('stopwatch'), { title: s.pinSw ? L.unpin : L.pinClock, on: s.pinSw })]
-          : [btn('rs', 'replay', L.reset, this.swReset, { title: L.reset + ' (R)', disabled: swEl === 0 }), btn('go', 'play_arrow', paused ? L.resume : L.start, this.swToggle, { primary: true }), btn('pin', 'picture_in_picture_alt', '', () => this.pinTool('stopwatch'), { title: s.pinSw ? L.unpin : L.pinClock, on: s.pinSw })]));
+          ? [btn('lap', 'flag', L.lap, this.swLap, { title: L.lap + ' (L)' }), btn('go', 'pause', L.pause, this.swToggle, { primary: true }), btn('vis', 'watch', '', () => this.setS({ swVisual: !visual }), { title: L.swVisual, on: visual }), btn('pin', 'picture_in_picture_alt', '', () => this.pinTool('stopwatch'), { title: s.pinSw ? L.unpin : L.pinClock, on: s.pinSw })]
+          : [btn('rs', 'replay', L.reset, this.swReset, { title: L.reset + ' (R)', disabled: swEl === 0 }), btn('go', 'play_arrow', paused ? L.resume : L.start, this.swToggle, { primary: true }), btn('vis', 'watch', '', () => this.setS({ swVisual: !visual }), { title: L.swVisual, on: visual }), btn('pin', 'picture_in_picture_alt', '', () => this.pinTool('stopwatch'), { title: s.pinSw ? L.unpin : L.pinClock, on: s.pinSw })]));
         if (sw.laps.length) {
           const fmtT = (ms) => `${hms(ms, false, false).join(tsep)}.${num(Math.floor(ms / 10) % 100, true)}`;
           const splits = sw.laps.map((t, i) => t - (i ? sw.laps[i - 1] : 0));
@@ -5750,9 +5794,9 @@ class Component extends DCLogic {
         cards.push(tile('pt', 'hourglass_top', L.wTimer, (z, k, U, W, H, pad) => {
           const disc = (d) => E('div', { key: 'd', style: { flexShrink: 0, opacity: tmPaused ? 0.75 : 1, display: 'flex', justifyContent: 'center' } }, discSvg(Math.round(d), ink, z === 'L'));
           const tf = t.length > 5 ? 0.78 : 1;
-          if (z === 'S') return [bigTxt(t, 38 * k * tf, { key: 't', textAlign: 'center', marginTop: 4 * k }), small(lbl || ' ', 12 * k, { key: 'l', textAlign: 'center', margin: `${6 * k}px 0` }), row([go(k)], { key: 'b', justifyContent: 'center' })];
+          if (z === 'S') return [E('div', { key: 'w', style: { position: 'relative', display: 'flex', justifyContent: 'center' } }, disc(H - pad * 2 - 46 * k), E('div', { style: { position: 'absolute', right: 0, bottom: 0 } }, go(k))), bigTxt(t, 20 * k * tf, { key: 't', textAlign: 'center', marginTop: 6 * k })];
           if (z === 'M') return [row([disc(H - pad * 2 - 30 * k), E('div', { key: 'r', style: { display: 'flex', flexDirection: 'column', gap: 8 * k, minWidth: 0 } }, bigTxt(t, 42 * k * tf), small(lbl || ' ', 12.5 * k), row([go(k), ib('rs', 'replay', L.again, this.tmAgain, false, k)]))], { gap: 16 * k })];
-          return [disc(Math.min(W, H) - pad * 2 - 130 * k), bigTxt(t, 52 * k * tf, { key: 't', textAlign: 'center', marginTop: 10 * k }), small(lbl || ' ', 13 * k, { key: 'l', textAlign: 'center', margin: `${6 * k}px 0 ${10 * k}px` }), row([ib('rs', 'replay', L.again, this.tmAgain, false, k, true), go(k, true)], { key: 'b', justifyContent: 'center', gap: 10 * k })];
+          return [disc(Math.min(W - pad * 2, H - pad * 2 - 170 * k)), bigTxt(t, 48 * k * tf, { key: 't', textAlign: 'center', marginTop: 10 * k }), small(lbl || ' ', 13 * k, { key: 'l', textAlign: 'center', margin: `${6 * k}px 0 ${10 * k}px` }), row([ib('rs', 'replay', L.again, this.tmAgain, false, k, true), go(k, true)], { key: 'b', justifyContent: 'center', gap: 10 * k })];
         }, { alarm: tm.done && st.ringing, open: () => this.setMode('timer'), close: unpin('pinTimer') }));
       }
       if (s.pinSw) {
@@ -5760,10 +5804,10 @@ class Component extends DCLogic {
         const btns = (k, big) => row([ib('go', sw.start ? 'pause' : 'play_arrow', sw.start ? L.pause : swEl ? L.resume : L.start, this.swToggle, true, k, big), sw.start ? ib('lap', 'flag', L.lap, this.swLap, false, k, big) : null], { key: 'b', justifyContent: 'center', gap: 8 * k });
         const laps = (n, k) => E('div', { key: 'laps', style: { display: 'flex', flexDirection: 'column', gap: 3 * k, marginTop: 8 * k, minHeight: 0, overflow: 'hidden' } }, sw.laps.slice(-n).reverse().map((v, i) => { const j = sw.laps.length - i; const prev = j > 1 ? sw.laps[j - 2] : 0; return E('div', { key: j, style: { display: 'flex', justifyContent: 'space-between', font: `500 ${Math.round(13 * k)}px/1.3 Geist, system-ui, sans-serif`, color: ui.fg2, fontFeatureSettings: '"tnum" 1', padding: `${3 * k}px 0`, borderTop: i ? `1px solid ${ui.border}` : 'none', animation: i ? 'none' : 'fh-mi-in .35s ease both' } }, E('span', null, `${L.lap} ${j}`), E('span', null, hms(v - prev, false, false).join(tsep))); }));
         cards.push(tile('ps', 'timer', L.wSw, (z, k, U, W, H, pad) => {
-          const tf = t.length > 7 ? 0.82 : 1;
-          if (z === 'S') return [bigTxt(t, 30 * k * tf, { key: 't', textAlign: 'center', margin: `${8 * k}px 0 ${12 * k}px` }), btns(k)];
-          if (z === 'M') return [row([E('div', { key: 'l', style: { flex: 1, minWidth: 0 } }, bigTxt(t, 44 * k * tf), small(sw.laps.length ? `${L.lap} ${sw.laps.length + 1}` : ' ', 12.5 * k, { marginTop: 8 * k })), btns(k, true)], { gap: 10 * k })];
-          return [bigTxt(t, 54 * k * tf, { key: 't', textAlign: 'center', marginTop: 8 * k }), E('div', { key: 'sp', style: { height: 12 * k } }), btns(k, true), sw.laps.length ? laps(6, k) : null];
+          const tf = t.length > 7 ? 0.82 : 1, dial = (d) => E('div', { key: 'dl', style: { flexShrink: 0, display: 'flex', justifyContent: 'center', opacity: !sw.start && swEl ? 0.8 : 1 } }, swDial(Math.round(d), ink, z === 'L', acc));
+          if (z === 'S') return [E('div', { key: 'w', style: { position: 'relative', display: 'flex', justifyContent: 'center' } }, dial(H - pad * 2 - 46 * k), E('div', { style: { position: 'absolute', right: 0, bottom: 0 } }, ib('go', sw.start ? 'pause' : 'play_arrow', sw.start ? L.pause : swEl ? L.resume : L.start, this.swToggle, true, k))), bigTxt(t, 20 * k * tf, { key: 't', textAlign: 'center', marginTop: 6 * k })];
+          if (z === 'M') return [row([dial(H - pad * 2 - 26 * k), E('div', { key: 'l', style: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 * k } }, bigTxt(t, 34 * k * tf), small(sw.laps.length ? `${L.lap} ${sw.laps.length + 1}` : '\u00a0', 12.5 * k), btns(k))], { gap: 14 * k })];
+          return [dial(Math.min(W - pad * 2, H - pad * 2 - 130 * k)), bigTxt(t, 40 * k * tf, { key: 't', textAlign: 'center', margin: `${10 * k}px 0` }), btns(k, true), sw.laps.length ? laps(2, k) : null];
         }, { open: () => this.setMode('stopwatch'), close: unpin('pinSw') }));
       }
       if (s.pinSnd) {
