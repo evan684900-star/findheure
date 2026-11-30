@@ -644,6 +644,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.36.1', d: '2026-11-30', items: ['À la première visite, le thème suit maintenant la date (automne en ce moment, Noël en décembre…) au lieu d’afficher toujours Halloween. Vos réglages déjà choisis ne changent pas.|On a first visit, the theme now follows the date (autumn right now, Christmas in December…) instead of always showing Halloween. Settings you already chose stay the same.', 'Retirer un widget avec sa croix ou depuis le minuteur et le chrono le fait partir en douceur.|Removing a widget with its cross or from the timer and stopwatch now makes it leave smoothly.', 'Le petit widget du sonomètre n’affiche plus de texte coupé.|The small sound meter widget no longer cuts off its text.'] },
   { v: '2.36.0', d: '2026-11-30', items: ['Minuteur plus soigné : le disque fond avec un dégradé, des graduations qui s’éteignent, un point lumineux au bout et une couleur qui passe doucement du vert à l’orange puis au rouge.|A more polished timer: the disc melts with a gradient, ticks that fade, a glowing dot at the edge and a colour that slides smoothly from green to orange to red.', 'Nouveau cadran de montre pour le chrono : aiguille des secondes, petit cadran des minutes et une marque pour chaque tour. Le bouton montre permet de revenir aux chiffres seuls.|New watch dial for the stopwatch: second hand, small minute dial and a mark for each lap. The watch button switches back to digits only.'] },
   { v: '2.35.0', d: '2026-11-29', items: ['Les widgets deviennent des tuiles comme sur un téléphone : petit carré, moyen ou grand. Tirez le coin en bas à droite pour changer la taille, ou faites un clic droit.|Widgets are now tiles like on a phone: small square, medium or large. Drag the bottom-right corner to resize, or right-click.', 'On peut répondre à la devinette du jour directement dans le widget : une mauvaise réponse est barrée en rouge, la bonne est entourée en vert. En grand, il y a aussi l’indice.|You can answer the riddle of the day right in the widget: a wrong guess is crossed out in red, the right one is circled in green. In large size there is also the hint.', 'Pile ou face compte les résultats, le chrono en grand affiche les tours.|Coin flip keeps a tally, and the large stopwatch shows laps.'] },
   { v: '2.34.1', d: '2026-11-29', items: ['La barre de widgets disparaît et revient avec le même rebond que la barre du haut, et ses boutons apparaissent un par un.|The widget bar hides and returns with the same bounce as the top bar, and its buttons pop in one by one.', 'Plus d’animations : la pièce est lancée en l’air, les widgets s’effacent en douceur, la page vierge s’ouvre et se ferme avec un glissement.|More animations: the coin is tossed in the air, widgets fade out smoothly, and the blank page slides open and closed.'] },
@@ -2327,7 +2328,8 @@ const DB = {
 
 class Component extends DCLogic {
   state = (() => {
-    const s = { ...DEFAULTS, ...(loadJSON(SKEY, {}) || {}) };
+    // premier passage : le thème suit la date (Halloween seulement à Halloween, Noël en décembre…)
+    const s = { ...DEFAULTS, ...(loadJSON(SKEY, null) || { autoTheme: true }) };
     // réglages abîmés (ou d'une vieille version) : une valeur du mauvais type reprend sa valeur par défaut au lieu de faire planter la page
     for (const k in DEFAULTS) {
       const d = DEFAULTS[k], v = s[k];
@@ -2899,7 +2901,7 @@ class Component extends DCLogic {
   // épingle le minuteur ou le chrono sur l'écran de l'heure (ou l'enlève)
   pinTool = (which) => {
     const k = which === 'timer' ? 'pinTimer' : which === 'sound' ? 'pinSnd' : 'pinSw', L = this.L();
-    if (this.state.s[k]) { this.setS({ [k]: false }); return; }
+    if (this.state.s[k]) { this.dockToggle(k); return; }
     this.setS({ [k]: true, mode: 'clock' }); this.toast(which === 'timer' ? L.pinnedT : which === 'sound' ? L.pinnedSnd : L.pinnedS);
   };
   stopEv = (e) => { e.stopPropagation(); };
@@ -3869,7 +3871,7 @@ class Component extends DCLogic {
   };
   rPin = () => {
     const L = this.L();
-    if (this.state.s.pinRiddle) { this.setS({ pinRiddle: false }); return; }
+    if (this.state.s.pinRiddle) { this.dockToggle('pinRiddle'); return; }
     this.rDayEnsure(this.gameLang()); this.setState({ pinRAns: false }); this.setS({ pinRiddle: true, mode: 'clock' }); this.toast(L.gRPinned);
   };
   // ---------- créer son propre jeu : emojis ou images de l'ordinateur ----------
@@ -5818,8 +5820,9 @@ class Component extends DCLogic {
           const emo = (px) => E('div', { key: 'e', style: { fontSize: Math.round(px), lineHeight: 1, textAlign: 'center', transition: 'transform .3s cubic-bezier(.3,1.5,.5,1)', transform: st.snd.alert ? 'scale(1.15)' : 'none' } }, st.snd.on ? sZone[1] : '🎤');
           const txt = st.snd.err || (st.snd.on ? L[sZone[0]] : L.sndAsk);
           const mic = st.snd.on ? null : row([ib('mic', 'mic', L.sndOn, this.sndStart, true, k)], { key: 'm', justifyContent: 'center', marginTop: 6 * k });
-          if (z === 'M') return [row([emo(64 * k), E('div', { key: 'r', style: { flex: 1, minWidth: 0 } }, small(txt, 14 * k, { color: ink, fontWeight: 600 }), st.snd.on ? bar : mic)], { gap: 14 * k })];
-          return [emo((z === 'L' ? 110 : 46) * k), small(txt, (z === 'L' ? 16 : 12.5) * k, { key: 't', textAlign: 'center', color: ink, fontWeight: 600, marginTop: 6 * k }), st.snd.on ? bar : mic];
+          if (z === 'M') return [row([emo(64 * k), E('div', { key: 'r', style: { flex: 1, minWidth: 0 } }, small(txt, 14 * k, { color: ink, fontWeight: 600, whiteSpace: 'normal', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, lineHeight: 1.25 }), st.snd.on ? bar : mic)], { gap: 14 * k })];
+          const wrap = { whiteSpace: 'normal', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: z === 'L' ? 3 : 2, textWrap: 'balance', lineHeight: 1.2 };
+          return [emo((z === 'L' ? 110 : st.snd.on ? 46 : 34) * k), small(txt, (z === 'L' ? 16 : 11.5) * k, { key: 't', textAlign: 'center', color: ink, fontWeight: 600, marginTop: 5 * k, ...wrap }), st.snd.on ? bar : mic];
         }, { alarm: st.snd.alert, open: () => this.setMode('sound'), close: unpin('pinSnd') }));
       }
       if (s.pinRiddle) {
