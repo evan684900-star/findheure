@@ -1,6 +1,7 @@
 // findheure · bouton « ? » en bas à droite (fonction serveur Vercel)
 //   POST : un avis, une demande d'aide, un bug ou une idée -> enregistré (si la base existe) et envoyé par e-mail via Resend
 //   GET ?u=<numéro du navigateur> : les réponses du développeur à ce navigateur (affichées par la page avec une pastille)
+//   GET ?annonce=1 : le message du créateur à tous les utilisateurs (ou null)
 // Chaque navigateur a un numéro anonyme tiré au hasard et gardé chez lui : lui seul peut lire ses réponses.
 // Réglages et base : voir api/_avis.js. Protections : limite par adresse IP, champ piège pour les robots, textes vérifiés.
 import { KINDS, ORIGIN_OK, UID_OK, clean, esc, newId, sign, hasDb, db, parse, saveMsg, sendMail, siteOf } from './_avis.js';
@@ -22,6 +23,12 @@ export default async function handler(req, res) {
 
   // ---- réponses pour ce navigateur ----
   if (req.method === 'GET') {
+    // message du créateur à tous les utilisateurs (le même pour tout le monde)
+    if (req.query && req.query.annonce) {
+      if (!hasDb()) return res.status(200).json({ annonce: null });
+      try { const a = parse((await db([['GET', 'fb:annonce']]))[0]); return res.status(200).json({ annonce: a && a.id && a.msg ? { id: a.id, msg: a.msg, at: a.at } : null }); }
+      catch (e) { console.error('annonce get', String(e.message || e)); return res.status(200).json({ annonce: null }); }
+    }
     const uid = clean(req.query && req.query.u, 60);
     if (!UID_OK.test(uid)) return res.status(400).json({ error: 'input' });
     if (!hasDb()) return res.status(200).json({ items: [] });

@@ -3,7 +3,8 @@
 //   GET  ?m=<message>&t=…  : le message et une zone de réponse
 //   GET  ?t=…              : tous les messages (les 300 derniers)
 //   POST m, t, reply       : enregistre la réponse ; la personne la verra la prochaine fois qu'elle ouvre findheure
-import { KINDS, MID_OK, clean, esc, sign, signOk, hasDb, db, parse, saveReply } from './_avis.js';
+//   POST t, annonce        : message à TOUS les utilisateurs (une fenêtre à l'ouverture, vue une seule fois) ; annonce vide = le retirer
+import { KINDS, MID_OK, clean, esc, newId, sign, signOk, hasDb, db, parse, saveReply } from './_avis.js';
 
 const page = (title, body) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title>
 <style>
@@ -35,10 +36,21 @@ export default async function handler(req, res) {
   try {
     if (!mid) {
       if (!signOk('list', t)) return send(res, 403, page('findheure', '<h1>Lien invalide</h1>'));
+      if (req.method === 'POST' && q.annonce != null) {
+        const msg = clean(q.annonce, 1000);
+        if (msg) await db([['SET', 'fb:annonce', JSON.stringify({ id: newId(8), msg, at: Date.now() })]]);
+        else await db([['DEL', 'fb:annonce']]);
+        return send(res, 200, page('Message à tous · findheure', msg ? `<h1 class="ok">Message envoyé à tous ✓</h1><p>Chaque personne le verra une fois, la prochaine fois qu'elle ouvrira findheure (ou en revenant sur l'onglet).</p><div class="card"><div class="bubble">${esc(msg)}</div></div><p><a href="${listLink}">Retour</a></p>` : `<h1 class="ok">Message retiré ✓</h1><p>Plus personne ne le verra.</p><p><a href="${listLink}">Retour</a></p>`));
+      }
+      const ann = parse((await db([['GET', 'fb:annonce']]))[0]);
+      const annCard = `<div class="card"><div class="meta"><span class="tag">📣 Message à tous les utilisateurs</span>${ann && ann.at ? `<span>en ligne depuis le ${esc(fmt(ann.at))}</span>` : ''}</div>`
+        + (ann && ann.msg ? `<div class="bubble">${esc(ann.msg)}</div><p style="margin:8px 0 0;font-size:13px;color:var(--fg2)">Chacun le voit une seule fois, dans une fenêtre à l'ouverture de findheure. Un nouveau message est revu par tout le monde.</p>` : '<p style="margin:0;font-size:13.5px;color:var(--fg2)">Écrivez un message : chaque personne le verra une fois, dans une fenêtre à l\'ouverture de findheure.</p>')
+        + `<form method="post"><input type="hidden" name="t" value="${esc(t)}"><textarea name="annonce" maxlength="1000" required placeholder="Ex. : Bonnes vacances à tous ! Le site reste ouvert pendant les vacances.">${''}</textarea><button type="submit">${ann && ann.msg ? 'Remplacer le message' : 'Envoyer à tous'}</button></form>`
+        + (ann && ann.msg ? `<form method="post" style="display:inline"><input type="hidden" name="t" value="${esc(t)}"><input type="hidden" name="annonce" value=""><button type="submit" style="background:transparent;color:var(--fg);border:1px solid var(--line)">Retirer le message</button></form>` : '') + '</div>';
       const ids = (await db([['LRANGE', 'fb:all', 0, 299]]))[0] || [];
       const ms = ids.length ? ((await db([['MGET', ...ids.map((i) => 'fb:m:' + i)]]))[0] || []).map(parse).filter(Boolean) : [];
       const waiting = ms.filter((m) => !m.reply).length;
-      return send(res, 200, page('Messages · findheure', `<h1>Messages (${ms.length}${waiting ? ` · ${waiting} sans réponse` : ''})</h1>` + (ms.map((m) => card(m, false)).join('') || '<p>Aucun message pour l\'instant.</p>')));
+      return send(res, 200, page('Messages · findheure', annCard + `<h1>Messages (${ms.length}${waiting ? ` · ${waiting} sans réponse` : ''})</h1>` + (ms.map((m) => card(m, false)).join('') || '<p>Aucun message pour l\'instant.</p>')));
     }
     if (!MID_OK.test(mid) || !signOk('m|' + mid, t)) return send(res, 403, page('findheure', '<h1>Lien invalide</h1>'));
     if (req.method === 'POST') {
