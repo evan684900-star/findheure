@@ -910,13 +910,13 @@
           for (let i = 0; i < 26; i++) s += ell(rr(r, 60, 1540), rr(r, 60, 820), rr(r, 80, 260), rr(r, 30, 90), '#ffffff', ` opacity="${N(rr(r, 0.015, 0.045))}" transform="rotate(${N(rr(r, -20, 20))})"`);
           for (let i = 0; i < 8; i++) { const y = rr(r, 100, 780), x = rr(r, 80, 1300); s += path(`M${N(x)} ${N(y)}C${N(x + 120)} ${N(y - 40)} ${N(x + 240)} ${N(y + 40)} ${N(x + 360)} ${N(y)}`, 'none', ` stroke="#ffffff" stroke-width="${N(rr(r, 30, 60))}" opacity="${N(rr(r, 0.02, 0.04))}" stroke-linecap="round"`); }
           // dessins à la craie
-          s += circ(210, 170, 42, 'none', ` stroke="${yel}" stroke-width="3.6"`) + Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2; return ch(`M${N(210 + Math.cos(a) * 54)} ${N(170 + Math.sin(a) * 54)}L${N(210 + Math.cos(a) * 76)} ${N(170 + Math.sin(a) * 76)}`, yel, 3.4); }).join('') + circ(196, 160, 3.5, yel) + circ(224, 160, 3.5, yel) + ch('M194 182Q210 196 226 182', yel);
-          s += ch('M120 560L120 470L190 420L260 470L260 560Z') + ch('M120 470L260 470') + ch('M170 560V510H210V560') + ch('M140 490H165V512H140Z') + ch('M300 560V500') + circ(300, 480, 30, 'none', ` stroke="${chalk}" stroke-width="3.4"`) + ch('M80 562H340');
-          s += ch('M1310 190L1440 190L1310 100Z', blue) + ch('M1310 172H1328V190', blue, 2.6) + ch('M1408 190Q1400 176 1412 168', blue, 2.6);
-          s += ch('M1250 560V380M1240 548H1460', chalk, 3) + ch('M1260 400Q1330 600 1440 400', pink, 3.6) + ch('M1250 380L1244 392M1250 380L1256 392M1460 548L1448 542M1460 548L1448 554', chalk, 3);
-          s += ch('M140 760Q150 700 150 680M150 680C130 660 132 636 150 632C168 636 170 660 150 680M150 680C126 690 112 676 120 662M150 680C174 690 188 676 180 662', pink) + ch('M150 760Q160 730 176 726', chalk);
-          s += [[460, 120], [1100, 110], [1500, 300], [560, 300]].map(([x, y]) => ch(`M${x} ${y - 16}L${x + 5} ${y - 4}L${x + 18} ${y - 4}L${x + 8} ${y + 4}L${x + 12} ${y + 17}L${x} ${y + 9}L${x - 12} ${y + 17}L${x - 8} ${y + 4}L${x - 18} ${y - 4}L${x - 5} ${y - 4}Z`, yel, 2.6)).join('');
-          s += ell(1480, 690, 46, 18, 'none', ` stroke="${blue}" stroke-width="3"`) + ell(1480, 690, 46, 18, 'none', ` stroke="${blue}" stroke-width="3" transform="rotate(60 1480 690)"`) + ell(1480, 690, 46, 18, 'none', ` stroke="${blue}" stroke-width="3" transform="rotate(120 1480 690)"`) + circ(1480, 690, 6, blue);
+          s += '<g transform="translate(150 0)">' + (circ(210, 170, 42, 'none', ` stroke="${yel}" stroke-width="3.6"`) + Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2; return ch(`M${N(210 + Math.cos(a) * 54)} ${N(170 + Math.sin(a) * 54)}L${N(210 + Math.cos(a) * 76)} ${N(170 + Math.sin(a) * 76)}`, yel, 3.4); }).join('') + circ(196, 160, 3.5, yel) + circ(224, 160, 3.5, yel) + ch('M194 182Q210 196 226 182', yel)) + '</g>';
+          s += '<g transform="translate(150 0)">' + (ch('M120 560L120 470L190 420L260 470L260 560Z') + ch('M120 470L260 470') + ch('M170 560V510H210V560') + ch('M140 490H165V512H140Z') + ch('M300 560V500') + circ(300, 480, 30, 'none', ` stroke="${chalk}" stroke-width="3.4"`) + ch('M80 562H340')) + '</g>';
+          s += '<g transform="translate(-130 0)">' + (ch('M1310 190L1440 190L1310 100Z', blue) + ch('M1310 172H1328V190', blue, 2.6) + ch('M1408 190Q1400 176 1412 168', blue, 2.6)) + '</g>';
+          s += '<g transform="translate(-130 0)">' + (ch('M1250 560V380M1240 548H1460', chalk, 3) + ch('M1260 400Q1330 600 1440 400', pink, 3.6) + ch('M1250 380L1244 392M1250 380L1256 392M1460 548L1448 542M1460 548L1448 554', chalk, 3)) + '</g>';
+          s += '<g transform="translate(150 0)">' + (ch('M140 760Q150 700 150 680M150 680C130 660 132 636 150 632C168 636 170 660 150 680M150 680C126 690 112 676 120 662M150 680C174 690 188 676 180 662', pink) + ch('M150 760Q160 730 176 726', chalk)) + '</g>';
+          s += [[460, 120], [1100, 110], [1370, 300], [560, 300]].map(([x, y]) => ch(`M${x} ${y - 16}L${x + 5} ${y - 4}L${x + 18} ${y - 4}L${x + 8} ${y + 4}L${x + 12} ${y + 17}L${x} ${y + 9}L${x - 12} ${y + 17}L${x - 8} ${y + 4}L${x - 18} ${y - 4}L${x - 5} ${y - 4}Z`, yel, 2.6)).join('');
+          s += '<g transform="translate(-130 0)">' + (ell(1480, 690, 46, 18, 'none', ` stroke="${blue}" stroke-width="3"`) + ell(1480, 690, 46, 18, 'none', ` stroke="${blue}" stroke-width="3" transform="rotate(60 1480 690)"`) + ell(1480, 690, 46, 18, 'none', ` stroke="${blue}" stroke-width="3" transform="rotate(120 1480 690)"`) + circ(1480, 690, 6, blue)) + '</g>';
           s += ch('M1150 700l60 -24l-8 14l30 2l-30 10l8 14z', yel, 2.6);
           // cadre en bois et rebord avec craies et brosse
           s += `<defs>${lg(p + 'w', [[0, '#a8743f'], [0.5, '#8a5a30'], [1, '#6e4524']])}${lg(p + 'w2', [[0, '#9a6a3a'], [1, '#5e3a1d']], 1, 0)}</defs>`;
@@ -1127,6 +1127,7 @@
   // ---------------- NÉON : rue la nuit sous la pluie, enseignes lumineuses ----------------
   const neonText = (x, y, txt, c, size, extra) => `<g filter="url(#nglow)"><text x="${x}" y="${y}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${size}" fill="none" stroke="${c}" stroke-width="${N(size * 0.06)}" ${extra || ''}>${txt}</text></g><text x="${x}" y="${y}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${size}" fill="none" stroke="#ffffff" stroke-width="${N(size * 0.02)}" opacity=".85" ${extra || ''}>${txt}</text>`;
   def('neon', {
+    fit: 'bottom', // tableau de bord : tout doit rester visible, même sur un écran 4:3
     base: (o) => o.bgColor || '#0a0610',
     layers: (t, o) => {
       const E = t.E, defs = '<defs><filter id="nglow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
@@ -1166,6 +1167,7 @@
 
   // ---------------- TERMINAL : vieil écran cathodique, journaux qui défilent, curseur qui clignote ----------------
   def('terminal', {
+    fit: 'center', // tableau de bord : tout doit rester visible, même sur un écran 4:3
     base: (o) => o.bgColor || '#030703',
     layers: (t, o) => {
       const E = t.E, g = '#41ff8a', mono = "'VT323', ui-monospace, monospace";
@@ -1289,6 +1291,7 @@
 
   // ---------------- BRUTAL : formes géométriques noires sur jaune, bandeau qui défile ----------------
   def('brutal', {
+    fit: 'center', // tableau de bord : tout doit rester visible, même sur un écran 4:3
     base: (o) => o.bg1,
     layers: (t, o) => {
       const E = t.E, k = '#111111', red = '#ff3b30';
@@ -1355,6 +1358,7 @@
 
   // ---------------- ARCADE : envahisseurs en pixels, vaisseau, ville pixelisée, « INSERT COIN » ----------------
   def('arcade', {
+    fit: 'bottom', // tableau de bord : tout doit rester visible, même sur un écran 4:3
     base: (o) => o.bgColor || '#1a0f3d',
     layers: (t, o) => {
       const E = t.E, font = "'Press Start 2P', ui-monospace, monospace", cols = ['#5af2ff', '#ff7ad9', '#7cff6b'];
@@ -1385,7 +1389,7 @@
         t.el('ship', { position: 'absolute', left: em(380), top: em(712), width: em(78), height: em(48), '--x1': em(760), animation: 'fhs-move 7s ease-in-out infinite alternate' }, [E('div', { key: 's', style: t.img(frame(INV.ship, '#7cff6b'), { inset: 0 }) }), E('div', { key: 'b', style: { position: 'absolute', left: '47%', top: em(-30), width: em(5), height: em(22), background: '#ffffff', '--y1': em(-560), animation: 'fhs-movef 1.4s linear infinite' } })]),
         ...[0, 1, 2].map((i) => t.el('hp' + i, t.img(frame(INV.heart, '#ff3b5c'), { left: em(60 + i * 52), top: em(860), width: em(42), height: em(36) }))),
         t.el('coin', { position: 'absolute', ...pct(800, 870), transform: 'translateX(-50%)', fontFamily: font, fontSize: em(24), color: '#ffe066', whiteSpace: 'nowrap', animation: 'fhs-blink 1.2s steps(1) infinite' }, 'INSERT COIN'),
-        t.el('score', { position: 'absolute', ...pct(1240, 862), fontFamily: font, fontSize: em(18), color: '#5af2ff', whiteSpace: 'nowrap', lineHeight: 1.6 }, ['HI-SCORE', E('br', { key: 'b' }), '0099990']),
+        t.el('score', { position: 'absolute', ...pct(1180, 872), fontFamily: font, fontSize: em(17), color: '#5af2ff', whiteSpace: 'nowrap' }, 'HI 0099990'),
         t.still(`<text x="800" y="890" text-anchor="middle" font-family="monospace" font-weight="700" font-size="26" fill="#ffe066">INSERT COIN</text>`),
       ];
     },
@@ -1393,6 +1397,7 @@
 
   // ---------------- LUXE : ornements Art déco dorés, éventail, étincelles, reflet qui passe ----------------
   def('luxe', {
+    fit: 'center', // tableau de bord : tout doit rester visible, même sur un écran 4:3
     base: (o) => o.bg2,
     layers: (t, o) => {
       const gold = (p) => `url(#${p}gd)`;
@@ -1421,6 +1426,7 @@
 
   // ---------------- MATRICE : tableau à LED, bandeaux qui défilent, horaires comme en gare ----------------
   def('matrix', {
+    fit: 'center', // tableau de bord : tout doit rester visible, même sur un écran 4:3
     base: (o) => o.bgColor || '#111111',
     layers: (t, o) => {
       const E = t.E, led = '#ff5a36', font = "'Doto', ui-monospace, monospace";
@@ -1498,8 +1504,9 @@
   def('iso', {
     base: (o) => o.bg2,
     layers: (t, o) => {
-      const E = t.E, OX = 800, OY = 630, K = 0.866;
-      const pt = (u, v, z) => [OX + (u - v) * K, OY + (u + v) * 0.5 - (z || 0)];
+      // Z : l'île entière tient dans l'écran (avant, sa pointe avant sortait par le bas)
+      const E = t.E, OX = 800, OY = 520, K = 0.866, Z = 0.74;
+      const pt = (u, v, z) => [OX + (u - v) * K * Z, OY + ((u + v) * 0.5 - (z || 0)) * Z];
       const poly = (pts, c, extra) => path(`M${P(pts)}Z`, c, extra);
       const box = (u, v, w, d, h, c) => {
         const a = pt(u, v, h), b = pt(u + w, v, h), cc = pt(u + w, v + d, h), dd = pt(u, v + d, h);
@@ -1508,7 +1515,7 @@
         if (c[3]) for (let z = 14; z < h - 10; z += 20) for (let q = 8; q < d - 6; q += 16) { const p1 = pt(u + w, v + q, z), p2 = pt(u + w, v + q + 8, z), p3 = pt(u + w, v + q + 8, z + 10), p4 = pt(u + w, v + q, z + 10); s += poly([p1, p2, p3, p4], c[3], ' opacity=".75"'); }
         return s;
       };
-      const tree = (u, v, k) => { const [x, y] = pt(u, v, 0); return rect(x - 3 * k, y - 18 * k, 6 * k, 18 * k, '#6b4a2a') + circ(x, y - 30 * k, 16 * k, '#3fae5a') + circ(x - 5 * k, y - 35 * k, 8 * k, '#6fd17f'); };
+      const tree = (u, v, k0) => { const [x, y] = pt(u, v, 0), k = k0 * Z; return rect(x - 3 * k, y - 18 * k, 6 * k, 18 * k, '#6b4a2a') + circ(x, y - 30 * k, 16 * k, '#3fae5a') + circ(x - 5 * k, y - 35 * k, 8 * k, '#6fd17f'); };
       const B = [['#b8a6ff', '#7d6bd6', '#5a49ad', '#ffe7a3'], ['#ffb3a8', '#e07a6e', '#b85a50', '#fff3c4'], ['#a8e6ff', '#6bb8db', '#4a8db3', '#fff3c4'], ['#ffe49a', '#e0b85a', '#b8913a', '#fff9e0']];
       return [
         t.art('sky', (p) => sky(p + 's', [[0, o.bg2], [0.7, o.bg1], [1, '#3a2466']]) + starsSvg(t.r('st'), 120, { y1: 600 }) + glow(p + 'g', 800, 760, 600, '#ff7ad9', 0.18)),
@@ -1535,12 +1542,12 @@
           s += box(440, 150, 26, 26, 110, ['#f3efe6', '#d9d2c2', '#bfb6a3']);
           return s;
         }),
-        (() => { const [x, y] = pt(453, 163, 118); return t.el('mill', t.img(spr('blades', '#fdfaf2'), { left: em(x - 58), top: em(y - 58), width: em(116), height: em(116), animation: 'fhs-spin 6s linear infinite' })); })(),
-        t.still((() => { const [x, y] = pt(453, 163, 118); return `<image href="${spr('blades', '#fdfaf2').slice(5, -2)}" x="${N(x - 58)}" y="${N(y - 58)}" width="116" height="116"/>`; })()),
+        (() => { const [x, y] = pt(453, 163, 118); return t.el('mill', t.img(spr('blades', '#fdfaf2'), { left: em(x - 58 * Z), top: em(y - 58 * Z), width: em(116 * Z), height: em(116 * Z), animation: 'fhs-spin 6s linear infinite' })); })(),
+        t.still((() => { const [x, y] = pt(453, 163, 118); return `<image href="${spr('blades', '#fdfaf2').slice(5, -2)}" x="${N(x - 58 * Z)}" y="${N(y - 58 * Z)}" width="${N(116 * Z)}" height="${N(116 * Z)}"/>`; })()),
         // voitures sur les routes
         ...[[0, 0, '#ff6b6b', '#c84b4b', 9, 0], [1, 1, '#ffd166', '#c9a23a', 11, -5], [0, 1, '#4ecdc4', '#2f9d95', 13, -8]].map(([dir, back, a, b, dur, dl], i) => {
           const s0 = dir ? pt(back ? 238 : 222, -10, 0) : pt(-10, back ? 238 : 222, 0), s1 = dir ? pt(back ? 238 : 222, 480, 0) : pt(480, back ? 238 : 222, 0);
-          return t.el('car' + i, t.img(spr('car', a, b), { left: em(s0[0] - 18), top: em(s0[1] - 18), width: em(36), height: em(24), transform: dir ? 'scaleX(-1)' : undefined, '--x1': em(s1[0] - s0[0]), '--y1': em(s1[1] - s0[1]), animation: `fhs-move ${dur}s linear ${dl}s infinite` }));
+          return t.el('car' + i, t.img(spr('car', a, b), { left: em(s0[0] - 18 * Z), top: em(s0[1] - 18 * Z), width: em(36 * Z), height: em(24 * Z), transform: dir ? 'scaleX(-1)' : undefined, '--x1': em(s1[0] - s0[0]), '--y1': em(s1[1] - s0[1]), animation: `fhs-move ${dur}s linear ${dl}s infinite` }));
         }),
         ...clouds(t, 'cl', [{ x: -260, y: 260, k: 0.5, dx: 2000, dur: 80, dl: -10, c: '#e9e2ff', s: '#c4b8ff', op: 0.85 }, { x: -260, y: 380, k: 0.4, dx: 2000, dur: 65, dl: -40, c: '#e9e2ff', s: '#c4b8ff', op: 0.8 }]),
       ];
@@ -1589,6 +1596,7 @@
 
   // ---------------- HOLOGRAMME : anneaux d'interface qui tournent, radar, panneaux de données ----------------
   def('holo', {
+    fit: 'center', // tableau de bord : tout doit rester visible, même sur un écran 4:3
     base: (o) => o.bg2,
     layers: (t, o) => {
       const E = t.E, c = '#22d3ee';
@@ -2506,8 +2514,8 @@
             return q;
           };
           s += row(560, 0.8, 'rgba(40,30,90,.35)', null, 120);
-          // église au fond, au centre
-          s += rect(760, 380, 80, 200, '#4d4468') + path('M752 384L800 250L848 384Z', '#3a2f4a') + path('M800 250L848 384L800 384Z', 'rgba(0,0,0,.2)') + line('M800 250V220M790 232H810', '#ffd27a', 3) + circ(800, 420, 18, '#ffe3a3') + line('M800 420V408M800 420L809 424', '#5a4a3a', 2.5) + rect(788, 470, 24, 40, '#ffd27a', ' rx="12"') + rect(752, 380, 96, 200, 'rgba(40,30,90,.25)');
+          // beffroi au fond, au centre (horloge et drapeau, aucun signe religieux)
+          s += rect(760, 380, 80, 200, '#4d4468') + path('M752 384L800 250L848 384Z', '#3a2f4a') + path('M800 250L848 384L800 384Z', 'rgba(0,0,0,.2)') + line('M800 252V218', '#5b5568', 2.5) + path('M801 220L826 227L801 235Z', '#e63946') + circ(800, 420, 18, '#ffe3a3') + line('M800 420V408M800 420L809 424', '#5a4a3a', 2.5) + rect(788, 470, 24, 40, '#ffd27a', ' rx="12"') + rect(752, 380, 96, 200, 'rgba(40,30,90,.25)');
           s += row(640, 1, 'rgba(30,20,70,.12)', [420, 1180]);
           // la place enneigée
           s += `<defs>${lg(p + 'pl', [[0, '#c9d5ec'], [1, '#e9f0fa']])}</defs>` + path('M-20 905L-20 640Q800 616 1620 640L1620 905Z', `url(#${p}pl)`);
@@ -2522,7 +2530,7 @@
           let s = glow(p + 'g', 800, 520, 260, '#ffd27a', 0.25) + ell(800, 660, 120, 14, 'rgba(60,70,120,.25)');
           s += fir(r, 800, 660, 330, { c: '#1f4a3a', w: 0.26, rows: 10, light: 'rgba(160,230,190,.12)', snow: '#eef5fd' });
           for (let i = 0; i < 46; i++) { const u = rr(r, 0.12, 0.95), y = 660 - 330 + u * 280, hw = 330 * 0.26 * u * 0.92, x = 800 + rr(r, -hw, hw); s += circ(x, y, rr(r, 4, 6.5), pick(r, ['#e63946', '#ffd166', '#5aa9ff', '#ff8ad8', '#ffffff'])); }
-          s += path('M800 312l7 16l17 2l-13 11l4 17l-15-9l-15 9l4-17l-13-11l17-2Z', '#ffd166');
+          { const cx = 800, cy = 334, R = 19; let d = ''; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, ex = cx + Math.sin(a) * R, ey = cy - Math.cos(a) * R, bx = cx + Math.sin(a) * R * 0.55, by = cy - Math.cos(a) * R * 0.55; d += `M${N(cx)} ${N(cy)}L${N(ex)} ${N(ey)}M${N(bx)} ${N(by)}L${N(bx + Math.sin(a + 0.7) * 7)} ${N(by - Math.cos(a + 0.7) * 7)}M${N(bx)} ${N(by)}L${N(bx + Math.sin(a - 0.7) * 7)} ${N(by - Math.cos(a - 0.7) * 7)}`; } s += glow(p + 'fg', cx, cy, 40, '#ffe39a', 0.5) + line(d, '#ffd166', 3.2); }
           return s;
         }),
         ...(t.preview ? [] : Array.from({ length: 18 }, (_, i) => { const r = t.r('tb' + i), u = rr(r, 0.15, 0.92), y = 330 + u * 280, hw = 330 * 0.26 * u * 0.85, x = 800 + rr(r, -hw, hw), c = bulbs[i % 5]; return t.E('div', { key: 'tb' + i, style: { position: 'absolute', left: em(x - 4), top: em(y - 4), width: em(8), height: em(8), borderRadius: '50%', background: c, boxShadow: `0 0 ${em(10)} ${em(2)} ${c}`, '--o0': 0.25, animation: `fhs-tw ${N(1.1 + (i % 4) * 0.4)}s ease-in-out ${N(-i * 0.37)}s infinite` } }); })),
@@ -2997,12 +3005,15 @@
   function render(id, E, o, env) {
     injectCss();
     const sc = SC[id] || SC.winter;
-    const vw = Math.max(1, env.vw), vh = Math.max(1, env.vh), sw = Math.round(Math.max(vw, vh * 16 / 9)), sh = Math.round(sw * 9 / 16);
-    const key = [id, o.bg1, o.bg2, o.bg3, sw].join('|');
+    // « cover » : on remplit l'écran quitte à rogner les côtés ; « fit » : toute la largeur reste visible (le fond uni complète en haut/bas)
+    const vw = Math.max(1, env.vw), vh = Math.max(1, env.vh), fit = sc.fit && vw < vh * 16 / 9, sw = Math.round(fit ? vw : Math.max(vw, vh * 16 / 9)), sh = Math.round(sw * 9 / 16);
+    const key = [id, o.bg1, o.bg2, o.bg3, sw, fit ? vh : 0].join('|');
     let el = RENDERED.get(key);
     if (!el) {
       const t = tools(E, id, o, 'render');
-      el = E('div', { key: 'stage-' + id, style: { position: 'absolute', left: '50%', bottom: 0, width: sw, height: sh, marginLeft: -sw / 2, fontSize: sw / 160 + 'px', overflow: 'hidden', pointerEvents: 'none' } }, sc.layers(t, o).filter(Boolean));
+      // décor « fit » plus bas que l'écran : ses bords haut/bas se fondent dans la couleur du fond (pas de coupure nette)
+      const fade = sc.fit === 'center' ? 'linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent)' : 'linear-gradient(180deg, transparent, #000 9%)';
+      el = E('div', { key: 'stage-' + id, style: { position: 'absolute', left: '50%', bottom: fit && sc.fit === 'center' ? Math.round((vh - sh) / 2) : 0, width: sw, height: sh, marginLeft: -sw / 2, fontSize: sw / 160 + 'px', overflow: 'hidden', pointerEvents: 'none', ...(fit && sh < vh - 4 ? { WebkitMaskImage: fade, maskImage: fade } : null) } }, sc.layers(t, o).filter(Boolean));
       if (RENDERED.size > 12) RENDERED.clear();
       RENDERED.set(key, el);
     }
