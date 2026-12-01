@@ -202,6 +202,7 @@
     '@keyframes fhs-rocket{0%{transform:translate3d(0,0,0);opacity:0}3%{opacity:1}25%{opacity:1}29%{transform:translate3d(0,var(--ry,-30em),0);opacity:0}100%{transform:translate3d(0,var(--ry,-30em),0);opacity:0}}',
     '@keyframes fhs-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--sx,-50%),var(--sy,0),0)}}',
     '@keyframes fhs-flick{0%,100%{opacity:1}6%{opacity:.35}8%{opacity:1}50%{opacity:1}51%{opacity:.2}53%{opacity:.9}55%{opacity:.35}57%{opacity:1}}',
+    '@keyframes fhs-flow{0%{transform:translate3d(0,0,0) scale(var(--k0,1)) rotate(var(--r0,0deg));opacity:0}12%{opacity:var(--op,1)}80%{opacity:var(--op,1)}100%{transform:translate3d(var(--x1,0em),var(--y1,0em),0) scale(var(--k1,1)) rotate(var(--r1,0deg));opacity:0}}',
     '@keyframes fhs-pulse{0%,100%{transform:scale(1);opacity:var(--o1,1)}50%{transform:scale(var(--s,1.15));opacity:var(--o0,.6)}}',
     '@keyframes fhs-shoot{0%{transform:translate3d(0,0,0) rotate(var(--ang,20deg));opacity:0}1.5%{opacity:1}6%{transform:translate3d(var(--x1,40em),var(--y1,15em),0) rotate(var(--ang,20deg));opacity:0}100%{transform:translate3d(var(--x1,40em),var(--y1,15em),0) rotate(var(--ang,20deg));opacity:0}}',
     '@keyframes fhs-hop{0%,40%,100%{transform:translate3d(0,0,0) scale(1,1)}10%{transform:translate3d(0,0,0) scale(1.08,.9)}22%{transform:translate3d(0,var(--hy,-2em),0) scale(.96,1.05)}34%{transform:translate3d(0,0,0) scale(1.06,.92)}}',
@@ -1643,6 +1644,149 @@
         ...t.n('fl', 7, (r, i) => { const x = [140, 300, 1300, 1460, 220, 1380, 800][i], y = [180, 700, 160, 640, 450, 400, 820][i], z = rr(r, 90, 160); return t.el('fl' + i, t.img(spr('flower70', pick(r, cols), pick(r, cols)), { left: em(x - z / 2), top: em(y - z / 2), width: em(z), height: em(z), animation: `${i % 2 ? 'fhs-spinr' : 'fhs-spin'} ${N(rr(r, 12, 24))}s linear infinite` })); }),
         t.still([[140, 180], [1300, 160], [300, 700], [1460, 640]].map(([x, y], i) => `<image href="${spr('flower70', cols[i], cols[i + 1]).slice(5, -2)}" x="${x - 60}" y="${y - 60}" width="120" height="120"/>`).join('')),
         ...drift(t, 'bub', t.n('bub', 10, (r) => ({ x: rr(r, 0, 1600), y: 920, w: rr(r, 30, 70), y1: -1000, x1: rr(r, -100, 100), dur: rr(r, 12, 20), dl: -r() * 20, sw: 3, swd: 4, round: '50%', bg: `radial-gradient(circle at 35% 35%, rgba(255,255,255,.7), ${pick(r, cols)}88 60%, transparent 72%)` }))),
+      ];
+    },
+  });
+
+  // ---------------- TORRENT : rivière de montagne vue d'un pont — rapides blancs, eau sombre qui file, falaise, grands arbres ----------------
+  def('torrent', {
+    base: (o) => o.bg1,
+    layers: (t, o) => {
+      const E = t.E;
+      // berges (y → x) : la rivière arrive au fond, au centre, et s'élargit vers nous
+      const LB = [[452, 852], [500, 806], [560, 706], [620, 566], [680, 430], [740, 306], [800, 200], [860, 110], [910, 40]];
+      const RB = [[452, 918], [500, 962], [560, 1042], [620, 1132], [680, 1212], [740, 1290], [800, 1372], [860, 1452], [910, 1540]];
+      const at = (B, y) => { for (let i = 1; i < B.length; i++) if (y <= B[i][0]) { const [y0, x0] = B[i - 1], [y1, x1] = B[i], k = (y - y0) / (y1 - y0); return x0 + (x1 - x0) * k; } return B[B.length - 1][1]; };
+      const across = (y, f) => at(LB, y) + (at(RB, y) - at(LB, y)) * f;
+      const riverD = 'M' + LB.map(([y, x]) => N(x) + ' ' + N(y)).join(' L') + ' L' + RB.slice().reverse().map(([y, x]) => N(x) + ' ' + N(y)).join(' L') + 'Z';
+      const band = (y0, y1) => { const pts = []; for (let y = y0; y <= y1; y += 20) pts.push([at(LB, y), y]); for (let y = y1; y >= y0; y -= 20) pts.push([at(RB, y), y]); return 'polygon(' + pts.map(([x, y]) => N(x / 16) + '% ' + N(y / 9) + '%').join(', ') + ')'; };
+      // rocher irrégulier : face claire, flanc sombre, ombre
+      const rock = (r, x, y, w, h, c, dk, lt) => {
+        const pts = []; for (let k = 0; k < 9; k++) { const a = Math.PI + k / 8 * Math.PI, j = rr(r, 0.82, 1.08); pts.push([x + Math.cos(a) * w / 2 * j, y + Math.sin(a) * h * j]); }
+        const top = 'M' + P(pts) + 'Z';
+        return ell(x + w * 0.06, y + 3, w * 0.55, h * 0.18, 'rgba(20,24,22,.35)') + path(top, c) + path(`M${N(x)} ${N(y - h * 0.15)}L${N(x + w * 0.5)} ${N(y)}L${N(x + w * 0.3)} ${N(y - h * 0.7)}Z`, dk, ' opacity=".55"') + (lt ? path(`M${N(x - w * 0.38)} ${N(y - h * 0.35)}Q${N(x - w * 0.1)} ${N(y - h * 0.95)} ${N(x + w * 0.2)} ${N(y - h * 0.8)}`, 'none', ` stroke="${lt}" stroke-width="${N(Math.max(2, h * 0.12))}" stroke-linecap="round" opacity=".7"`) : '');
+      };
+      const greens = ['#5f7f34', '#78983f', '#8fac4c', '#a6bd5c', '#4e6d2c', '#6c8c3a'];
+      const bush = (r, x, y, R, c) => { let s = ''; const n = 5 + Math.round(R / 18);
+        for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * R * 0.75; s += circ(x + Math.cos(a) * d * 1.2, y + Math.sin(a) * d * 0.7 + R * 0.08, R * rr(r, 0.32, 0.5), c[0]); }
+        for (let i = 0; i < n; i++) { const a = rr(r, Math.PI * 0.9, Math.PI * 2.1), d = Math.sqrt(r()) * R * 0.6; s += circ(x + Math.cos(a) * d * 1.15 - R * 0.06, y + Math.sin(a) * d * 0.62 - R * 0.1, R * rr(r, 0.26, 0.4), c[1]); }
+        for (let i = 0; i < Math.ceil(n / 2); i++) { const a = rr(r, Math.PI * 1.05, Math.PI * 1.75), d = Math.sqrt(r()) * R * 0.55; s += circ(x + Math.cos(a) * d - R * 0.12, y + Math.sin(a) * d * 0.6 - R * 0.22, R * rr(r, 0.14, 0.24), c[2]); }
+        return s; };
+      const G1 = ['#3f5a26', '#5f7d33', '#86a447'], G2 = ['#4a6a2c', '#7c9a3d', '#aac25e'], G3 = ['#36502a', '#56723a', '#7a944e'], G4 = ['#56742e', '#8aa845', '#bfd06e'];
+      const crown = (r, x, y, R, n, cols, lt) => { let s = ''; for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * R; s += circ(x + Math.cos(a) * d * 1.25, y + Math.sin(a) * d * 0.8, R * rr(r, 0.22, 0.42), pick(r, cols)); } if (lt) for (let i = 0; i < n / 3; i++) { const a = rr(r, Math.PI, Math.PI * 1.9), d = Math.sqrt(r()) * R; s += circ(x + Math.cos(a) * d * 1.1, y + Math.sin(a) * d * 0.7, R * rr(r, 0.1, 0.2), lt, ' opacity=".55"'); } return s; };
+      // motif de l'eau qui défile (tuile répétée, sans couture)
+      const tex = (k, tw, th, body) => cached('tor|' + k, () => svg(`0 0 ${tw} ${th}`, body));
+      const flowLayer = (k, clip, tw, th, img, dur, extra) => t.el(k, { position: 'absolute', inset: 0, clipPath: clip, WebkitClipPath: clip, overflow: 'hidden', ...extra },
+        E('div', { style: { position: 'absolute', left: 0, top: '-100%', width: '100%', height: '200%', backgroundImage: img, backgroundSize: `${em(tw)} ${em(th)}`, '--sy': '50%', animation: `fhs-scroll ${dur}s linear infinite` } }));
+      const foamTile = (seed, tw, th, a) => { const r = prng(seed); let s = ''; for (let i = 0; i < 22; i++) { const x = rr(r, 0, tw), y = rr(r, 0, th), w = rr(r, 14, 40); for (const dy of [-th, 0, th]) for (const dx of [-tw, 0, tw]) s += path(`M${N(x - w + dx)} ${N(y + dy)}Q${N(x + dx)} ${N(y + dy + rr(r, -3, 3))} ${N(x + w + dx)} ${N(y + dy)}`, 'none', ` stroke="${i % 4 ? '#ffffff' : '#7f8c89'}" stroke-width="${N(rr(r, 1.6, 3.4))}" stroke-linecap="round" opacity="${N(rr(r, a * 0.4, a))}"`); } for (let i = 0; i < 10; i++) { const x = rr(r, 0, tw), y = rr(r, 0, th); for (const dy of [-th, 0, th]) s += path(`M${N(x - 22)} ${N(y + dy)}Q${N(x)} ${N(y + dy - 7)} ${N(x + 22)} ${N(y + dy)}`, 'none', ` stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="${N(a * 0.8)}"`); } return s; };
+      const rippleTile = (seed, tw, th) => { const r = prng(seed); let s = ''; for (let i = 0; i < 16; i++) { const x = rr(r, 0, tw), y = rr(r, 0, th), w = rr(r, 26, 70); for (const dy of [-th, 0, th]) s += path(`M${N(x - w)} ${N(y + dy)}Q${N(x - w / 2)} ${N(y + dy - 6)} ${N(x)} ${N(y + dy)}T${N(x + w)} ${N(y + dy)}`, 'none', ` stroke="${i % 3 ? '#e8eeec' : '#1d2624'}" stroke-width="${i % 3 ? 1.6 : 2.2}" stroke-linecap="round" opacity="${N(i % 3 ? rr(r, 0.18, 0.34) : 0.22)}"`); } return s; };
+      return [
+        // ---- fond : ciel couvert, prairie au loin, forêt dans la brume, falaise, mur de la route
+        t.art('back', (p) => {
+          const r = t.r('back');
+          let s = sky(p + 's', [[0, o.bg3], [0.35, o.bg1], [1, '#dfe6e1']]);
+          s += cloud(1180, 60, 1.3, '#f2f4f1', null, '#ffffff') + cloud(780, 40, 1.1, '#e9edea');
+          // prairie verte en haut à droite
+          s += path('M900 210Q1100 120 1300 70T1640 10V340H900Z', '#9fbf6e') + path('M900 210Q1100 120 1300 70T1640 10', 'none', ' stroke="#c4da92" stroke-width="5" opacity=".7"');
+          for (let i = 0; i < 7; i++) { const x = rr(r, 1020, 1580), y = 150 - (x - 1000) * 0.18 + rr(r, 10, 60); s += bush(r, x, y, rr(r, 20, 34), ['#3f5a2a', '#55733a', '#6f8c4a']); }
+          // forêt lointaine dans la brume, au fond de la vallée
+          s += path('M560 120Q700 90 820 150T1040 190L1100 470H600Z', '#5c7552');
+          for (let i = 0; i < 24; i++) s += bush(r, rr(r, 600, 1080), rr(r, 150, 450), rr(r, 26, 44), ['#4a6440', '#5a7650', '#6f8a62']);
+          s += `<defs>${lg(p + 'mist', [[0, '#e6ece8', 0], [0.7, '#e6ece8', 0.14], [1, '#e6ece8', 0.28]])}</defs>` + path('M640 100H1060L1100 480H700Z', `url(#${p}mist)`);
+          // falaise de gauche : roche grise et brune, touffes vertes, strates
+          s += `<defs>${lg(p + 'cl', [[0, '#8b8274'], [0.6, '#6f685c'], [1, '#5a544a']], 1, 1)}</defs>`;
+          const cliffD = 'M-20 -20H640Q690 80 720 180Q760 300 800 400L780 440Q600 410 420 400L-20 420Z';
+          s += path(cliffD, `url(#${p}cl)`) + `<defs><clipPath id="${p}cc"><path d="${cliffD}"/></clipPath></defs><g clip-path="url(#${p}cc)">`;
+          for (let i = 0; i < 34; i++) { const x = rr(r, 0, 720), y = rr(r, 0, 380); if (y > 300 + x * 0.1) continue; const w = rr(r, 40, 120), h = rr(r, 20, 60); s += path(`M${N(x)} ${N(y)}l${N(w)} ${N(rr(r, -10, 20))}l${N(-rr(r, 10, 40))} ${N(h)}l${N(-w * 0.8)} ${N(-rr(r, 0, 10))}Z`, pick(r, ['#9a9182', '#7c7466', '#625b50', '#8f877a']), ' opacity=".45"'); }
+          for (let i = 0; i < 9; i++) { const y = rr(r, 30, 330); s += path(`M${N(rr(r, -20, 200))} ${N(y)}Q${N(rr(r, 250, 400))} ${N(y + rr(r, -30, 30))} ${N(rr(r, 500, 720))} ${N(y + rr(r, 10, 50))}`, 'none', ' stroke="#4f493f" stroke-width="2" opacity=".45"'); }
+          s += '</g>';
+          for (let i = 0; i < 16; i++) { const x = rr(r, 0, 700), y = rr(r, 30, 300); s += bush(r, x, y, rr(r, 14, 30), pick(r, [G3, G1])); }
+          for (let i = 0; i < 10; i++) { const x = rr(r, 520, 780), y = rr(r, 60, 420); if (y < (x - 560) * 1.6) continue; s += bush(r, x, y, rr(r, 20, 40), G1); }
+          // filets et poteaux anti-chutes de pierres
+          const posts = [[40, 40, 150], [150, 20, 160], [270, 30, 150], [380, 60, 140], [480, 100, 130], [570, 150, 120]];
+          posts.forEach(([x, y, h]) => { s += line(`M${x} ${y}L${x + 6} ${y + h}`, '#e9e6de', 3.2); });
+          for (let k = 0; k < 3; k++) s += line('M' + P(posts.map(([x, y, h]) => [x + 2 + k * 1.5, y + 8 + k * h * 0.42])), '#d9d5cb', 1.4, ' opacity=".85"');
+          for (let i = 0; i < posts.length - 1; i++) { const [x0, y0, h0] = posts[i], [x1, y1, h1] = posts[i + 1]; s += line(`M${x0} ${y0 + 8}L${x1 + 6} ${y1 + h1}M${x0 + 6} ${y0 + h0}L${x1} ${y1 + 8}`, '#d9d5cb', 1, ' opacity=".55"'); }
+          // mur de soutènement et route
+          s += path('M-20 318L470 340L470 402L-20 420Z', '#b8b1a2') + path('M-20 318L470 340L470 348L-20 328Z', '#d6d0c3');
+          for (let y = 352; y < 410; y += 14) s += line(`M-20 ${y + (y - 352) * 0.05}L470 ${y + 2}`, '#9b9485', 1.2, ' opacity=".6"');
+          for (let i = 0; i < 14; i++) { const x = i * 36 + rr(r, 0, 12); s += line(`M${N(x)} ${N(330 + x * 0.04)}V${N(400 - x * 0.01)}`, '#9b9485', 1, ' opacity=".4"'); }
+          s += line('M-20 306L470 330', '#6d6a62', 3) + [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => line(`M${k * 56} ${308 + k * 2.6}V${320 + k * 2.6}`, '#6d6a62', 3)).join('');
+          // sol des deux rives jusqu'en bas
+          s += path('M-20 420L860 440L960 470L1640 330V920H-20Z', '#6b6a55') + path('M-20 690Q200 700 420 740L300 920H-20Z', '#8a8676');
+          // talus boisé sous le mur, jusqu'à la rivière
+          s += path('M-20 400Q300 395 470 400Q620 410 800 430L860 460L700 560Q500 640 300 680L-20 720Z', '#4d6a33');
+          for (let i = 0; i < 34; i++) { const x = rr(r, -20, 840), y = rr(r, 410, 640); if (y > 700 - x * 0.35) continue; s += bush(r, x, y, rr(r, 28, 58), pick(r, [G1, G2, G4])); }
+          return s;
+        }),
+        // ---- l'eau : fond, rapides et zone calme dessinés
+        t.art('water', (p) => {
+          const r = t.r('water');
+          let s = `<defs>${lg(p + 'w', [[0, '#c9d2cf'], [0.28, '#9aa7a4'], [0.5, '#5f6b69'], [1, '#3b4644']])}</defs>` + path(riverD, `url(#${p}w)`);
+          // reflets du ciel sur l'eau calme
+          for (let i = 0; i < 26; i++) { const y = rr(r, 700, 900), x = across(y, rr(r, 0.05, 0.85)), w = rr(r, 40, 140); s += path(`M${N(x)} ${N(y)}Q${N(x + w / 2)} ${N(y - 8)} ${N(x + w)} ${N(y)}`, 'none', ` stroke="#dfe6e3" stroke-width="${N(rr(r, 2, 5))}" stroke-linecap="round" opacity="${N(rr(r, 0.15, 0.35))}"`); }
+          // rapides : nappe d'eau blanche continue, creux gris et crêtes brillantes (plus grands devant)
+          const rp = []; for (let y = 452; y <= 716; y += 8) rp.push([at(LB, y) + 4, y]); for (let y = 716; y >= 452; y -= 8) rp.push([at(RB, y) - 4, y]);
+          s += `<defs>${lg(p + 'rw', [[0, '#f4f7f6'], [0.75, '#e4ebe9'], [0.92, '#c8d2cf', 0.85], [1, '#9aa7a4', 0]])}</defs>` + path('M' + P(rp.map(([x, y]) => [x, y])) + 'Z', `url(#${p}rw)`);
+          for (let i = 0; i < 90; i++) { const y = rr(r, 462, 712), x = across(y, rr(r, 0.02, 0.9)), k = 0.4 + (y - 450) / 260, w = rr(r, 18, 54) * k; s += path(`M${N(x)} ${N(y)}Q${N(x + w / 2)} ${N(y + rr(r, 2, 6) * k)} ${N(x + w)} ${N(y)}`, 'none', ` stroke="${pick(r, ['#8f9c99', '#a6b2af', '#7a8784'])}" stroke-width="${N(rr(r, 1.5, 4) * k)}" stroke-linecap="round" opacity="${N(rr(r, 0.35, 0.7))}"`); }
+          for (let i = 0; i < 50; i++) { const y = rr(r, 462, 712), x = across(y, rr(r, 0.04, 0.9)), k = 0.4 + (y - 450) / 260, w = rr(r, 14, 40) * k; s += path(`M${N(x)} ${N(y)}Q${N(x + w / 2)} ${N(y - rr(r, 3, 7) * k)} ${N(x + w)} ${N(y)}`, 'none', ` stroke="#ffffff" stroke-width="${N(rr(r, 2, 5) * k)}" stroke-linecap="round" opacity=".9"`); }
+          // pierres dans le courant, entourées d'écume
+          for (let i = 0; i < 22; i++) { const y = rr(r, 480, 700), x = across(y, rr(r, 0.06, 0.94)), k = (y - 440) / 280, w = rr(r, 10, 26) * (0.6 + k); s += ell(x, y + 2, w * 1.3, w * 0.4, '#ffffff', ' opacity=".8"') + rock(r, x, y, w, w * 0.45, '#3b3a36', '#22211f', '#6e6b63'); }
+          return s;
+        }),
+        // ---- l'eau qui file : textures qui défilent (au fond plus petit et plus lent, devant plus grand)
+        flowLayer('fl1', band(452, 600), 200, 45, tex('f1', 200, 45, foamTile(11, 200, 45, 0.85)), 2.6),
+        flowLayer('fl2', band(580, 712), 320, 75, tex('f2', 320, 75, foamTile(23, 320, 75, 0.8)), 2.2, { WebkitMaskImage: 'linear-gradient(180deg, #000 72%, transparent 79.5%)', maskImage: 'linear-gradient(180deg, #000 72%, transparent 79.5%)' }),
+        flowLayer('fl3', band(700, 900), 400, 90, tex('f3', 400, 90, rippleTile(37, 400, 90)), 9, { opacity: 0.9 }),
+        flowLayer('fl4', band(690, 780), 400, 90, tex('f4', 400, 90, foamTile(41, 400, 90, 0.35)), 5, { opacity: 0.7, WebkitMaskImage: 'linear-gradient(180deg, #000 20%, transparent 100%)', maskImage: 'linear-gradient(180deg, #000 20%, transparent 100%)' }),
+        // vagues qui se dressent sur les pierres
+        ...t.n('wv', 14, (r, i) => { const y = rr(r, 480, 690), x = across(y, rr(r, 0.1, 0.9)), k = (y - 440) / 260, w = rr(r, 30, 60) * (0.6 + k); return t.el('wv' + i, { position: 'absolute', left: em(x - w / 2), top: em(y - w * 0.22), width: em(w), height: em(w * 0.3), borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0))', '--s': 1.35, '--o0': 0.35, animation: `fhs-pulse ${N(rr(r, 0.7, 1.4))}s ease-in-out ${N(-r() * 2)}s infinite` }); }),
+        // flocons d'écume emportés par le courant (grossissent en approchant)
+        ...t.n('fo', 34, (r, i) => { const f = rr(r, 0.08, 0.92), y0 = rr(r, 456, 520), y1 = rr(r, 690, 760), x0 = across(y0, f), x1 = across(y1, f + rr(r, -0.06, 0.06)), w = rr(r, 10, 22); return t.el('fo' + i, { position: 'absolute', left: em(x0 - w / 2), top: em(y0), width: em(w), height: em(w * 0.4), borderRadius: '50%', background: 'rgba(255,255,255,.9)', opacity: 0, '--x1': em(x1 - x0), '--y1': em(y1 - y0), '--k0': 0.6, '--k1': 2.2, '--op': N(rr(r, 0.5, 0.9)), animation: `fhs-flow ${N(rr(r, 1.4, 2.6))}s linear ${N(-r() * 3)}s infinite` }); }),
+        // rides sur l'eau calme, qui descendent lentement vers nous en s'élargissant
+        ...t.n('rp', 16, (r, i) => { const f = rr(r, 0.12, 0.85), y0 = rr(r, 700, 740), y1 = rr(r, 860, 920), x0 = across(y0, f), x1 = across(y1, f), w = rr(r, 50, 90); return t.el('rp' + i, { position: 'absolute', left: em(x0 - w / 2), top: em(y0), width: em(w), height: em(w * 0.18), borderRadius: '50%', border: `${em(1.6)} solid rgba(235,242,240,.28)`, borderBottomColor: 'transparent', borderLeftColor: 'transparent', borderRightColor: 'transparent', opacity: 0, '--x1': em(x1 - x0), '--y1': em(y1 - y0), '--k0': 0.7, '--k1': 1.7, '--op': 0.8, animation: `fhs-flow ${N(rr(r, 6, 10))}s linear ${N(-r() * 10)}s infinite` }); }),
+        // feuilles emportées par le courant
+        ...['#d9a43a', '#b8662a', '#e3c25a', '#8f9c3a'].map((c, i) => { const f = [0.25, 0.55, 0.4, 0.7][i], y0 = 600, y1 = 930, x0 = across(y0, f), x1 = across(y1, f + 0.05); return t.el('lf' + i, { position: 'absolute', left: em(x0), top: em(y0), width: em(16), height: em(9), borderRadius: '60% 0 60% 0', background: c, opacity: 0, '--x1': em(x1 - x0), '--y1': em(y1 - y0), '--k0': 0.6, '--k1': 1.8, '--r1': (i % 2 ? 300 : -260) + 'deg', '--op': 1, animation: `fhs-flow ${10 + i * 2}s linear ${-i * 4.5}s infinite` }); }),
+        // brume fine qui monte des rapides
+        ...drift(t, 'mi', t.n('mi', 12, (r) => { const y = rr(r, 520, 680), x = across(y, rr(r, 0.1, 0.9)); return { x: x - 40, y: y - 30, w: rr(r, 60, 120), h: rr(r, 30, 50), y1: -rr(r, 60, 110), x1: rr(r, -30, 30), dur: rr(r, 5, 8), dl: -r() * 8, fade: true, op: rr(r, 0.25, 0.45), bg: 'radial-gradient(closest-side, rgba(255,255,255,.8), rgba(255,255,255,0))', round: '50%' }; })),
+        // ---- rochers des berges (par-dessus l'eau)
+        t.art('banks', (p) => {
+          const r = t.r('banks');
+          let s = '';
+          // galets et blocs le long de la berge gauche
+          for (let i = 0; i < 46; i++) { const y = rr(r, 470, 760), x = at(LB, y) + rr(r, -60, 14), k = (y - 440) / 300, w = rr(r, 16, 46) * (0.5 + k); s += rock(r, x, y, w, w * 0.5, pick(r, ['#8d877c', '#6f6a60', '#a49e92', '#5c574f']), '#3d3a34', '#c2bdb2'); }
+          // grande dalle claire à gauche
+          s += path('M40 640L150 612L262 640L300 690L250 730L80 736L20 700Z', '#d9d5cc') + path('M150 612L262 640L300 690L230 676Z', '#b4afa4') + path('M20 700L80 736L250 730L300 690L240 712L70 716Z', '#9a958b') + path('M70 650Q140 630 220 650', 'none', ' stroke="#ece9e2" stroke-width="5" stroke-linecap="round"') + circ(110, 668, 9, '#a9b07a', ' opacity=".5"') + circ(190, 690, 6, '#a9b07a', ' opacity=".5"');
+          // berge droite : dalle sombre et pierres
+          s += path('M1170 700L1270 676L1350 690L1380 716L1300 734L1180 728Z', '#4a4743') + path('M1170 700L1270 676L1350 690L1300 700Z', '#625e58') + ell(1220, 734, 70, 6, '#ffffff', ' opacity=".55"');
+          for (let i = 0; i < 26; i++) { const y = rr(r, 470, 780), x = at(RB, y) + rr(r, -10, 50), k = (y - 440) / 300, w = rr(r, 16, 40) * (0.5 + k); s += rock(r, x, y, w, w * 0.5, pick(r, ['#5a5650', '#6f6a62', '#47443f']), '#2a2825', '#8c877e'); }
+          return s;
+        }),
+        // ---- grands arbres de droite, penchés sur l'eau (ils bougent un peu dans le vent)
+        E('div', { key: 'trees', style: { position: 'absolute', inset: 0, transformOrigin: '88% 95%', '--a': '0.5deg', animation: 'fhs-rock 9s ease-in-out infinite' } }, t.art('trees', (p) => {
+          const r = t.r('trees');
+          let s = path('M960 470Q1100 380 1240 360L1640 330V760Q1450 720 1330 700Q1150 600 960 470Z', '#3f5a28');
+          s += line('M1520 760Q1470 560 1420 420Q1380 320 1300 250', '#4a3a2a', 22) + line('M1420 430Q1330 420 1220 470', '#4a3a2a', 9) + line('M1600 700Q1560 480 1580 260', '#4a3a2a', 26);
+          const masses = []; for (let i = 0; i < 20; i++) masses.push([rr(r, 1060, 1640), rr(r, 40, 660), rr(r, 60, 110)]);
+          masses.sort((a, b) => a[1] - b[1]).forEach(([x, y, R]) => { s += bush(r, x, y, R, pick(r, [G1, G2, G4, G2])); });
+          // branches qui retombent au-dessus de la rivière
+          for (let i = 0; i < 10; i++) s += bush(r, rr(r, 930, 1110), rr(r, 300, 560), rr(r, 30, 56), pick(r, [G2, G4]));
+          return s;
+        })),
+        // ---- premier plan : herbes, fleurs jaunes, rochers du pont
+        t.art('front', (p) => {
+          const r = t.r('front');
+          let s = path('M-20 860Q200 840 420 868L470 920H-20Z', '#8b877d') + path('M40 858Q160 842 300 856L320 872L60 878Z', '#b0aca2');
+          s += path('M820 920Q980 820 1200 790Q1420 760 1640 740V920Z', '#7b8a4a');
+          for (let i = 0; i < 110; i++) { const x = rr(r, 840, 1640), b = 920, top = 790 - (x - 840) * 0.06 + rr(r, -10, 40), h = rr(r, 20, 70); s += line(`M${N(x)} ${b}Q${N(x + rr(r, -8, 8))} ${N(top + 20)} ${N(x + rr(r, -14, 14))} ${N(top - h * 0.2)}`, pick(r, ['#9aa85a', '#b5b86c', '#7d8c42', '#c9c27a']), rr(r, 1.4, 2.6)); }
+          for (let i = 0; i < 12; i++) { const x = rr(r, 880, 1560), y = rr(r, 800, 890); s += circ(x, y, 4.2, '#f2cf2a') + circ(x, y, 1.6, '#d08a12'); }
+          for (let i = 0; i < 5; i++) { const x = rr(r, 160, 300), y = rr(r, 846, 880); s += circ(x, y, 4, '#f2cf2a'); }
+          // jeune arbuste en bas à droite
+          s += line('M1420 900Q1415 820 1430 760', '#5a4a34', 4) + bush(r, 1428, 770, 46, G4);
+          return s;
+        }),
+        // oiseau qui remonte la vallée
+        ...drift(t, 'bd', [{ x: -80, y: 230, w: 44, h: 24, x1: 1800, y1: -120, dur: 26, dl: 6, wing: 'bird', wc: '#3a3a3a', flap: 0.42 }]),
       ];
     },
   });

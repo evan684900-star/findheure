@@ -644,6 +644,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.39.0', d: '2026-12-01', items: ['Nouveau thème Torrent : une rivière de montagne vue d’un pont, avec des rapides blancs qui filent, l’écume qui court entre les rochers, la brume, des feuilles emportées par le courant et les arbres qui bougent dans le vent. Le ciel suit l’heure (la lune la nuit).|New Mountain stream theme: a river seen from a bridge, with rushing white rapids, foam racing between rocks, mist, leaves carried by the current and trees moving in the wind. The sky follows the time of day (moon at night).'] },
   { v: '2.38.0', d: '2026-12-01', items: ['Le créateur du site peut maintenant envoyer un message à tous : il s’affiche une seule fois, dans une fenêtre à l’ouverture.|The site’s creator can now send a message to everyone: it shows once, in a window when you open the site.'] },
   { v: '2.37.1', d: '2026-12-01', items: ['Thèmes Néon, Terminal, Matrice, Arcade, Hologramme, Brutal et Luxe : plus rien n’est coupé sur les côtés, même sur un vidéoprojecteur 4:3.|Neon, Terminal, Dot matrix, Arcade, Hologram, Brutal and Luxury themes: nothing is cut off at the sides anymore, even on a 4:3 projector.', 'Iso 3D : l’île tient entière dans l’écran. Rentrée : les dessins à la craie ne sont plus coupés au bord. Arcade : score lisible et date sans lettres de travers. Néon : date dans une police plus lisible.|Iso 3D: the whole island fits on screen. Back to school: chalk drawings no longer cut at the edge. Arcade: readable score and a clean date. Neon: date in a more readable font.', 'Patinoire : plus de signe religieux (beffroi avec horloge et drapeau, flocon en haut du sapin).|Ice rink: no religious symbols (belfry with clock and flag, snowflake on top of the tree).'] },
   { v: '2.37.0', d: '2026-12-01', items: ['Thème Noël plus riche : montagnes enneigées au fond, guirlandes lumineuses sur les toits, couronnes aux portes, lampadaires qui brillent, petits sapins illuminés, une luge pleine de cadeaux et des traces de pas dans la neige.|Richer Christmas theme: snowy mountains, string lights on the roofs, wreaths on the doors, glowing street lamps, small lit trees, a sled full of gifts and footprints in the snow.'] },
@@ -856,6 +857,7 @@ const MIND_SCENE_PAL = {
   iso: ['#ffb84d', '#ff6a8a', '#8a6aff', '#4ad0c0', '#ff8a4a', '#c05ae0', '#5aa8ff', '#ffd24a'],
   gothic: ['#c0352b', '#8a2a3a', '#c9a24a', '#6a4a8a', '#a85a3a', '#3a7a5a', '#9a2a4a', '#b0905a'],
   london: ['#d4213d', '#ffcf7a', '#3d5aa8', '#e9976b', '#2f7a6a', '#8a3a6a', '#c9a24a', '#5a7ab8'],
+  torrent: ['#2fa39a', '#6c8c3a', '#5a7ab8', '#d9a43a', '#7d7466', '#3f8fb0', '#a6bd5c', '#c27a4a'],
   gotham: ['#f5c518', '#e08a2a', '#5a7ab8', '#c0352b', '#7a9ac0', '#d9a84a', '#4a6a9a', '#a85a3a'],
   neon: ['#ff5ad8', '#5af2ff', '#a85aff', '#ff2fd0', '#5a8aff', '#ffe45a', '#5affb0', '#ff5a8a'],
   terminal: ['#41ff8a', '#a8ff41', '#41ffd0', '#ffc841', '#1fd06a', '#7affb0', '#41d8ff', '#d8ff41'],
@@ -1123,7 +1125,7 @@ const T_RAW = {
   m_theme: "Message du thème|Theme greeting|Mensaje del tema|Gruß des Themas",
   g_winter: "Bel hiver ❄️|Happy winter ❄️|Feliz invierno ❄️|Schönen Winter ❄️", g_spring: "Joyeux printemps 🌸|Happy spring 🌸|Feliz primavera 🌸|Schönen Frühling 🌸",
   g_summer: "Bel été ☀️|Happy summer ☀️|Feliz verano ☀️|Schönen Sommer ☀️", g_autumn: "Bel automne 🍂|Happy autumn 🍂|Feliz otoño 🍂|Schönen Herbst 🍂", g_camping: "Bel été 🏕️|Happy summer 🏕️|Feliz verano 🏕️|Schönen Sommer 🏕️", g_tropical: "Bel été 🏝️|Happy summer 🏝️|Feliz verano 🏝️|Schönen Sommer 🏝️", g_fair: "Bel été 🎡|Happy summer 🎡|Feliz verano 🎡|Schönen Sommer 🎡", g_zen: "Bon printemps 🌸|Happy spring 🌸|Feliz primavera 🌸|Schönen Frühling 🌸", g_farm: "Bon printemps 🐣|Happy spring 🐣|Feliz primavera 🐣|Schönen Frühling 🐣", g_kites: "Bon printemps 🪁|Happy spring 🪁|Feliz primavera 🪁|Schönen Frühling 🪁", g_alpine: "Bel hiver ❄️|Happy winter ❄️|Feliz invierno ❄️|Schönen Winter ❄️", g_polar: "Bel hiver ❄️|Happy winter ❄️|Feliz invierno ❄️|Schönen Winter ❄️", g_skating: "Bel hiver ⛸️|Happy winter ⛸️|Feliz invierno ⛸️|Schönen Winter ⛸️", g_rainwood: "Bel automne 🍂|Happy autumn 🍂|Feliz otoño 🍂|Schönen Herbst 🍂", g_vineyard: "Bonnes vendanges 🍇|Happy harvest 🍇|Feliz vendimia 🍇|Schöne Weinlese 🍇", g_orchard: "Bel automne 🍎|Happy autumn 🍎|Feliz otoño 🍎|Schönen Herbst 🍎",
-  g_xmas: "Joyeux Noël 🎄|Merry Christmas 🎄|Feliz Navidad 🎄|Frohe Weihnachten 🎄", g_newyear: "Bonne année ! 🎆|Happy New Year! 🎆|¡Feliz año nuevo! 🎆|Frohes neues Jahr! 🎆",
+  g_torrent: "Au fil de l’eau 💧|Down the stream 💧|Río abajo 💧|Den Bach hinab 💧", g_xmas: "Joyeux Noël 🎄|Merry Christmas 🎄|Feliz Navidad 🎄|Frohe Weihnachten 🎄", g_newyear: "Bonne année ! 🎆|Happy New Year! 🎆|¡Feliz año nuevo! 🎆|Frohes neues Jahr! 🎆",
   g_valentine: "Joyeuse Saint-Valentin 💘|Happy Valentine’s Day 💘|Feliz San Valentín 💘|Alles Liebe zum Valentinstag 💘", g_april: "Poisson d’avril ! 🐟|April Fools! 🐟|¡Inocente! 🐟|April, April! 🐟",
   g_easter: "Joyeuses Pâques 🐣|Happy Easter 🐣|Felices Pascuas 🐣|Frohe Ostern 🐣", g_music: "Fête de la musique 🎶|Happy Music Day 🎶|Feliz Día de la música 🎶|Fête de la Musique 🎶",
   g_bastille: "Bon 14 Juillet ! 🎆|Happy Bastille Day! 🎆|¡Feliz 14 de julio! 🎆|Schönen 14. Juli! 🎆", g_rentree: "Bonne rentrée ! ✏️|Happy back to school! ✏️|¡Feliz vuelta al cole! ✏️|Guten Schulstart! ✏️",
@@ -1306,9 +1308,9 @@ const BG_TYPES = ['solid', 'gradient', 'aurora', 'grid', 'spooky', 'scene', 'ima
 // décors « saisons & fêtes », dans l'ordre de l'année scolaire
 const SCENE_FETES = ['rentree', 'autumn', 'rainwood', 'vineyard', 'orchard', 'winter', 'alpine', 'polar', 'skating', 'xmas', 'newyear', 'valentine', 'spring', 'zen', 'farm', 'kites', 'april', 'easter', 'music', 'summer', 'camping', 'tropical', 'fair', 'bastille'];
 // décors des autres thèmes (dessinés dans scenes.js)
-const SCENE_STYLES = ['paper', 'neon', 'terminal', 'sunset', 'candy', 'brutal', 'cosmos', 'arcade', 'luxe', 'matrix', 'glacier', 'iso', 'gothic', 'london', 'gotham', 'holo', 'trippy'];
+const SCENE_STYLES = ['paper', 'neon', 'terminal', 'sunset', 'candy', 'brutal', 'cosmos', 'arcade', 'luxe', 'matrix', 'glacier', 'iso', 'gothic', 'london', 'gotham', 'holo', 'trippy', 'torrent'];
 const SCENE_IDS = [...SCENE_FETES, ...SCENE_STYLES];
-const DECO = { rentree: '✏️', autumn: '🍂', rainwood: '🌧️', vineyard: '🍇', orchard: '🍎', alpine: '🏔️', polar: '🌌', skating: '⛸️', zen: '🌸', farm: '🐄', kites: '🪁', camping: '🏕️', tropical: '🏝️', fair: '🎡', halloween: '🎃', winter: '❄️', xmas: '🎄', newyear: '🎆', valentine: '💘', spring: '🌸', april: '🐟', easter: '🐣', music: '🎶', summer: '☀️', bastille: '🎇', paper: '📝', neon: '🌃', terminal: '💻', sunset: '🌅', candy: '🍭', brutal: '◼️', cosmos: '🪐', arcade: '👾', luxe: '✨', matrix: '🔴', glacier: '🧊', iso: '🏙️', gothic: '🕯️', london: '💂', gotham: '🦇', holo: '🛰️', trippy: '🌀' };
+const DECO = { torrent: '💧', rentree: '✏️', autumn: '🍂', rainwood: '🌧️', vineyard: '🍇', orchard: '🍎', alpine: '🏔️', polar: '🌌', skating: '⛸️', zen: '🌸', farm: '🐄', kites: '🪁', camping: '🏕️', tropical: '🏝️', fair: '🎡', halloween: '🎃', winter: '❄️', xmas: '🎄', newyear: '🎆', valentine: '💘', spring: '🌸', april: '🐟', easter: '🐣', music: '🎶', summer: '☀️', bastille: '🎇', paper: '📝', neon: '🌃', terminal: '💻', sunset: '🌅', candy: '🍭', brutal: '◼️', cosmos: '🪐', arcade: '👾', luxe: '✨', matrix: '🔴', glacier: '🧊', iso: '🏙️', gothic: '🕯️', london: '💂', gotham: '🦇', holo: '🛰️', trippy: '🌀' };
 const TOUR = [['clock'], ['bgspot'], ['modes'], ['settings'], ['help']];
 // Salutations (option « Salutation » du message au-dessus de l'heure) : selon le moment de la journée et le jour,
 // tirées d'une réserve et changées toutes les demi-heures (stables entre-temps). Une liste par langue de l'interface.
@@ -1382,9 +1384,9 @@ function greeting(li, p) {
 }
 // ---------- ciel selon l'heure (décors de jour) ----------
 // lever et coucher du soleil calculés pour la France (latitude 46,5°, longitude 2,5°) à la date du jour
-const DAYLIT = new Set(['spring', 'easter', 'summer', 'glacier', 'candy', 'autumn', 'vineyard', 'orchard', 'alpine', 'zen', 'farm', 'kites', 'tropical']);
+const DAYLIT = new Set(['torrent', 'spring', 'easter', 'summer', 'glacier', 'candy', 'autumn', 'vineyard', 'orchard', 'alpine', 'zen', 'farm', 'kites', 'tropical']);
 // où se trouve le soleil de chaque décor (dessin de 1600 × 900) : la lune prend sa place la nuit
-const SKY_SUN = { tropical: [1300, 120, 46], zen: [1280, 160, 50], farm: [260, 140, 50], kites: [1320, 150, 48], alpine: [1300, 140, 46], autumn: [1180, 170, 46], vineyard: [1250, 330, 58], orchard: [300, 150, 52], spring: [1300, 140, 54], easter: [260, 130, 48], summer: [1290, 150, 62], glacier: [1250, 170, 40], candy: [1290, 150, 44] };
+const SKY_SUN = { torrent: [1240, 70, 34], tropical: [1300, 120, 46], zen: [1280, 160, 50], farm: [260, 140, 50], kites: [1320, 150, 48], alpine: [1300, 140, 46], autumn: [1180, 170, 46], vineyard: [1250, 330, 58], orchard: [300, 150, 52], spring: [1300, 140, 54], easter: [260, 130, 48], summer: [1290, 150, 62], glacier: [1250, 170, 40], candy: [1290, 150, 44] };
 const SKY_MODES = ['auto', 'day', 'dawn', 'gold', 'sunset', 'night'];
 const QUALITIES = ['ultra', 'high', 'medium', 'low'];
 const SKY_FIXED = { day: {}, dawn: { dawn: 1, night: 0.3 }, gold: { gold: 1 }, sunset: { sunset: 1, gold: 0.3, night: 0.1 }, night: { night: 1 } };
@@ -1460,6 +1462,7 @@ const DECO_TAP = {
   glacier: [[1422, 718, 55, 'snow'], [552, 758, 60, 'ripple'], [958, 798, 50, 'ripple'], [118, 838, 60, 'ripple'], [252, 648, 90, 'ice'], [1232, 608, 80, 'ice'], [1250, 170, 60, 'sun']],
   iso: [[1284, 154, 45, 'confetti'], [792, 760, 200, 'twinkle']],
   gothic: [[798, 168, 120, 'rainbow'], [418, 712, 70, 'warm'], [1178, 712, 70, 'warm'], [332, 392, 60, 'rainbow'], [1268, 392, 60, 'rainbow']],
+  torrent: [[760, 820, 90, 'ripple'], [1080, 860, 80, 'ripple'], [880, 590, 110, 'twinkle'], [1300, 260, 160, 'leaves'], [300, 500, 120, 'leaves']],
   london: [[330, 254, 35, 'bigben'], [330, 480, 45, 'bigben'], [1340, 470, 200, 'twinkle'], [1470, 790, 50, 'ripple', '#ef4444'], [470, 166, 30, 'moon'], [150, 680, 30, 'warm'], [88, 280, 30, 'confettiUk']],
   gotham: [[1250, 165, 130, 'batsig'], [1385, 640, 45, 'flash'], [300, 300, 60, 'twinkle'], [690, 520, 60, 'warm'], [135, 625, 45, 'bats']],
   holo: [[1400, 702, 120, 'radar'], [194, 222, 120, 'neon', '#38e8ff'], [1404, 222, 110, 'neon', '#38e8ff']],
@@ -1490,6 +1493,7 @@ const DECO_X = {
   holo: [[800, 790, 110, 'xtype', 'ACCÈS AUTORISÉ ✔|#9ff8ff'], [240, 640, 80, 'xorbit', '💠|5'], [800, 180, 60, 'xbeam', '🤖|#22d3ee|220'], [120, 850, 60, 'xscurry', '◆|10|#22d3ee'], [1200, 850, 70, 'xsay', '🛰️ Signal reçu']],
   iso: [[592, 700, 40, 'xfly', '🚁|1'], [800, 790, 45, 'xsay', '🏗️ Travaux en cours'], [300, 760, 70, 'xbeam', '🛸|#ffb84d|200'], [704, 700, 35, 'xfly', '🐦|4'], [250, 200, 110, 'xwalk', '✈️|1200|-60|1|60']],
   kites: [[700, 885, 40, 'xscurry', '🐜|9'], [1520, 880, 45, 'xgrow', '🌼|4'], [320, 140, 110, 'xcloud', 'rain'], [1552, 610, 60, 'xfly', '🐦|4'], [60, 560, 60, 'xwind', '🌸|12']],
+  torrent: [[640, 870, 80, 'xwalk', '🦆|560|-40|1|46'], [1050, 140, 90, 'xfly', '🐦|5'], [190, 650, 70, 'xsay', '💧 Plouf !'], [820, 120, 120, 'xcloud', 'rain'], [1450, 800, 60, 'xgrow', '🌼|4']],
   london: [[960, 840, 90, 'xwalk', '🚤|-700|0|1|56'], [330, 95, 40, 'xfly', '🕊️|5'], [700, 200, 130, 'xcloud', 'rain'], [96, 520, 60, 'xsay', '☕ Tea time !'], [500, 700, 60, 'xwalk', '💂|520|0|1|52']],
   luxe: [[800, 130, 110, 'xsay', '🥂 Santé !'], [70, 420, 55, 'xfall', '💎|5|360'], [1530, 420, 55, 'xorbit', '🌟|5'], [500, 140, 70, 'xspin', '💍'], [1100, 145, 80, 'xfall', '✨,💰|6|560']],
   matrix: [[800, 795, 100, 'xtype', 'RETENUE ANNULÉE ✔|#ff5a36'], [160, 640, 90, 'xsay', '🚆 Train à l’heure !'], [1360, 640, 90, 'xspin', '⏰'], [800, 144, 90, 'xscurry', '●|12|#ff7a1f'], [300, 860, 60, 'xwalk', '🏃|720|0|1|52']],
@@ -1871,7 +1875,7 @@ function tapParts(E, tp, booText) {
 }
 // ---------- qualité de l'image : effets en plus en Haute et Ultra ----------
 // particules d'ambiance selon le décor ; la nuit, les décors de jour passent aux lucioles
-const SCENE_AMB = { camping: 'ember', tropical: 'bubble', fair: 'bokeh', zen: 'pollen', farm: 'pollen', kites: 'pollen', alpine: 'snow', polar: 'snow', skating: 'snow', rainwood: 'warm', vineyard: 'warm', orchard: 'pollen', spooky: 'ember', winter: 'snow', xmas: 'snow', glacier: 'snow', autumn: 'warm', spring: 'pollen', easter: 'pollen', summer: 'sparkle', valentine: 'hearts', rentree: 'chalk', april: 'bubble', music: 'bokeh', paper: 'dust', neon: 'bokeh', terminal: 'pixel', sunset: 'bokeh', candy: 'glitter', brutal: 'dust', cosmos: 'glitter', arcade: 'pixel', luxe: 'glitter', matrix: 'bokeh', iso: 'bokeh', gothic: 'warm', london: 'bokeh', gotham: 'bokeh', holo: 'bokeh', trippy: 'bokeh', newyear: 'glitter', bastille: 'glitter' };
+const SCENE_AMB = { torrent: 'dust', camping: 'ember', tropical: 'bubble', fair: 'bokeh', zen: 'pollen', farm: 'pollen', kites: 'pollen', alpine: 'snow', polar: 'snow', skating: 'snow', rainwood: 'warm', vineyard: 'warm', orchard: 'pollen', spooky: 'ember', winter: 'snow', xmas: 'snow', glacier: 'snow', autumn: 'warm', spring: 'pollen', easter: 'pollen', summer: 'sparkle', valentine: 'hearts', rentree: 'chalk', april: 'bubble', music: 'bokeh', paper: 'dust', neon: 'bokeh', terminal: 'pixel', sunset: 'bokeh', candy: 'glitter', brutal: 'dust', cosmos: 'glitter', arcade: 'pixel', luxe: 'glitter', matrix: 'bokeh', iso: 'bokeh', gothic: 'warm', london: 'bokeh', gotham: 'bokeh', holo: 'bokeh', trippy: 'bokeh', newyear: 'glitter', bastille: 'glitter' };
 const AMB = {
   dust: { c: ['255,255,255'], shape: 'dot', move: 'drift', size: [2, 4.5], a: [0.25, 0.55] },
   pollen: { c: ['255,244,190', '255,255,255', '255,226,150'], shape: 'glow', move: 'drift', size: [7, 14], a: [0.6, 0.95] },
@@ -2111,6 +2115,7 @@ const PRESETS = [
   { n: 'Iso 3D|Iso 3D|Iso 3D|Iso 3D', s: { font: 'Nabla', dateFont: 'Fredoka', weight: 400, color: '#ffffff', dateColor: '#ffe8b3', dateOpacity: 85, accent: '#ffb84d', glowColor: '#ffb84d', bgType: 'scene', scene: 'iso', bg1: '#2b1a4a', bg2: '#0e0a1a', bg3: '#3a2466', vignette: 30, anim: 'pop' } },
   { n: 'Gothique|Gothic|Gótico|Gotisch', s: { font: 'UnifrakturMaguntia', dateFont: 'Cormorant Garamond', weight: 400, color: '#ece3d0', dateColor: '#ece3d0', dateOpacity: 65, accent: '#c0352b', glowColor: '#c0352b', bgType: 'scene', scene: 'gothic', bgColor: '#120d0b', bg1: '#2a1e18', bg2: '#120d0b', bg3: '#0a0706', grain: 25, vignette: 50, anim: 'fade', sepAccent: true } },
   { n: 'Londres|London|Londres|London', s: { font: 'Playfair Display', dateFont: 'Cormorant Garamond', weight: 600, color: '#fff4de', dateColor: '#f7e3c4', dateOpacity: 85, accent: '#d4213d', glowColor: '#ffcf7a', shadow: 45, sepAccent: true, bgType: 'scene', scene: 'london', bgColor: '#121a36', bg1: '#3d3a6b', bg2: '#121a36', bg3: '#e9976b', vignette: 30, anim: 'fade' } },
+  { n: 'Torrent|Mountain stream|Torrente|Wildbach', s: { font: 'Outfit', dateFont: 'Outfit', weight: 300, color: '#ffffff', dateColor: '#f4f8f5', dateOpacity: 90, accent: '#2fa39a', sepAccent: true, shadow: 55, glow: 0, bgType: 'scene', scene: 'torrent', bgColor: '#3b4644', bg1: '#e2e8e4', bg2: '#3b4644', bg3: '#c3cec9', vignette: 22, anim: 'slide' } },
   { n: 'Gotham City|Gotham City|Gotham City|Gotham City', s: { font: 'Bebas Neue', dateFont: 'Bebas Neue', weight: 400, letterSpacing: 4, color: '#f2ecdc', dateColor: '#cfd5e2', dateOpacity: 80, accent: '#f5c518', glowColor: '#ffd84a', shadow: 55, sepAccent: true, bgType: 'scene', scene: 'gotham', bgColor: '#05070d', bg1: '#1b2436', bg2: '#05070d', bg3: '#56463f', vignette: 45, grain: 14, anim: 'fade', dateUpper: true } },
   // saisons & fêtes
   { id: 'rentree', n: 'Rentrée|Back to school|Vuelta al cole|Schulstart', s: { font: 'Caveat', weight: 600, color: '#f6f6ef', dateColor: '#ecece2', dateOpacity: 80, accent: '#ffe066', bgType: 'scene', scene: 'rentree', bg1: '#24452f', bg2: '#1c3a29', bg3: '#3c6b4c', vignette: 35, grain: 40, anim: 'fade' } },
@@ -2167,7 +2172,7 @@ const TH_TAGS = {
   paper: 'papier cahier école avion paper', neon: 'nuit ville rue lumière pluie night city', terminal: 'ordinateur code vert informatique computer',
   sunset: 'soleil soir synthwave rose sun', candy: 'rose sucre bonbons pastel', brutal: 'jaune noir simple', cosmos: 'espace planètes étoiles nuit astronaute space stars night',
   arcade: 'jeu vidéo pixels game', luxe: 'or noir élégant gold', matrix: 'points led orange', glacier: 'glace mer banquise pingouins manchots froid neige ice sea snow',
-  iso: 'ville cubes 3d', gothic: 'église vitraux bougies sombre nuit', london: 'ville angleterre big ben pont nuit pluie city night rain',
+  iso: 'ville cubes 3d', gothic: 'église vitraux bougies sombre nuit', london: 'ville angleterre big ben pont nuit pluie city night rain', torrent: 'rivière riviere torrent cascade eau montagne nature forêt rochers river water mountain forest',
   gotham: 'batman ville nuit orage chauve-souris city night', Grille: 'carreaux vert simple', holo: 'futur bleu', trippy: 'couleurs arc-en-ciel rainbow',
 };
 const thNorm = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');

@@ -606,7 +606,7 @@
     xmas: ['gift'], newyear: ['fireworks'], bastille: ['tricolor'], valentine: ['hearts'],
     spring: ['petals'], zen: ['petals', { petals: ['#ffe0ea', '#f7a8c4', '#fff3f7'], bloomBg: '#fff1f5' }], easter: ['petals', { petals: ['#fff1cf', '#ffd27a', '#e8f7ff'], bloomBg: '#eaf7ff' }],
     farm: ['clouds'], kites: ['clouds', { skyBg: 'linear-gradient(180deg, #a8dcff, #eaf8ff)', kite: true }],
-    april: ['bubbles'], summer: ['wave'], tropical: ['wave', { sea: ['#7ff0e6', '#17b5c9', '#0b6f9e'] }],
+    april: ['bubbles'], summer: ['wave'], torrent: ['wave', { sea: ['#e6eeeb', '#7f8f8b', '#3b4644'] }], tropical: ['wave', { sea: ['#7ff0e6', '#17b5c9', '#0b6f9e'] }],
     music: ['curtain', { fringe: '#ffd166', notes: true }], gothic: ['curtain', { drape: ['#1e070a', '#5a1219'], fringe: '#8a6a2a' }], luxe: ['curtain', { drape: ['#3a2c14', '#a87a2f'], fringe: '#fbe9bd' }], fair: ['curtain', { stripes: true, drape: ['#e63946', '#fff3e0'], fringe: '#ffd166' }],
     terminal: ['crt'], matrix: ['crt', { phos: '#ff5a36', cmd: '> THÈMES' }],
     neon: ['glitch'], holo: ['glitch', { glitch: ['#020409', '#22d3ee', '#9ff8ff', '#06283a'] }], trippy: ['glitch', { glitch: ['#12002b', '#ff4fd8', '#00c2a8', '#7b2ff7'] }], grid: ['glitch', { glitch: ['#000000', '#4ade80', '#ffffff', '#0b1a10'] }],
