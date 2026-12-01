@@ -439,8 +439,13 @@
           const r = t.r('vil');
           let s = hill(r, { y: 640, amp: 70, n: 14 }, '#9fb6d6') + hill(r, { y: 690, amp: 60, n: 14 }, '#c4d4ea');
           for (let i = 0; i < 26; i++) { const x = rr(r, -20, 1620); if (x > 1150 && x < 1520) continue; s += pine(x, 682 + rr(r, 0, 20), rr(r, 40, 72), '#1d3b4e', { snow: '#dfeaf7', tiers: 3 }); }
-          // église
-          s += rect(560, 600, 70, 110, '#8a7f99') + path('M552 604L595 560L638 604Z', '#4d4a63') + rect(578, 470, 34, 140, '#8a7f99') + path('M572 474L595 380L618 474Z', '#4d4a63') + path('M570 476L595 386L620 476L612 480L595 420L578 480Z', '#eef4fb') + line('M595 380V352M586 362H604', '#d8c8a0', 3) + circ(595, 520, 9, '#ffd98a') + rect(586, 640, 18, 30, '#ffd98a', ' rx="9"');
+          // mairie du village : tour carrée avec horloge et drapeau (aucun signe religieux)
+          s += rect(546, 604, 98, 106, '#8a7f99') + path('M538 608L595 574L652 608Z', '#4d4a63') + path('M540 607L595 576L650 607L640 610L595 586L550 610Z', '#eef4fb')
+            + rect(576, 494, 38, 116, '#9a8fa8') + rect(570, 486, 50, 11, '#4d4a63') + rect(569, 481, 52, 7, '#eef4fb', ' rx="3"')
+            + line('M595 482V440', '#5b5568', 2.5) + path('M596 442L624 449L596 457Z', '#d6334a')
+            + circ(595, 528, 12.5, '#fff6dc', ' stroke="#4d4a63" stroke-width="2"') + line('M595 528V519M595 528H602', '#4d4a63', 2)
+            + rect(556, 628, 14, 18, '#ffd98a', ' rx="2"') + rect(620, 628, 14, 18, '#ffd98a', ' rx="2"') + rect(588, 566, 14, 16, '#ffd98a', ' rx="2"')
+            + rect(586, 640, 18, 30, '#ffd98a', ' rx="9"');
           const hc = ['#b5534a', '#5d7fb3', '#d6a64d', '#7d9b6a', '#c47a9a'];
           XHOUSES.forEach(([x, b, w, h], i) => { s += house(r, x, b, w, h, { wall: hc[i % hc.length], roof: '#3d3346', snow: '#f1f6fc', win: '#ffd27a' }); });
           s += hill(r, { y: 760, amp: 40, n: 12, f: [0.9, 2.2, 5] }, '#eaf2fb');
@@ -462,8 +467,8 @@
           s += hill(r, { y: 884, amp: 22, n: 10 }, '#f6faff');
           return s;
         }),
-        // étoile du sapin, lumières qui scintillent, guirlande en haut de l'écran
-        t.el('star', t.img(spr('sparkle', '#ffe39a'), { left: em(tx - 34), top: em(tb - th - 40), width: em(68), height: em(68), '--s': 1.2, '--o0': 0.75, animation: 'fhs-pulse 2.2s ease-in-out infinite' })),
+        // flocon doré en haut du sapin, lumières qui scintillent, guirlande en haut de l'écran
+        t.el('star', t.img(spr('flake', '#ffe39a'), { left: em(tx - 34), top: em(tb - th - 40), width: em(68), height: em(68), '--s': 1.2, '--o0': 0.75, animation: 'fhs-pulse 2.2s ease-in-out infinite' })),
         t.el('starg', { position: 'absolute', left: em(tx - 60), top: em(tb - th - 66), width: em(120), height: em(120), borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,220,130,.75), rgba(255,220,130,0))', '--s': 1.25, '--o0': 0.5, animation: 'fhs-pulse 2.2s ease-in-out infinite' }),
         ...t.n('lights', 22, (r, i) => { const f = rr(r, 0.15, 0.95), y = tb - 40 - (th - 40) * (1 - f), hw = th * 0.38 * f * 0.8, c = pick(r, bulbs); return t.el('li' + i, { position: 'absolute', left: em(tx + rr(r, -hw, hw) - 5), top: em(y - 5), width: em(10), height: em(10), borderRadius: '50%', background: c, boxShadow: `0 0 .9em .25em ${c}`, '--o0': 0.25, animation: `fhs-tw ${N(rr(r, 1.2, 2.6))}s ease-in-out ${N(-r() * 3)}s infinite` }); }),
         t.art('wire', () => line('M-10 6Q130 80 270 10Q410 80 550 10Q690 80 830 10Q970 80 1110 10Q1250 80 1390 10Q1530 80 1670 10', '#20321f', 3.2)),
