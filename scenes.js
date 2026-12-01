@@ -437,7 +437,8 @@
            E('div', { key: 'sp', style: t.img(spr('sleigh', '#0e1a33', '#ffd27a'), { inset: 0, '--a': '3deg', animation: 'fhs-rock 2.4s ease-in-out infinite' }) })]),
         t.art('village', (p) => {
           const r = t.r('vil');
-          let s = hill(r, { y: 640, amp: 70, n: 14 }, '#9fb6d6') + hill(r, { y: 690, amp: 60, n: 14 }, '#c4d4ea');
+          let s = mountains(t.r('xmt'), p + 'mt', { y: 600, amp: 210, n: 8, valley: 0.6, fill: '#3d5280', shade: 'rgba(10,20,50,.35)', snow: '#c8d6ee', snowLine: 0.42, haze: '#2a3d68', hazeA: 0.55 });
+          s += hill(r, { y: 640, amp: 70, n: 14 }, '#9fb6d6') + hill(r, { y: 690, amp: 60, n: 14 }, '#c4d4ea');
           for (let i = 0; i < 26; i++) { const x = rr(r, -20, 1620); if (x > 1150 && x < 1520) continue; s += pine(x, 682 + rr(r, 0, 20), rr(r, 40, 72), '#1d3b4e', { snow: '#dfeaf7', tiers: 3 }); }
           // mairie du village : tour carrée avec horloge et drapeau (aucun signe religieux)
           s += rect(546, 604, 98, 106, '#8a7f99') + path('M538 608L595 574L652 608Z', '#4d4a63') + path('M540 607L595 576L650 607L640 610L595 586L550 610Z', '#eef4fb')
@@ -447,7 +448,18 @@
             + rect(556, 628, 14, 18, '#ffd98a', ' rx="2"') + rect(620, 628, 14, 18, '#ffd98a', ' rx="2"') + rect(588, 566, 14, 16, '#ffd98a', ' rx="2"')
             + rect(586, 640, 18, 30, '#ffd98a', ' rx="9"');
           const hc = ['#b5534a', '#5d7fb3', '#d6a64d', '#7d9b6a', '#c47a9a'];
+          XHOUSES.forEach(([x, b, w, h], i) => { s += glow(p + 'hg' + i, x + w / 2, b - h * 0.55, w * 0.95, '#ffc56e', 0.16); });
           XHOUSES.forEach(([x, b, w, h], i) => { s += house(r, x, b, w, h, { wall: hc[i % hc.length], roof: '#3d3346', snow: '#f1f6fc', win: '#ffd27a' }); });
+          const bulbC = ['#ff5a5a', '#ffd166', '#5ee38a', '#5aa9ff', '#ff8ad8'];
+          XHOUSES.forEach(([x, b, w, h], i) => {
+            const rh = w * 0.48, ey = b - h + 10, ax = x + w / 2, ay = b - h - rh + 8, n = 6;
+            s += line(`M${N(x - 4)} ${N(ey)}L${N(ax)} ${N(ay)}L${N(x + w + 4)} ${N(ey)}`, '#2b2433', 1.4, ' opacity=".7"');
+            for (let k = 0; k <= 2 * n; k++) { const f = k / n, bx = k <= n ? x - 4 + (ax - x + 4) * f : ax + (x + w + 4 - ax) * (f - 1), by = k <= n ? ey + (ay - ey) * f : ay + (ey - ay) * (f - 1), c = bulbC[(k + i) % bulbC.length]; s += circ(bx, by + 3, 6, c, ' opacity=".25"') + circ(bx, by + 3, 2.6, c); }
+            if (h > 50) { const wx = x + w * 0.4 + 6.5, wy = b - 36; s += circ(wx, wy, 6.5, 'none', ' stroke="#2f8f55" stroke-width="3.5"') + circ(wx - 3, wy - 4, 1.4, '#e63946') + circ(wx + 4, wy + 2, 1.4, '#e63946') + path(`M${N(wx - 4)} ${N(wy + 6)}L${N(wx)} ${N(wy + 4)}L${N(wx + 4)} ${N(wy + 6)}L${N(wx + 3)} ${N(wy + 10)}L${N(wx)} ${N(wy + 6)}L${N(wx - 3)} ${N(wy + 10)}Z`, '#d6334a'); }
+          });
+          // couronne et guirlande sur la mairie
+          s += circ(595, 600, 9, 'none', ' stroke="#2f8f55" stroke-width="4.5"') + path('M590 608L595 605L600 608L598 614L595 609L592 614Z', '#d6334a')
+            + [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => circ(548 + k * 12, 612 + Math.sin(k * 0.8) * 2, 2.6, bulbC[k % bulbC.length])).join('');
           s += hill(r, { y: 760, amp: 40, n: 12, f: [0.9, 2.2, 5] }, '#eaf2fb');
           // bonhomme de neige
           const sx = 300, sb = 846;
@@ -456,6 +468,25 @@
           s += rect(sx - 26, sb - 207, 52, 8, '#1f1b24') + rect(sx - 17, sb - 240, 34, 35, '#1f1b24') + rect(sx - 17, sb - 214, 34, 6, '#d6334a');
           s += circ(sx - 9, sb - 182, 3.2, '#1f1b24') + circ(sx + 9, sb - 182, 3.2, '#1f1b24') + path(`M${sx} ${sb - 175}L${sx + 26} ${sb - 170}L${sx} ${sb - 168}Z`, '#f08a24') + [-10, -5, 0, 5, 10].map((d) => circ(sx + d, sb - 162 - Math.abs(d) * 0.25, 1.8, '#1f1b24')).join('');
           s += [0, 1, 2].map((k) => circ(sx, sb - 132 + k * 18, 4, '#1f1b24')).join('') + line(`M${sx - 34} ${sb - 126}L${sx - 86} ${sb - 160}M${sx - 70} ${sb - 150}L${sx - 80} ${sb - 172}`, '#5b3a22', 4) + line(`M${sx + 34} ${sb - 126}L${sx + 84} ${sb - 150}M${sx + 70} ${sb - 143}L${sx + 88} ${sb - 132}`, '#5b3a22', 4);
+          // traces de pas du bonhomme de neige jusqu'au village
+          for (let k = 0; k < 14; k++) { const fx = 372 + k * 24, fy = 836 - k * 4.5 + (k % 2 ? 5 : -3); s += ell(fx, fy, 5, 3, 'rgba(110,140,190,.35)') + ell(fx + 7, fy - 1, 3, 2, 'rgba(110,140,190,.3)'); }
+          // lampadaires
+          [[140, 772], [700, 776], [1060, 772]].forEach(([lx, lb], k) => {
+            s += glow(p + 'lp' + k, lx, lb - 104, 90, '#ffd58a', 0.35) + ell(lx, lb + 2, 26, 6, 'rgba(255,214,140,.35)')
+              + rect(lx - 3, lb - 100, 6, 100, '#2b2b3a') + rect(lx - 9, lb - 6, 18, 8, '#2b2b3a', ' rx="2"')
+              + path(`M${lx - 11} ${lb - 100}L${lx + 11} ${lb - 100}L${lx + 8} ${lb - 124}L${lx - 8} ${lb - 124}Z`, '#ffe3a3') + path(`M${lx - 13} ${lb - 124}L${lx + 13} ${lb - 124}L${lx} ${lb - 136}Z`, '#2b2b3a') + rect(lx - 12, lb - 102, 24, 4, '#2b2b3a')
+              + path(`M${lx - 13} ${lb - 124}L${lx + 13} ${lb - 124}L${lx + 8} ${lb - 131}L${lx - 8} ${lb - 131}Z`, '#f1f6fc') + circ(lx - 6, lb - 70, 6, 'none', ' stroke="#2f8f55" stroke-width="3"') + circ(lx - 6, lb - 64, 2, '#e63946');
+          });
+          // petits sapins illuminés au premier plan
+          [[30, 900, 150], [96, 906, 104], [1112, 896, 100]].forEach(([px2, pb, ph], k) => {
+            s += pine(px2, pb, ph, '#1f4a3a', { snow: '#e6f0fa', tiers: 4 });
+            const rr2 = t.r('xpt' + k); for (let j = 0; j < 9; j++) { const f = 0.2 + 0.75 * rr2(), y = pb - ph * (1 - f) - 6, hw = ph * 0.32 * f; s += circ(px2 + (rr2() * 2 - 1) * hw, y, 2.8, bulbC[j % bulbC.length]); }
+          });
+          // luge chargée de cadeaux
+          { const lx = 372, lb = 868;
+            s += ell(lx + 60, lb + 6, 80, 8, 'rgba(90,120,170,.25)') + line(`M${lx - 6} ${lb - 18}Q${lx - 22} ${lb} ${lx + 4} ${lb + 2}H${lx + 130}`, '#7a4a28', 4.5) + rect(lx + 8, lb - 26, 112, 14, '#b5462f', ' rx="4"') + line(`M${lx + 20} ${lb - 12}V${lb + 1}M${lx + 108} ${lb - 12}V${lb + 1}`, '#7a4a28', 4)
+              + rect(lx + 16, lb - 58, 40, 32, '#4ea8ff') + rect(lx + 33, lb - 58, 6, 32, '#f4f1ea') + rect(lx + 58, lb - 48, 30, 22, '#5ee38a') + rect(lx + 70, lb - 48, 6, 22, '#e63946') + rect(lx + 90, lb - 66, 26, 40, '#c77dff') + rect(lx + 90, lb - 49, 26, 6, '#ffd166')
+              + path(`M${lx + 36} ${lb - 58}q-10 -10 -12 -2q4 6 12 2q8 4 12 -2q-2 -8 -12 2Z`, '#f4f1ea') + line(`M${lx + 116} ${lb - 22}Q${lx + 150} ${lb - 34} ${lx + 160} ${lb - 4}`, '#c7a26a', 2.5); }
           // grand sapin décoré
           s += glow(p + 'tg', tx, tb - th * 0.45, 320, '#ffcf6e', 0.2);
           s += rect(tx - 16, tb - 50, 32, 50, '#5b3a22');
@@ -473,6 +504,8 @@
         ...t.n('lights', 22, (r, i) => { const f = rr(r, 0.15, 0.95), y = tb - 40 - (th - 40) * (1 - f), hw = th * 0.38 * f * 0.8, c = pick(r, bulbs); return t.el('li' + i, { position: 'absolute', left: em(tx + rr(r, -hw, hw) - 5), top: em(y - 5), width: em(10), height: em(10), borderRadius: '50%', background: c, boxShadow: `0 0 .9em .25em ${c}`, '--o0': 0.25, animation: `fhs-tw ${N(rr(r, 1.2, 2.6))}s ease-in-out ${N(-r() * 3)}s infinite` }); }),
         t.art('wire', () => line('M-10 6Q130 80 270 10Q410 80 550 10Q690 80 830 10Q970 80 1110 10Q1250 80 1390 10Q1530 80 1670 10', '#20321f', 3.2)),
         ...t.n('garl', 34, (r, i) => { const x2 = -10 + (i + 0.5) * (1620 / 34), ph = ((x2 + 10) % 280) / 280, y = 8 + 2 * ph * (1 - ph) * 72, c = bulbs[i % bulbs.length]; return t.el('g' + i, { position: 'absolute', left: em(x2 - 6), top: em(y), width: em(12), height: em(17), borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: c, boxShadow: `0 0 1.1em .2em ${c}`, '--o0': 0.3, animation: `fhs-tw 1.8s ease-in-out ${(i % 2) * -0.9}s infinite` }); }),
+        ...twinkles(t, 'tw2', 9, [160, 560, 1100, 690], '#ffe39a'),
+        ...[[140, 772], [700, 776], [1060, 772]].map(([lx, lb], k) => t.el('lamp' + k, { position: 'absolute', left: em(lx - 44), top: em(lb - 156), width: em(88), height: em(88), borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,214,140,.55), rgba(255,214,140,0))', '--s': 1.12, '--o0': 0.65, animation: `fhs-pulse ${3 + k * 0.7}s ease-in-out ${-k}s infinite` })),
         ...[1, 4].flatMap((i) => { const [x, b, w, h] = XHOUSES[i]; return smoke(t, 'sm' + i, x + w * 0.72, b - h - w * 0.48 * 0.95 - 4, 5); }),
         ...snowfall(t, 'sn', { far: 30, near: 12, crystals: 6 }),
       ];
