@@ -96,6 +96,7 @@ a{color:inherit}a:hover{opacity:.8}
 @keyframes fh-wave{0%,100%{transform:scaleY(-.9) skewX(0deg)}50%{transform:scaleY(-.94) skewX(1.6deg)}}
 .fh-coin:not(.fh-live) .fh-edge{visibility:hidden}
 @keyframes fh-coin-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fh-owl{0%,92%{opacity:1}93%,96%{opacity:0}97%,100%{opacity:1}}
 @keyframes fh-mi-in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 @keyframes fh-note-out{0%{transform:rotate(var(--r)) scale(1)}35%{transform:rotate(calc(var(--r) - 8deg)) scale(.9,.72)}100%{transform:translateY(46px) rotate(calc(var(--r) + 50deg)) scale(.12);opacity:0}}
 @keyframes fh-pic-out{0%{transform:scale(1)}30%{transform:scale(1.06)}100%{transform:scale(.2) rotate(-14deg);opacity:0}}
@@ -644,6 +645,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.40.2', d: '2026-12-02', items: ['Série de corrections liées aux thèmes : Néon (plus rien ne chevauche l’heure), Noël (les rennes tirent le traîneau), Hiver (chalet en rondins et sapins enneigés redessinés), Saint-Valentin (banc réparé, couple, cygnes, guirlande), 14 Juillet (tour Eiffel détaillée).|A series of theme fixes: Neon (nothing overlaps the time anymore), Christmas (the reindeer now pull the sleigh), Winter (redrawn log cabin and snowy firs), Valentine’s (fixed bench, couple, swans, string lights), Bastille Day (detailed Eiffel Tower).', 'Thèmes enrichis : Papier, Bonbon, Cosmos, Luxe, Glacier, Iso 3D, Halloween, Pâques et Poisson d’avril ont beaucoup plus de détails.|Richer themes: Paper, Candy, Cosmos, Luxury, Glacier, Iso 3D, Halloween, Easter and April Fools now have many more details.'] },
   { v: '2.40.1', d: '2026-12-02', items: ['Au coin du feu : le fauteuil est redessiné (dossier capitonné, accoudoirs roulés, coussin écossais et plaid drapé).|By the fireside: the armchair is redrawn (tufted back, rolled arms, tartan cushion and draped throw).'] },
   { v: '2.40.0', d: '2026-12-02', items: ['Nouveau thème Au coin du feu : un salon de Noël avec une cheminée qui crépite (flammes, braises, étincelles, lumière qui vacille), des chaussettes, une guirlande lumineuse, un sapin illuminé, la neige qui tombe à la fenêtre, un chocolat chaud qui fume et un chat qui dort devant le feu.|New By the fireside theme: a Christmas living room with a crackling fire (flames, embers, sparks, flickering light), stockings, string lights, a lit tree, snow falling outside the window, a steaming hot chocolate and a cat asleep by the fire.', 'Nouvelle catégorie Noël dans la page des thèmes.|New Christmas category on the themes page.'] },
   { v: '2.39.1', d: '2026-12-01', items: ['Torrent : l’arbre de droite est redessiné (tronc qui part de la berge, branches et feuillage accrochés), et l’eau coule beaucoup plus lentement et plus naturellement : les vagues restent sur les rochers, l’écume descend doucement, des reflets glissent sur l’eau calme.|Mountain stream: the right-hand tree is redrawn (trunk rising from the bank, branches carrying the leaves), and the water flows much more slowly and naturally: waves stay on the rocks, foam drifts down gently, reflections glide over the calm water.'] },
@@ -2269,6 +2271,33 @@ function spookyScene(E) {
         svg({ viewBox: '0 0 60 70', width: '7vmin', height: '8.2vmin', style: { display: 'block', filter: 'drop-shadow(0 0 10px rgba(230,220,255,.6))' } },
           E('path', { d: 'M10 66 V30 A20 20 0 0 1 50 30 V66 L43 59 L37 66 L30 59 L23 66 L17 59 Z', fill: 'rgba(244,240,255,.92)' }),
           E('ellipse', { cx: 23, cy: 31, rx: 3.6, ry: 5.2, fill: '#1a0b2e' }), E('ellipse', { cx: 37, cy: 31, rx: 3.6, ry: 5.2, fill: '#1a0b2e' }), E('ellipse', { cx: 30, cy: 44, rx: 3, ry: 4.2, fill: '#1a0b2e' })))),
+    // manoir hanté sur la colline, au loin : fenêtres qui s'allument, tour, girouette
+    // sorcière sur son balai qui passe devant la lune
+    E('div', { key: 'witch', style: { position: 'absolute', left: 0, top: '10%', animation: 'fh-ghost 38s linear -24s infinite' } },
+      svg({ viewBox: '0 0 120 70', width: '11vmin', height: '6.4vmin', style: { display: 'block', animation: 'fh-bob 2.6s ease-in-out infinite' } },
+        E('path', { d: 'M4 52 L92 44', stroke: '#1a0b2e', strokeWidth: 4, strokeLinecap: 'round' }), E('path', { d: 'M86 38 L116 40 L116 48 L88 50 Z', fill: '#1a0b2e' }),
+        E('path', { d: 'M40 48 Q44 24 56 22 Q66 24 66 46 Z', fill: '#1a0b2e' }), E('circle', { cx: 58, cy: 18, r: 8, fill: '#1a0b2e' }), E('path', { d: 'M46 14 L64 12 L58 -6 Z', fill: '#1a0b2e' }), E('path', { d: 'M42 14 H72', stroke: '#1a0b2e', strokeWidth: 4, strokeLinecap: 'round' }),
+        E('path', { d: 'M40 30 Q30 36 26 30', stroke: '#1a0b2e', strokeWidth: 5, fill: 'none', strokeLinecap: 'round' }), E('circle', { cx: 24, cy: 46, r: 6, fill: '#1a0b2e' }), E('path', { d: 'M20 42 L22 36 L26 41 M28 42 L30 36', stroke: '#1a0b2e', strokeWidth: 2 }))),
+    // toile d'araignée dans le coin et araignée qui descend au bout de son fil
+    svg({ key: 'web', viewBox: '0 0 200 200', style: { position: 'absolute', left: 0, top: 0, width: '22vmin', height: '22vmin', display: 'block', opacity: 0.55 } },
+      E('g', { stroke: '#d9d2ec', strokeWidth: 1.2, fill: 'none' },
+        [0, 18, 36, 54, 72, 90].map((a) => E('path', { key: a, d: `M0 0 L${(200 * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(200 * Math.sin(a * Math.PI / 180)).toFixed(1)}` })),
+        [40, 75, 110, 145, 180].map((R) => E('path', { key: 'r' + R, d: [0, 18, 36, 54, 72, 90].map((a, k) => `${k ? 'Q' + (R * 0.82 * Math.cos((a - 9) * Math.PI / 180)).toFixed(1) + ' ' + (R * 0.82 * Math.sin((a - 9) * Math.PI / 180)).toFixed(1) + ' ' : 'M'}${(R * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(R * Math.sin(a * Math.PI / 180)).toFixed(1)}`).join(' ') })))),
+    E('div', { key: 'spider', style: { position: 'absolute', left: '15vmin', top: 0, width: '3vmin', animation: 'fh-bob 5s ease-in-out infinite' } },
+      E('div', { style: { position: 'absolute', left: '50%', bottom: '2vmin', width: 1, height: '30vmin', background: 'rgba(220,210,240,.5)' } }),
+      svg({ viewBox: '0 0 30 30', width: '3vmin', height: '3vmin', style: { display: 'block', marginTop: '30vmin' } },
+        E('g', { stroke: '#0b0412', strokeWidth: 1.6, fill: 'none' }, ['M15 15 L3 8', 'M15 15 L2 15', 'M15 15 L3 22', 'M15 15 L27 8', 'M15 15 L28 15', 'M15 15 L27 22'].map((d, k) => E('path', { key: k, d }))),
+        E('circle', { cx: 15, cy: 15, r: 6, fill: '#0b0412' }), E('circle', { cx: 15, cy: 8, r: 4, fill: '#0b0412' }), E('circle', { cx: 13.5, cy: 7.5, r: 0.9, fill: '#ff4040' }), E('circle', { cx: 16.5, cy: 7.5, r: 0.9, fill: '#ff4040' }))),
+    svg({ key: 'manor', viewBox: '0 0 1600 600', preserveAspectRatio: 'xMidYMax slice', style: { position: 'absolute', left: 0, bottom: 0, width: '100%', height: '64vh', display: 'block' } },
+      E('path', { d: 'M0 600 V470 C120 430 260 420 380 440 C460 452 520 470 600 480 V600 Z', fill: '#1a0c28' }),
+      E('g', { fill: '#0e0618' },
+        E('rect', { x: 180, y: 330, width: 220, height: 130 }), E('path', { d: 'M168 334 L290 250 L412 334 Z' }),
+        E('rect', { x: 330, y: 250, width: 56, height: 210 }), E('path', { d: 'M322 254 L358 170 L394 254 Z' }), E('path', { d: 'M358 170 V136 M340 146 H376 M369 140 L376 146 L369 152 M340 146 L346 140 M340 146 L346 152', stroke: '#0e0618', strokeWidth: 3, fill: 'none' }), E('circle', { cx: 358, cy: 160, r: 4 }),
+        E('rect', { x: 210, y: 270, width: 18, height: 50 }), E('rect', { x: 140, y: 380, width: 50, height: 80 }), E('path', { d: 'M132 384 L165 350 L198 384 Z' })),
+      E('g', { fill: '#ffb347', style: { animation: 'fh-flicker 3.1s linear infinite' } },
+        [[200, 360], [250, 360], [300, 360], [200, 410], [300, 410], [346, 290], [346, 350], [154, 410]].map(([x, y], k) => E('rect', { key: k, x, y, width: 18, height: 24, rx: 2, opacity: k % 3 === 1 ? 0.35 : 0.9 })),
+        E('circle', { cx: 290, cy: 300, r: 12, opacity: 0.85 })),
+      E('path', { d: 'M260 460 V420 Q275 400 290 420 V460 Z', fill: '#ff8c2a', opacity: 0.7 })),
     svg({ key: 'yard', viewBox: '0 0 1600 320', preserveAspectRatio: 'xMidYMax slice', style: { position: 'absolute', left: 0, bottom: 0, width: '100%', height: '34vh', display: 'block' } },
       E('path', { d: 'M0 320 L0 214 C220 180 420 206 640 196 C860 186 1100 170 1320 186 C1460 196 1540 188 1600 182 L1600 320 Z', fill: '#13081f' }),
       E('g', { stroke: ink, fill: 'none', strokeLinecap: 'round' },
@@ -2280,6 +2309,7 @@ function spookyScene(E) {
         E('path', { d: 'M1224 112 C1238 112 1252 118 1264 126', strokeWidth: 5 }),
         E('path', { d: 'M1172 120 C1170 106 1172 96 1178 86', strokeWidth: 4 }),
         E('path', { d: 'M1199 142 C1196 120 1198 104 1204 90', strokeWidth: 6 })),
+      E('path', { d: 'M1186 140 Q1184 118 1199 114 Q1214 118 1212 140 Z M1186 118 L1189 108 L1194 116 M1212 118 L1209 108 L1204 116', fill: ink }),
       E('g', { fill: ink }, fence, E('rect', { x: 860, y: 222, width: 206, height: 4 }), E('rect', { x: 860, y: 238, width: 206, height: 4 })),
       stone('s1', 520, 214, 40, 64), stone('s2', 598, 226, 32, 50), stone('s3', 676, 210, 44, 70), stone('s4', 1390, 214, 38, 60),
       cross('c1', 770, 196, 60), cross('c2', 1490, 204, 54),
@@ -2288,6 +2318,7 @@ function spookyScene(E) {
     E('div', { key: 'yardlight', style: { position: 'absolute', left: 0, bottom: 0, width: '100%', height: '34vh', animation: 'fh-flicker 2.2s linear infinite' } },
       svg({ viewBox: '0 0 1600 320', preserveAspectRatio: 'xMidYMax slice', style: { width: '100%', height: '100%', display: 'block' } },
         E('defs', null, E('radialGradient', { id: 'fh-pglow' }, E('stop', { offset: '0%', stopColor: '#ff9a3c', stopOpacity: 0.55 }), E('stop', { offset: '100%', stopColor: '#ff6a00', stopOpacity: 0 }))),
+        E('g', { key: 'owl', style: { animation: 'fh-owl 4.5s linear infinite' } }, E('circle', { cx: 1192, cy: 128, r: 4.5, fill: '#ffd84a' }), E('circle', { cx: 1206, cy: 128, r: 4.5, fill: '#ffd84a' }), E('circle', { cx: 1192, cy: 128, r: 1.8, fill: '#000' }), E('circle', { cx: 1206, cy: 128, r: 1.8, fill: '#000' })),
         pumpkinLight('l1', 300, 266, 26), pumpkinLight('l2', 378, 276, 18), pumpkinLight('l3', 1320, 258, 22))),
     E('div', { key: 'fog2', style: { position: 'absolute', left: '-20%', width: '140%', bottom: '-6%', height: '34%', background: 'radial-gradient(50% 60% at 30% 70%, rgba(190,170,255,.14), transparent 70%), radial-gradient(45% 55% at 75% 75%, rgba(190,170,255,.11), transparent 70%)', animation: 'fh-fog 26s ease-in-out -8s infinite alternate-reverse' } }),
     ...SPOOK.embers.map((m, i) => E('div', { key: 'em' + i, style: { position: 'absolute', left: m.x + '%', bottom: '-12px', width: m.z, height: m.z, borderRadius: '50%', background: m.green ? '#a3ff6a' : '#ffb347', boxShadow: `0 0 ${m.z * 3}px ${m.green ? '#7cff3c' : '#ff7a18'}`, '--dx': m.dx + 'px', animation: `fh-ember ${m.dur.toFixed(1)}s linear ${m.dl.toFixed(1)}s infinite` } })),
