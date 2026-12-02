@@ -1860,14 +1860,30 @@
           const tartan = (x0, w, flip) => { let q = path(flip ? `M${x0} 100H${x0 + w}Q${x0 + w - 20} 330 ${x0 + w + 10} 600H${x0 + 10}Q${x0 - 10} 330 ${x0} 100Z` : `M${x0} 100H${x0 + w}Q${x0 + w + 10} 330 ${x0 + w - 10} 600H${x0 - 10}Q${x0 + 20} 330 ${x0} 100Z`, '#9c1f26'); for (let k = 0; k < 6; k++) q += line(`M${x0 + 6 + k * w / 6} 104V596`, '#1f4a32', 4, ' opacity=".55"'); for (let y = 130; y < 600; y += 46) q += line(`M${x0 - 4} ${y}H${x0 + w + 4}`, '#1f4a32', 5, ' opacity=".45"') + line(`M${x0 - 4} ${y + 14}H${x0 + w + 4}`, '#e8c25a', 1.5, ' opacity=".5"'); return q; };
           s += tartan(40, 80, false) + tartan(400, 80, true) + rect(20, 90, 480, 16, '#3a2414', ' rx="8"') + circ(24, 98, 12, '#d9a441') + circ(496, 98, 12, '#d9a441');
           s += path('M60 330Q90 350 120 330', 'none', ' stroke="#d9a441" stroke-width="5"') + path('M400 330Q430 350 460 330', 'none', ' stroke="#d9a441" stroke-width="5"');
-          // fauteuil et plaid, petite table avec un chocolat chaud
-          s += ell(250, 806, 170, 14, 'rgba(0,0,0,.35)');
-          s += path('M120 560Q120 520 160 518H340Q380 520 380 560V720H120Z', '#2f5a3e') + path('M130 570Q140 540 170 540H330Q360 540 368 570V690H130Z', '#3a6e4c');
-          s += rect(96, 640, 70, 150, '#2a5038', ' rx="30"') + rect(334, 640, 70, 150, '#2a5038', ' rx="30"') + rect(150, 690, 200, 70, '#3a6e4c', ' rx="18"') + rect(120, 760, 260, 36, '#244632', ' rx="10"');
-          s += [130, 370].map((x) => rect(x, 794, 12, 14, '#2a160c')).join('');
-          // plaid rouge à carreaux jeté sur l'accoudoir
-          s += path('M300 600L392 640L380 760L300 730Z', '#c0392b'); for (let k = 0; k < 4; k++) s += line(`M${310 + k * 20} ${604 + k * 9}L${300 + k * 20} ${728 + k * 3}`, '#f2e6d0', 3, ' opacity=".6"'); for (let k = 0; k < 4; k++) s += line(`M300 ${630 + k * 28}L388 ${660 + k * 26}`, '#f2e6d0', 3, ' opacity=".5"');
-          s += rect(180, 600, 90, 70, '#e9d8b8', ' rx="18"') + line('M195 615L255 655M255 615L195 655', '#c0392b', 3, ' opacity=".5"');
+          // fauteuil à oreilles en velours vert : dossier capitonné, accoudoirs roulés, coussin d'assise, pieds tournés
+          const V = '#2f6b47', Vd = '#24553a', Vl = '#3f8058', Vx = '#1c4530';
+          s += ell(250, 804, 175, 13, 'rgba(0,0,0,.38)');
+          s += [118, 162, 338, 382].map((x) => path(`M${x - 7} 784H${x + 7}L${x + 4} 800Q${x} 806 ${x - 4} 800Z`, '#4a2a18')).join('');
+          // dossier (oreilles arrondies en haut)
+          s += path('M138 700V598Q138 560 172 556Q200 552 206 572Q250 548 294 572Q300 552 328 556Q362 560 362 598V700Z', V);
+          s += path('M154 696V604Q154 576 178 572Q200 570 206 590Q250 566 294 590Q300 570 322 572Q346 576 346 604V696Z', Vl, ' opacity=".55"');
+          for (let k = 0; k < 3; k++) for (let j = 0; j < 4 - (k % 2); j++) { const x = 190 + j * 40 + (k % 2) * 20, y = 610 + k * 30; s += circ(x, y, 3.2, Vx) + line(`M${x} ${y}l-14 -12M${x} ${y}l14 -12`, Vd, 1.5, ' opacity=".7"'); }
+          // coussin d'assise
+          s += rect(150, 690, 200, 44, Vd, ' rx="14"') + rect(152, 686, 196, 30, Vl, ' rx="14"') + line('M166 700Q250 692 334 700', '#5a9a70', 2, ' opacity=".6"');
+          // accoudoirs roulés
+          for (const [x, d] of [[96, 1], [334, -1]]) { s += rect(x, 660, 70, 122, V, ' rx="10"') + ell(x + 35, 664, 38, 20, Vl) + ell(x + 35, 664, 24, 12, V) + ell(x + 35, 664, 10, 5, Vx, ' opacity=".6"') + rect(x + (d > 0 ? 58 : 0), 676, 12, 104, Vd, ' opacity=".7"'); }
+          // devant (jupe) et passepoil doré
+          s += rect(150, 730, 200, 54, Vd, ' rx="6"') + line('M150 736H350', '#d9a441', 2.5, ' opacity=".8"') + line('M96 780H404', '#d9a441', 2, ' opacity=".6"');
+          // coussin écossais posé de biais contre le dossier
+          s += `<g transform="rotate(-10 205 650)">` + rect(165, 615, 80, 72, '#b8312b', ' rx="16"');
+          for (let k = 1; k < 4; k++) s += line(`M${165 + k * 20} 619V683`, '#1f4a32', 4, ' opacity=".55"') + line(`M169 ${615 + k * 18}H241`, '#1f4a32', 4, ' opacity=".5"');
+          for (let k = 1; k < 4; k++) s += line(`M${175 + k * 20} 619V683`, '#f2d27a', 1.2, ' opacity=".6"');
+          s += circ(205, 651, 4, '#7a1c18') + '</g>';
+          // plaid crème et rouge drapé sur l'accoudoir droit, avec des plis et des franges
+          s += path('M318 648Q352 636 392 650Q404 700 396 770L372 772Q366 716 352 690Q334 700 318 712Z', '#efe3cf');
+          s += path('M352 690Q366 716 372 772L396 770Q404 700 392 650Q380 660 372 680Q362 684 352 690Z', '#d8c9b0');
+          s += line('M330 654Q356 646 388 656', '#c0392b', 5) + line('M326 676Q348 666 392 676', '#c0392b', 5) + line('M378 700V768M392 700V766', '#c0392b', 4, ' opacity=".9"') + line('M340 690Q356 694 364 740', '#c9b89a', 2, ' opacity=".8"');
+          for (let k = 0; k < 8; k++) s += line(`M${373 + k * 3} 771v10`, '#e8dcc6', 1.6);
           // table et tasse
           s += rect(430, 700, 80, 10, '#5a3420', ' rx="3"') + rect(464, 708, 12, 92, '#4a2a18') + rect(444, 796, 52, 8, '#4a2a18', ' rx="3"');
           s += rect(452, 666, 34, 34, '#f2ece2', ' rx="5"') + path('M486 674Q500 676 498 688Q496 698 486 696', 'none', ' stroke="#f2ece2" stroke-width="5"') + ell(469, 667, 16, 4, '#6b3a1e') + rect(452, 680, 34, 6, '#c0392b');
