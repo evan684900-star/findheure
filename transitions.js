@@ -603,7 +603,7 @@
     vineyard: ['leaf', { leaves: [['#c08ad0', '#8a3a8c', '#5a2a6e', '#3a1648'], ['#c2e07a', '#9cc24a', '#4f7a24', '#2f4e12'], ['#ffd27a', '#e8a03a', '#a8531c', '#6a3010']], vein: '#ffe8ff' }],
     rainwood: ['rain'], london: ['rain', { rainBg: 'linear-gradient(180deg, #3d3a6b, #121a36)', bolt: true }],
     winter: ['frost'], alpine: ['frost', { flake: '#e63946' }], polar: ['frost', { ice: ['#eafff6', '#9fe8ff', '#38b8ff'], flake: '#6dffb0' }], skating: ['frost', { flake: '#c27a9a' }], glacier: ['frost', { flake: '#2b7fff' }],
-    xmas: ['gift'], newyear: ['fireworks'], bastille: ['tricolor'], valentine: ['hearts'],
+    xmas: ['gift'], fireplace: ['gift'], newyear: ['fireworks'], bastille: ['tricolor'], valentine: ['hearts'],
     spring: ['petals'], zen: ['petals', { petals: ['#ffe0ea', '#f7a8c4', '#fff3f7'], bloomBg: '#fff1f5' }], easter: ['petals', { petals: ['#fff1cf', '#ffd27a', '#e8f7ff'], bloomBg: '#eaf7ff' }],
     farm: ['clouds'], kites: ['clouds', { skyBg: 'linear-gradient(180deg, #a8dcff, #eaf8ff)', kite: true }],
     april: ['bubbles'], summer: ['wave'], torrent: ['wave', { sea: ['#e6eeeb', '#7f8f8b', '#3b4644'] }], tropical: ['wave', { sea: ['#7ff0e6', '#17b5c9', '#0b6f9e'] }],

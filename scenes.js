@@ -203,6 +203,8 @@
     '@keyframes fhs-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--sx,-50%),var(--sy,0),0)}}',
     '@keyframes fhs-flick{0%,100%{opacity:1}6%{opacity:.35}8%{opacity:1}50%{opacity:1}51%{opacity:.2}53%{opacity:.9}55%{opacity:.35}57%{opacity:1}}',
     '@keyframes fhs-flow{0%{transform:translate3d(0,0,0) scale(var(--k0,1)) rotate(var(--r0,0deg));opacity:0}12%{opacity:var(--op,1)}80%{opacity:var(--op,1)}100%{transform:translate3d(var(--x1,0em),var(--y1,0em),0) scale(var(--k1,1)) rotate(var(--r1,0deg));opacity:0}}',
+    '@keyframes fhs-flame{0%,100%{transform:scale(1,1) skewX(0deg)}20%{transform:scale(.9,1.12) skewX(-4deg)}45%{transform:scale(1.06,.88) skewX(3deg)}70%{transform:scale(.95,1.08) skewX(-2deg)}}',
+    '@keyframes fhs-glowf{0%,100%{opacity:.85}12%{opacity:.68}30%{opacity:.95}48%{opacity:.74}66%{opacity:1}82%{opacity:.78}}',
     '@keyframes fhs-pulse{0%,100%{transform:scale(1);opacity:var(--o1,1)}50%{transform:scale(var(--s,1.15));opacity:var(--o0,.6)}}',
     '@keyframes fhs-shoot{0%{transform:translate3d(0,0,0) rotate(var(--ang,20deg));opacity:0}1.5%{opacity:1}6%{transform:translate3d(var(--x1,40em),var(--y1,15em),0) rotate(var(--ang,20deg));opacity:0}100%{transform:translate3d(var(--x1,40em),var(--y1,15em),0) rotate(var(--ang,20deg));opacity:0}}',
     '@keyframes fhs-hop{0%,40%,100%{transform:translate3d(0,0,0) scale(1,1)}10%{transform:translate3d(0,0,0) scale(1.08,.9)}22%{transform:translate3d(0,var(--hy,-2em),0) scale(.96,1.05)}34%{transform:translate3d(0,0,0) scale(1.06,.92)}}',
@@ -1806,6 +1808,147 @@
         }),
         // oiseau qui remonte la vallée
         ...drift(t, 'bd', [{ x: -80, y: 230, w: 44, h: 24, x1: 1800, y1: -120, dur: 26, dl: 6, wing: 'bird', wc: '#3a3a3a', flap: 0.42 }]),
+      ];
+    },
+  });
+
+  // ---------------- AU COIN DU FEU : salon de Noël, cheminée qui crépite, sapin illuminé, neige à la fenêtre, chat endormi ----------------
+  def('fireplace', {
+    base: (o) => o.bg2,
+    layers: (t, o) => {
+      const E = t.E;
+      const bulbs = ['#ff5a5a', '#ffd166', '#5ee38a', '#5aa9ff', '#ff8ad8', '#ffb347'];
+      // flamme : goutte en dégradé (claire en bas, transparente en haut)
+      const flame = (c1, c2, c3) => cached('fp|fl|' + c1 + c2 + c3, () => svg('0 0 100 200', `<defs>${lg('f', [[0, c3, 0], [0.32, c3, 0.85], [0.68, c2], [1, c1]])}</defs>` + path('M50 0C58 42 96 78 93 128C91 174 72 200 50 200C28 200 9 174 7 128C4 78 42 42 50 0Z', 'url(#f)')));
+      const FX = 800, FB = 792; // pied du feu
+      const flames = [
+        [0, 250, 230, '#ff3d1f', '#ff6a1f', '#a8160a', 1.9, 0], [-70, 150, 170, '#ff5a1f', '#ff8a2a', '#c0300c', 1.5, -0.4], [72, 160, 180, '#ff5a1f', '#ff8a2a', '#c0300c', 1.7, -0.9],
+        [-20, 170, 200, '#ffb02e', '#ff8a2a', '#e0451a', 1.3, -0.2], [30, 140, 170, '#ffc43a', '#ff9a2a', '#e0451a', 1.2, -0.7], [-110, 90, 110, '#ffb02e', '#ff7a2a', '#d03a14', 1.1, -0.5],
+        [110, 90, 120, '#ffb02e', '#ff7a2a', '#d03a14', 1.25, -0.1], [-8, 96, 120, '#fff2b0', '#ffd25a', '#ff9a2a', 0.9, -0.3], [40, 70, 90, '#fff6c8', '#ffe07a', '#ffb03a', 0.8, -0.6], [-50, 64, 84, '#fff6c8', '#ffe07a', '#ffb03a', 0.85, -0.15],
+      ];
+      return [
+        // ---- la pièce : papier peint, lambris, parquet, tapis
+        t.art('room', (p) => {
+          const r = t.r('room');
+          let s = `<defs>${lg(p + 'w', [[0, '#3a1216'], [0.55, o.bg1], [1, '#4a1a1e']])}</defs>` + rect(0, 0, W, H, `url(#${p}w)`);
+          for (let x = 0; x < W; x += 80) s += rect(x + 38, 0, 4, 640, '#000000', ' opacity=".08"');
+          for (let x = 0; x < W; x += 80) for (let y = 40; y < 620; y += 90) s += path(`M${x} ${y + (x / 80 % 2) * 45}l10 -14l10 14l-10 14z`, '#e8b86a', ' opacity=".09"');
+          // lambris en bois
+          s += rect(0, 630, W, 180, '#4a2a1a') + rect(0, 630, W, 10, '#6b4026') + rect(0, 640, W, 3, '#2a160c');
+          for (let x = 20; x < W; x += 150) s += rect(x, 660, 120, 120, 'none', ' stroke="#2e1a0e" stroke-width="4" rx="4"') + rect(x + 4, 664, 112, 4, '#6b4026', ' opacity=".5"');
+          // parquet
+          s += `<defs>${lg(p + 'f', [[0, '#6a4128'], [1, '#3e2414']])}</defs>` + rect(0, 800, W, 100, `url(#${p}f)`) + rect(0, 800, W, 6, '#24140a');
+          for (let y = 822; y < 900; y += 24) { s += line(`M0 ${y}H${W}`, '#2e1a0e', 1.4, ' opacity=".6"'); for (let x = (y / 24 % 2) * 110; x < W; x += 220) s += line(`M${x} ${y - 24}V${y}`, '#2e1a0e', 1.2, ' opacity=".5"'); }
+          // tapis
+          s += ell(800, 872, 430, 34, '#7a1e22') + ell(800, 872, 400, 28, 'none', ' stroke="#d9a441" stroke-width="3" stroke-dasharray="10 8"') + ell(800, 872, 360, 22, '#8f2a2c');
+          return s;
+        }),
+        // ---- fenêtre de gauche : nuit, neige qui tombe dehors
+        t.art('winbg', (p) => {
+          let s = `<defs>${lg(p + 'n', [[0, '#0d1c3a'], [1, '#2b4a7a']])}</defs>` + rect(110, 150, 300, 360, `url(#${p}n)`);
+          s += starsSvg(t.r('wst'), 30, { x0: 115, x1: 405, y0: 155, y1: 360 }) + circ(340, 210, 22, '#fff6d8', ' opacity=".9"');
+          s += path('M110 440Q180 400 260 420T410 400V510H110Z', '#dfe9f7') + pine(170, 470, 90, '#1f3f4e', { snow: '#eef4fb', tiers: 3 }) + pine(350, 480, 70, '#244a5a', { snow: '#eef4fb', tiers: 3 });
+          return s;
+        }),
+        E('div', { key: 'winsnow', style: { position: 'absolute', left: em(110), top: em(150), width: em(300), height: em(360), overflow: 'hidden' } },
+          t.n('ws', 26, (r, i) => { const z = rr(r, 3, 8); return E('div', { key: i, style: { position: 'absolute', left: em(rr(r, -10, 300)), top: em(-12), width: em(z), height: em(z), borderRadius: '50%', background: '#ffffff', opacity: rr(r, 0.6, 1), '--x1': em(rr(r, -40, 40)), '--y1': em(380), animation: `fhs-move ${N(rr(r, 6, 12))}s linear ${N(-r() * 12)}s infinite` } }); })),
+        t.art('window', (p) => {
+          const r = t.r('win');
+          let s = rect(96, 136, 328, 388, 'none', ' stroke="#efe6d6" stroke-width="18"') + line('M260 150V510M110 330H410', '#efe6d6', 10) + rect(80, 516, 360, 22, '#e2d6c0') + rect(80, 536, 360, 6, '#b8a88e');
+          s += rect(98, 140, 324, 6, '#000000', ' opacity=".15"');
+          // rideaux écossais
+          const tartan = (x0, w, flip) => { let q = path(flip ? `M${x0} 100H${x0 + w}Q${x0 + w - 20} 330 ${x0 + w + 10} 600H${x0 + 10}Q${x0 - 10} 330 ${x0} 100Z` : `M${x0} 100H${x0 + w}Q${x0 + w + 10} 330 ${x0 + w - 10} 600H${x0 - 10}Q${x0 + 20} 330 ${x0} 100Z`, '#9c1f26'); for (let k = 0; k < 6; k++) q += line(`M${x0 + 6 + k * w / 6} 104V596`, '#1f4a32', 4, ' opacity=".55"'); for (let y = 130; y < 600; y += 46) q += line(`M${x0 - 4} ${y}H${x0 + w + 4}`, '#1f4a32', 5, ' opacity=".45"') + line(`M${x0 - 4} ${y + 14}H${x0 + w + 4}`, '#e8c25a', 1.5, ' opacity=".5"'); return q; };
+          s += tartan(40, 80, false) + tartan(400, 80, true) + rect(20, 90, 480, 16, '#3a2414', ' rx="8"') + circ(24, 98, 12, '#d9a441') + circ(496, 98, 12, '#d9a441');
+          s += path('M60 330Q90 350 120 330', 'none', ' stroke="#d9a441" stroke-width="5"') + path('M400 330Q430 350 460 330', 'none', ' stroke="#d9a441" stroke-width="5"');
+          // fauteuil et plaid, petite table avec un chocolat chaud
+          s += ell(250, 806, 170, 14, 'rgba(0,0,0,.35)');
+          s += path('M120 560Q120 520 160 518H340Q380 520 380 560V720H120Z', '#2f5a3e') + path('M130 570Q140 540 170 540H330Q360 540 368 570V690H130Z', '#3a6e4c');
+          s += rect(96, 640, 70, 150, '#2a5038', ' rx="30"') + rect(334, 640, 70, 150, '#2a5038', ' rx="30"') + rect(150, 690, 200, 70, '#3a6e4c', ' rx="18"') + rect(120, 760, 260, 36, '#244632', ' rx="10"');
+          s += [130, 370].map((x) => rect(x, 794, 12, 14, '#2a160c')).join('');
+          // plaid rouge à carreaux jeté sur l'accoudoir
+          s += path('M300 600L392 640L380 760L300 730Z', '#c0392b'); for (let k = 0; k < 4; k++) s += line(`M${310 + k * 20} ${604 + k * 9}L${300 + k * 20} ${728 + k * 3}`, '#f2e6d0', 3, ' opacity=".6"'); for (let k = 0; k < 4; k++) s += line(`M300 ${630 + k * 28}L388 ${660 + k * 26}`, '#f2e6d0', 3, ' opacity=".5"');
+          s += rect(180, 600, 90, 70, '#e9d8b8', ' rx="18"') + line('M195 615L255 655M255 615L195 655', '#c0392b', 3, ' opacity=".5"');
+          // table et tasse
+          s += rect(430, 700, 80, 10, '#5a3420', ' rx="3"') + rect(464, 708, 12, 92, '#4a2a18') + rect(444, 796, 52, 8, '#4a2a18', ' rx="3"');
+          s += rect(452, 666, 34, 34, '#f2ece2', ' rx="5"') + path('M486 674Q500 676 498 688Q496 698 486 696', 'none', ' stroke="#f2ece2" stroke-width="5"') + ell(469, 667, 16, 4, '#6b3a1e') + rect(452, 680, 34, 6, '#c0392b');
+          // guirlande lumineuse autour de la fenêtre
+          s += path('M96 136Q180 160 260 136T424 136', 'none', ' stroke="#1f3a24" stroke-width="3"');
+          return s;
+        }),
+        ...smoke(t, 'mug', 469, 650, 5, '#ffffff'),
+        ...t.n('wl', 9, (r, i) => { const x = 104 + i * 39, y = 136 + Math.sin((i / 8) * Math.PI * 2) * 6 + 10; return t.el('wl' + i, { position: 'absolute', left: em(x - 6), top: em(y - 4), width: em(12), height: em(14), borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: bulbs[i % bulbs.length], boxShadow: `0 0 ${em(14)} ${bulbs[i % bulbs.length]}`, '--o0': 0.35, animation: `fhs-tw ${N(rr(r, 1.4, 2.8))}s ease-in-out ${N(-r() * 3)}s infinite` }); }),
+        // ---- la cheminée
+        t.art('chimney', (p) => {
+          const r = t.r('ch');
+          let s = ell(800, 846, 300, 16, 'rgba(0,0,0,.35)');
+          // manteau et montants en pierre
+          s += `<defs>${lg(p + 'st', [[0, '#c9b69a'], [1, '#9c8a72']])}</defs>` + rect(540, 470, 520, 360, `url(#${p}st)`);
+          for (let y = 470; y < 830; y += 40) { const off = (y / 40) % 2 ? 0 : 45; for (let x = 540 - off; x < 1060; x += 90) s += rect(Math.max(540, x + 2), y + 2, Math.min(86, 1060 - Math.max(540, x + 2)), 36, pick(r, ['#c4b096', '#b8a488', '#cdbba0', '#b0997c']), ' rx="5"'); }
+          // ouverture et foyer
+          const arch = 'M640 830V640Q640 560 800 560Q960 560 960 640V830Z';
+          s += path(arch, '#1a0c08') + `<defs>${rg(p + 'in', [[0, '#ff8a2a', 0.55], [0.45, '#a8320c', 0.35], [1, '#1a0c08', 0]], 0.5, 0.95, 0.7)}<clipPath id="${p}ac"><path d="${arch}"/></clipPath></defs><g clip-path="url(#${p}ac)">`;
+          for (let y = 570; y < 830; y += 26) for (let x = 630 + ((y / 26) % 2) * 22; x < 970; x += 44) s += rect(x, y, 40, 22, '#3a160c', ' rx="3" opacity=".7"');
+          s += rect(640, 560, 320, 270, `url(#${p}in)`) + '</g>';
+          s += path('M640 830V640Q640 560 800 560Q960 560 960 640V830', 'none', ' stroke="#7a6a56" stroke-width="10"');
+          // âtre et pare-feu
+          s += rect(560, 826, 480, 26, '#8a7a68', ' rx="4"') + rect(560, 826, 480, 6, '#a8977f');
+          // tablette du manteau
+          s += rect(500, 448, 600, 30, '#5a3420', ' rx="6"') + rect(500, 448, 600, 8, '#7a4a2c', ' rx="4"') + rect(520, 476, 560, 10, '#3e2414');
+          // bûches et braises (sous les flammes)
+          s += ell(800, 800, 150, 20, '#2a1208') + `<defs>${rg(p + 'em', [[0, '#ffcf5a'], [0.5, '#ff6a1f'], [1, '#8a1a08', 0]])}</defs>` + ell(800, 792, 150, 22, `url(#${p}em)`);
+          s += path('M690 800L900 768L912 790L702 822Z', '#5a3018') + ell(906, 779, 9, 12, '#c98a5a') + ell(906, 779, 4, 6, '#8a5030');
+          s += path('M700 772L900 806L890 826L690 792Z', '#6b3a1e') + ell(694, 782, 9, 12, '#d39a64') + ell(694, 782, 4, 6, '#8a5030');
+          return s;
+        }),
+        // braises qui rougeoient
+        t.el('embers', { position: 'absolute', left: em(FX - 150), top: em(FB - 26), width: em(300), height: em(46), borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,200,90,.95), rgba(255,90,30,.6) 60%, rgba(160,30,8,0))', '--s': 1.08, '--o0': 0.65, animation: 'fhs-pulse 1.7s ease-in-out infinite' }),
+        // les flammes, en couches (rouge au fond, jaune pâle devant), chacune à son rythme
+        ...flames.map(([dx, w, h, c1, c2, c3, d, dl], i) => t.el('fl' + i, t.img(flame(c1, c2, c3), { left: em(FX + dx - w / 2), top: em(FB - h), width: em(w), height: em(h), transformOrigin: '50% 100%', mixBlendMode: 'screen', animation: `fhs-flame ${d}s ease-in-out ${dl}s infinite` }))),
+        t.still(flames.map(([dx, w, h, c1, c2, c3]) => `<image href="${flame(c1, c2, c3).slice(5, -2)}" x="${FX + dx - w / 2}" y="${FB - h}" width="${w}" height="${h}"/>`).join('')),
+        // étincelles qui montent
+        ...drift(t, 'sp', t.n('sp', 14, (r) => ({ x: FX + rr(r, -90, 90), y: FB - 60, w: rr(r, 3, 6), y1: -rr(r, 170, 240), x1: rr(r, -50, 50), dur: rr(r, 1.6, 3), dl: -r() * 3, fade: true, op: 1, sw: rr(r, 1, 3), swd: rr(r, 0.6, 1.2), bg: 'radial-gradient(circle, #fff3b0, #ff8a2a 60%, rgba(255,90,30,0))', round: '50%' }))),
+        // ---- décorations du manteau : guirlande, chaussettes, boule à neige, biscuits
+        t.art('mantel', (p) => {
+          const r = t.r('mt');
+          let s = '';
+          // objets posés sur la tablette
+          s += ell(580, 448, 26, 5, 'rgba(0,0,0,.3)') + rect(560, 432, 40, 16, '#7a4a2c', ' rx="3"') + circ(580, 410, 28, '#cfe6f5', ' opacity=".85"') + path('M556 420Q580 404 604 420V432H556Z', '#ffffff') + pine(580, 426, 26, '#2f6b3a', { snow: '#ffffff', tiers: 2 }) + circ(570, 396, 8, '#ffffff', ' opacity=".7"');
+          s += ell(1000, 448, 40, 6, '#e9e2d4') + ell(1000, 446, 36, 5, '#f6f1e6') + [-18, 0, 18].map((d) => circ(1000 + d, 440, 9, '#c58a4a') + circ(1000 + d - 2, 438, 2, '#6b3a1e') + circ(1000 + d + 3, 442, 1.6, '#6b3a1e')).join('') + rect(1036, 410, 22, 38, '#f4f4f0', ' rx="4" opacity=".9"') + rect(1038, 420, 18, 26, '#ffffff');
+          s += [[690, '#c0392b'], [740, '#2f7a4a'], [860, '#d9a441'], [910, '#c0392b']].map(([x, c]) => path(`M${x - 12} 448Q${x} 410 ${x + 12} 448Z`, '#6b4a2a') + circ(x, 430, 7, c)).join('');
+          // guirlande de sapin en festons sous la tablette
+          for (let k = 0; k < 6; k++) { const x0 = 500 + k * 100; for (let j = 0; j <= 12; j++) { const u = j / 12, x = x0 + u * 100, y = 482 + Math.sin(u * Math.PI) * 30; s += circ(x, y, rr(r, 9, 13), pick(r, ['#1f5a32', '#2a6e3e', '#18492a', '#357a48'])); } }
+          for (let k = 0; k < 6; k++) { const x = 550 + k * 100; s += circ(x, 518, 9, pick(r, ['#c0392b', '#d9a441', '#c0392b'])) + circ(x - 3, 515, 3, '#ffffff', ' opacity=".6"'); }
+          for (let k = 0; k <= 6; k++) { const x = 500 + k * 100; s += path(`M${x} 478l-14 -10l0 20zM${x} 478l14 -10l0 20z`, '#c0392b') + circ(x, 478, 5, '#e05a4a'); }
+          return s;
+        }),
+        ...t.n('ml', 24, (r, i) => { const k = Math.floor(i / 4), u = (i % 4 + 0.5) / 4, x = 500 + k * 100 + u * 100, y = 482 + Math.sin(u * Math.PI) * 30, c = bulbs[i % bulbs.length]; return t.el('ml' + i, { position: 'absolute', left: em(x - 5), top: em(y - 2), width: em(10), height: em(12), borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: c, boxShadow: `0 0 ${em(12)} ${c}`, '--o0': 0.3, animation: `fhs-tw ${N(rr(r, 1.2, 2.6))}s ease-in-out ${N(-r() * 3)}s infinite` }); }),
+        // chaussettes qui se balancent
+        ...[[575, '#c0392b', '#ffffff', '#2f7a4a'], [700, '#2f7a4a', '#ffffff', '#c0392b'], [900, '#d9a441', '#ffffff', '#c0392b'], [1025, '#c0392b', '#f4e2c4', '#ffffff']].map(([x, c, cuff, dot], i) => t.el('so' + i, t.img(cached('fp|sock|' + c + cuff, () => svg('0 0 80 140', path('M14 20H56V88Q56 104 70 112Q80 120 74 132Q66 142 48 138L22 128Q8 122 10 104Z', c) + path('M10 104Q8 122 22 128L48 138Q66 142 74 132', 'none', ` stroke="${dot}" stroke-width="5" opacity=".7"`) + [[26, 50], [42, 70], [28, 88], [44, 40]].map(([a, b]) => circ(a, b, 4, dot, ' opacity=".8"')).join('') + rect(6, 4, 58, 26, cuff, ' rx="8"') + line('M35 4V-6', '#8a6a4a', 3))), { left: em(x - 30), top: em(484), width: em(60), height: em(105), transformOrigin: '50% 0', '--a': (1.5 + i * 0.4) + 'deg', animation: `fhs-rock ${N(3.4 + i * 0.5)}s ease-in-out ${-i}s infinite` }))),
+        t.still([[575, '#c0392b'], [700, '#2f7a4a'], [900, '#d9a441'], [1025, '#c0392b']].map(([x, c]) => `<rect x="${x - 22}" y="490" width="32" height="70" fill="${c}"/><rect x="${x - 26}" y="486" width="44" height="18" rx="6" fill="#ffffff"/>`).join('')),
+        // ---- le sapin et les cadeaux
+        t.art('tree', (p) => {
+          const r = t.r('tree'), tx = 1340, tb = 820, th = 560;
+          let s = glow(p + 'tg', tx, tb - th * 0.45, 330, '#ffcf6e', 0.18) + ell(tx, tb + 14, 210, 18, 'rgba(0,0,0,.35)') + rect(tx - 18, tb - 46, 36, 50, '#5b3a22');
+          s += path(`M${tx - 70} ${tb + 10}L${tx + 70} ${tb + 10}L${tx + 56} ${tb - 30}L${tx - 56} ${tb - 30}Z`, '#b0392b') + rect(tx - 72, tb - 34, 144, 10, '#d9a441');
+          for (let i = 0; i < 7; i++) { const top = tb - th + i * th * 0.12, bot = tb - 50 - (6 - i) * th * 0.1, hw = th * 0.36 * (0.28 + 0.72 * (i + 1) / 7); s += path(`M${tx} ${N(top)}L${N(tx + hw)} ${N(bot)}Q${N(tx + hw * 0.5)} ${N(bot - 16)} ${tx} ${N(bot - 6)}Q${N(tx - hw * 0.5)} ${N(bot - 16)} ${N(tx - hw)} ${N(bot)}Z`, i % 2 ? '#1f5a36' : '#246a3e') + path(`M${tx} ${N(top)}L${N(tx + hw)} ${N(bot)}Q${N(tx + hw * 0.5)} ${N(bot - 16)} ${tx} ${N(bot - 6)}Z`, '#000000', ' opacity=".12"'); }
+          for (let i = 0; i < 5; i++) { const y0 = tb - th * (0.8 - i * 0.15), w0 = th * 0.36 * (0.32 + i * 0.15); s += line(`M${N(tx - w0 * 0.8)} ${N(y0)}Q${tx} ${N(y0 + 44)} ${N(tx + w0 * 0.85)} ${N(y0 + 16)}`, '#f2c453', 4, ' opacity=".9"'); }
+          const orn = ['#e63946', '#ffd166', '#4ea8ff', '#f4f1ea', '#c77dff', '#e8761c'];
+          for (let i = 0; i < 34; i++) { const f = rr(r, 0.1, 0.95), y = tb - 50 - (th - 70) * (1 - f), hw = th * 0.36 * f * 0.8, x = tx + rr(r, -hw, hw), c = pick(r, orn), R = rr(r, 7, 12); s += line(`M${N(x)} ${N(y - R - 6)}V${N(y - R)}`, '#d9a441', 1.4) + circ(x, y, R, c) + circ(x - R * 0.35, y - R * 0.35, R * 0.3, '#ffffff', ' opacity=".55"'); }
+          // cadeaux
+          [[1180, 60, 60, '#c0392b', '#f2c453'], [1236, 70, 44, '#2f7a4a', '#f4f1ea'], [1420, 64, 70, '#4ea8ff', '#ffffff'], [1484, 54, 46, '#c77dff', '#ffd166'], [1530, 40, 34, '#e63946', '#ffffff']].forEach(([x, w, h, c, rb]) => { const y = 856 - h; s += rect(x, y, w, h, c, ' rx="3"') + rect(x + w / 2 - 5, y, 10, h, rb) + rect(x, y + h * 0.3, w, 8, rb) + path(`M${x + w / 2} ${y}q-18 -16 -20 -2q6 8 20 2q14 6 20 -2q-2 -14 -20 2Z`, rb); });
+          return s;
+        }),
+        ...t.n('tl', 26, (r, i) => { const tx = 1340, tb = 820, th = 560, f = rr(r, 0.12, 0.95), y = tb - 50 - (th - 70) * (1 - f), hw = th * 0.36 * f * 0.78, c = pick(r, bulbs); return t.el('tl' + i, { position: 'absolute', left: em(tx + rr(r, -hw, hw) - 5), top: em(y - 5), width: em(10), height: em(10), borderRadius: '50%', background: c, boxShadow: `0 0 ${em(14)} ${c}`, '--o0': 0.25, animation: `fhs-tw ${N(rr(r, 1, 2.6))}s ease-in-out ${N(-r() * 3)}s infinite` }); }),
+        t.el('top', t.img(spr('flake', '#ffe39a'), { left: em(1340 - 34), top: em(820 - 560 - 40), width: em(68), height: em(68), '--s': 1.15, '--o0': 0.8, animation: 'fhs-pulse 2.6s ease-in-out infinite' })),
+        t.el('topg', { position: 'absolute', left: em(1340 - 60), top: em(820 - 560 - 66), width: em(120), height: em(120), borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,220,130,.7), rgba(255,220,130,0))', '--s': 1.25, '--o0': 0.5, animation: 'fhs-pulse 2.6s ease-in-out infinite' }),
+        t.still(`<image href="${spr('flake', '#ffe39a').slice(5, -2)}" x="${1340 - 34}" y="${820 - 600}" width="68" height="68"/>`),
+        // ---- chat endormi sur le tapis, qui respire
+        t.el('cat', t.img(cached('fp|cat', () => svg('0 0 200 110', ell(100, 100, 92, 9, 'rgba(0,0,0,.3)') + path('M30 96Q20 50 70 40Q120 30 160 52Q190 70 176 96Z', '#d98a3a') + path('M60 52Q66 70 58 90M86 44Q94 66 86 92M114 44Q120 66 114 92M140 52Q144 70 140 92', 'none', ' stroke="#b8692a" stroke-width="6" stroke-linecap="round"') + path('M176 96Q196 88 192 72Q188 60 174 66', 'none', ' stroke="#d98a3a" stroke-width="12" stroke-linecap="round"') + path('M176 96Q196 88 192 72', 'none', ' stroke="#b8692a" stroke-width="4" stroke-linecap="round" opacity=".7"') + circ(42, 74, 26, '#e19a4a') + path('M22 58L24 34L40 50Z', '#e19a4a') + path('M46 48L60 30L64 54Z', '#e19a4a') + path('M26 54L27 40L36 50Z', '#f2b8a0') + path('M50 48L58 38L60 52Z', '#f2b8a0') + path('M28 76Q33 80 38 76M48 74Q53 78 58 74', 'none', ' stroke="#4a2a18" stroke-width="2.2" stroke-linecap="round"') + circ(43, 84, 2.6, '#c06a6a') + path('M20 84L6 82M20 88L6 90M66 82L80 80M66 86L80 88', 'none', ' stroke="#ffffff" stroke-width="1.2" opacity=".8"'))), { left: em(860), top: em(790), width: em(150), height: em(82), transformOrigin: '50% 100%', '--s': 1.035, '--o0': 1, animation: 'fhs-pulse 3.4s ease-in-out infinite' })),
+        t.still(`<image href="${cached('fp|cat', () => '').slice(5, -2)}" x="860" y="790" width="150" height="82"/>`),
+        ...drift(t, 'zz', [0, 1].map((i) => ({ x: 900, y: 770, w: 22, h: 22, x1: 26, y1: -60, dur: 4, dl: -i * 2, fade: true, op: 0.8, img: cached('fp|z', () => svg('0 0 20 20', `<text x="10" y="16" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#ffe9c7">z</text>`)) }))),
+        // ---- lumière du feu qui vacille sur toute la pièce, et ombre chaude dans les coins
+        t.el('glow', { position: 'absolute', left: em(FX - 700), top: em(FB - 640), width: em(1400), height: em(900), borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,150,60,.32), rgba(255,120,40,.12) 55%, rgba(255,100,30,0))', mixBlendMode: 'screen', animation: 'fhs-glowf 2.3s ease-in-out infinite' }),
+        t.el('vig', { position: 'absolute', inset: 0, background: 'radial-gradient(120% 90% at 50% 75%, rgba(0,0,0,0) 55%, rgba(20,6,4,.55))' }),
       ];
     },
   });
