@@ -645,6 +645,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.42.0', d: '2026-12-03', items: ['Au coin du feu passe en 3D : un vrai feu calculé en direct (flammes, braises, étincelles) qui éclaire toute la pièce et fait bouger les ombres, sapin illuminé, chaussettes qui se balancent, chat qui respire, et la caméra qui bouge doucement.|By the fireside is now 3D: a real fire computed live (flames, embers, sparks) lighting the whole room with moving shadows, a lit tree, swaying stockings, a breathing cat, and a gently moving camera.', 'Le jour, le soleil d’hiver entre par la fenêtre et dessine les carreaux sur le parquet ; la nuit, la lune et la neige. Réglable avec « Ciel ». En qualité Faible, le dessin d’avant reste affiché.|By day, the winter sun shines through the window onto the floor; at night, moon and snow. Adjustable with “Sky”. In Low quality, the previous drawing stays.'] },
   { v: '2.41.0', d: '2026-12-03', items: ['Page vierge : le décor de votre thème apparaît derrière la feuille, au lieu d’un fond uni. Trois réglages avec le bouton fond d’écran : doux (flouté, par défaut), net, ou masqué.|Blank page: your theme’s scenery now shows behind the sheet instead of a plain background. Three settings with the wallpaper button: soft (blurred, default), sharp, or hidden.', 'Pendant qu’on écrit, le décor bouge au ralenti pour ne pas distraire ; un bouton permet de le figer. Les barres d’outils sont en verre, comme celle de l’horloge.|While you write, the scenery moves in slow motion so it doesn’t distract; a button pauses it. The toolbars are now glass, like the clock’s.'] },
   { v: '2.40.2', d: '2026-12-02', items: ['Série de corrections liées aux thèmes : Néon (plus rien ne chevauche l’heure), Noël (les rennes tirent le traîneau), Hiver (chalet en rondins et sapins enneigés redessinés), Saint-Valentin (banc réparé, couple, cygnes, guirlande), 14 Juillet (tour Eiffel détaillée).|A series of theme fixes: Neon (nothing overlaps the time anymore), Christmas (the reindeer now pull the sleigh), Winter (redrawn log cabin and snowy firs), Valentine’s (fixed bench, couple, swans, string lights), Bastille Day (detailed Eiffel Tower).', 'Thèmes enrichis : Papier, Bonbon, Cosmos, Luxe, Glacier, Iso 3D, Halloween, Pâques et Poisson d’avril ont beaucoup plus de détails.|Richer themes: Paper, Candy, Cosmos, Luxury, Glacier, Iso 3D, Halloween, Easter and April Fools now have many more details.'] },
   { v: '2.40.1', d: '2026-12-02', items: ['Au coin du feu : le fauteuil est redessiné (dossier capitonné, accoudoirs roulés, coussin écossais et plaid drapé).|By the fireside: the armchair is redrawn (tufted back, rolled arms, tartan cushion and draped throw).'] },
@@ -2975,9 +2976,20 @@ class Component extends DCLogic {
   // décor derrière le traitement de texte : animations au ralenti (slow) ou figées (stop), sauf celles du traitement de texte lui-même
   docsMotion = (m) => {
     clearInterval(this.motI); this.motMode = m;
-    const rate = m === 'stop' ? 0 : m === 'slow' ? 0.3 : 1;
+    const rate = m === 'stop' ? 0 : m === 'slow' ? 0.3 : 1; window.__fhRate = rate;
     const apply = () => { try { document.getAnimations().forEach((a) => { const tg = a.effect && a.effect.target; if (tg && tg.closest && tg.closest('.fhd')) return; if (a.playbackRate !== rate) a.playbackRate = rate; }); } catch (e) {} };
     apply(); if (rate !== 1) this.motI = setInterval(apply, 2000);
+  };
+  // « Au coin du feu » en 3D (vendor/fireplace3d.js, chargé seulement pour ce thème ; le dessin 2D reste dessous tant que la 3D n'est pas prête, ou si la carte graphique ne suit pas)
+  fire3dOk = (s) => s.quality !== 'low' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && (() => { if (this._gl == null) { try { const c = document.createElement('canvas'); this._gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { this._gl = false; } } return this._gl; })();
+  fire3dHost = (el) => {
+    if (!el) { if (this.fire3d) { this.fire3d.destroy(); this.fire3d = null; } this.fire3dEl = null; return; }
+    if (this.fire3dEl === el && this.fire3d) return;
+    if (this.fire3d) { this.fire3d.destroy(); this.fire3d = null; }
+    this.fire3dEl = el;
+    const go = () => { if (this.fire3dEl !== el || !el.isConnected || this.fire3d) return; try { this.fire3d = window.FHFire3D.mount(el, { quality: this.state.s.quality, sky: this.state.s.sky }); } catch (e) { console.warn('fire3d', e); } };
+    if (window.FHFire3D) go();
+    else if (!this.fire3dLoading) { this.fire3dLoading = true; const sc = document.createElement('script'); sc.src = './vendor/fireplace3d.js'; sc.onload = () => { this.fire3dLoading = false; if (this.fire3dEl) { const e2 = this.fire3dEl; this.fire3dEl = null; this.fire3dHost(e2); } }; sc.onerror = () => { this.fire3dLoading = false; }; document.head.appendChild(sc); }
   };
   docsHost = (el) => {
     if (!el) { if (this.docsApi) { this.docsApi.destroy(); this.docsApi = null; } return; }
@@ -6007,7 +6019,7 @@ class Component extends DCLogic {
         sep,
         { key: 'bgtype', icon: 'wallpaper', label: L.bgType, sub: () => [['solid', L.solid], ['gradient', L.gradient], ['aurora', L.animated], ['grid', L.grid], ['scene', L.scene], ['spooky', L.spooky], ['image', L.image]].map(([v, label]) => ({ key: 'bt=' + v, label, check: s.bgType === v, act: () => (v === 'image' && !hasPics ? this.pickFiles() : this.setS({ bgType: v })), keep: v !== 'image' || hasPics })) },
         { key: 'scene', icon: 'landscape', label: L.sceneDecor, sub: scenes },
-        ...(s.bgType === 'scene' && DAYLIT.has(s.scene) ? [{ key: 'sky', icon: 'wb_twilight', label: L.skyH, hint: L['sky_' + s.sky], sub: () => radio('sky', SKY_MODES.map(k => [k, L['sky_' + k]])) }] : []),
+        ...(s.bgType === 'scene' && (DAYLIT.has(s.scene) || s.scene === 'fireplace') ? [{ key: 'sky', icon: 'wb_twilight', label: L.skyH, hint: L['sky_' + s.sky], sub: () => radio('sky', SKY_MODES.map(k => [k, L['sky_' + k]])) }] : []),
         { key: 'bgcol', icon: s.bgType === 'image' ? 'tune' : 'format_color_fill', label: s.bgType === 'image' ? L.image : L.mBgColors, sub: bgCols },
         { key: 'photo', icon: 'add_photo_alternate', label: L.mBgPhoto, act: this.pickFiles },
         ...(s.bgType === 'image' && st.media.some(m => m.id === s.bgImage) ? [{ key: 'delbg', icon: 'delete', label: L.bgPicDel, act: this.dropBgPic }] : []),
@@ -6410,7 +6422,7 @@ class Component extends DCLogic {
     return {
       s, L: sRaw.keys === false ? { ...L, fullscreen: L.fullscreen.replace(/\s*\([A-Z]\)$/, '') } : L, ui, cursor: st.idle && s.hideCursor && !st.tab ? 'none' : 'default',
       // la carte mentale laisse voir le décor du thème ; « site ou image » le cache
-      bg: { sunX: sunP ? sunP.x : 'initial', sunY: sunP ? sunP.y : 'initial', sunO: sunP ? sunP.on : 'initial', base, isAurora: s.bgType === 'aurora', aurora, isImage: s.bgType === 'image', layers, dim: `rgba(0,0,0,${(s.bgDim / 100).toFixed(2)})`, isGrid: s.bgType === 'grid' && !bgOff, isSpooky: spooky && !bgOff, spooky: spooky && !bgOff ? spookyScene(E) : null, isScene: s.bgType === 'scene' && !bgOff, scene: s.bgType === 'scene' && !bgOff ? (newScene(s.scene) ? FHS.render(s.scene, E, s, { vw: st.vw, vh: st.vh }) : null) : null },
+      bg: { sunX: sunP ? sunP.x : 'initial', sunY: sunP ? sunP.y : 'initial', sunO: sunP ? sunP.on : 'initial', base, isAurora: s.bgType === 'aurora', aurora, isImage: s.bgType === 'image', layers, dim: `rgba(0,0,0,${(s.bgDim / 100).toFixed(2)})`, isGrid: s.bgType === 'grid' && !bgOff, isSpooky: spooky && !bgOff, spooky: spooky && !bgOff ? spookyScene(E) : null, isScene: s.bgType === 'scene' && !bgOff, scene: s.bgType === 'scene' && !bgOff ? (newScene(s.scene) ? (s.scene === 'fireplace' && this.fire3dOk(s) ? [FHS.render(s.scene, E, s, { vw: st.vw, vh: st.vh }), E('div', { key: 'fire3d-' + s.sky + s.quality, ref: this.fire3dHost, style: { position: 'absolute', inset: 0 } })] : FHS.render(s.scene, E, s, { vw: st.vw, vh: st.vh })) : null) : null },
       sndAlert: { on: !!st.snd.alert && (mode === 'sound' || (pinView(mode) && !!s.pinSnd)) },
       alarm: { on: !!st.ringing, bg: `radial-gradient(ellipse at center, ${hexA(s.accent, 0)} 30%, ${hexA(s.accent, 0.5)} 100%)` },
       fx: { hasVignette: s.vignette > 0, vignette: `radial-gradient(ellipse 120% 95% at 50% 45%, rgba(0,0,0,0) 42%, rgba(0,0,0,${(s.vignette * 0.0075).toFixed(3)}) 100%)`, hasGrain: s.grain > 0, grainImg: GRAIN, grainOp: (s.grain / 100 * 0.22).toFixed(3), scan: !!s.scanlines },
