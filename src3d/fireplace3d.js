@@ -183,7 +183,9 @@ async function mount(container, opts) {
   try { renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { return null; }
   if (!renderer.getContext()) return null;
   seed = 7;
-  let pr = 1; renderer.setPixelRatio(pr);
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  // résolution : nette en Ultra/Haute (jusqu'à 2x / 1,5x), elle redescend seule si l'ordinateur peine
+  let pr = q === 'ultra' ? Math.min(dpr, 2) : hi ? Math.min(dpr, 1.5) : 1; renderer.setPixelRatio(pr);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; renderer.shadowMap.type = hi ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   const cv = renderer.domElement; Object.assign(cv.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block', opacity: '0', transition: 'opacity 1.2s ease' });
@@ -434,6 +436,7 @@ async function mount(container, opts) {
   resize();
   const ro = new ResizeObserver(resize); ro.observe(container);
 
+  let camX = 0, camY = 0;
   let frames = 0, slowSum = 0, slowN = 0, degraded = false, lastDraw = 0;
   let t = 0, last = performance.now(), shown = false, alive = true, dayAt = 0, dayK = daylight(opts.sky), dk = dayK;
   const tmp = new THREE.Vector3();
@@ -445,12 +448,14 @@ async function mount(container, opts) {
     const dt = Math.min(0.05, (now - last) / 1000) * rate; last = now; t += dt;
     if (++frames % 15 === 0) renderer.shadowMap.needsUpdate = true;
     // ordinateur trop lent (moins de ~22 i/s en moyenne) : plus de halo, résolution réduite
-    if (!degraded && frames > 20) { slowSum += gap; slowN++; if (slowN >= 60) { if (slowSum / slowN > 45) { degraded = true; pr = Math.max(0.6, pr * 0.7); renderer.setPixelRatio(pr); resize(); } slowSum = 0; slowN = 0; } }
+    if (!degraded && frames > 20) { slowSum += gap; slowN++; if (slowN >= 60) { if (slowSum / slowN > 45) { degraded = true; pr = Math.max(0.6, pr * 0.7); renderer.setPixelRatio(pr); composer.setPixelRatio && composer.setPixelRatio(pr); resize(); } slowSum = 0; slowN = 0; } }
     if (rate === 0 && shown) return; // figé : on n'occupe plus la carte graphique
     // caméra : léger mouvement, comme quelqu'un assis dans le salon
     const aspect = camera.aspect, back = aspect < 1.5 ? 6.4 : 5.4;
-    camera.position.set(Math.sin(t * 0.07) * 0.35, 1.15 + Math.sin(t * 0.11) * 0.04, back);
-    camera.lookAt(0.15, 1.72, -2);
+    // Ultra : la caméra suit la souris (ou dérive seule sans souris), en douceur
+    const mc = window.__fhCam; camX += (((mc && mc.x) || 0) - camX) * 0.08; camY += (((mc && mc.y) || 0) - camY) * 0.08;
+    camera.position.set(Math.sin(t * 0.07) * 0.35 - camX * 0.55, 1.15 + Math.sin(t * 0.11) * 0.04 + camY * 0.22, back);
+    camera.lookAt(0.15 - camX * 0.25, 1.72 - camY * 0.1, -2);
     // feu : flammes, braises, lumière qui vacille
     // jour / nuit (recalculé toutes les 30 s)
     if (now - (dayAt || 0) > 30000) { dayAt = now; dayK = daylight(opts.sky); }

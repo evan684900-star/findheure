@@ -647,6 +647,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.42.3', d: '2026-12-03', items: ['Au coin du feu en Ultra : le mouvement de caméra revient (la pièce suit la souris ou dérive doucement, en vraie 3D), toujours sans étoiles dans la maison. Image 3D plus nette en qualité Haute et Ultra.|By the fireside in Ultra: camera motion is back (the room follows the mouse or drifts gently, in true 3D), still without stars inside the house. Sharper 3D image in High and Ultra quality.'] },
   { v: '2.42.2', d: '2026-12-03', items: ['Au coin du feu : au premier chargement, le dessin reste affiché sans bouger avec un message « chargement du fond 3D » et une barre de progression ; la 3D apparaît en fondu seulement quand elle est prête, sans figer la page. Plus d’étoiles dans la maison en qualité Ultra, et plus de saccades.|By the fireside: on first load, the drawing stays still with a “loading the 3D background” message and progress bar; the 3D fades in only when ready, without freezing the page. No more stars inside the house in Ultra quality, and no more stutter.', 'Page vierge beaucoup plus réactive : le décor derrière la feuille est une image fixe (floutée une seule fois) et le décor animé est en pause pendant qu’on écrit.|Much more responsive blank page: the scenery behind the sheet is a still image (blurred once) and the animated scenery is paused while you write.'] },
   { v: '2.42.1', d: '2026-12-03', items: ['Quelques améliorations sur le mode 3D d’Au coin du feu : plus fluide (et plus léger sur les vieux ordinateurs), la page s’affiche tout de suite, lumière du soleil plus douce qui n’entre que par la fenêtre, plaid bien posé sur le fauteuil.|A few improvements to the 3D By the fireside: smoother (and lighter on old computers), the page shows right away, softer sunlight coming only through the window, throw properly draped on the armchair.'] },
   { v: '2.42.0', d: '2026-12-03', items: ['Au coin du feu passe en 3D : un vrai feu calculé en direct (flammes, braises, étincelles) qui éclaire toute la pièce et fait bouger les ombres, sapin illuminé, chaussettes qui se balancent, chat qui respire, et la caméra qui bouge doucement.|By the fireside is now 3D: a real fire computed live (flames, embers, sparks) lighting the whole room with moving shadows, a lit tree, swaying stockings, a breathing cat, and a gently moving camera.', 'Le jour, le soleil d’hiver entre par la fenêtre et dessine les carreaux sur le parquet ; la nuit, la lune et la neige. Réglable avec « Ciel ». En qualité Faible, le dessin d’avant reste affiché.|By day, the winter sun shines through the window onto the floor; at night, moon and snow. Adjustable with “Sky”. In Low quality, the previous drawing stays.'] },
@@ -5105,19 +5106,22 @@ class Component extends DCLogic {
       const frame = (t) => {
         this.depthRaf = requestAnimationFrame(frame);
         if (this.state.thPage === true) return;
-        // pendant l'écriture (page vierge) ou avec le salon 3D : pas d'effet de profondeur
-        const s2 = this.state.s; if (this.state.docs || (s2.bgType === 'scene' && s2.scene === 'fireplace')) { if (this.farEl && this.farEl.style.transform) [this.farEl, this.skyEl].forEach(el => { if (el) el.style.transform = ''; }); return; }
+        // pendant l'écriture (page vierge) : pas d'effet de profondeur
+        if (this.state.docs) { window.__fhCam = null; if (this.farEl && this.farEl.style.transform) [this.farEl, this.skyEl].forEach(el => { if (el) el.style.transform = ''; }); return; }
         const d = this.dp, idle = performance.now() - (this.lastMove || 0) > 4000;
         // sans souris (tableau, projection), la scène dérive très lentement toute seule
         const tx = idle ? Math.sin(t / 9000) * 0.55 : d.tx, ty = idle ? Math.sin(t / 13000) * 0.4 : d.ty;
         d.x += ((tx || 0) - d.x) * 0.05; d.y += ((ty || 0) - d.y) * 0.05;
+        // salon 3D : c'est la caméra 3D qui bouge (vraie profondeur), pas l'image
+        const s2 = this.state.s; if (s2.bgType === 'scene' && s2.scene === 'fireplace' && this.fire3d) { window.__fhCam = { x: d.x, y: d.y }; if (this.farEl && this.farEl.style.transform) this.farEl.style.transform = ''; return; }
+        window.__fhCam = null;
         const mv = (el, k, sc) => { if (el) el.style.transform = `translate3d(${(-d.x * k).toFixed(2)}px, ${(-d.y * k * 0.7).toFixed(2)}px, 0)${sc ? ' scale(' + sc + ')' : ''}`; };
         mv(this.farEl, 9, 1.025); mv(this.skyEl, 9, 1.025); mv(this.ambEl, 22); mv(this.fgEl, 42);
         if (this.lightEl) { this.lightEl.style.transform = `translate3d(${d.lx.toFixed(0)}px, ${d.ly.toFixed(0)}px, 0)`; this.lightEl.style.opacity = idle ? 0 : 1; }
       };
       this.depthRaf = requestAnimationFrame(frame);
     } else if (!on && this.depthRaf) {
-      cancelAnimationFrame(this.depthRaf); this.depthRaf = 0;
+      cancelAnimationFrame(this.depthRaf); this.depthRaf = 0; window.__fhCam = null;
       [this.farEl, this.skyEl].forEach(el => { if (el) el.style.transform = ''; });
     }
   };
