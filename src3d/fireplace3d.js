@@ -173,20 +173,26 @@ void main(){
   gl_FragColor = vec4(c * g * 1.1, smoothstep(0.0, 0.25, g));
 }`;
 
-function mount(container, opts) {
+const CANCEL = {};
+// construction par petites étapes (la page ne se fige pas) ; opts.onProgress(0..1), opts.cancelled() pour abandonner
+async function mount(container, opts) {
   opts = opts || {};
+  const step = async (p) => { opts.onProgress && opts.onProgress(p); await new Promise((r) => setTimeout(r, 16)); if (opts.cancelled && opts.cancelled()) throw CANCEL; };
   const q = opts.quality || 'medium', hi = q === 'high' || q === 'ultra';
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: q === 'ultra', alpha: false, powerPreference: 'high-performance' }); } catch (e) { return null; }
+  try { renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { return null; }
   if (!renderer.getContext()) return null;
   seed = 7;
-  let pr = Math.min(window.devicePixelRatio || 1, q === 'ultra' ? 1.5 : 1); renderer.setPixelRatio(pr);
+  let pr = 1; renderer.setPixelRatio(pr);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; renderer.shadowMap.type = hi ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   const cv = renderer.domElement; Object.assign(cv.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block', opacity: '0', transition: 'opacity 1.2s ease' });
   container.appendChild(cv);
+  try {
+  await step(0.45);
 
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#0d0507'); scene.fog = new THREE.Fog('#0d0507', 9, 18);
+  await step(0.48);
   const pmrem = new THREE.PMREMGenerator(renderer); const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environment = env; scene.environmentIntensity = 0.12;
   const camera = new THREE.PerspectiveCamera(48, 16 / 9, 0.1, 60);
   const disposables = [pmrem, env];
@@ -194,6 +200,7 @@ function mount(container, opts) {
   const add = (m, cast, recv) => { m.castShadow = !!cast; m.receiveShadow = recv !== false; scene.add(m); return m; };
   const mat = (o) => keep(new THREE.MeshStandardMaterial(o));
 
+  await step(0.52);
   // ---------- la pièce ----------
   const floorMat = mat({ map: keep(woodTex([5, 5])), roughness: 0.55, metalness: 0, envMapIntensity: 0.25 });
   const floor = add(new THREE.Mesh(keep(new THREE.PlaneGeometry(14, 12)), floorMat)); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5);
@@ -211,6 +218,7 @@ function mount(container, opts) {
   const rail = add(new THREE.Mesh(keep(new THREE.BoxGeometry(14, 0.06, 0.1)), mat({ color: '#4a2a18', roughness: 0.5 }))); rail.position.set(0, 1.02, -2.94);
   for (let x = -6.6; x < 7; x += 1.1) { if (x > -1.7 && x < 1.7) continue; const fr = add(new THREE.Mesh(keep(new THREE.BoxGeometry(0.86, 0.6, 0.02)), mat({ color: '#5a3622', roughness: 0.5 }))); fr.position.set(x, 0.5, -2.93); }
 
+  await step(0.56);
   // ---------- fenêtre : nuit et neige qui tombe dehors ----------
   const night = add(new THREE.Mesh(keep(new THREE.PlaneGeometry(4.2, 3.2)), keep(new THREE.MeshBasicMaterial({ map: keep(nightTex()), fog: false })))); night.position.set(-3.5, 2.0, -3.9);
   const dayMat = keep(new THREE.MeshBasicMaterial({ map: keep(dayTex()), color: '#a9b4c0', fog: false, transparent: true, opacity: 0 }));
@@ -235,6 +243,7 @@ function mount(container, opts) {
   for (const x of [-4.75, -2.25]) { const c = add(new THREE.Mesh(curtainGeo, curtainMat), true); c.position.set(x, 1.8, -2.85); }
   const rod = add(new THREE.Mesh(keep(new THREE.CylinderGeometry(0.025, 0.025, 2.9, 12)), mat({ color: '#c9963c', metalness: 1, roughness: 0.3 }))); rod.rotation.z = Math.PI / 2; rod.position.set(-3.5, 3.38, -2.82);
 
+  await step(0.6);
   // ---------- la cheminée ----------
   const st = stoneTex();
   const stoneMat = mat({ map: keep(st.map), bumpMap: keep(st.bump), bumpScale: 2.5, roughness: 0.85, envMapIntensity: 0.2 });
@@ -253,6 +262,7 @@ function mount(container, opts) {
   const corbel = keep(new THREE.BoxGeometry(0.16, 0.22, 0.4)); for (const x of [-1.3, 1.3]) { const c = add(new THREE.Mesh(corbel, mantelMat), true); c.position.set(x, 2.1, -2.55); }
   const hearth = add(new THREE.Mesh(keep(new RoundedBoxGeometry(3.4, 0.1, 0.9, 2, 0.02)), stoneMat)); hearth.position.set(0, 0.05, -2.15);
 
+  await step(0.64);
   // ---------- bûches, braises, flammes ----------
   const barkMat = mat({ map: keep(barkTex()), roughness: 0.95, envMapIntensity: 0 });
   const endMat = mat({ color: '#b07a4a', roughness: 0.9, emissive: '#ff4a10', emissiveIntensity: 0.25 });
@@ -280,6 +290,7 @@ function mount(container, opts) {
   const hemi = new THREE.HemisphereLight('#3a2a40', '#1a0c08', 0.12); scene.add(hemi);
   const moon = new THREE.DirectionalLight('#7a9ad8', 0.35); moon.position.set(-3.5, 3, -6); moon.target.position.set(-2, 0, 0); scene.add(moon, moon.target);
 
+  await step(0.67);
   // ---------- décorations du manteau : guirlande, lumières, chaussettes, objets ----------
   const garland = new THREE.CatmullRomCurve3([-1.6, -1.07, -0.53, 0, 0.53, 1.07, 1.6].map((x, i) => new THREE.Vector3(x, 2.17 - (i % 2 ? 0.2 : 0), -2.32)));
   const tufts = new THREE.InstancedMesh(keep(new THREE.IcosahedronGeometry(0.06, 0)), mat({ color: '#1f4a2c', roughness: 0.9, flatShading: true }), 320);
@@ -312,6 +323,7 @@ function mount(container, opts) {
   const gbase = add(new THREE.Mesh(keep(new THREE.CylinderGeometry(0.1, 0.12, 0.07, 24)), mat({ color: '#5a3622', roughness: 0.4 })), true); gbase.position.set(0.7, 2.37, -2.6);
   const gtree = new THREE.Mesh(keep(new THREE.ConeGeometry(0.04, 0.1, 8)), mat({ color: '#1f6a3e' })); gtree.position.set(0.7, 2.44, -2.6); scene.add(gtree);
 
+  await step(0.7);
   // ---------- le sapin ----------
   const TX = 3.1, TZ = -1.7, TH = 2.55;
   const trunk = add(new THREE.Mesh(keep(new THREE.CylinderGeometry(0.07, 0.09, 0.5, 12)), barkMat), true); trunk.position.set(TX, 0.4, TZ);
@@ -319,7 +331,7 @@ function mount(container, opts) {
   const potBand = add(new THREE.Mesh(keep(new THREE.CylinderGeometry(0.325, 0.32, 0.05, 24)), mat({ color: '#c9963c', metalness: 1, roughness: 0.3 }))); potBand.position.set(TX, 0.3, TZ);
   const core = add(new THREE.Mesh(keep(new THREE.ConeGeometry(0.68, TH - 0.4, 24)), mat({ map: keep(needleTex()), color: '#183a24', roughness: 1 })), true); core.position.set(TX, 0.45 + (TH - 0.4) / 2, TZ);
   // centaines de petites branches qui partent du tronc vers l'extérieur et un peu vers le bas
-  const brN = q === 'ultra' ? 1100 : 650, branches = new THREE.InstancedMesh(keep(new THREE.ConeGeometry(0.05, 0.36, 5)), mat({ map: keep(needleTex()), roughness: 0.95, flatShading: true }), brN);
+  const brN = 650, branches = new THREE.InstancedMesh(keep(new THREE.ConeGeometry(0.05, 0.36, 5)), mat({ map: keep(needleTex()), roughness: 0.95, flatShading: true }), brN);
   for (let i = 0; i < brN; i++) {
     const u = Math.pow(rnd(), 0.75), y = 0.5 + u * (TH - 0.5), R = 0.78 * (1 - (y - 0.5) / (TH - 0.35)) + 0.04, a = rnd() * Math.PI * 2, rad = R * rr(0.75, 1.02);
     dm.position.set(TX + Math.cos(a) * rad, y, TZ + Math.sin(a) * rad);
@@ -354,6 +366,7 @@ function mount(container, opts) {
     scene.add(g);
   });
 
+  await step(0.74);
   // ---------- fauteuil en velours, tourné vers le feu ----------
   const velvet = keep(new THREE.MeshPhysicalMaterial({ color: '#1f5a3a', roughness: 0.85, sheen: 1, sheenColor: new THREE.Color('#6fbf8a'), sheenRoughness: 0.4 }));
   const chair = new THREE.Group(); chair.position.set(-2.55, 0, -0.85); chair.rotation.y = 0.75;
@@ -386,6 +399,7 @@ function mount(container, opts) {
   const steamTex = keep(canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }));
   const steam = []; for (let i = 0; i < 6; i++) { const sp = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: steamTex, transparent: true, depthWrite: false, opacity: 0 }))); sp.userData.k = i / 6; scene.add(sp); steam.push(sp); }
 
+  await step(0.77);
   // ---------- tapis et chat endormi ----------
   const rug = add(new THREE.Mesh(keep(new THREE.CircleGeometry(1.45, 64)), mat({ map: keep(rugTex()), roughness: 1 }))); rug.rotation.x = -Math.PI / 2; rug.scale.set(1.25, 0.85, 1); rug.position.set(0, 0.006, -0.6);
   const fur = keep(new THREE.MeshPhysicalMaterial({ color: '#c8742e', roughness: 0.9, sheen: 1, sheenColor: new THREE.Color('#ffc58a'), sheenRoughness: 0.6 }));
@@ -404,6 +418,7 @@ function mount(container, opts) {
   dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
   scene.add(new THREE.Points(dGeo, keep(new THREE.PointsMaterial({ map: sparkTex, color: '#ffcf9a', size: 0.02, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending }))));
 
+  await step(0.8);
   // ---------- rendu avec halo lumineux (bloom) ----------
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -425,7 +440,7 @@ function mount(container, opts) {
   const loop = (now) => {
     if (!alive) return;
     const rate = typeof window.__fhRate === 'number' ? window.__fhRate : 1;
-    if (shown && now - lastDraw < 31) return; // 30 images par seconde suffisent pour un feu
+    if (shown && now - lastDraw < (rate < 1 ? 100 : 31)) return; // 30 i/s suffisent pour un feu ; 10 i/s derrière la page vierge (ralenti)
     const gap = now - (lastDraw || now); lastDraw = now;
     const dt = Math.min(0.05, (now - last) / 1000) * rate; last = now; t += dt;
     if (++frames % 15 === 0) renderer.shadowMap.needsUpdate = true;
@@ -466,11 +481,23 @@ function mount(container, opts) {
     table.getWorldPosition(tmp);
     steam.forEach((sp) => { const k = (sp.userData.k + t * 0.18) % 1; sp.position.set(tmp.x + Math.sin(t * 1.5 + k * 9) * 0.03, 0.76 + k * 0.45, tmp.z); sp.scale.setScalar(0.06 + k * 0.16); sp.material.opacity = Math.sin(k * Math.PI) * 0.35; });
     if (degraded) renderer.render(scene, camera); else composer.render(dt);
-    if (!shown) { shown = true; requestAnimationFrame(() => { cv.style.opacity = '1'; opts.onReady && opts.onReady(); }); }
+    shown = true;
   };
+  // préparer tous les effets (shaders) en arrière-plan, rendre une première image cachée, puis seulement le fondu
+  await step(0.82);
+  if (renderer.compileAsync) { try { await renderer.compileAsync(scene, camera); } catch (e) {} }
+  await step(0.9);
+  resize(); camera.position.set(0, 1.15, 5.4); camera.lookAt(0.15, 1.72, -2); composer.render(0.016);
+  await step(0.97);
+  composer.render(0.016);
+  await step(1);
+  last = performance.now();
   renderer.setAnimationLoop(loop);
+  requestAnimationFrame(() => { cv.style.opacity = '1'; opts.onReady && opts.onReady(); });
 
   return {
+    // image fixe de la scène (pour le fond de la page vierge)
+    snapshot() { try { if (degraded) renderer.render(scene, camera); else composer.render(0); return cv.toDataURL('image/jpeg', 0.85); } catch (e) { return null; } },
     destroy() {
       alive = false; renderer.setAnimationLoop(null); ro.disconnect();
       scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach((x) => { for (const k in x) if (x[k] && x[k].isTexture) x[k].dispose(); x.dispose(); }); });
@@ -478,6 +505,10 @@ function mount(container, opts) {
       composer.dispose && composer.dispose(); renderer.dispose(); renderer.forceContextLoss && renderer.forceContextLoss(); cv.remove();
     },
   };
+  } catch (e) {
+    renderer.setAnimationLoop(null); renderer.dispose(); renderer.forceContextLoss && renderer.forceContextLoss(); cv.remove();
+    if (e === CANCEL) return null; throw e;
+  }
 }
 
 window.FHFire3D = { mount };

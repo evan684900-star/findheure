@@ -140,10 +140,10 @@
 .fhd-t,.fhd-b{transition:background .15s,transform .15s}.fhd-t:active,.fhd-b:active{transform:scale(.9)}
 .fhd-page ul.fhd-check>li:before{transition:background-color .2s,transform .2s cubic-bezier(.3,1.6,.5,1)}.fhd-page ul.fhd-check>li.done:before{transform:scale(1.08)}
 @media (prefers-reduced-motion:reduce){.fhd,.fhd *{animation:none!important;transition:none!important}}
-.fhd-veil{position:absolute;inset:0;pointer-events:none;transition:background .4s,backdrop-filter .4s,opacity .4s}
+.fhd-veil{position:absolute;inset:0;pointer-events:none;overflow:hidden}.fhd-still{position:absolute;inset:0;background-size:cover!important}.fhd-tint{position:absolute;inset:0}
 .fhd.glass{background:transparent}.fhd.glass .fhd-scroll{background:transparent}
-.fhd.glass .fhd-top{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line);padding-bottom:10px}
-.fhd.glass .fhd-bar{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);margin-top:8px}
+.fhd.glass .fhd-top{background:var(--glass);border-bottom:1px solid var(--line);padding-bottom:10px}
+.fhd.glass .fhd-bar{background:var(--glass);border:1px solid var(--line);margin-top:8px}
 .fhd.glass .fhd-list{background:transparent}.fhd.glass .fhd-h{color:var(--fg);text-shadow:0 1px 8px var(--shad)}
 .fhd.glass .fhd-page{box-shadow:0 2px 6px rgba(0,0,0,.18),0 18px 50px rgba(0,0,0,.28)}
 .fhd-b.on{background:var(--on);color:var(--onfg)}
@@ -166,22 +166,24 @@
     const dark = !!opts.dark, acc = opts.accent || '#1a73e8';
     const vars = dark ? { '--bg': '#1f1f23', '--fg': '#f1f1f3', '--fg2': '#a9a9b3', '--line': 'rgba(255,255,255,.14)', '--chip': 'rgba(255,255,255,.06)', '--hover': 'rgba(255,255,255,.1)', '--bar': '#2b2b31', '--on': 'rgba(138,180,248,.25)', '--onfg': '#d2e3fc', '--desk': '#17171a', '--pop': '#2b2b31' }
       : { '--bg': '#f9fbfd', '--fg': '#1f1f1f', '--fg2': '#5f6368', '--line': 'rgba(0,0,0,.12)', '--chip': '#ffffff', '--hover': 'rgba(60,64,67,.08)', '--bar': '#edf2fa', '--on': '#d3e3fd', '--onfg': '#0b57d0', '--desk': '#f0f4f9', '--pop': '#ffffff' };
-    const root = h('div', { class: 'fhd', 'data-menu': 'none', style: { ...vars, '--acc': acc, '--glass': dark ? 'rgba(28,28,34,.62)' : 'rgba(255,255,255,.66)', '--shad': dark ? 'rgba(0,0,0,.6)' : 'rgba(255,255,255,.9)' } });
+    const root = h('div', { class: 'fhd', 'data-menu': 'none', style: { ...vars, '--acc': acc, '--glass': dark ? 'rgba(28,28,34,.84)' : 'rgba(255,255,255,.86)', '--shad': dark ? 'rgba(0,0,0,.6)' : 'rgba(255,255,255,.9)' } });
     // fond : le décor du thème derrière la feuille (net, doux = flouté, ou masqué = fond uni) ; animations du décor ralenties ou figées
     const ls = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
     let bgMode = ls('findheure:docs:bg', 'soft'), motion = ls('findheure:docs:motion', 'slow');
-    const veil = h('div', { class: 'fhd-veil' });
+    const veil = h('div', { class: 'fhd-veil' }), still = h('div', { class: 'fhd-still' }), tintEl = h('div', { class: 'fhd-tint' }); veil.append(still, tintEl);
     const applyBg = () => {
       const tint = dark ? '14,14,20' : '246,248,252';
-      veil.style.background = bgMode === 'off' ? 'transparent' : `rgba(${tint},${bgMode === 'soft' ? 0.38 : 0.12})`;
-      const bl = bgMode === 'soft' ? 'blur(14px) saturate(1.1)' : 'none'; veil.style.backdropFilter = bl; veil.style.webkitBackdropFilter = bl;
+      // une image fixe du décor (floutée une seule fois) : bien plus léger que de flouter le décor animé à chaque frappe
+      veil.style.display = bgMode === 'off' ? 'none' : '';
+      if (bgMode !== 'off') { if (!still.dataset.ok) { still.style.background = (opts.backdrop && opts.backdrop()) || 'transparent'; still.dataset.ok = '1'; } still.style.filter = bgMode === 'soft' ? 'blur(10px) saturate(1.05)' : 'none'; still.style.inset = bgMode === 'soft' ? '-30px' : '0'; }
+      tintEl.style.background = `rgba(${tint},${bgMode === 'soft' ? 0.4 : 0.12})`;
       root.classList.toggle('glass', bgMode !== 'off');
       root.querySelectorAll('[data-fhd="bgmode"]').forEach((b) => { b.title = t('bgM_' + bgMode); });
     };
-    const applyMotion = () => { opts.onMotion && opts.onMotion(bgMode === 'off' ? 'on' : motion); root.querySelectorAll('[data-fhd="motion"]').forEach((b) => { b.title = t('mot_' + motion); b.firstChild.textContent = motion === 'stop' ? 'play_circle' : 'pause_circle'; b.style.display = bgMode === 'off' ? 'none' : ''; }); };
+    const applyMotion = () => { opts.onMotion && opts.onMotion('stop'); root.querySelectorAll('[data-fhd="motion"]').forEach((b) => { b.title = t('mot_' + motion); b.firstChild.textContent = motion === 'stop' ? 'play_circle' : 'pause_circle'; b.style.display = bgMode === 'off' ? 'none' : ''; }); };
     const cycleBg = () => { bgMode = { soft: 'clear', clear: 'off', off: 'soft' }[bgMode] || 'soft'; lsSet('findheure:docs:bg', bgMode); applyBg(); applyMotion(); toast(t('bgM_' + bgMode)); };
     const toggleMotion = () => { motion = motion === 'stop' ? 'slow' : 'stop'; lsSet('findheure:docs:motion', motion); applyMotion(); toast(t('mot_' + motion)); };
-    const bgBtns = () => [h('button', { class: 'fhd-b', 'data-fhd': 'bgmode', title: t('bgM_' + bgMode), onclick: cycleBg }, ic('wallpaper')), h('button', { class: 'fhd-b', 'data-fhd': 'motion', title: t('mot_' + motion), onclick: toggleMotion, style: { display: bgMode === 'off' ? 'none' : '' } }, ic(motion === 'stop' ? 'play_circle' : 'pause_circle'))];
+    const bgBtns = () => [h('button', { class: 'fhd-b', 'data-fhd': 'bgmode', title: t('bgM_' + bgMode), onclick: cycleBg }, ic('wallpaper'))];
     let closing = false;
     const doClose = () => { if (closing) return; closing = true; closePops(); root.classList.add('out'); setTimeout(() => opts.onClose && opts.onClose(), 230); };
     ['pointerdown', 'click', 'contextmenu', 'keydown', 'wheel'].forEach(ev => root.addEventListener(ev, (e) => e.stopPropagation()));

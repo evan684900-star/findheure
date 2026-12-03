@@ -97,6 +97,8 @@ a{color:inherit}a:hover{opacity:.8}
 .fh-coin:not(.fh-live) .fh-edge{visibility:hidden}
 @keyframes fh-coin-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes fh-owl{0%,92%{opacity:1}93%,96%{opacity:0}97%,100%{opacity:1}}
+html[data-fire3d] .fh-still *{animation-play-state:paused!important}
+html[data-docs] .fh-still{visibility:hidden}
 @keyframes fh-mi-in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 @keyframes fh-note-out{0%{transform:rotate(var(--r)) scale(1)}35%{transform:rotate(calc(var(--r) - 8deg)) scale(.9,.72)}100%{transform:translateY(46px) rotate(calc(var(--r) + 50deg)) scale(.12);opacity:0}}
 @keyframes fh-pic-out{0%{transform:scale(1)}30%{transform:scale(1.06)}100%{transform:scale(.2) rotate(-14deg);opacity:0}}
@@ -645,6 +647,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.42.2', d: '2026-12-03', items: ['Au coin du feu : au premier chargement, le dessin reste affiché sans bouger avec un message « chargement du fond 3D » et une barre de progression ; la 3D apparaît en fondu seulement quand elle est prête, sans figer la page. Plus d’étoiles dans la maison en qualité Ultra, et plus de saccades.|By the fireside: on first load, the drawing stays still with a “loading the 3D background” message and progress bar; the 3D fades in only when ready, without freezing the page. No more stars inside the house in Ultra quality, and no more stutter.', 'Page vierge beaucoup plus réactive : le décor derrière la feuille est une image fixe (floutée une seule fois) et le décor animé est en pause pendant qu’on écrit.|Much more responsive blank page: the scenery behind the sheet is a still image (blurred once) and the animated scenery is paused while you write.'] },
   { v: '2.42.1', d: '2026-12-03', items: ['Quelques améliorations sur le mode 3D d’Au coin du feu : plus fluide (et plus léger sur les vieux ordinateurs), la page s’affiche tout de suite, lumière du soleil plus douce qui n’entre que par la fenêtre, plaid bien posé sur le fauteuil.|A few improvements to the 3D By the fireside: smoother (and lighter on old computers), the page shows right away, softer sunlight coming only through the window, throw properly draped on the armchair.'] },
   { v: '2.42.0', d: '2026-12-03', items: ['Au coin du feu passe en 3D : un vrai feu calculé en direct (flammes, braises, étincelles) qui éclaire toute la pièce et fait bouger les ombres, sapin illuminé, chaussettes qui se balancent, chat qui respire, et la caméra qui bouge doucement.|By the fireside is now 3D: a real fire computed live (flames, embers, sparks) lighting the whole room with moving shadows, a lit tree, swaying stockings, a breathing cat, and a gently moving camera.', 'Le jour, le soleil d’hiver entre par la fenêtre et dessine les carreaux sur le parquet ; la nuit, la lune et la neige. Réglable avec « Ciel ». En qualité Faible, le dessin d’avant reste affiché.|By day, the winter sun shines through the window onto the floor; at night, moon and snow. Adjustable with “Sky”. In Low quality, the previous drawing stays.'] },
   { v: '2.41.0', d: '2026-12-03', items: ['Page vierge : le décor de votre thème apparaît derrière la feuille, au lieu d’un fond uni. Trois réglages avec le bouton fond d’écran : doux (flouté, par défaut), net, ou masqué.|Blank page: your theme’s scenery now shows behind the sheet instead of a plain background. Three settings with the wallpaper button: soft (blurred, default), sharp, or hidden.', 'Pendant qu’on écrit, le décor bouge au ralenti pour ne pas distraire ; un bouton permet de le figer. Les barres d’outils sont en verre, comme celle de l’horloge.|While you write, the scenery moves in slow motion so it doesn’t distract; a button pauses it. The toolbars are now glass, like the clock’s.'] },
@@ -1057,7 +1060,7 @@ const T_RAW = {
   fbSend: "Envoyer|Send|Enviar|Senden", fbSending: "Envoi…|Sending…|Enviando…|Senden…", fbCancel: "Annuler|Cancel|Cancelar|Abbrechen", fbClose: "Fermer|Close|Cerrar|Schließen",
   fbDone: "Merci ! Votre message est bien parti.|Thank you! Your message has been sent.|¡Gracias! Su mensaje ha sido enviado.|Danke! Ihre Nachricht wurde gesendet.", fbDoneSub: "Si je vous réponds, une pastille apparaîtra sur le bouton « ? » en bas à droite.|If I reply, a badge will appear on the “?” button at the bottom right.|Si le respondo, aparecerá una insignia en el botón «?» abajo a la derecha.|Wenn ich antworte, erscheint ein Hinweis auf dem „?“-Knopf unten rechts.",
   fbE_no_key: "L’envoi n’est pas encore activé. Réessayez un peu plus tard.|Sending isn’t set up yet. Please try again later.|El envío aún no está activado. Inténtelo más tarde.|Das Senden ist noch nicht eingerichtet. Bitte später erneut versuchen.", fbE_limit: "Trop de messages envoyés aujourd’hui. Réessayez demain.|Too many messages today. Try again tomorrow.|Demasiados mensajes hoy. Inténtelo mañana.|Heute zu viele Nachrichten. Bitte morgen erneut versuchen.", fbE_email: "Cette adresse e-mail ne semble pas valide.|That email address doesn’t look valid.|Esa dirección de correo no parece válida.|Diese E-Mail-Adresse scheint ungültig zu sein.", fbE_network: "Impossible d’envoyer pour l’instant. Vérifiez la connexion et réessayez.|Couldn’t send right now. Check the connection and try again.|No se pudo enviar ahora. Revise la conexión e inténtelo de nuevo.|Senden gerade nicht möglich. Verbindung prüfen und erneut versuchen.",
-  annT: "Message du créateur|Message from the creator|Mensaje del creador|Nachricht vom Ersteller", fbNew: "Le dev vous a répondu !|The developer replied!|¡El desarrollador le ha respondido!|Der Entwickler hat geantwortet!", fbReplies: "Mes messages|My messages|Mis mensajes|Meine Nachrichten", fbYou: "Votre message|Your message|Su mensaje|Ihre Nachricht", fbDev: "Réponse du dev|Developer’s reply|Respuesta del desarrollador|Antwort des Entwicklers", fbWrite: "Nouveau message|New message|Nuevo mensaje|Neue Nachricht", fbSee: "Voir les réponses|See replies|Ver respuestas|Antworten ansehen", beta: "Bêta|Beta|Beta|Beta", mindBeta: "Carte mentale · version bêta|Mind map · beta version|Mapa mental · versión beta|Mindmap · Beta-Version", newsT: "Quoi de neuf ?|What’s new?|Novedades|Was ist neu?", newsVer: "Version|Version|Versión|Version", newsOk: "C’est noté !|Got it!|¡Entendido!|Verstanden!", newsMenu: "Quoi de neuf ?|What’s new?|Novedades|Was ist neu?",
+  f3dLoad: "Animation arrêtée : chargement du fond 3D|Animation paused: loading the 3D background|Animación detenida: cargando el fondo 3D|Animation angehalten: 3D-Hintergrund wird geladen", f3dDone: "Fond 3D prêt|3D background ready|Fondo 3D listo|3D-Hintergrund bereit", annT: "Message du créateur|Message from the creator|Mensaje del creador|Nachricht vom Ersteller", fbNew: "Le dev vous a répondu !|The developer replied!|¡El desarrollador le ha respondido!|Der Entwickler hat geantwortet!", fbReplies: "Mes messages|My messages|Mis mensajes|Meine Nachrichten", fbYou: "Votre message|Your message|Su mensaje|Ihre Nachricht", fbDev: "Réponse du dev|Developer’s reply|Respuesta del desarrollador|Antwort des Entwicklers", fbWrite: "Nouveau message|New message|Nuevo mensaje|Neue Nachricht", fbSee: "Voir les réponses|See replies|Ver respuestas|Antworten ansehen", beta: "Bêta|Beta|Beta|Beta", mindBeta: "Carte mentale · version bêta|Mind map · beta version|Mapa mental · versión beta|Mindmap · Beta-Version", newsT: "Quoi de neuf ?|What’s new?|Novedades|Was ist neu?", newsVer: "Version|Version|Versión|Version", newsOk: "C’est noté !|Got it!|¡Entendido!|Verstanden!", newsMenu: "Quoi de neuf ?|What’s new?|Novedades|Was ist neu?",
   newsSub: "Depuis ta dernière visite|Since your last visit|Desde tu última visita|Seit deinem letzten Besuch", newsAll: "Toutes les nouveautés|All updates|Todas las novedades|Alle Neuerungen", mindTitlePh: "Le sujet…|The topic…|El tema…|Das Thema…", mindIdeaPh: "Une idée…|An idea…|Una idea…|Eine Idee…",
   mindHint: "Écris le sujet, puis Entrée|Write the topic, then Enter|Escribe el tema y pulsa Intro|Thema eingeben, dann Enter", mindNew: "Nouvelle carte mentale|New mind map|Nuevo mapa mental|Neue Mindmap",
   mindSub: "Ajouter une sous-bulle|Add a sub-bubble|Añadir una sub-burbuja|Unterblase hinzufügen", mindSubPh: "Un détail…|A detail…|Un detalle…|Ein Detail…",
@@ -2977,22 +2980,59 @@ class Component extends DCLogic {
   // décor derrière le traitement de texte : animations au ralenti (slow) ou figées (stop), sauf celles du traitement de texte lui-même
   docsMotion = (m) => {
     clearInterval(this.motI); this.motMode = m;
-    const rate = m === 'stop' ? 0 : m === 'slow' ? 0.3 : 1; window.__fhRate = rate;
+    const rate = m === 'stop' ? 0 : m === 'slow' ? 0.3 : 1; window.__fhRate = rate; if (rate === 1) document.documentElement.removeAttribute('data-docs'); else document.documentElement.setAttribute('data-docs', '1');
     const apply = () => { try { document.getAnimations().forEach((a) => { const tg = a.effect && a.effect.target; if (tg && tg.closest && tg.closest('.fhd')) return; if (a.playbackRate !== rate) a.playbackRate = rate; }); } catch (e) {} };
     apply(); if (rate !== 1) this.motI = setInterval(apply, 2000);
   };
   // « Au coin du feu » en 3D (vendor/fireplace3d.js, chargé seulement pour ce thème ; le dessin 2D reste dessous tant que la 3D n'est pas prête, ou si la carte graphique ne suit pas)
   fire3dOk = (s) => s.quality !== 'low' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && (() => { if (this._gl == null) { try { const c = document.createElement('canvas'); this._gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { this._gl = false; } } return this._gl; })();
   fire3dHost = (el) => {
-    if (!el) { if (this.fire3d) { this.fire3d.destroy(); this.fire3d = null; } this.fire3dEl = null; return; }
-    if (this.fire3dEl === el && this.fire3d) return;
+    if (!el) { if (this.fire3d) { this.fire3d.destroy(); this.fire3d = null; } this.fire3dEl = null; this.fire3dTok = (this.fire3dTok || 0) + 1; document.documentElement.removeAttribute('data-fire3d'); if (this.state.fire3dP != null) this.setState({ fire3dP: null }); return; }
+    if (this.fire3dEl === el) return;
     if (this.fire3d) { this.fire3d.destroy(); this.fire3d = null; }
-    this.fire3dEl = el;
-    const go = () => { if (this.fire3dEl !== el || !el.isConnected || this.fire3d) return; try { this.fire3d = window.FHFire3D.mount(el, { quality: this.state.s.quality, sky: this.state.s.sky }); } catch (e) { console.warn('fire3d', e); } };
-    // après l'affichage de la page (l'heure d'abord), pendant un moment calme
-    const later = (fn) => { const run = () => (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(fn, { timeout: 2500 }); if (document.readyState === 'complete') setTimeout(run, 600); else window.addEventListener('load', () => setTimeout(run, 600), { once: true }); };
-    if (window.FHFire3D) later(go);
-    else if (!this.fire3dLoading) { this.fire3dLoading = true; later(() => { const sc = document.createElement('script'); sc.src = './vendor/fireplace3d.js'; sc.onload = () => { this.fire3dLoading = false; if (this.fire3dEl) { const e2 = this.fire3dEl; this.fire3dEl = null; this.fire3dHost(e2); } }; sc.onerror = () => { this.fire3dLoading = false; }; document.head.appendChild(sc); }); }
+    this.fire3dEl = el; const tok = this.fire3dTok = (this.fire3dTok || 0) + 1;
+    const alive = () => this.fire3dTok === tok && this.fire3dEl === el && el.isConnected;
+    // pendant le chargement : le dessin 2D reste affiché mais figé, et un message montre la progression
+    document.documentElement.setAttribute('data-fire3d', 'loading');
+    let shownP = -1; const prog = (p) => { const v = Math.round(p * 100); if (v !== shownP && alive()) { shownP = v; this.setState({ fire3dP: p }); } };
+    prog(0);
+    const fail = () => { if (this.fire3dTok !== tok) return; document.documentElement.removeAttribute('data-fire3d'); this.setState({ fire3dP: null }); };
+    const mount = async () => {
+      if (!alive()) return;
+      try {
+        const api = await window.FHFire3D.mount(el, { quality: this.state.s.quality, sky: this.state.s.sky, onProgress: prog, cancelled: () => !alive(),
+          onReady: () => { if (!alive()) return; document.documentElement.setAttribute('data-fire3d', 'on'); setTimeout(() => alive() && this.setState({ fire3dP: null }), 900); } });
+        if (!api) { fail(); return; }
+        if (!alive()) { api.destroy(); return; }
+        this.fire3d = api;
+      } catch (e) { console.warn('fire3d', e); fail(); }
+    };
+    // téléchargement avec progression (0 → 40 %), après l'affichage de la page
+    const load = async () => {
+      if (window.FHFire3D) { prog(0.4); return mount(); }
+      try {
+        const r = await fetch('./vendor/fireplace3d.js'); if (!r.ok) throw new Error(r.status);
+        const total = 600000, rd = r.body && r.body.getReader ? r.body.getReader() : null; let got = 0, txt = '';
+        if (rd) { const dec = new TextDecoder(); for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; txt += dec.decode(value, { stream: true }); prog(Math.min(0.4, got / total * 0.4)); } txt += dec.decode(); }
+        else txt = await r.text();
+        if (!window.FHFire3D) { const sc = document.createElement('script'); sc.textContent = txt; document.head.appendChild(sc); }
+        prog(0.42); setTimeout(mount, 30);
+      } catch (e) { fail(); }
+    };
+    const start = () => (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(load, { timeout: 1500 });
+    if (document.readyState === 'complete') setTimeout(start, 400); else window.addEventListener('load', () => setTimeout(start, 400), { once: true });
+  };
+  // fond fixe de la page vierge : image du décor actuel (salon 3D photographié, dessin complet du thème, photo, ou couleurs)
+  docsBackdrop = () => {
+    const s = this.state.s, FHS = window.FHScenes, o = { ...s };
+    try {
+      if (s.bgType === 'scene' && s.scene === 'fireplace' && this.fire3d && this.fire3d.snapshot) { const u = this.fire3d.snapshot(); if (u) return `center bottom / cover no-repeat url("${u}"), ${s.bg2}`; }
+      if (s.bgType === 'scene' && FHS && FHS.has(s.scene)) return `${FHS.preview(s.scene, o)} center bottom / cover no-repeat, ${FHS.base(s.scene, o)}`;
+      if (s.bgType === 'spooky') return `${spookyThumb()} center bottom / cover no-repeat, linear-gradient(180deg, ${s.bg2}, ${s.bg1})`;
+      if (s.bgType === 'image') { const m = this.state.media.find(x => x.id === s.bgImage) || this.state.media[0]; if (m && m.type === 'image') return `center / cover no-repeat url("${m.url}"), #111`; }
+      if (s.bgType === 'solid' || s.bgType === 'grid') return s.bgColor;
+      return `linear-gradient(${s.bgAngle || 180}deg, ${s.bg1}, ${s.bg2})`;
+    } catch (e) { return s.bg2 || '#222'; }
   };
   docsHost = (el) => {
     if (!el) { if (this.docsApi) { this.docsApi.destroy(); this.docsApi = null; } return; }
@@ -3000,7 +3040,7 @@ class Component extends DCLogic {
     const go = () => {
       if (!el.isConnected || this.docsApi) return;
       const s = this.state.s, dark = (this.lastBgL != null ? this.lastBgL : 1) < 0.4;
-      this.docsApi = window.FHDocs.open(el, { lang: s.uiLang, dark, accent: s.accent, locale: undefined, onClose: this.docsClose, onMotion: this.docsMotion, toast: (m) => this.toast(m), fonts: ['Lexend', 'Fredoka', 'Caveat', 'Playfair Display', 'Merriweather', 'Nunito'], ensureFont: (f) => this.ensureFont && this.ensureFont(f) });
+      this.docsApi = window.FHDocs.open(el, { lang: s.uiLang, dark, accent: s.accent, locale: undefined, onClose: this.docsClose, onMotion: this.docsMotion, backdrop: this.docsBackdrop, toast: (m) => this.toast(m), fonts: ['Lexend', 'Fredoka', 'Caveat', 'Playfair Display', 'Merriweather', 'Nunito'], ensureFont: (f) => this.ensureFont && this.ensureFont(f) });
     };
     if (window.FHDocs) go();
     else { const sc = document.createElement('script'); sc.src = './docs.js'; sc.onload = go; sc.onerror = () => { this.toast(this.L().gRLoadErr); this.setState({ docs: false }); }; document.head.appendChild(sc); }
@@ -5065,6 +5105,8 @@ class Component extends DCLogic {
       const frame = (t) => {
         this.depthRaf = requestAnimationFrame(frame);
         if (this.state.thPage === true) return;
+        // pendant l'écriture (page vierge) ou avec le salon 3D : pas d'effet de profondeur
+        const s2 = this.state.s; if (this.state.docs || (s2.bgType === 'scene' && s2.scene === 'fireplace')) { if (this.farEl && this.farEl.style.transform) [this.farEl, this.skyEl].forEach(el => { if (el) el.style.transform = ''; }); return; }
         const d = this.dp, idle = performance.now() - (this.lastMove || 0) > 4000;
         // sans souris (tableau, projection), la scène dérive très lentement toute seule
         const tx = idle ? Math.sin(t / 9000) * 0.55 : d.tx, ty = idle ? Math.sin(t / 13000) * 0.4 : d.ty;
@@ -5562,7 +5604,8 @@ class Component extends DCLogic {
     if (s.quality === 'low') Object.assign(ui, { bar: dark ? 'rgba(22,21,20,.95)' : 'rgba(252,251,249,.96)', panel: dark ? 'rgba(22,21,20,.98)' : 'rgba(252,251,249,.99)' });
     // ---------- effets selon la qualité ----------
     let qEl = null;
-    if ((Q === 'high' || Q === 'ultra') && mode !== 'show' && mode !== 'mind' && mode !== 'games') {
+    // salon d'Au coin du feu : pas d'étoiles, de brume ni de reflets d'ambiance par-dessus (on est à l'intérieur, et la 3D a déjà sa lumière)
+    if ((Q === 'high' || Q === 'ultra') && mode !== 'show' && mode !== 'mind' && mode !== 'games' && !(s.bgType === 'scene' && s.scene === 'fireplace')) {
       const ultra = Q === 'ultra', sceneId = s.bgType === 'scene' ? s.scene : s.bgType === 'spooky' ? 'spooky' : '', nightNow = skyL ? skyL.night : 0, darkBg = bgL < 0.4 || nightNow > 0.55;
       const sw0 = Math.max(st.vw, st.vh * 16 / 9), kk = sw0 / 1600, sy0 = st.vh - sw0 * 9 / 16, parts = [];
       // rayons de soleil qui scintillent doucement (pas la nuit)
@@ -6289,6 +6332,12 @@ class Component extends DCLogic {
 
     // ---------- bouton « ? » en bas à droite + sa fenêtre (avis, aide, bug, idée ; réponses du dev) ----------
     const fbEls = [];
+    if (st.fire3dP != null && !st.docs) {
+      const p = st.fire3dP, done = p >= 1;
+      fbEls.push(E('div', { key: 'f3d', 'data-menu': 'none', 'data-g': 'f3d', role: 'status', style: { position: 'absolute', right: 80, bottom: 22, zIndex: 46, width: 270, padding: '10px 14px 12px', borderRadius: 16, background: ui.bar || 'rgba(28,26,31,.8)', border: `1px solid ${ui.border}`, boxShadow: ui.shadow, backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', color: ui.fg, font: '500 13px/1.3 Geist, system-ui, sans-serif', pointerEvents: 'none', animation: done ? 'fh-bar-fadeout .6s ease .3s forwards' : 'fh-mi-in .4s ease both' } },
+        E('div', { style: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 } }, E('span', { style: { ...ICON, fontSize: 18, color: accUi } }, done ? 'check_circle' : 'pause_circle'), E('span', { style: { flex: 1 } }, done ? L.f3dDone : L.f3dLoad), E('span', { style: { fontVariantNumeric: 'tabular-nums', color: ui.fg2 } }, Math.round(p * 100) + ' %')),
+        E('div', { style: { height: 6, borderRadius: 99, background: hexA(ui.fg, 0.14), overflow: 'hidden' } }, E('div', { style: { height: '100%', width: (p * 100).toFixed(1) + '%', borderRadius: 99, background: accUi, transition: 'width .3s ease' } }))));
+    }
     if (st.ann && !st.news && st.tour == null && !st.docs) {
       fbEls.push(E('div', { key: 'ann', 'data-menu': 'none', onClick: (e) => { if (e.target === e.currentTarget) this.annClose(); }, style: { position: 'absolute', inset: 0, zIndex: 75, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, boxSizing: 'border-box', background: 'rgba(8,6,14,.55)', animation: 'fh-bar-fadein .3s ease both' } },
         E('div', { role: 'dialog', 'aria-modal': true, 'aria-label': L.annT, 'data-g': 'ann', style: { width: 'min(520px, 100%)', maxHeight: 'min(600px, calc(100vh - 32px))', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', borderRadius: 24, background: dark ? 'rgba(28,26,31,.97)' : 'rgba(251,250,248,.98)', border: `1px solid ${ui.border}`, boxShadow: ui.shadow, color: ui.fg, overflow: 'hidden', animation: 'fh-pop .5s cubic-bezier(.2,.9,.3,1.25) both' } },
