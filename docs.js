@@ -13,6 +13,7 @@
     docs: 'Mes documents|My documents|Mis documentos|Meine Dokumente', blank: 'Document vierge|Blank document|Documento en blanco|Leeres Dokument', untitled: 'Document sans titre|Untitled document|Documento sin título|Unbenanntes Dokument',
     recent: 'Documents récents|Recent documents|Documentos recientes|Letzte Dokumente', none: 'Aucun document pour l’instant : commencez par une page vierge.|No documents yet: start with a blank page.|Aún no hay documentos: empiece con una página en blanco.|Noch keine Dokumente: Beginnen Sie mit einer leeren Seite.',
     open: 'Ouvrir|Open|Abrir|Öffnen', rename: 'Renommer|Rename|Cambiar nombre|Umbenennen', dup: 'Faire une copie|Make a copy|Hacer una copia|Kopie erstellen', del: 'Supprimer|Delete|Eliminar|Löschen', delAsk: 'Supprimer « {t} » ?|Delete “{t}”?|¿Eliminar «{t}»?|„{t}“ löschen?', copyOf: 'Copie de {t}|Copy of {t}|Copia de {t}|Kopie von {t}',
+    bgT: 'Fond : décor du thème|Background: theme scenery|Fondo: decorado del tema|Hintergrund: Themenkulisse', bgM_clear: 'Fond : net|Background: sharp|Fondo: nítido|Hintergrund: scharf', bgM_soft: 'Fond : doux|Background: soft|Fondo: suave|Hintergrund: weich', bgM_off: 'Fond : masqué|Background: hidden|Fondo: oculto|Hintergrund: aus', motT: 'Animations du décor|Scenery animations|Animaciones del decorado|Kulissen-Animationen', mot_slow: 'Décor au ralenti|Scenery slowed down|Decorado a cámara lenta|Kulisse verlangsamt', mot_stop: 'Décor figé|Scenery paused|Decorado detenido|Kulisse angehalten', mot_on: 'Décor animé normalement|Scenery at normal speed|Decorado a velocidad normal|Kulisse normal',
     close: 'Fermer|Close|Cerrar|Schließen', back: 'Tous les documents|All documents|Todos los documentos|Alle Dokumente', saved: 'Enregistré sur cet ordinateur|Saved on this computer|Guardado en este ordenador|Auf diesem Computer gespeichert', saving: 'Enregistrement…|Saving…|Guardando…|Speichern…', full: 'Plus de place pour enregistrer : supprimez des images ou des documents.|Out of storage space: remove some images or documents.|Sin espacio: elimine imágenes o documentos.|Kein Speicherplatz mehr: Bilder oder Dokumente löschen.',
     undo: 'Annuler (Ctrl+Z)|Undo (Ctrl+Z)|Deshacer (Ctrl+Z)|Rückgängig (Strg+Z)', redo: 'Rétablir (Ctrl+Y)|Redo (Ctrl+Y)|Rehacer (Ctrl+Y)|Wiederholen (Strg+Y)', print: 'Imprimer / PDF (Ctrl+P)|Print / PDF (Ctrl+P)|Imprimir / PDF (Ctrl+P)|Drucken / PDF (Strg+P)',
     word: 'Télécharger en Word (.docx)|Download as Word (.docx)|Descargar en Word (.docx)|Als Word herunterladen (.docx)', gdoc: 'Copier pour Google Docs|Copy for Google Docs|Copiar para Google Docs|Für Google Docs kopieren', copied: 'Copié ! Ouvrez Google Docs et collez (Ctrl+V).|Copied! Open Google Docs and paste (Ctrl+V).|¡Copiado! Abra Google Docs y pegue (Ctrl+V).|Kopiert! Google Docs öffnen und einfügen (Strg+V).', openGd: 'Ouvrir Google Docs|Open Google Docs|Abrir Google Docs|Google Docs öffnen', copyFail: 'La copie a échoué : sélectionnez tout (Ctrl+A) puis copiez (Ctrl+C).|Copy failed: select all (Ctrl+A) then copy (Ctrl+C).|La copia falló: seleccione todo (Ctrl+A) y copie (Ctrl+C).|Kopieren fehlgeschlagen: alles markieren (Strg+A) und kopieren (Strg+C).',
@@ -32,7 +33,7 @@
   };
   let LI = 0;
   const t = (k, v) => { let s = (TX[k] || k).split('|'); s = s[LI] || s[0]; if (v) for (const q in v) s = s.replace('{' + q + '}', v[q]); return s; };
-  const ICONS = ['undo', 'redo', 'print', 'format_bold', 'format_italic', 'format_underlined', 'format_strikethrough', 'format_color_text', 'format_ink_highlighter', 'link', 'image', 'table', 'horizontal_rule', 'insert_page_break', 'format_align_left', 'format_align_center', 'format_align_right', 'format_align_justify', 'format_line_spacing', 'checklist', 'format_list_bulleted', 'format_list_numbered', 'format_indent_decrease', 'format_indent_increase', 'superscript', 'subscript', 'format_clear', 'find_replace', 'emoji_symbols', 'mic', 'crop_portrait', 'crop_landscape', 'description', 'arrow_back', 'close', 'add', 'remove', 'delete', 'edit', 'content_copy', 'download', 'more_vert', 'check', 'expand_more', 'open_in_new', 'arrow_downward'];
+  const ICONS = ['undo', 'redo', 'print', 'format_bold', 'format_italic', 'format_underlined', 'format_strikethrough', 'format_color_text', 'format_ink_highlighter', 'link', 'image', 'table', 'horizontal_rule', 'insert_page_break', 'format_align_left', 'format_align_center', 'format_align_right', 'format_align_justify', 'format_line_spacing', 'checklist', 'format_list_bulleted', 'format_list_numbered', 'format_indent_decrease', 'format_indent_increase', 'superscript', 'subscript', 'format_clear', 'find_replace', 'emoji_symbols', 'mic', 'crop_portrait', 'crop_landscape', 'description', 'arrow_back', 'close', 'add', 'remove', 'delete', 'edit', 'content_copy', 'download', 'more_vert', 'check', 'expand_more', 'open_in_new', 'arrow_downward', 'wallpaper', 'slow_motion_video', 'pause_circle', 'play_circle'];
 
   // ---------- stockage ----------
   const metaAll = () => { try { const v = JSON.parse(localStorage.getItem(LK)); return Array.isArray(v) ? v.filter(x => x && x.id) : []; } catch (e) { return []; } };
@@ -139,6 +140,13 @@
 .fhd-t,.fhd-b{transition:background .15s,transform .15s}.fhd-t:active,.fhd-b:active{transform:scale(.9)}
 .fhd-page ul.fhd-check>li:before{transition:background-color .2s,transform .2s cubic-bezier(.3,1.6,.5,1)}.fhd-page ul.fhd-check>li.done:before{transform:scale(1.08)}
 @media (prefers-reduced-motion:reduce){.fhd,.fhd *{animation:none!important;transition:none!important}}
+.fhd-veil{position:absolute;inset:0;pointer-events:none;transition:background .4s,backdrop-filter .4s,opacity .4s}
+.fhd.glass{background:transparent}.fhd.glass .fhd-scroll{background:transparent}
+.fhd.glass .fhd-top{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line);padding-bottom:10px}
+.fhd.glass .fhd-bar{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);margin-top:8px}
+.fhd.glass .fhd-list{background:transparent}.fhd.glass .fhd-h{color:var(--fg);text-shadow:0 1px 8px var(--shad)}
+.fhd.glass .fhd-page{box-shadow:0 2px 6px rgba(0,0,0,.18),0 18px 50px rgba(0,0,0,.28)}
+.fhd-b.on{background:var(--on);color:var(--onfg)}
 @media print{.fhd{display:none}}
 `;
   let cssOn = false;
@@ -158,11 +166,26 @@
     const dark = !!opts.dark, acc = opts.accent || '#1a73e8';
     const vars = dark ? { '--bg': '#1f1f23', '--fg': '#f1f1f3', '--fg2': '#a9a9b3', '--line': 'rgba(255,255,255,.14)', '--chip': 'rgba(255,255,255,.06)', '--hover': 'rgba(255,255,255,.1)', '--bar': '#2b2b31', '--on': 'rgba(138,180,248,.25)', '--onfg': '#d2e3fc', '--desk': '#17171a', '--pop': '#2b2b31' }
       : { '--bg': '#f9fbfd', '--fg': '#1f1f1f', '--fg2': '#5f6368', '--line': 'rgba(0,0,0,.12)', '--chip': '#ffffff', '--hover': 'rgba(60,64,67,.08)', '--bar': '#edf2fa', '--on': '#d3e3fd', '--onfg': '#0b57d0', '--desk': '#f0f4f9', '--pop': '#ffffff' };
-    const root = h('div', { class: 'fhd', 'data-menu': 'none', style: { ...vars, '--acc': acc } });
+    const root = h('div', { class: 'fhd', 'data-menu': 'none', style: { ...vars, '--acc': acc, '--glass': dark ? 'rgba(28,28,34,.62)' : 'rgba(255,255,255,.66)', '--shad': dark ? 'rgba(0,0,0,.6)' : 'rgba(255,255,255,.9)' } });
+    // fond : le décor du thème derrière la feuille (net, doux = flouté, ou masqué = fond uni) ; animations du décor ralenties ou figées
+    const ls = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    let bgMode = ls('findheure:docs:bg', 'soft'), motion = ls('findheure:docs:motion', 'slow');
+    const veil = h('div', { class: 'fhd-veil' });
+    const applyBg = () => {
+      const tint = dark ? '14,14,20' : '246,248,252';
+      veil.style.background = bgMode === 'off' ? 'transparent' : `rgba(${tint},${bgMode === 'soft' ? 0.38 : 0.12})`;
+      const bl = bgMode === 'soft' ? 'blur(14px) saturate(1.1)' : 'none'; veil.style.backdropFilter = bl; veil.style.webkitBackdropFilter = bl;
+      root.classList.toggle('glass', bgMode !== 'off');
+      root.querySelectorAll('[data-fhd="bgmode"]').forEach((b) => { b.title = t('bgM_' + bgMode); });
+    };
+    const applyMotion = () => { opts.onMotion && opts.onMotion(bgMode === 'off' ? 'on' : motion); root.querySelectorAll('[data-fhd="motion"]').forEach((b) => { b.title = t('mot_' + motion); b.firstChild.textContent = motion === 'stop' ? 'play_circle' : 'pause_circle'; b.style.display = bgMode === 'off' ? 'none' : ''; }); };
+    const cycleBg = () => { bgMode = { soft: 'clear', clear: 'off', off: 'soft' }[bgMode] || 'soft'; lsSet('findheure:docs:bg', bgMode); applyBg(); applyMotion(); toast(t('bgM_' + bgMode)); };
+    const toggleMotion = () => { motion = motion === 'stop' ? 'slow' : 'stop'; lsSet('findheure:docs:motion', motion); applyMotion(); toast(t('mot_' + motion)); };
+    const bgBtns = () => [h('button', { class: 'fhd-b', 'data-fhd': 'bgmode', title: t('bgM_' + bgMode), onclick: cycleBg }, ic('wallpaper')), h('button', { class: 'fhd-b', 'data-fhd': 'motion', title: t('mot_' + motion), onclick: toggleMotion, style: { display: bgMode === 'off' ? 'none' : '' } }, ic(motion === 'stop' ? 'play_circle' : 'pause_circle'))];
     let closing = false;
     const doClose = () => { if (closing) return; closing = true; closePops(); root.classList.add('out'); setTimeout(() => opts.onClose && opts.onClose(), 230); };
     ['pointerdown', 'click', 'contextmenu', 'keydown', 'wheel'].forEach(ev => root.addEventListener(ev, (e) => e.stopPropagation()));
-    host.appendChild(root);
+    host.appendChild(veil); host.appendChild(root);
     const toast = opts.toast || ((m) => alert(m));
     const fonts = ['Arial', 'Verdana', 'Georgia', 'Times New Roman', 'Courier New', 'Trebuchet MS', 'Comic Sans MS', ...(opts.fonts || [])];
     let cur = null, saveT = null, pops = [], recog = null, cleanup = [];
@@ -181,7 +204,7 @@
         return h('div', { class: 'fhd-card', style: { animationDelay: Math.min(i + 1, 12) * 40 + 'ms' }, role: 'button', tabindex: '0', 'data-doc': m.id, onclick: () => showEdit(m.id), onkeydown: (e) => { if (e.key === 'Enter') showEdit(m.id); } }, div, h('div', { class: 'fhd-cardt' }, h('b', null, m.title || t('untitled')), h('span', null, t('edited', { d: fmt(m.at) }))), menuBtn);
       };
       root.append(
-        h('div', { class: 'fhd-top' }, h('div', { class: 'fhd-logo' }, ic('description')), h('div', { style: { font: '500 20px Geist,system-ui,sans-serif' } }, t('docs')), h('div', { class: 'fhd-sp' }), h('button', { class: 'fhd-b', title: t('close'), 'data-fhd': 'close', onclick: () => doClose() }, ic('close'))),
+        h('div', { class: 'fhd-top' }, h('div', { class: 'fhd-logo' }, ic('description')), h('div', { style: { font: '500 20px Geist,system-ui,sans-serif' } }, t('docs')), h('div', { class: 'fhd-sp' }), ...bgBtns(), h('button', { class: 'fhd-b', title: t('close'), 'data-fhd': 'close', onclick: () => doClose() }, ic('close'))),
         h('div', { class: 'fhd-list' },
           h('div', { class: 'fhd-cards', style: { maxWidth: '1100px' } }, h('button', { class: 'fhd-card', 'data-fhd': 'new', onclick: () => showEdit(createDoc()) }, h('div', { class: 'fhd-thumb blank' }, ic('add')), h('div', { class: 'fhd-cardt' }, h('b', null, t('blank'))))),
           h('div', { class: 'fhd-h' }, t('recent')),
@@ -213,6 +236,7 @@
       const top = h('div', { class: 'fhd-top' },
         h('button', { class: 'fhd-b', title: t('back'), 'data-fhd': 'back', onclick: () => { saveNow(); showList(); } }, ic('arrow_back')),
         h('div', { class: 'fhd-logo' }, ic('description')), titleIn, stEl, h('div', { class: 'fhd-sp' }),
+        ...bgBtns(),
         h('button', { class: 'fhd-b', title: t('print'), 'data-fhd': 'print', onclick: doPrint }, ic('print'), h('span', null, 'PDF')),
         h('button', { class: 'fhd-b', title: t('word'), 'data-fhd': 'docx', onclick: doDocx }, ic('download'), h('span', null, 'Word')),
         h('button', { class: 'fhd-b pri', title: t('gdoc'), 'data-fhd': 'gdoc', onclick: doGdoc }, ic('content_copy'), h('span', null, 'Google Docs')),
@@ -456,9 +480,9 @@
       catch (e) { console.error(e); toast('Word : ' + e.message); }
     }
 
-    showList();
+    showList(); applyBg(); applyMotion();
     if (opts.openId) showEdit(opts.openId);
-    return { destroy: () => { saveNow(); stopVoice(); closePops(); if (floatEl) floatEl.remove(); cleanup.forEach(f => f()); root.remove(); }, list: showList };
+    return { destroy: () => { saveNow(); stopVoice(); closePops(); if (floatEl) floatEl.remove(); cleanup.forEach(f => f()); root.remove(); veil.remove(); opts.onMotion && opts.onMotion('on'); }, list: showList };
   }
 
   // =====================================================================
