@@ -177,12 +177,12 @@ function mount(container, opts) {
   opts = opts || {};
   const q = opts.quality || 'medium', hi = q === 'high' || q === 'ultra';
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: hi, alpha: false, powerPreference: 'high-performance' }); } catch (e) { return null; }
+  try { renderer = new THREE.WebGLRenderer({ antialias: q === 'ultra', alpha: false, powerPreference: 'high-performance' }); } catch (e) { return null; }
   if (!renderer.getContext()) return null;
   seed = 7;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q === 'ultra' ? 2 : hi ? 1.5 : 1));
+  let pr = Math.min(window.devicePixelRatio || 1, q === 'ultra' ? 1.5 : 1); renderer.setPixelRatio(pr);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = hi ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; renderer.shadowMap.type = hi ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   const cv = renderer.domElement; Object.assign(cv.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block', opacity: '0', transition: 'opacity 1.2s ease' });
   container.appendChild(cv);
 
@@ -197,13 +197,13 @@ function mount(container, opts) {
   // ---------- la pièce ----------
   const floorMat = mat({ map: keep(woodTex([5, 5])), roughness: 0.55, metalness: 0, envMapIntensity: 0.25 });
   const floor = add(new THREE.Mesh(keep(new THREE.PlaneGeometry(14, 12)), floorMat)); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5);
-  const wpMat = mat({ map: keep(wallpaperTex()), roughness: 0.9, envMapIntensity: 0.1 });
+  const wpMat = mat({ map: keep(wallpaperTex()), roughness: 0.9, envMapIntensity: 0.1, shadowSide: THREE.DoubleSide });
   // mur du fond avec la fenêtre (trou rectangulaire)
   const wallShape = new THREE.Shape(); wallShape.moveTo(-7, 0); wallShape.lineTo(7, 0); wallShape.lineTo(7, 4); wallShape.lineTo(-7, 4); wallShape.lineTo(-7, 0);
   const hole = new THREE.Path(); hole.moveTo(-4.4, 1.0); hole.lineTo(-2.6, 1.0); hole.lineTo(-2.6, 3.0); hole.lineTo(-4.4, 3.0); hole.lineTo(-4.4, 1.0); wallShape.holes.push(hole);
   const wallGeo = keep(new THREE.ShapeGeometry(wallShape)); { const uv = wallGeo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + 7) / 14 * 1, uv.getY(i) / 4); }
-  const back = add(new THREE.Mesh(wallGeo, wpMat)); back.position.z = -3;
-  for (const sx of [-7, 7]) { const w = add(new THREE.Mesh(keep(new THREE.PlaneGeometry(10, 4)), wpMat)); w.position.set(sx, 2, 2); w.rotation.y = sx < 0 ? Math.PI / 2 : -Math.PI / 2; }
+  const back = add(new THREE.Mesh(wallGeo, wpMat), true); back.position.z = -3;
+  for (const sx of [-7, 7]) { const w = add(new THREE.Mesh(keep(new THREE.PlaneGeometry(10, 4)), wpMat), true); w.position.set(sx, 2, 2); w.rotation.y = sx < 0 ? Math.PI / 2 : -Math.PI / 2; }
   const ceil = add(new THREE.Mesh(keep(new THREE.PlaneGeometry(14, 10)), mat({ color: '#2a1a14', roughness: 1 }))); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 4, 2);
   // lambris en bois en bas des murs + plinthe
   const panelMat = mat({ map: keep(woodTex([3, 1])), color: '#8a6a52', roughness: 0.6, envMapIntensity: 0.3 });
@@ -216,11 +216,12 @@ function mount(container, opts) {
   const dayMat = keep(new THREE.MeshBasicMaterial({ map: keep(dayTex()), color: '#a9b4c0', fog: false, transparent: true, opacity: 0 }));
   const dayPane = new THREE.Mesh(keep(new THREE.PlaneGeometry(4.2, 3.2)), dayMat); dayPane.position.set(-3.5, 2.0, -3.89); scene.add(dayPane);
   // lumière du jour qui entre par la fenêtre (avec ombres) et rayon de soleil poudré
-  const sun = new THREE.DirectionalLight('#fff1dc', 0); sun.position.set(-4.6, 4.2, -6); sun.target.position.set(-1.2, 0, 0.5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
-  Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 16 }); sun.shadow.bias = -0.002; scene.add(sun, sun.target);
-  const beamTex = keep(canvasTex(64, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,244,220,.55)'); gr.addColorStop(1, 'rgba(255,244,220,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256); }));
-  const beamMat = keep(new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
-  const beam = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.9, 4.2)), beamMat); beam.position.set(-2.6, 1.3, -1.4); beam.rotation.set(-0.95, 0.5, 0.2); scene.add(beam);
+  const sun = new THREE.DirectionalLight('#ffc27a', 0); sun.position.set(-5.2, 5.2, -8); sun.target.position.set(-2.2, 0, 0.2); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 22 }); sun.shadow.bias = -0.0015; sun.shadow.normalBias = 0.02; sun.shadow.radius = 5; scene.add(sun, sun.target);
+  const sdN = 70, sdGeo = keep(new THREE.BufferGeometry()), sdPos = new Float32Array(sdN * 3);
+  for (let i = 0; i < sdN; i++) { const u = rnd(); sdPos[i * 3] = -3.5 + u * 1.7 + rr(-0.5, 0.5); sdPos[i * 3 + 1] = 2.1 - u * 1.9 + rr(-0.4, 0.4); sdPos[i * 3 + 2] = -2.9 + u * 2.6 + rr(-0.3, 0.3); }
+  sdGeo.setAttribute('position', new THREE.BufferAttribute(sdPos, 3));
+  const sunDust = new THREE.Points(sdGeo, keep(new THREE.PointsMaterial({ color: '#ffe6bf', size: 0.018, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }))); scene.add(sunDust);
   const frameMat = mat({ color: '#d8ccb8', roughness: 0.6, envMapIntensity: 0.2 });
   [[-3.5, 1.0, 1.95, 0.1], [-3.5, 3.0, 1.95, 0.1], [-4.43, 2.0, 0.1, 2.1], [-2.57, 2.0, 0.1, 2.1], [-3.5, 2.0, 0.05, 2.0], [-3.5, 2.1, 1.8, 0.05]].forEach(([x, y, w, h]) => { const b = add(new THREE.Mesh(keep(new THREE.BoxGeometry(w, h, 0.14)), frameMat), true); b.position.set(x, y, -2.95); });
   const sill = add(new THREE.Mesh(keep(new THREE.BoxGeometry(2.3, 0.08, 0.32)), frameMat), true); sill.position.set(-3.5, 0.95, -2.85);
@@ -274,7 +275,7 @@ function mount(container, opts) {
   const sparks = new THREE.Points(spGeo, keep(new THREE.PointsMaterial({ map: sparkTex, size: 0.045, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: '#ffb060' }))); scene.add(sparks);
   // lumière du feu (vacille) : éclaire et projette les ombres de toute la pièce
   const fire = new THREE.PointLight('#ff8a3c', 9, 0, 1.6); fire.position.set(0, 0.55, -2.15); fire.castShadow = true;
-  fire.shadow.mapSize.set(hi ? 1024 : 512, hi ? 1024 : 512); fire.shadow.bias = -0.004; fire.shadow.radius = 6; scene.add(fire);
+  fire.shadow.mapSize.set(512, 512); fire.shadow.bias = -0.004; fire.shadow.radius = 6; scene.add(fire);
   const fire2 = new THREE.PointLight('#ff5a1a', 2.5, 4, 2); fire2.position.set(0, 0.35, -2.5); scene.add(fire2);
   const hemi = new THREE.HemisphereLight('#3a2a40', '#1a0c08', 0.12); scene.add(hemi);
   const moon = new THREE.DirectionalLight('#7a9ad8', 0.35); moon.position.set(-3.5, 3, -6); moon.target.position.set(-2, 0, 0); scene.add(moon, moon.target);
@@ -318,7 +319,7 @@ function mount(container, opts) {
   const potBand = add(new THREE.Mesh(keep(new THREE.CylinderGeometry(0.325, 0.32, 0.05, 24)), mat({ color: '#c9963c', metalness: 1, roughness: 0.3 }))); potBand.position.set(TX, 0.3, TZ);
   const core = add(new THREE.Mesh(keep(new THREE.ConeGeometry(0.68, TH - 0.4, 24)), mat({ map: keep(needleTex()), color: '#183a24', roughness: 1 })), true); core.position.set(TX, 0.45 + (TH - 0.4) / 2, TZ);
   // centaines de petites branches qui partent du tronc vers l'extérieur et un peu vers le bas
-  const brN = hi ? 1400 : 900, branches = new THREE.InstancedMesh(keep(new THREE.ConeGeometry(0.05, 0.36, 5)), mat({ map: keep(needleTex()), roughness: 0.95, flatShading: true }), brN);
+  const brN = q === 'ultra' ? 1100 : 650, branches = new THREE.InstancedMesh(keep(new THREE.ConeGeometry(0.05, 0.36, 5)), mat({ map: keep(needleTex()), roughness: 0.95, flatShading: true }), brN);
   for (let i = 0; i < brN; i++) {
     const u = Math.pow(rnd(), 0.75), y = 0.5 + u * (TH - 0.5), R = 0.78 * (1 - (y - 0.5) / (TH - 0.35)) + 0.04, a = rnd() * Math.PI * 2, rad = R * rr(0.75, 1.02);
     dm.position.set(TX + Math.cos(a) * rad, y, TZ + Math.sin(a) * rad);
@@ -362,9 +363,16 @@ function mount(container, opts) {
   for (const [x, z] of [[-0.42, -0.36], [0.42, -0.36], [-0.42, 0.38], [0.42, 0.38]]) { const leg = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.035, 0.025, 0.16, 10)), mantelMat); leg.position.set(x, 0.08, z); chair.add(leg); }
   for (let k = 0; k < 6; k++) { const btn = new THREE.Mesh(keep(new THREE.SphereGeometry(0.018, 8, 6)), mat({ color: '#123a24', roughness: 0.6 })); btn.position.set(-0.3 + (k % 3) * 0.3, 0.88 + Math.floor(k / 3) * 0.28, -0.25); chair.add(btn); }
   const cushion = new THREE.Mesh(keep(new RoundedBoxGeometry(0.36, 0.34, 0.12, 3, 0.05)), mat({ map: keep(tartanTex()), roughness: 0.9 })); cushion.position.set(-0.2, 0.82, -0.2); cushion.rotation.set(-0.25, 0.2, 0.25); cushion.castShadow = true; chair.add(cushion);
-  const throwGeo = keep(new THREE.PlaneGeometry(0.5, 0.9, 10, 18)); { const p = throwGeo.attributes.position; for (let i = 0; i < p.count; i++) { const yy = p.getY(i); p.setZ(i, Math.max(0, 0.25 - yy) * 0.6 + Math.sin(p.getX(i) * 18) * 0.015); } throwGeo.computeVertexNormals(); }
+  // plaid drapé sur l'accoudoir droit : posé sur l'assise, passe par-dessus le boudin, retombe à l'extérieur
+  const prof = [[0.24, 0.655], [0.31, 0.67], [0.335, 0.76], [0.335, 0.84], [0.37, 0.935], [0.47, 0.98], [0.57, 0.935], [0.605, 0.84], [0.6, 0.66], [0.595, 0.48], [0.59, 0.33]];
+  const plen = [0]; for (let k = 1; k < prof.length; k++) plen.push(plen[k - 1] + Math.hypot(prof[k][0] - prof[k - 1][0], prof[k][1] - prof[k - 1][1]));
+  const at = (d) => { for (let k = 1; k < prof.length; k++) if (d <= plen[k]) { const u = (d - plen[k - 1]) / (plen[k] - plen[k - 1]); return [prof[k - 1][0] + (prof[k][0] - prof[k - 1][0]) * u, prof[k - 1][1] + (prof[k][1] - prof[k - 1][1]) * u, k]; } const e = prof[prof.length - 1]; return [e[0], e[1], prof.length - 1]; };
+  const TL = plen[plen.length - 1], throwGeo = keep(new THREE.PlaneGeometry(0.52, TL, 14, 40));
+  { const p = throwGeo.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getX(i), d = (TL / 2 - p.getY(i)); const [x, y] = at(d); const hang = Math.max(0, d - plen[6]) / (TL - plen[6]); p.setXYZ(i, x + 0.012 + Math.sin(z * 30 + 1) * 0.012 * hang, y, z * (1 + hang * 0.12) + 0.05 + Math.sin(d * 9) * 0.008); } throwGeo.computeVertexNormals(); }
   const throwB = new THREE.Mesh(throwGeo, mat({ map: keep(canvasTex(64, 64, (g) => { g.fillStyle = '#efe3cf'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#b8312b'; g.fillRect(0, 10, 64, 6); g.fillRect(0, 40, 64, 4); g.fillRect(20, 0, 4, 64); }, [2, 3])), roughness: 1, side: THREE.DoubleSide }));
-  throwB.position.set(0.5, 0.75, 0.05); throwB.rotation.set(-Math.PI / 2 + 0.2, 0, Math.PI / 2); throwB.castShadow = true; chair.add(throwB);
+  throwB.castShadow = true; throwB.receiveShadow = true; chair.add(throwB);
+  // franges en bas
+  const fringe = new THREE.Mesh(keep(new THREE.BoxGeometry(0.008, 0.04, 0.56)), mat({ color: '#e8dcc6', roughness: 1 })); fringe.position.set(0.595, 0.32, 0.05); chair.add(fringe);
   scene.add(chair);
   // petite table, chocolat chaud qui fume
   const table = new THREE.Group(); table.position.set(-1.55, 0, -1.65);
@@ -411,12 +419,18 @@ function mount(container, opts) {
   resize();
   const ro = new ResizeObserver(resize); ro.observe(container);
 
+  let frames = 0, slowSum = 0, slowN = 0, degraded = false, lastDraw = 0;
   let t = 0, last = performance.now(), shown = false, alive = true, dayAt = 0, dayK = daylight(opts.sky), dk = dayK;
   const tmp = new THREE.Vector3();
   const loop = (now) => {
     if (!alive) return;
     const rate = typeof window.__fhRate === 'number' ? window.__fhRate : 1;
+    if (shown && now - lastDraw < 31) return; // 30 images par seconde suffisent pour un feu
+    const gap = now - (lastDraw || now); lastDraw = now;
     const dt = Math.min(0.05, (now - last) / 1000) * rate; last = now; t += dt;
+    if (++frames % 15 === 0) renderer.shadowMap.needsUpdate = true;
+    // ordinateur trop lent (moins de ~22 i/s en moyenne) : plus de halo, résolution réduite
+    if (!degraded && frames > 20) { slowSum += gap; slowN++; if (slowN >= 60) { if (slowSum / slowN > 45) { degraded = true; pr = Math.max(0.6, pr * 0.7); renderer.setPixelRatio(pr); resize(); } slowSum = 0; slowN = 0; } }
     if (rate === 0 && shown) return; // figé : on n'occupe plus la carte graphique
     // caméra : léger mouvement, comme quelqu'un assis dans le salon
     const aspect = camera.aspect, back = aspect < 1.5 ? 6.4 : 5.4;
@@ -426,12 +440,12 @@ function mount(container, opts) {
     // jour / nuit (recalculé toutes les 30 s)
     if (now - (dayAt || 0) > 30000) { dayAt = now; dayK = daylight(opts.sky); }
     dk += (dayK - dk) * Math.min(1, dt * 0.5 + 0.02);
-    dayMat.opacity = dk; sun.intensity = dk * 2.2; beamMat.opacity = dk * 0.55; moon.intensity = 0.35 * (1 - dk);
+    dayMat.opacity = dk; sun.intensity = dk * 0.7; sunDust.material.opacity = dk * 0.7; for (let i = 0; i < sdN; i++) { sdPos[i * 3 + 1] += Math.sin(t * 0.4 + i) * 0.006 * dt; sdPos[i * 3] += Math.cos(t * 0.3 + i) * 0.006 * dt; } sdGeo.attributes.position.needsUpdate = true; moon.intensity = 0.35 * (1 - dk);
     hemi.intensity = 0.12 + dk * 0.55; hemi.color.setRGB(0.23 + dk * 0.45, 0.17 + dk * 0.5, 0.25 + dk * 0.55);
     renderer.toneMappingExposure = 0.95 + dk * 0.15;
     flames.forEach((m) => { m.uniforms.uTime.value = t; }); emberMat.uniforms.uTime.value = t;
     const flick = 0.82 + Math.sin(t * 7.1) * 0.06 + Math.sin(t * 13.7 + 1) * 0.05 + Math.sin(t * 23.3) * 0.04 + (Math.sin(t * 2.3) * 0.5 + 0.5) * 0.08;
-    fire.intensity = 9 * flick; fire2.intensity = 2.5 * (0.7 + flick * 0.4); fire.position.x = Math.sin(t * 3.1) * 0.04;
+    fire.intensity = 9 * flick; fire2.intensity = 2.5 * (0.7 + flick * 0.4); 
     candleLight.intensity = 0.55 + Math.sin(t * 9) * 0.05;
     // étincelles
     for (let i = 0; i < spN; i++) { const v = spV[i]; spPos[i * 3] += (v[0] + Math.sin(t * 5 + i) * 0.08) * dt; spPos[i * 3 + 1] += v[1] * dt; if (spPos[i * 3 + 1] > 0.3 + v[2]) resetSpark(i); }
@@ -451,7 +465,7 @@ function mount(container, opts) {
     // vapeur du chocolat
     table.getWorldPosition(tmp);
     steam.forEach((sp) => { const k = (sp.userData.k + t * 0.18) % 1; sp.position.set(tmp.x + Math.sin(t * 1.5 + k * 9) * 0.03, 0.76 + k * 0.45, tmp.z); sp.scale.setScalar(0.06 + k * 0.16); sp.material.opacity = Math.sin(k * Math.PI) * 0.35; });
-    composer.render(dt);
+    if (degraded) renderer.render(scene, camera); else composer.render(dt);
     if (!shown) { shown = true; requestAnimationFrame(() => { cv.style.opacity = '1'; opts.onReady && opts.onReady(); }); }
   };
   renderer.setAnimationLoop(loop);
