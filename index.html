@@ -14,6 +14,7 @@
 <script src="./vendor/react-dom.production.min.js"></script>
 <!-- décors animés des thèmes -->
 <script src="./scenes.js"></script>
+<script src="./photos.js"></script>
 <script src="./transitions.js"></script>
 <script src="./jeux.js"></script>
 <script src="./support.js"></script>
@@ -647,6 +648,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.43.0', d: '2026-12-07', items: ['Nouveau : 16 thèmes « photos animées » (filtre 📷 Photos dans la page Thèmes). De vraies photos dont certaines parties bougent : feuilles et branches au vent, eau de la rivière et vagues, nuages qui passent, soleil et lune qui brillent, chat et loup qui respirent et clignent des yeux, neige qui tombe ou qui scintille, oiseaux au loin.|New: 16 “living photo” themes (📷 Photos filter on the Themes page). Real photos where some parts move: leaves and branches in the wind, river water and waves, passing clouds, glowing sun and moon, a cat and a wolf that breathe and blink, falling or sparkling snow, distant birds.'] },
   { v: '2.42.3', d: '2026-12-03', items: ['Au coin du feu en Ultra : le mouvement de caméra revient (la pièce suit la souris ou dérive doucement, en vraie 3D), toujours sans étoiles dans la maison. Image 3D plus nette en qualité Haute et Ultra.|By the fireside in Ultra: camera motion is back (the room follows the mouse or drifts gently, in true 3D), still without stars inside the house. Sharper 3D image in High and Ultra quality.'] },
   { v: '2.42.2', d: '2026-12-03', items: ['Au coin du feu : au premier chargement, le dessin reste affiché sans bouger avec un message « chargement du fond 3D » et une barre de progression ; la 3D apparaît en fondu seulement quand elle est prête, sans figer la page. Plus d’étoiles dans la maison en qualité Ultra, et plus de saccades.|By the fireside: on first load, the drawing stays still with a “loading the 3D background” message and progress bar; the 3D fades in only when ready, without freezing the page. No more stars inside the house in Ultra quality, and no more stutter.', 'Page vierge beaucoup plus réactive : le décor derrière la feuille est une image fixe (floutée une seule fois) et le décor animé est en pause pendant qu’on écrit.|Much more responsive blank page: the scenery behind the sheet is a still image (blurred once) and the animated scenery is paused while you write.'] },
   { v: '2.42.1', d: '2026-12-03', items: ['Quelques améliorations sur le mode 3D d’Au coin du feu : plus fluide (et plus léger sur les vieux ordinateurs), la page s’affiche tout de suite, lumière du soleil plus douce qui n’entre que par la fenêtre, plaid bien posé sur le fauteuil.|A few improvements to the 3D By the fireside: smoother (and lighter on old computers), the page shows right away, softer sunlight coming only through the window, throw properly draped on the armchair.'] },
@@ -938,7 +940,7 @@ const T_RAW = {
   thSearch: "Chercher : neige, nuit, mer…|Search: snow, night, sea…|Buscar: nieve, noche, mar…|Suchen: Schnee, Nacht, Meer…", thClear: "Effacer|Clear|Borrar|Löschen",
   thFav: "Ajouter aux favoris|Add to favorites|Añadir a favoritos|Zu Favoriten", thUnfav: "Retirer des favoris|Remove from favorites|Quitar de favoritos|Aus Favoriten entfernen", thFavs: "Mes favoris|My favorites|Mis favoritos|Meine Favoriten",
   thNone: "Aucun thème pour « {q} ».|No theme for “{q}”.|Ningún tema para «{q}».|Kein Thema für „{q}“.", thShowAll: "Voir tous les thèmes|Show all themes|Ver todos los temas|Alle Themen anzeigen",
-  thc_all: "Tout|All|Todo|Alle", thc_autumn: "Automne|Autumn|Otoño|Herbst", thc_winter: "Hiver|Winter|Invierno|Winter", thc_noel: "Noël|Christmas|Navidad|Weihnachten", thc_spring: "Printemps|Spring|Primavera|Frühling", thc_summer: "Été|Summer|Verano|Sommer", thc_fetes: "Fêtes|Holidays|Fiestas|Feste", thc_styles: "Styles|Styles|Estilos|Stile",
+  thc_all: "Tout|All|Todo|Alle", thc_autumn: "Automne|Autumn|Otoño|Herbst", thc_winter: "Hiver|Winter|Invierno|Winter", thc_noel: "Noël|Christmas|Navidad|Weihnachten", thc_spring: "Printemps|Spring|Primavera|Frühling", thc_summer: "Été|Summer|Verano|Sommer", thc_fetes: "Fêtes|Holidays|Fiestas|Feste", thc_styles: "Styles|Styles|Estilos|Stile", thc_photos: "Photos|Photos|Fotos|Fotos",
   st_clock: "Horloge|Clock|Reloj|Uhr", st_date: "Date|Date|Fecha|Datum", st_lang: "Langue et région|Language & region|Idioma y región|Sprache & Region", st_screen: "À l’écran|On screen|En pantalla|Auf dem Bildschirm", st_ui: "Interface|Interface|Interfaz|Oberfläche",
   g_time: "L’heure|The time|La hora|Die Uhrzeit", g_style: "Le style|Style|El estilo|Der Stil", g_site: "Le site|The site|El sitio|Die Seite",
   close: "Fermer (Échap)|Close (Esc)|Cerrar (Esc)|Schließen (Esc)", undo: "Annuler|Undo|Deshacer|Rückgängig",
@@ -1143,7 +1145,7 @@ const T_RAW = {
   g_easter: "Joyeuses Pâques 🐣|Happy Easter 🐣|Felices Pascuas 🐣|Frohe Ostern 🐣", g_music: "Fête de la musique 🎶|Happy Music Day 🎶|Feliz Día de la música 🎶|Fête de la Musique 🎶",
   g_bastille: "Bon 14 Juillet ! 🎆|Happy Bastille Day! 🎆|¡Feliz 14 de julio! 🎆|Schönen 14. Juli! 🎆", g_rentree: "Bonne rentrée ! ✏️|Happy back to school! ✏️|¡Feliz vuelta al cole! ✏️|Guten Schulstart! ✏️",
   scene: "Décors animés|Animated scenes|Decorados animados|Animierte Kulissen", sceneDecor: "Décor|Scenery|Decorado|Kulisse",
-  hSeasons: "Saisons & fêtes|Seasons & holidays|Estaciones y fiestas|Jahreszeiten & Feste", hStyles: "Autres thèmes|Other themes|Otros temas|Weitere Themen",
+  hSeasons: "Saisons & fêtes|Seasons & holidays|Estaciones y fiestas|Jahreszeiten & Feste", hStyles: "Autres thèmes|Other themes|Otros temas|Weitere Themen", hPhotos: "Photos animées|Living photos|Fotos animadas|Lebende Fotos",
   autoTheme: "Changer de thème tout seul selon la date|Change theme automatically by date|Cambiar de tema solo según la fecha|Thema automatisch nach Datum wechseln",
   today: "aujourd’hui|today|hoy|heute", autoOff: "Thème automatique désactivé|Automatic theme turned off|Tema automático desactivado|Automatisches Thema ausgeschaltet",
   autoOn: "Thème du jour :|Today’s theme:|Tema del día:|Thema des Tages:", tmVisual: "Disque visuel|Visual disc|Disco visual|Visuelle Scheibe", swVisual: "Cadran de montre|Watch dial|Esfera de reloj|Zifferblatt",
@@ -1322,8 +1324,11 @@ const BG_TYPES = ['solid', 'gradient', 'aurora', 'grid', 'spooky', 'scene', 'ima
 const SCENE_FETES = ['rentree', 'autumn', 'rainwood', 'vineyard', 'orchard', 'winter', 'alpine', 'polar', 'skating', 'xmas', 'fireplace', 'newyear', 'valentine', 'spring', 'zen', 'farm', 'kites', 'april', 'easter', 'music', 'summer', 'camping', 'tropical', 'fair', 'bastille'];
 // décors des autres thèmes (dessinés dans scenes.js)
 const SCENE_STYLES = ['paper', 'neon', 'terminal', 'sunset', 'candy', 'brutal', 'cosmos', 'arcade', 'luxe', 'matrix', 'glacier', 'iso', 'gothic', 'london', 'gotham', 'holo', 'trippy', 'torrent'];
-const SCENE_IDS = [...SCENE_FETES, ...SCENE_STYLES];
-const DECO = { fireplace: '🔥', torrent: '💧', rentree: '✏️', autumn: '🍂', rainwood: '🌧️', vineyard: '🍇', orchard: '🍎', alpine: '🏔️', polar: '🌌', skating: '⛸️', zen: '🌸', farm: '🐄', kites: '🪁', camping: '🏕️', tropical: '🏝️', fair: '🎡', halloween: '🎃', winter: '❄️', xmas: '🎄', newyear: '🎆', valentine: '💘', spring: '🌸', april: '🐟', easter: '🐣', music: '🎶', summer: '☀️', bastille: '🎇', paper: '📝', neon: '🌃', terminal: '💻', sunset: '🌅', candy: '🍭', brutal: '◼️', cosmos: '🪐', arcade: '👾', luxe: '✨', matrix: '🔴', glacier: '🧊', iso: '🏙️', gothic: '🕯️', london: '💂', gotham: '🦇', holo: '🛰️', trippy: '🌀' };
+// thèmes photo (vraies photos animées, dans photos.js)
+const SCENE_PHOTOS = ['ph_arbre', 'ph_plage', 'ph_citadelle', 'ph_riviere', 'ph_fleur', 'ph_canal', 'ph_chat', 'ph_toit', 'ph_sommet', 'ph_loupblanc', 'ph_loup', 'ph_plateau', 'ph_lavande', 'ph_soir', 'ph_cielfeu', 'ph_lune'];
+const isPhotoScene = (id) => SCENE_PHOTOS.includes(id);
+const SCENE_IDS = [...SCENE_FETES, ...SCENE_STYLES, ...SCENE_PHOTOS];
+const DECO = { ph_arbre: '🌳', ph_plage: '🏖️', ph_citadelle: '🏰', ph_riviere: '🏞️', ph_fleur: '🌼', ph_canal: '🌉', ph_chat: '🐈', ph_toit: '🏡', ph_sommet: '🏔️', ph_loupblanc: '🐺', ph_loup: '🐺', ph_plateau: '❄️', ph_lavande: '🦋', ph_soir: '🌇', ph_cielfeu: '🌆', ph_lune: '🌙', fireplace: '🔥', torrent: '💧', rentree: '✏️', autumn: '🍂', rainwood: '🌧️', vineyard: '🍇', orchard: '🍎', alpine: '🏔️', polar: '🌌', skating: '⛸️', zen: '🌸', farm: '🐄', kites: '🪁', camping: '🏕️', tropical: '🏝️', fair: '🎡', halloween: '🎃', winter: '❄️', xmas: '🎄', newyear: '🎆', valentine: '💘', spring: '🌸', april: '🐟', easter: '🐣', music: '🎶', summer: '☀️', bastille: '🎇', paper: '📝', neon: '🌃', terminal: '💻', sunset: '🌅', candy: '🍭', brutal: '◼️', cosmos: '🪐', arcade: '👾', luxe: '✨', matrix: '🔴', glacier: '🧊', iso: '🏙️', gothic: '🕯️', london: '💂', gotham: '🦇', holo: '🛰️', trippy: '🌀' };
 const TOUR = [['clock'], ['bgspot'], ['modes'], ['settings'], ['help']];
 // Salutations (option « Salutation » du message au-dessus de l'heure) : selon le moment de la journée et le jour,
 // tirées d'une réserve et changées toutes les demi-heures (stables entre-temps). Une liste par langue de l'interface.
@@ -2159,21 +2164,44 @@ const PRESETS = [
   { id: 'tropical', n: 'Île tropicale|Tropical island|Isla tropical|Tropeninsel', s: { font: 'Pacifico', weight: 400, color: '#ffffff', dateColor: '#ffffff', dateOpacity: 90, accent: '#ff7a59', shadow: 55, bgType: 'scene', scene: 'tropical', bg1: '#6fd0f0', bg2: '#2a9de0', bg3: '#d8f6ff', vignette: 0, anim: 'slide' } },
   { id: 'fair', n: 'Fête foraine|Funfair|Feria|Jahrmarkt', s: { font: 'Righteous', weight: 400, color: '#ffffff', dateColor: '#ffe3f1', dateOpacity: 85, accent: '#ff8ad8', sepAccent: true, shadow: 35, glow: 20, glowColor: '#ff8ad8', bgType: 'scene', scene: 'fair', bg1: '#6a3a8a', bg2: '#1b1240', bg3: '#ff9a6a', vignette: 30, anim: 'pop' } },
   { id: 'bastille', n: '14 Juillet|Bastille Day|14 de julio|14. Juli', s: { font: 'Bebas Neue', weight: 400, letterSpacing: 3, color: '#ffffff', dateColor: '#cfe0ff', dateOpacity: 80, accent: '#e63946', sepAccent: true, bgType: 'scene', scene: 'bastille', bg1: '#0b1a4a', bg2: '#030614', bg3: '#e63946', vignette: 40, anim: 'drop' } },
+  // photos animées
+  { id: 'ph_arbre', ph: 1, n: 'Grand arbre|Great tree|Gran árbol|Großer Baum', s: { font: 'Gloock', weight: 400, color: '#ffffff', dateColor: '#ffffff', dateOpacity: 90, accent: '#9fb0c8', sepAccent: true, shadow: 75, bgType: 'scene', scene: 'ph_arbre', bg1: '#d9dbe0', bg2: '#d9dbe0', bg3: '#2a2a30', vignette: 20, anim: 'fade' } },
+  { id: 'ph_plage', ph: 1, n: 'Marée basse|Low tide|Marea baja|Ebbe', s: { font: 'Cormorant Garamond', weight: 600, color: '#fff6ea', dateColor: '#fff1e0', dateOpacity: 88, accent: '#ffb37a', sepAccent: true, shadow: 45, bgType: 'scene', scene: 'ph_plage', bg1: '#a89a8a', bg2: '#77716b', bg3: '#ffb37a', vignette: 25, anim: 'fade' } },
+  { id: 'ph_citadelle', ph: 1, n: 'Citadelle|Citadel|Ciudadela|Zitadelle', s: { font: 'Playfair Display', weight: 600, color: '#ffffff', dateColor: '#ffffff', dateOpacity: 90, accent: '#d9a066', sepAccent: true, shadow: 65, bgType: 'scene', scene: 'ph_citadelle', bg1: '#c9cfd6', bg2: '#8a9aa8', bg3: '#d9a066', vignette: 20, anim: 'fade' } },
+  { id: 'ph_riviere', ph: 1, n: 'Rivière de montagne|Mountain river|Río de montaña|Gebirgsfluss', s: { font: 'Outfit', weight: 300, color: '#ffffff', dateColor: '#ffffff', dateOpacity: 92, accent: '#6fcf97', sepAccent: true, shadow: 70, bgType: 'scene', scene: 'ph_riviere', bg1: '#9fbf6e', bg2: '#5c6b4a', bg3: '#e8eee8', vignette: 20, anim: 'slide' } },
+  { id: 'ph_fleur', ph: 1, n: 'Asphodèle|Asphodel|Asfódelo|Affodill', s: { font: 'Italiana', weight: 400, letterSpacing: 4, color: '#ffffff', dateColor: '#f4efff', dateOpacity: 88, accent: '#d9c8ff', sepAccent: true, shadow: 45, bgType: 'scene', scene: 'ph_fleur', bg1: '#8a948a', bg2: '#3e4740', bg3: '#e9e2f5', vignette: 25, anim: 'blur' } },
+  { id: 'ph_canal', ph: 1, n: 'Pont-canal|Canal bridge|Puente canal|Kanalbrücke', s: { font: 'Playfair Display', weight: 600, color: '#ffffff', dateColor: '#fff6e0', dateOpacity: 90, accent: '#ffd27a', sepAccent: true, shadow: 65, bgType: 'scene', scene: 'ph_canal', bg1: '#8fb3d9', bg2: '#4a5a6a', bg3: '#ffd27a', vignette: 25, anim: 'fade' } },
+  { id: 'ph_chat', ph: 1, n: 'Chat tigré|Tabby cat|Gato atigrado|Tigerkatze', s: { font: 'Fredoka', weight: 600, color: '#ffe9b0', dateColor: '#fff3d6', dateOpacity: 85, accent: '#e8b64a', sepAccent: true, shadow: 45, bgType: 'scene', scene: 'ph_chat', bg1: '#5a4a3a', bg2: '#0d0d0f', bg3: '#e8b64a', vignette: 30, anim: 'pop' } },
+  { id: 'ph_toit', ph: 1, n: 'Matin d’hiver|Winter morning|Mañana de invierno|Wintermorgen', s: { font: 'Unbounded', weight: 300, color: '#ffffff', dateColor: '#ffffff', dateOpacity: 90, accent: '#7cc4ff', sepAccent: true, shadow: 60, bgType: 'scene', scene: 'ph_toit', bg1: '#8fc0f0', bg2: '#3b6aa8', bg3: '#ffffff', vignette: 15, anim: 'drop' } },
+  { id: 'ph_sommet', ph: 1, n: 'Sommet enneigé|Snowy peak|Cumbre nevada|Verschneiter Gipfel', s: { font: 'Unbounded', weight: 400, color: '#ffffff', dateColor: '#eaf4ff', dateOpacity: 90, accent: '#7cc4ff', sepAccent: true, shadow: 50, bgType: 'scene', scene: 'ph_sommet', bg1: '#2a6ab8', bg2: '#1d4f8f', bg3: '#ffffff', vignette: 15, anim: 'drop' } },
+  { id: 'ph_loupblanc', ph: 1, n: 'Loup blanc|White wolf|Lobo blanco|Weißer Wolf', s: { font: 'Cormorant Garamond', weight: 600, color: '#f4f6fb', dateColor: '#e6ecf7', dateOpacity: 88, accent: '#9fc3e8', sepAccent: true, shadow: 55, bgType: 'scene', scene: 'ph_loupblanc', bg1: '#4a5468', bg2: '#1b1d24', bg3: '#e6ecf7', vignette: 30, anim: 'fade' } },
+  { id: 'ph_loup', ph: 1, n: 'Loup gris|Grey wolf|Lobo gris|Grauer Wolf', s: { font: 'Gloock', weight: 400, color: '#ffffff', dateColor: '#fbf3ea', dateOpacity: 90, accent: '#d9b38c', sepAccent: true, shadow: 70, bgType: 'scene', scene: 'ph_loup', bg1: '#8a7a6a', bg2: '#2c2a28', bg3: '#d9b38c', vignette: 30, anim: 'fade' } },
+  { id: 'ph_plateau', ph: 1, n: 'Plateau enneigé|Snowy plateau|Meseta nevada|Schneeebene', s: { font: 'Outfit', weight: 300, color: '#ffffff', dateColor: '#ffffff', dateOpacity: 92, accent: '#5aa9ff', sepAccent: true, shadow: 55, bgType: 'scene', scene: 'ph_plateau', bg1: '#a8c0de', bg2: '#5a7fae', bg3: '#ffffff', vignette: 15, anim: 'slide' } },
+  { id: 'ph_lavande', ph: 1, n: 'Lavande|Lavender|Lavanda|Lavendel', s: { font: 'Great Vibes', weight: 400, color: '#ffffff', dateColor: '#ffffff', dateOpacity: 92, accent: '#9b7bd8', shadow: 60, bgType: 'scene', scene: 'ph_lavande', bg1: '#b8b2ac', bg2: '#9a9590', bg3: '#9b7bd8', vignette: 20, anim: 'fade' } },
+  { id: 'ph_soir', ph: 1, n: 'Soir d’été|Summer evening|Tarde de verano|Sommerabend', s: { font: 'Cormorant Garamond', weight: 600, color: '#fff4e0', dateColor: '#fff0d6', dateOpacity: 88, accent: '#ffd27a', sepAccent: true, shadow: 50, bgType: 'scene', scene: 'ph_soir', bg1: '#9aa6b5', bg2: '#5d6b7e', bg3: '#ffe9a8', vignette: 25, anim: 'fade' } },
+  { id: 'ph_cielfeu', ph: 1, n: 'Ciel de feu|Sky on fire|Cielo de fuego|Feuerhimmel', s: { font: 'Bebas Neue', weight: 400, letterSpacing: 4, color: '#fff1dc', dateColor: '#ffe2bd', dateOpacity: 88, accent: '#ff9a3c', sepAccent: true, shadow: 50, bgType: 'scene', scene: 'ph_cielfeu', bg1: '#ff9a3c', bg2: '#2a4a7a', bg3: '#ffd166', vignette: 25, anim: 'fade', dateUpper: true } },
+  { id: 'ph_lune', ph: 1, n: 'Croissant de lune|Crescent moon|Luna creciente|Mondsichel', s: { font: 'Cormorant Garamond', weight: 600, color: '#fff3d6', dateColor: '#f2e6c8', dateOpacity: 80, accent: '#ffd27a', sepAccent: true, glow: 25, glowColor: '#ffcf7a', shadow: 25, bgType: 'scene', scene: 'ph_lune', bg1: '#1a2230', bg2: '#06080c', bg3: '#ffd27a', vignette: 30, anim: 'fade' } },
   // autres thèmes
   { n: 'Grille|Grid|Cuadrícula|Raster', s: { font: 'Geist', dateFont: 'JetBrains Mono', weight: 300, letterSpacing: -2, color: '#f1fff5', dateColor: '#bdf5d0', dateOpacity: 60, accent: '#4ade80', glow: 18, glowColor: '#4ade80', bgType: 'grid', bgColor: '#000000', gridLit: '#4ade80', gridLine: '#ffffff', vignette: 40, anim: 'blur' } },
   { n: 'Hologramme|Hologram|Holograma|Hologramm', s: { font: 'Tektur', weight: 500, letterSpacing: 6, color: '#9ff8ff', dateColor: '#9ff8ff', dateOpacity: 70, accent: '#22d3ee', glow: 55, glowColor: '#22d3ee', bgType: 'scene', scene: 'holo', bg1: '#06283a', bg2: '#020409', bg3: '#0a3a50', vignette: 45, anim: 'glitch', weird: 'holo', dateUpper: true } },
   { n: 'Psyché|Trippy|Psicodélico|Psychedelisch', s: { font: 'Shrikhand', weight: 400, color: '#ffffff', dateColor: '#fff3fb', dateOpacity: 85, accent: '#ffe14d', glow: 0, glowColor: '#ff4fd8', shadow: 30, gradText: true, grad1: '#fff1a8', grad2: '#ff4fd8', bgType: 'scene', scene: 'trippy', bg1: '#7b2ff7', bg2: '#12002b', bg3: '#00c2a8', bgSpeed: 70, vignette: 30, anim: 'jelly', weird: 'wave' } },
-].map(p => ({ id: p.id || '', fete: !!p.id, n: four(p.n), s: p.s }));
+].map(p => ({ id: p.id || '', fete: !!p.id && !p.ph, ph: !!p.ph, n: four(p.n), s: p.s }));
 // page Thèmes : clé d'un thème (favoris), saisons pour les filtres, et mots pour la recherche (« neige », « nuit », « mer »…)
 const thKey = (p) => p.id || p.s.scene || p.n[0];
-const TH_CATS = [['all', 'apps'], ['autumn', '🍂'], ['winter', '❄️'], ['noel', '🎄'], ['spring', '🌸'], ['summer', '☀️'], ['fetes', '🎉'], ['styles', '🎨']];
+const TH_CATS = [['all', 'apps'], ['autumn', '🍂'], ['winter', '❄️'], ['noel', '🎄'], ['spring', '🌸'], ['summer', '☀️'], ['fetes', '🎉'], ['photos', '📷'], ['styles', '🎨']];
 const TH_CAT = {
   rentree: 'autumn fetes', autumn: 'autumn', rainwood: 'autumn', vineyard: 'autumn', orchard: 'autumn', halloween: 'autumn fetes',
   winter: 'winter', alpine: 'winter', polar: 'winter', skating: 'winter noel', xmas: 'winter fetes noel', fireplace: 'winter fetes noel', newyear: 'winter fetes', valentine: 'winter fetes',
   spring: 'spring', zen: 'spring', farm: 'spring', kites: 'spring', april: 'spring fetes', easter: 'spring fetes',
+  ph_arbre: 'winter', ph_plage: 'summer', ph_citadelle: 'spring', ph_riviere: 'spring', ph_fleur: 'spring', ph_canal: 'autumn', ph_toit: 'winter', ph_sommet: 'winter', ph_loupblanc: 'winter', ph_loup: 'winter', ph_plateau: 'winter', ph_lavande: 'summer', ph_soir: 'summer', ph_cielfeu: 'autumn',
   music: 'summer fetes', summer: 'summer', camping: 'summer', tropical: 'summer', fair: 'summer fetes', bastille: 'summer fetes',
 };
 const TH_TAGS = {
+  ph_arbre: 'photo arbre branches ciel hiver tree', ph_plage: 'photo mer plage soleil coucher marée normandie sea beach sun', ph_citadelle: 'photo château corse montagne nuages castle',
+  ph_riviere: 'photo rivière torrent eau cascade forêt rochers river water', ph_fleur: 'photo fleur blanche nature flower', ph_canal: 'photo pont canal eau arbres lampadaires bridge',
+  ph_chat: 'photo chat animal cat', ph_toit: 'photo neige toit montagne soleil snow', ph_sommet: 'photo montagne neige sommet ciel bleu mountain snow',
+  ph_loupblanc: 'photo loup blanc animal forêt neige wolf', ph_loup: 'photo loup animal wolf', ph_plateau: 'photo neige montagne plateau snow',
+  ph_lavande: 'photo lavande papillon fleurs violet butterfly', ph_soir: 'photo soleil coucher ciel nuages sunset', ph_cielfeu: 'photo coucher de soleil ville nuages orange sunset city', ph_lune: 'photo lune nuit nuages moon night',
   rentree: 'école ecole classe tableau craie septembre school chalk', autumn: 'feuilles forêt arbres orange octobre leaves forest',
   rainwood: 'pluie forêt champignons gris rain forest', vineyard: 'raisin vigne vin campagne grapes', orchard: 'pommes arbres fruits campagne apples',
   halloween: 'citrouille fantôme chauve-souris nuit lune cimetière peur pumpkin ghost bats night moon',
@@ -2192,7 +2220,7 @@ const TH_TAGS = {
   gotham: 'batman ville nuit orage chauve-souris city night', Grille: 'carreaux vert simple', holo: 'futur bleu', trippy: 'couleurs arc-en-ciel rainbow',
 };
 const thNorm = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');
-const thCats = (p) => (p.fete ? TH_CAT[p.id] || 'fetes' : 'styles').split(' ');
+const thCats = (p) => (p.ph ? 'photos ' + (TH_CAT[p.id] || '') : p.fete ? TH_CAT[p.id] || 'fetes' : 'styles').trim().split(' ');
 const thHay = (p) => thNorm(p.n.join(' ') + ' ' + (TH_TAGS[thKey(p)] || ''));
 const FAVKEY = 'findheure:themefav:v1';
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
@@ -5609,7 +5637,8 @@ class Component extends DCLogic {
     // ---------- effets selon la qualité ----------
     let qEl = null;
     // salon d'Au coin du feu : pas d'étoiles, de brume ni de reflets d'ambiance par-dessus (on est à l'intérieur, et la 3D a déjà sa lumière)
-    if ((Q === 'high' || Q === 'ultra') && mode !== 'show' && mode !== 'mind' && mode !== 'games' && !(s.bgType === 'scene' && s.scene === 'fireplace')) {
+    // photos animées : elles ont leurs propres particules (neige, oiseaux…), on n'ajoute rien par-dessus
+    if ((Q === 'high' || Q === 'ultra') && mode !== 'show' && mode !== 'mind' && mode !== 'games' && !(s.bgType === 'scene' && (s.scene === 'fireplace' || isPhotoScene(s.scene)))) {
       const ultra = Q === 'ultra', sceneId = s.bgType === 'scene' ? s.scene : s.bgType === 'spooky' ? 'spooky' : '', nightNow = skyL ? skyL.night : 0, darkBg = bgL < 0.4 || nightNow > 0.55;
       const sw0 = Math.max(st.vw, st.vh * 16 / 9), kk = sw0 / 1600, sy0 = st.vh - sw0 * 9 / 16, parts = [];
       // rayons de soleil qui scintillent doucement (pas la nuit)
@@ -5708,8 +5737,10 @@ class Component extends DCLogic {
         H(L.hSeasons);
         add({ isTog: true, tour: 'tog-auto', label: `${L.autoTheme} · ${L.today} : ${todayPr ? todayPr.n[li] : ''} ${DECO[todayPr && todayPr.id] || ''}`, span: '1 / -1', toggle: () => { if (s.autoTheme) this.setS({ autoTheme: false }); else { this.autoOn(); } }, trackBg: s.autoTheme ? ui.invBg : ui.track, knobBg: s.autoTheme ? ui.invFg : '#ffffff', knobX: s.autoTheme ? '14px' : '0px' });
         add({ isPresets: true, span: '1 / -1', hasLabel: false, list: PRESETS.filter(x => x.fete).map(card) });
+        H(L.hPhotos);
+        add({ isPresets: true, span: '1 / -1', hasLabel: false, list: PRESETS.filter(x => x.ph).map(card) });
         H(L.hStyles);
-        add({ isPresets: true, span: '1 / -1', hasLabel: false, list: PRESETS.filter(x => !x.fete).map(card) });
+        add({ isPresets: true, span: '1 / -1', hasLabel: false, list: PRESETS.filter(x => !x.fete && !x.ph).map(card) });
         H(L.hMine);
         add({ isMine: true, span: '1 / -1', hasLabel: false });
       }
@@ -6221,15 +6252,16 @@ class Component extends DCLogic {
           style: { flex: 1, minWidth: 0, height: '100%', border: 0, outline: 0, background: 'transparent', color: ui.fg, font: '500 15px/1 Geist, system-ui, sans-serif', userSelect: 'text' } }),
         st.thpQ ? E('button', { type: 'button', title: L.thClear, onClick: () => { this.setState({ thpQ: '' }); if (this.thpSearchEl) this.thpSearchEl.focus(); }, style: { border: 0, padding: 0, width: 26, height: 26, borderRadius: '50%', background: hexA(ui.fg, 0.1), color: ui.fg, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, E('span', { style: { ...ICON, fontSize: 17 } }, 'close')) : null);
       const favs = st.thFav.map(k => PRESETS.find(x => thKey(x) === k)).filter(x => x && keep(x));
-      const fetes = PRESETS.filter(x => x.fete && keep(x)), others = PRESETS.filter(x => !x.fete && keep(x));
+      const fetes = PRESETS.filter(x => x.fete && keep(x)), photos = PRESETS.filter(x => x.ph && keep(x)), others = PRESETS.filter(x => !x.fete && !x.ph && keep(x));
       const mineCards = st.thpCat === 'all' || st.thpCat === 'styles' ? st.styles.filter(x => !words.length || words.every(w => thNorm(x.name).includes(w))).map((x, i) => { const ps = { ...VDEF, ...x.s }; return card('m-' + i, x.name, ps, '', false, () => this.thpPickStyle(x), null); }) : [];
       const sections = [
         ...(favs.length ? [head('hf', L.thFavs, 'star'), grid('gf', favs.map(pr('f-')))] : []),
         ...(fetes.length ? [head('h1', L.hSeasons), grid('g1', fetes.map(pr('p-')))] : []),
+        ...(photos.length ? [head('hp', L.hPhotos), grid('gp', photos.map(pr('p-')))] : []),
         ...(others.length ? [head('h2', L.hStyles), grid('g2', others.map(pr('p-')))] : []),
         ...(mineCards.length ? [head('h3', L.hMine), grid('g3', mineCards)] : []),
       ];
-      const empty = !fetes.length && !others.length && !mineCards.length;
+      const empty = !fetes.length && !photos.length && !others.length && !mineCards.length;
       thpEl = E('div', { key: 'thp-' + (st.thpK || 0), 'data-thp-page': '', 'data-menu': 'none', role: 'dialog', 'aria-modal': true, 'aria-label': L.tPresets, onContextMenu: (e) => { e.preventDefault(); e.stopPropagation(); },
         style: { position: 'absolute', inset: 0, zIndex: 74, overflowY: 'auto', overflowX: 'hidden', overscrollBehavior: 'contain', background: pageBg, color: ui.fg, colorScheme: dark ? 'dark' : 'light', animation: st.thPage === 'out' ? 'fh-thp-out .26s ease both' : undefined, cursor: 'default' } },
         E('div', { style: { position: 'sticky', top: 0, zIndex: 2, background: dark ? 'linear-gradient(#121114 82%, rgba(18,17,20,0))' : 'linear-gradient(#f6f4f1 82%, rgba(246,244,241,0))' } },

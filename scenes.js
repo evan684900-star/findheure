@@ -3537,6 +3537,7 @@
   function render(id, E, o, env) {
     injectCss();
     const sc = SC[id] || SC.winter;
+    if (sc.render) return sc.render(E, o, env);
     // « cover » : on remplit l'écran quitte à rogner les côtés ; « fit » : toute la largeur reste visible (le fond uni complète en haut/bas)
     const vw = Math.max(1, env.vw), vh = Math.max(1, env.vh), fit = sc.fit && vw < vh * 16 / 9, sw = Math.round(fit ? vw : Math.max(vw, vh * 16 / 9)), sh = Math.round(sw * 9 / 16);
     const key = [id, o.bg1, o.bg2, o.bg3, sw, fit ? vh : 0].join('|');
@@ -3554,6 +3555,7 @@
   // aperçu pour les cartes de thèmes : tous les dessins fixes (+ quelques éléments figés) dans une seule image
   function preview(id, o) {
     const sc = SC[id] || SC.winter;
+    if (sc.preview) return sc.preview(o);
     return cached('pv|' + id + '|' + [o.bg1, o.bg2, o.bg3].join(','), () => { const t = tools(null, id, o, 'preview'); sc.layers(t, o); return svg(`0 0 ${W} ${H}`, t.bodies.join('')); });
   }
   const base = (id, o) => (SC[id] && SC[id].base ? SC[id].base(o) : o.bg2 || '#0b0a09');
