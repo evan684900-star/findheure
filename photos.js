@@ -282,6 +282,45 @@ void main(){
     return R.createElement('div', { ref, style: { position: 'absolute', inset: 0, overflow: 'hidden', background: `${cfg.base || '#111'} url("${DIR + cfg.file}") ${fx * 100}% ${fy * 100}% / cover no-repeat` } });
   }
 
+  // vidéo en boucle (la fin se fond dans le début, préparée à l'avance) : image fixe en qualité basse ou mouvement réduit,
+  // en pause quand l'onglet est caché, que la page Thèmes est ouverte ou que le décor est figé ; ralentie pendant l'écriture
+  function VideoBG(props) {
+    const R = window.React, ref = R.useRef(null), cfg = props.cfg;
+    R.useEffect(() => {
+      const host = ref.current, root = host.closest('[data-q]');
+      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || (root && root.getAttribute('data-q') === 'low')) return undefined;
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.poster = DIR + cfg.poster; v.src = DIR + cfg.video;
+      const [fx, fy] = cfg.focus || [0.5, 0.5];
+      v.style.cssText = `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${fx * 100}% ${fy * 100}%;opacity:0;transition:opacity .8s ease`;
+      v.addEventListener('playing', () => { v.style.opacity = 1; }, { once: true });
+      host.appendChild(v);
+      let alive = true;
+      const tick = () => {
+        if (!alive) return;
+        const q = root && root.getAttribute('data-q'), thp = root && root.getAttribute('data-thp') === '1' && !host.closest('[data-thp-page]');
+        const rate = window.__fhRate == null ? 1 : window.__fhRate, stop = document.hidden || thp || rate === 0 || q === 'low';
+        if (stop) { if (!v.paused) v.pause(); }
+        else { const pr = rate < 1 ? 0.5 : 1; if (v.playbackRate !== pr) v.playbackRate = pr; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }
+      };
+      const iv = setInterval(tick, 400); tick();
+      return () => { alive = false; clearInterval(iv); v.pause(); v.removeAttribute('src'); v.load(); v.remove(); };
+    }, [cfg]);
+    const [fx, fy] = cfg.focus || [0.5, 0.5];
+    return R.createElement('div', { ref, style: { position: 'absolute', inset: 0, overflow: 'hidden', background: `${cfg.base || '#111'} url("${DIR + cfg.poster}") ${fx * 100}% ${fy * 100}% / cover no-repeat` } });
+  }
+  const addVideo = (id, cfg) => def(id, {
+    photo: cfg,
+    base: () => cfg.base || '#111',
+    preview: () => `url("${DIR}${cfg.poster.replace('.webp', '-v.webp')}")`,
+    render: (E) => E(VideoBG, { key: 'video-' + id, cfg }),
+    layers: () => [],
+  });
+  addVideo('vd_feu', { video: 'feu.mp4', poster: 'feu.webp', focus: [0.5, 0.6], base: '#050302' });
+  addVideo('vd_neige', { video: 'neige.mp4', poster: 'neige.webp', focus: [0.5, 0.4], base: '#05080c' });
+
   const add = (id, cfg) => def(id, {
     photo: cfg,
     base: () => cfg.base || '#111',
