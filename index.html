@@ -2617,7 +2617,11 @@ class Component extends DCLogic {
     if (window.FH_BETA) {
       this.calI = setInterval(() => this.calTick(), 15000); setTimeout(() => this.calTick(), 1500);
       this.setState({ cord: { ext: true } }); this.cordLeave();
-      const out = (e) => { if ((this.state.cord || {}).open && !(e.target.closest && e.target.closest('[data-cord]'))) this.cordSet(false); };
+      // clic à côté du store ouvert : il se referme, et ce clic ne fait rien d'autre (pas de menu qui s'ouvre en même temps)
+      const out = (e) => { if (!(this.state.cord || {}).open || (e.target.closest && e.target.closest('[data-cord]'))) return;
+        this.cordSet(false); e.stopPropagation(); e.preventDefault();
+        const kill = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; ['click', 'contextmenu', 'pointerup'].forEach(t => window.addEventListener(t, kill, true));
+        setTimeout(() => ['click', 'contextmenu', 'pointerup'].forEach(t => window.removeEventListener(t, kill, true)), 450); };
       window.addEventListener('pointerdown', out, true); this.offs = this.offs || []; this.offs.push(() => { window.removeEventListener('pointerdown', out, true); clearInterval(this.calI); });
     }
     const s = this.state.s;
@@ -3097,7 +3101,7 @@ class Component extends DCLogic {
   // la corde : sortie au survol, rentrée 2 s après ; un clic (ou on tire) déroule le menu des outils
   cordEnter = () => { clearTimeout(this.cordT); if (!(this.state.cord || {}).ext) this.setState(st => ({ cord: { ...(st.cord || {}), ext: true } })); };
   cordLeave = () => { clearTimeout(this.cordT); this.cordT = setTimeout(() => { if (!(this.state.cord || {}).open && !this.cordPull) this.setState(st => ({ cord: { ...(st.cord || {}), ext: false } })); }, 2000); };
-  cordSet = (open) => { this.setState(st => ({ cord: { ...(st.cord || {}), open, drag: false, ext: true } })); if (!open) this.cordLeave(); };
+  cordSet = (open) => { this.setState(st => ({ cord: { ...(st.cord || {}), open, drag: false, ext: true } })); if (!open) this.cordLeave(); this.activity(); };
   cordRef = (el) => { this.cordEl = el; if (el && !this.cordPh) this.cordStart(); };
   // la corde comme un vrai pendule : elle se balance quand la souris la frôle ou quand la barre bouge, rebondit en se déroulant ;
   // sa hauteur suit la barre image par image (elle reste accrochée en haut de l'écran quand la barre est cachée)
@@ -3114,7 +3118,7 @@ class Component extends DCLogic {
       const dt = Math.min(0.033, (t - ph.last) / 1000); ph.last = t; if (dt <= 0) return;
       const c = this.state.cord || {}, open = !!c.open || !!this.cordPull;
       // 1) hauteur : le haut de la corde suit le bas de la barre (même quand elle remonte en se cachant)
-      const bar = this.barEl, b = bar ? bar.getBoundingClientRect().bottom : 64, rest = 64, tgtY = Math.max(b - rest, -(rest - 10));
+      const bar = this.barEl, b = bar && !open ? bar.getBoundingClientRect().bottom : 64, rest = 64, tgtY = Math.max(b - rest, -(rest - 10));
       const ay = ((tgtY - ph.y) / dt - ph.vy) / dt; ph.vy = (tgtY - ph.y) / dt; ph.y = tgtY;
       // 2) longueur : ressort vers la longueur voulue, l'accélération de la barre la fait rebondir un peu
       const Lt = c.ext || open ? 44 : 6;
@@ -3142,7 +3146,7 @@ class Component extends DCLogic {
     e.preventDefault(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
     const open = !!(this.state.cord || {}).open;
     this.cordPull = { y0: e.clientY, t0: performance.now(), open, dy: 0, p: open ? 1 : 0 };
-    this.setState(st => ({ cord: { ...(st.cord || {}), drag: true, ext: true } }));
+    this.activity(); this.setState(st => ({ cord: { ...(st.cord || {}), drag: true, ext: true } }));
     const step = () => { const c = this.cordPull; if (!c) return;
       // garder appuyé déroule petit à petit ; tirer vers le bas (ou le haut pour remonter) va plus vite
       const held = (performance.now() - c.t0) / 1400, amt = Math.min(1, Math.max(held, c.dy / 260));
@@ -4897,7 +4901,7 @@ class Component extends DCLogic {
   activity = () => {
     if (this.state.idle) this.setState({ idle: false });
     clearTimeout(this.idleT);
-    this.idleT = setTimeout(() => { if (!this.state.tab && !this.overBar && this.state.tour == null && !this.state.menu && !this.state.moveMode) this.setState({ idle: true }); }, (this.state.s.hideDelay || 4) * 1000);
+    this.idleT = setTimeout(() => { if (!this.state.tab && !this.overBar && this.state.tour == null && !this.state.menu && !this.state.moveMode && !(this.state.cord || {}).open && !this.cordPull) this.setState({ idle: true }); }, (this.state.s.hideDelay || 4) * 1000);
   };
   barEnter = () => { this.overBar = true; };
   barLeave = () => { this.overBar = false; this.activity(); };
