@@ -14,11 +14,11 @@
 <script src="./vendor/react-dom.production.min.js"></script>
 <!-- décors animés des thèmes -->
 <script>
-// Page de test : findheure/?début (ou ?debut). Les nouveautés en essai ne s'activent qu'ici (window.FH_BETA), le site normal ne change pas.
+// Page de test : findheure/?debug. Les nouveautés en essai ne s'activent qu'ici (window.FH_BETA), le site normal ne change pas.
 (function () {
   let q = ''; try { q = decodeURIComponent(location.search.slice(1)); } catch (e) { q = location.search.slice(1); }
   const keys = q.split('&').map(k => k.split('=')[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
-  window.FH_BETA = keys.includes('debut');
+  window.FH_BETA = keys.includes('debug');
   if (!window.FH_BETA) return;
   document.documentElement.setAttribute('data-beta', '1');
   const pill = () => { const d = document.createElement('div'); d.textContent = '🧪 Page de test';

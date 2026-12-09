@@ -2,7 +2,7 @@
 
 Horloge plein écran personnalisable, en une seule page (`index.html` + `support.js`, décors dans `scenes.js`).
 
-**Page de test** : `findheure/?début` (ou `?debut`). Une pastille « 🧪 Page de test » s’affiche en bas à gauche, et `window.FH_BETA` vaut `true` : les nouveautés en essai ne s’activent que là, le site normal ne change pas.
+**Page de test** : `findheure/?debug`. Une pastille « 🧪 Page de test » s’affiche en bas à gauche, et `window.FH_BETA` vaut `true` : les nouveautés en essai ne s’activent que là, le site normal ne change pas.
 
 **Le principe : on clique sur ce qu’on veut changer.** Un menu s’ouvre là où on a cliqué, comme le clic droit sur Windows (le clic droit marche aussi) :
 - Dans chaque menu, les lignes apparaissent l’une après l’autre, très vite, jusqu’à la fin de la liste.
