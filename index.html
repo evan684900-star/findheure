@@ -690,6 +690,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.46.0', d: '2026-12-09', items: ['Widgets à la taille qu’on veut : la poignée du coin agrandit ou rétrécit librement, le widget garde exactement cette taille et son contenu suit. Petit, Moyen et Grand restent dans son menu pour revenir à une taille standard.|Widgets at any size: the corner handle resizes freely, the widget keeps exactly that size and its content follows. Small, Medium and Large are still in its menu to go back to a standard size.'] },
   { v: '2.45.1', d: '2026-12-09', items: ['Les petits messages (« Chrono affiché sur l’horloge »…) ne cachent plus la barre des widgets : elle monte un instant pour leur laisser la place en dessous.|Small messages (“Stopwatch shown on the clock”…) no longer cover the widget bar: it moves up for a moment to make room below.'] },
   { v: '2.45.0', d: '2026-12-09', items: ['Widgets mieux rangés : à partir de 3, ils se placent tout seuls en deux colonnes de chaque côté de l’heure, et rapetissent juste ce qu’il faut pour tenir. Au 4e ajouté, tout se range (avec « Annuler ») ; « Ranger les widgets » dans le menu du fond.|Tidier widgets: from 3 on, they line up by themselves in two columns on each side of the clock, shrinking just enough to fit. Adding a 4th tidies everything (with “Undo”); “Tidy up widgets” in the background menu.'] },
   { v: '2.44.1', d: '2026-12-09', items: ['Correction : les widgets posés sur l’horloge (minuteur, chrono, sonomètre, devinette, pile ou face) se déplacent de nouveau où on veut en les faisant glisser.|Fix: widgets on the clock (timer, stopwatch, sound meter, riddle, coin) can be dragged anywhere again.'] },
@@ -2189,7 +2190,7 @@ const BASE = {
   pos: 'c', datePos: 'below', gap: 100, msg: 'none', msgText: '', cities: [], progress: false, uiTheme: 'auto', autoHide: true, barHide: 'hide', hideDelay: 4, hideCursor: true,
   weird: 'none', weirdSpeed: 50, gridLit: '#4ade80', gridLine: '#ffffff', gridSize: 56, gridTilt: 52, gridTurn: -16, gridTrail: 50, gridIdle: true, mode: 'clock',
   coinFace: '', coinPile: '', coinSound: true, quality: 'medium', keys: true, decoTap: true, sky: 'auto', clockType: 'digital', anaNums: true, anaMins: false, anaColor: false, anaSec: true,
-  scene: 'winter', autoTheme: false, autoId: '', tmVisual: true, swVisual: true, pinTimer: false, pinSw: false, pinSnd: false, pinRiddle: false, pinCoin: false, pinRand: false, pinLight: false, pinWork: false, pinCd: false, pinCal: false, light: 'green', work: ['silence', 'hand'], cdDate: '', cdTime: '', cdName: '', schoolZone: 'C', randGroup: 4, randNoRep: true, cordMode: 'click', cdUnder: false, pinPos: {}, pinScale: {}, showType: '', showUrl: '', showMedia: '', showPos: null, showSize: 64, sndThr: 65, sndSens: 50, sndBeep: false, alarmSnd: 'chime', alarmVol: 90,
+  scene: 'winter', autoTheme: false, autoId: '', tmVisual: true, swVisual: true, pinTimer: false, pinSw: false, pinSnd: false, pinRiddle: false, pinCoin: false, pinRand: false, pinLight: false, pinWork: false, pinCd: false, pinCal: false, light: 'green', work: ['silence', 'hand'], cdDate: '', cdTime: '', cdName: '', schoolZone: 'C', randGroup: 4, randNoRep: true, cordMode: 'click', cdUnder: false, pinPos: {}, pinScale: {}, pinWH: {}, showType: '', showUrl: '', showMedia: '', showPos: null, showSize: 64, sndThr: 65, sndSens: 50, sndBeep: false, alarmSnd: 'chime', alarmVol: 90,
 };
 // Thème par défaut : Halloween
 const HALLOWEEN = { font: 'Creepster', dateFont: 'Griffy', weight: 400, letterSpacing: 3, color: '#ff7a18', dateColor: '#f1e4ff', dateOpacity: 80, accent: '#a855f7', sepAccent: true, gradText: true, grad1: '#ffc35c', grad2: '#ff4a00', glow: 0, glowColor: '#ff5a00', shadow: 30, anim: 'melt', bgType: 'spooky', bgColor: '#05020a', bg1: '#2a0e45', bg2: '#05020a', bg3: '#ff6a00', vignette: 50, grain: 16 };
@@ -3019,14 +3020,15 @@ class Component extends DCLogic {
   };
   pinRszMove = (e) => {
     const d = this.pinR; if (!d) return;
-    const w = Math.max(d.u * 0.8, Math.min(d.u * 2.4 + d.gap, d.w0 + e.clientX - d.sx)), h = Math.max(d.u * 0.8, Math.min(d.u * 2.4 + d.gap, d.h0 + e.clientY - d.sy));
+    const w = Math.max(d.u * 0.6, Math.min(d.u * 4.6, this.state.vw - d.x0 - 8, d.w0 + e.clientX - d.sx)), h = Math.max(d.u * 0.55, Math.min(d.u * 4, this.state.vh - d.y0 - 8, d.h0 + e.clientY - d.sy));
     this.setState({ pinRsz: { id: d.id, w, h } });
   };
   pinRszUp = () => {
     const d = this.pinR; if (!d) return; this.pinR = null;
     const p = this.state.pinRsz; this.setState({ pinRsz: null }); if (!p) return;
-    const cols = p.w > d.u * 1.5 ? 2 : 1, rows = p.h > d.u * 1.5 ? 2 : 1;
-    this.pinSetSize(d.id, rows === 2 ? 'L' : cols === 2 ? 'M' : 'S');
+    // on garde la taille exacte (ramenée à l'échelle 1), plus la mise en page la plus proche pour le menu
+    const kk = d.u / 158, z = p.h >= d.u * 1.45 ? 'L' : p.w >= d.u * 1.45 ? 'M' : 'S', s = this.state.s;
+    this.setS({ pinWH: { ...(s.pinWH || {}), [d.id]: { w: Math.round(p.w / kk), h: Math.round(p.h / kk) } }, pinSize: { ...(s.pinSize || {}), [d.id]: z } });
   };
   // ---------- page de test (?debug) : corde à tirer, tirage au sort, feu tricolore, consignes, compte à rebours, calendrier ----------
   // listes de prénoms et agenda : gardés dans le navigateur (sur la page de test, à part du site normal)
@@ -3102,7 +3104,7 @@ class Component extends DCLogic {
   cordStart = () => {
     const ph = this.cordPh = { th: 0, w: 0, L: 6, v: 0, y: 0, vy: 0, mx: -1, my: -1, mt: 0, kx: 0, ky: 0, last: performance.now() };
     const onMove = (e) => { const t = performance.now(), dt = Math.max(8, t - ph.mt);
-      if (ph.mt && Math.abs(e.clientX - ph.kx) < 70 && e.clientY > ph.ky - 50 && e.clientY < ph.ky + 40) { const vx = (e.clientX - ph.mx) / dt; ph.w = Math.max(-5, Math.min(5, ph.w + Math.max(-2.5, Math.min(2.5, vx * 2.6)))); }
+      if (ph.mt && Math.abs(e.clientX - ph.kx) < 70 && e.clientY > ph.ky - 50 && e.clientY < ph.ky + 40) { const vx = (e.clientX - ph.mx) / dt; ph.w = Math.max(-0.6, Math.min(0.6, ph.w + Math.max(-0.25, Math.min(0.25, vx * 0.2)))); }
       ph.mx = e.clientX; ph.my = e.clientY; ph.mt = t; };
     window.addEventListener('pointermove', onMove, { passive: true });
     const step = (t) => {
@@ -3117,14 +3119,14 @@ class Component extends DCLogic {
       // 2) longueur : ressort vers la longueur voulue, l'accélération de la barre la fait rebondir un peu
       const Lt = c.ext || open ? 44 : 6;
       ph.v += ((Lt - ph.L) * 180 - ph.v * 14 - Math.max(-3000, Math.min(3000, ay)) * 0.02) * dt; ph.L = Math.max(0, ph.L + ph.v * dt);
-      // 3) balancement : vrai pendule amorti (≈ 0,8 s d'aller-retour), petite brise, à-coup quand la barre bouge
+      // 3) balancement très doux (la corde doit rester facile à attraper) : quand la souris s'approche, elle s'immobilise
+      const near = ph.mt && Math.hypot(ph.mx - ph.kx, ph.my - ph.ky) < 90;
       const lm = (ph.L + 24) / 400;
-      ph.w += (-(9.8 / lm) * Math.sin(ph.th) - ph.w * (open ? 8 : 1.1)) * dt;
-      if (Math.abs(ay) > 600) ph.w += (Math.random() - 0.5) * 0.9 * Math.min(1, Math.abs(ay) / 5000);
-      // un léger courant d'air : la corde ne reste jamais tout à fait immobile
-      ph.w += (Math.sin(t / 1700) * 0.35 + Math.sin(t / 2900 + 1) * 0.25 + (Math.random() - 0.5) * 0.5) * dt * (open ? 0 : 1);
-      if (Math.abs(ph.v) > 60) ph.w += (ph.v > 0 ? 1 : -1) * 0.004 * (ph.th >= 0 ? 1 : -1);
-      ph.th = Math.max(-1, Math.min(1, ph.th + ph.w * dt));
+      ph.w += (-(9.8 / lm) * Math.sin(ph.th) - ph.w * (open || near ? 14 : 2.5)) * dt;
+      if (Math.abs(ay) > 600 && !near) ph.w += (Math.random() - 0.5) * 0.25 * Math.min(1, Math.abs(ay) / 5000);
+      if (!open && !near) ph.w += (Math.sin(t / 2300) * 0.05 + (Math.random() - 0.5) * 0.06) * dt;
+      ph.th = Math.max(-0.3, Math.min(0.3, ph.th + ph.w * dt));
+      if (near) ph.th *= 0.9;
       el.style.transform = `translateY(${ph.y.toFixed(2)}px)`;
       el.style.setProperty('--rope', ph.L.toFixed(2) + 'px');
       el.style.setProperty('--sw', (ph.th * 57.3).toFixed(2) + 'deg');
@@ -3157,7 +3159,7 @@ class Component extends DCLogic {
     if (this.cordEl) this.cordEl.style.setProperty('--p', c.p.toFixed(4));
   };
   betaOpen = (id) => { this.setState({ big: id, cord: { ...(this.state.cord || {}), open: false } }); if (id === 'pa' || id === 'pk') this.holidaysGet(); };
-  pinSetSize = (id, z) => this.setS({ pinSize: { ...(this.state.s.pinSize || {}), [id]: z } });
+  pinSetSize = (id, z) => { const wh = { ...(this.state.s.pinWH || {}) }; delete wh[id]; this.setS({ pinSize: { ...(this.state.s.pinSize || {}), [id]: z }, pinWH: wh }); };
   pinReset = (id) => { const pp = { ...(this.state.s.pinPos || {}) }; delete pp[id]; this.setS({ pinPos: pp }); };
   pinZoom = (id, d) => { const ps = { ...(this.state.s.pinScale || {}) }; ps[id] = Math.round(Math.max(PIN_K[0], Math.min(PIN_K[1], (+ps[id] || 1) + d)) * 100) / 100; this.setS({ pinScale: ps }); };
   setMode = (m) => { if (this.state.s.mode !== m) this.setS({ mode: m }); if (m === 'sound') this.sndStart(); };
@@ -6178,7 +6180,7 @@ class Component extends DCLogic {
       const isFree = (id) => !!(st.pinDrag && st.pinDrag.id === id) || !!pinPos[id];
       const flowIds = PINS.map(x => x[0]).filter(id => !isFree(id)), twoCol = flowIds.length >= 3, colOf = {};
       if (twoCol) {
-        const base = (id) => Math.max(PIN_K[0], Math.min(PIN_K[1], +(s.pinScale || {})[id] || 1)), hOf = (id) => (szOf(id) === 'L' ? 328 : 158) * base(id), wOf = (id) => (szOf(id) === 'S' ? 158 : 328) * base(id);
+        const base = (id) => Math.max(PIN_K[0], Math.min(PIN_K[1], +(s.pinScale || {})[id] || 1)), WH = s.pinWH || {}, hOf = (id) => (WH[id] ? WH[id].h : szOf(id) === 'L' ? 328 : 158) * base(id), wOf = (id) => (WH[id] ? WH[id].w : szOf(id) === 'S' ? 158 : 328) * base(id);
         const cols = [{ h: 0, w: 0, ids: [] }, { h: 0, w: 0, ids: [] }];
         flowIds.forEach(id => { const c = cols[0].h <= cols[1].h ? cols[0] : cols[1]; c.h += hOf(id) + (c.ids.length ? 12 : 0); c.w = Math.max(c.w, wOf(id)); c.ids.push(id); });
         cols.forEach((c, i) => c.ids.forEach(id => { colOf[id] = i; }));
@@ -6194,9 +6196,15 @@ class Component extends DCLogic {
       // une tuile façon widget de téléphone : petit carré, moyen (2 × 1) ou grand carré (2 × 2)
       const tile = (id, icon, title, body, o) => {
         o = o || {};
-        const k = kOf(id), z = szOf(id), U = Math.round(158 * k), G = Math.round(12 * k), pad = Math.round(14 * k);
-        const rs = st.pinRsz && st.pinRsz.id === id ? st.pinRsz : null;
-        const W = rs ? rs.w : z === 'S' ? U : 2 * U + G, H = rs ? rs.h : z === 'L' ? 2 * U + G : U;
+        // taille libre : le widget garde la taille où on l'a lâché ; sa mise en page (petit, large, grand) suit sa forme
+        // et son contenu grandit ou rapetisse avec lui
+        const k0 = kOf(id), U0 = Math.round(158 * k0), G = Math.round(12 * k0);
+        const rs = st.pinRsz && st.pinRsz.id === id ? st.pinRsz : null, wh = (s.pinWH || {})[id];
+        let W, H, z;
+        if (rs || wh) { W = rs ? rs.w : wh.w * k0; H = rs ? rs.h : wh.h * k0; z = H >= 1.45 * U0 ? 'L' : W >= 1.45 * U0 ? 'M' : 'S'; }
+        else { z = szOf(id); W = z === 'S' ? U0 : 2 * U0 + G; H = z === 'L' ? 2 * U0 + G : U0; }
+        const f = rs || wh ? Math.max(0.55, Math.min(3, Math.min(W / (z === 'S' ? U0 : 2 * U0 + G), H / (z === 'L' ? 2 * U0 + G : U0)))) : 1;
+        const k = k0 * f, U = Math.round(158 * k), pad = Math.round(14 * k);
         const drag = st.pinDrag && st.pinDrag.id === id ? st.pinDrag : null, saved = pinPos[id];
         const free = drag || (saved ? { x: saved.x * st.vw, y: saved.y * st.vh } : null);
         const alarm = o.alarm, glow = o.glow;
@@ -6206,7 +6214,7 @@ class Component extends DCLogic {
           E('div', { style: { ...fill, overflow: 'hidden' } }, body(z, k, U, W, H, pad)),
           E('div', { className: 'fh-card-tools', style: { position: 'absolute', top: -12, right: -10, display: 'flex', gap: 4 } },
             o.open ? tb('open', 'open_in_full', L.openFull, o.open) : null, tb('x', 'close', L.unpin, o.close)),
-          E('div', { className: 'fh-card-tools', 'data-rsz': 1, title: L.wResize, onPointerDown: (e) => this.pinRszDown(e, id, U, G), onPointerMove: this.pinRszMove, onPointerUp: this.pinRszUp, onPointerCancel: this.pinRszUp,
+          E('div', { className: 'fh-card-tools', 'data-rsz': 1, title: L.wResize, onPointerDown: (e) => this.pinRszDown(e, id, U0, G), onPointerMove: this.pinRszMove, onPointerUp: this.pinRszUp, onPointerCancel: this.pinRszUp,
             style: { position: 'absolute', right: -9, bottom: -9, width: 26, height: 26, borderRadius: 999, background: ui.panel, border: `1px solid ${ui.border}`, color: ui.fg, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'nwse-resize', touchAction: 'none', boxShadow: '0 4px 14px rgba(0,0,0,.25)' } },
             E('span', { style: { ...ICON, fontSize: 15, transform: 'rotate(90deg)' } }, 'open_in_full')));
       };
