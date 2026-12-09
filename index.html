@@ -94,15 +94,16 @@ a{color:inherit}a:hover{opacity:.8}
 @keyframes fh-bar-fadein{from{opacity:0}}
 @keyframes fh-menu-in{from{opacity:0;transform:scale(.97) translateY(-3px)}to{opacity:1;transform:none}}
 @property --p{syntax:'<number>';inherits:true;initial-value:0}
-.fh-blind.drag{transition:transform .5s cubic-bezier(.5,0,.3,1)!important}
+.fh-blind.drag{transition:none!important}
 .fh-blind-p{clip-path:inset(0 0 calc((1 - var(--p)) * (100% - 0px)) 0 round 16px);opacity:clamp(0,calc(var(--p) * 12),1);pointer-events:none}
 .fh-blind[data-open] .fh-blind-p{pointer-events:auto}
 .fh-blind-it{opacity:clamp(0,calc((var(--p) - var(--d)) * 5),1);transform:translateY(calc((1 - clamp(0,calc((var(--p) - var(--d)) * 4),1)) * -14px)) scale(calc(.55 + .45 * clamp(0,calc((var(--p) - var(--d)) * 3),1)))}
 .fh-blind-it:hover .fh-blind-ic{transform:scale(1.08)}
 .fh-blind-ic{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
-.fh-cord-w{top:calc(var(--ph) * var(--p) + 52px * (1 - var(--p)) - 8px)}
-.fh-cord-r{height:calc(var(--rope) + 8px);transition:height .45s cubic-bezier(.3,1.4,.5,1)}
-.fh-cord-k{top:calc(var(--rope) + 4px);transition:top .45s cubic-bezier(.3,1.4,.5,1)}
+.fh-blind{--rope:6px;--sw:0deg}
+.fh-cord-w{top:calc(var(--ph) * var(--p) + 52px * (1 - var(--p)) - 8px);transform:rotate(var(--sw));transform-origin:0 0}
+.fh-cord-r{height:calc(var(--rope) + 8px)}
+.fh-cord-k{top:calc(var(--rope) + 4px)}
 @keyframes fh-cord{0%,100%{transform:rotate(0)}30%{transform:rotate(5deg)}70%{transform:rotate(-5deg)}}
 [data-q="low"] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 [data-q="low"] .fh-still *{animation-play-state:paused!important}
@@ -689,6 +690,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.44.1', d: '2026-12-09', items: ['Correction : les widgets posés sur l’horloge (minuteur, chrono, sonomètre, devinette, pile ou face) se déplacent de nouveau où on veut en les faisant glisser.|Fix: widgets on the clock (timer, stopwatch, sound meter, riddle, coin) can be dragged anywhere again.'] },
   { v: '2.44.0', d: '2026-12-08', items: ['Deux vidéos de Noël en fond, en boucle sans coupure : un feu de bois qui crépite et la neige qui tombe sous un lampadaire (filtre 📷 Photos & vidéos dans la page Thèmes).|Two Christmas videos as backgrounds, looping seamlessly: a crackling log fire and snow falling under a streetlight (📷 Photos & videos filter on the Themes page).'] },
   { v: '2.43.0', d: '2026-12-07', items: ['Nouveau : 16 thèmes « photos animées » (filtre 📷 Photos dans la page Thèmes). De vraies photos dont certaines parties bougent : feuilles et branches au vent, eau de la rivière et vagues, nuages qui passent, soleil et lune qui brillent, chat et loup qui respirent et clignent des yeux, neige qui tombe ou qui scintille, oiseaux au loin. Chaque photo a sa propre police (16 nouvelles polices) et des couleurs tirées de l’image.|New: 16 “living photo” themes (📷 Photos filter on the Themes page). Real photos where some parts move: leaves and branches in the wind, river water and waves, passing clouds, glowing sun and moon, a cat and a wolf that breathe and blink, falling or sparkling snow, distant birds. Each photo has its own font (16 new fonts) and colours taken from the picture.'] },
   { v: '2.42.3', d: '2026-12-03', items: ['Au coin du feu en Ultra : le mouvement de caméra revient (la pièce suit la souris ou dérive doucement, en vraie 3D), toujours sans étoiles dans la maison. Image 3D plus nette en qualité Haute et Ultra.|By the fireside in Ultra: camera motion is back (the room follows the mouse or drifts gently, in true 3D), still without stars inside the house. Sharper 3D image in High and Ultra quality.'] },
@@ -2982,7 +2984,7 @@ class Component extends DCLogic {
   cardUp = () => { if (!this.cardDrag) return; this.cardDrag = null; const st = this.state, p = st.showDrag; if (p) this.setS({ showPos: { x: p.x / st.vw, y: p.y / st.vh } }); this.setState({ showDrag: null }); };
   // cartes épinglées : glisser pour déplacer, double-clic pour les ranger dans le coin, − / + pour la taille
   pinDown = (e, id) => {
-    if (e.button !== 0 || (e.target.closest && e.target.closest('button,input,[data-rsz],[data-q]'))) return;
+    if (e.button !== 0 || (e.target.closest && e.target.closest('button,input,[data-rsz],[data-q="1"]'))) return;
     const r = e.currentTarget.getBoundingClientRect(); e.preventDefault();
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
     this.pinD = { id, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height, sx: e.clientX, sy: e.clientY, moved: false };
@@ -3092,7 +3094,43 @@ class Component extends DCLogic {
   cordEnter = () => { clearTimeout(this.cordT); if (!(this.state.cord || {}).ext) this.setState(st => ({ cord: { ...(st.cord || {}), ext: true } })); };
   cordLeave = () => { clearTimeout(this.cordT); this.cordT = setTimeout(() => { if (!(this.state.cord || {}).open && !this.cordPull) this.setState(st => ({ cord: { ...(st.cord || {}), ext: false } })); }, 2000); };
   cordSet = (open) => { this.setState(st => ({ cord: { ...(st.cord || {}), open, drag: false, ext: true } })); if (!open) this.cordLeave(); };
-  cordRef = (el) => { this.cordEl = el; };
+  cordRef = (el) => { this.cordEl = el; if (el && !this.cordPh) this.cordStart(); };
+  // la corde comme un vrai pendule : elle se balance quand la souris la frôle ou quand la barre bouge, rebondit en se déroulant ;
+  // sa hauteur suit la barre image par image (elle reste accrochée en haut de l'écran quand la barre est cachée)
+  cordStart = () => {
+    const ph = this.cordPh = { th: 0, w: 0, L: 6, v: 0, y: 0, vy: 0, mx: -1, my: -1, mt: 0, kx: 0, ky: 0, last: performance.now() };
+    const onMove = (e) => { const t = performance.now(), dt = Math.max(8, t - ph.mt);
+      if (ph.mt && Math.abs(e.clientX - ph.kx) < 70 && e.clientY > ph.ky - 50 && e.clientY < ph.ky + 40) { const vx = (e.clientX - ph.mx) / dt; ph.w = Math.max(-5, Math.min(5, ph.w + Math.max(-2.5, Math.min(2.5, vx * 2.6)))); }
+      ph.mx = e.clientX; ph.my = e.clientY; ph.mt = t; };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    const step = (t) => {
+      if (!this.cordEl || !this.cordEl.isConnected) { if (this.cordEl === null) { window.removeEventListener('pointermove', onMove); this.cordPh = null; return; } }
+      this.cordRafP = requestAnimationFrame(step);
+      const el = this.cordEl; if (!el || document.hidden) { ph.last = t; return; }
+      const dt = Math.min(0.033, (t - ph.last) / 1000); ph.last = t; if (dt <= 0) return;
+      const c = this.state.cord || {}, open = !!c.open || !!this.cordPull;
+      // 1) hauteur : le haut de la corde suit le bas de la barre (même quand elle remonte en se cachant)
+      const bar = this.barEl, b = bar ? bar.getBoundingClientRect().bottom : 64, rest = 64, tgtY = Math.max(b - rest, -(rest - 10));
+      const ay = ((tgtY - ph.y) / dt - ph.vy) / dt; ph.vy = (tgtY - ph.y) / dt; ph.y = tgtY;
+      // 2) longueur : ressort vers la longueur voulue, l'accélération de la barre la fait rebondir un peu
+      const Lt = c.ext || open ? 44 : 6;
+      ph.v += ((Lt - ph.L) * 180 - ph.v * 14 - Math.max(-3000, Math.min(3000, ay)) * 0.02) * dt; ph.L = Math.max(0, ph.L + ph.v * dt);
+      // 3) balancement : vrai pendule amorti (≈ 0,8 s d'aller-retour), petite brise, à-coup quand la barre bouge
+      const lm = (ph.L + 24) / 400;
+      ph.w += (-(9.8 / lm) * Math.sin(ph.th) - ph.w * (open ? 8 : 1.1)) * dt;
+      if (Math.abs(ay) > 600) ph.w += (Math.random() - 0.5) * 0.9 * Math.min(1, Math.abs(ay) / 5000);
+      // un léger courant d'air : la corde ne reste jamais tout à fait immobile
+      ph.w += (Math.sin(t / 1700) * 0.35 + Math.sin(t / 2900 + 1) * 0.25 + (Math.random() - 0.5) * 0.5) * dt * (open ? 0 : 1);
+      if (Math.abs(ph.v) > 60) ph.w += (ph.v > 0 ? 1 : -1) * 0.004 * (ph.th >= 0 ? 1 : -1);
+      ph.th = Math.max(-1, Math.min(1, ph.th + ph.w * dt));
+      el.style.transform = `translateY(${ph.y.toFixed(2)}px)`;
+      el.style.setProperty('--rope', ph.L.toFixed(2) + 'px');
+      el.style.setProperty('--sw', (ph.th * 57.3).toFixed(2) + 'deg');
+      // position du rond à l'écran (pour sentir la souris qui le frôle)
+      const r = el.getBoundingClientRect(); ph.kx = r.left + r.width / 2 + Math.sin(ph.th) * (ph.L + 18); ph.ky = r.top + ph.L + 50;
+    };
+    this.cordRafP = requestAnimationFrame(step);
+  };
   barRef = (el) => { this.barEl = el; if (this.barRO) this.barRO.disconnect(); if (el && window.ResizeObserver) { this.barRO = new ResizeObserver(() => { const w = Math.round(el.offsetWidth); if (w && Math.abs(w - (this.state.barW || 0)) > 2) this.setState({ barW: w }); }); this.barRO.observe(el); } };
   cordP = (p) => { const el = this.cordEl; if (el) el.style.setProperty('--p', p.toFixed(4)); };
   cordDown = (e) => {
@@ -6420,7 +6458,7 @@ class Component extends DCLogic {
         const grid = (list, sec) => E('div', { key: 'g' + sec, style: { display: 'grid', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: 100, padding: '0 20px' } }, list.map((it, i) => tileB(it, i, Math.floor(i / cols), sec)));
         const rope = ext ? 44 : 6, knob = 20;
         cordEl = E('div', { key: 'cord', ref: this.cordRef, 'data-menu': 'none', 'data-cord': 1, 'data-open': open ? '' : undefined, className: 'fh-blind' + (c.drag ? ' drag' : ''),
-          style: { '--p': open ? 1 : 0, '--rope': rope + 'px', '--ph': PH + 'px', position: 'absolute', top: 12, left: '50%', width: BW, marginLeft: -BW / 2, height: 0, zIndex: 11, pointerEvents: 'none', transform: up ? 'translateY(-60px)' : 'none', transition: 'transform .5s cubic-bezier(.5,0,.3,1), --p .75s cubic-bezier(.25,1.15,.35,1)' } },
+          style: { '--p': open ? 1 : 0, '--ph': PH + 'px', position: 'absolute', top: 12, left: '50%', width: BW, marginLeft: -BW / 2, height: 0, zIndex: 11, pointerEvents: 'none', transition: '--p .75s cubic-bezier(.25,1.15,.35,1)' } },
           // le store : même allure que la barre, il s'allonge vers le bas
           E('div', { key: 'blind', className: 'fh-blind-p', onPointerDown: (e) => e.stopPropagation(), style: { position: 'absolute', left: 0, top: 0, width: BW, height: PH, boxSizing: 'border-box', paddingTop: 22, borderRadius: 16, background: opaque, border: `1px solid ${ui.border}`, boxShadow: ui.shadow, backdropFilter: 'blur(22px) saturate(1.5)', WebkitBackdropFilter: 'blur(22px) saturate(1.5)', color: ink } },
             grid(modesB, 0),
@@ -6433,7 +6471,7 @@ class Component extends DCLogic {
           E('div', { key: 'cw', className: 'fh-cord-w', style: { position: 'absolute', left: '50%', width: 0 } },
             E('div', { key: 'r', className: 'fh-cord-r', style: { position: 'absolute', left: -1.5, top: 0, width: 3, borderRadius: 2, background: `linear-gradient(90deg, ${hexA(ink, 0.4)}, ${hexA(ink, 0.85)}, ${hexA(ink, 0.4)})` } }),
             E('button', { key: 'k', type: 'button', className: 'fh-btn fh-cord-k', 'aria-label': L.bTools, title: L.bTools + (pull ? ' · ' + L.bPullHint : ''), 'aria-expanded': open, onPointerEnter: this.cordEnter, onPointerLeave: this.cordLeave, onPointerDown: this.cordDown, onPointerMove: this.cordMove, onPointerUp: this.cordUp, onPointerCancel: this.cordUp,
-              style: { position: 'absolute', left: -(knob / 2 + 10), width: knob + 20, height: knob + 26, padding: '0 10px 6px', border: 0, background: 'transparent', cursor: pull ? 'grab' : 'pointer', pointerEvents: 'auto', touchAction: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', animation: ext && !open && !c.drag ? 'fh-cord 2.6s ease-in-out infinite' : 'none', transformOrigin: '50% -40px' } },
+              style: { position: 'absolute', left: -(knob / 2 + 10), width: knob + 20, height: knob + 26, padding: '0 10px 6px', border: 0, background: 'transparent', cursor: pull ? 'grab' : 'pointer', pointerEvents: 'auto', touchAction: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', } },
               // petite bague de métal qui serre la corde, puis le rond
               E('span', { key: 'cap', style: { display: 'block', width: 8, height: 7, borderRadius: '3px 3px 2px 2px', background: `linear-gradient(90deg, ${hexA(ink, 0.5)}, ${hexA(ink, 0.95)}, ${hexA(ink, 0.5)})`, flexShrink: 0 } }),
               E('span', { key: 'b', style: { display: 'block', marginTop: -2, width: knob, height: knob, borderRadius: '50%', flexShrink: 0, background: `radial-gradient(circle at 35% 30%, ${hexA('#ffffff', 0.9)}, ${accUi} 55%, ${hexA(accUi, 0.9)})`, boxShadow: `0 3px 8px rgba(0,0,0,.35), 0 0 0 2px ${hexA(ink, 0.25)}` } }))));
