@@ -55,7 +55,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Griffy&family=Caveat:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add,add_photo_alternate,air,animation,apps,arrow_back,arrow_downward,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,bug_report,calendar_today,campaign,casino,chat,check,check_circle,checklist,chevron_right,close,close_fullscreen,contact_support,content_copy,crop_16_9,crop_din,crop_landscape,crop_portrait,crop_square,delete,description,done_all,download,edit,emoji_symbols,error,event,expand_more,exposure_zero,find_replace,flag,flip_to_front,format_align_center,format_align_justify,format_align_left,format_align_right,format_bold,format_clear,format_color_fill,format_color_text,format_indent_decrease,format_indent_increase,format_ink_highlighter,format_italic,format_line_spacing,format_list_bulleted,format_list_numbered,format_size,format_strikethrough,format_underlined,fullscreen,fullscreen_exit,gradient,grid_view,help,horizontal_rule,hourglass_top,hub,image,insert_page_break,keep,keep_off,landscape,lightbulb,link,mark_chat_unread,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,pause_circle,picture_in_picture_alt,pie_chart,play_arrow,play_circle,print,public,push_pin,quiz,rate_review,redo,remove,reorder,replay,restart_alt,save,schedule,search,send,settings,slow_motion_video,sports_esports,star,sticky_note_2,stop,subscript,superscript,support,swap_horiz,table,text_fields,timer,title,toll,touch_app,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add,add_photo_alternate,air,animation,apps,arrow_back,arrow_downward,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,bug_report,calendar_today,campaign,casino,chat,check,check_circle,checklist,chevron_right,close,close_fullscreen,contact_support,content_copy,crop_16_9,crop_din,crop_landscape,crop_portrait,crop_square,delete,description,done_all,download,edit,emoji_symbols,error,event,expand_more,exposure_zero,find_replace,flag,flip_to_front,format_align_center,format_align_justify,format_align_left,format_align_right,format_bold,format_clear,format_color_fill,format_color_text,format_indent_decrease,format_indent_increase,format_ink_highlighter,format_italic,format_line_spacing,format_list_bulleted,format_list_numbered,format_size,format_strikethrough,format_underlined,front_hand,fullscreen,fullscreen_exit,gradient,grid_view,groups,help,horizontal_rule,hourglass_top,hub,image,insert_page_break,keep,keep_off,landscape,lightbulb,link,mark_chat_unread,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,pause_circle,picture_in_picture_alt,pie_chart,play_arrow,play_circle,print,public,push_pin,quiz,rate_review,redo,remove,reorder,replay,restart_alt,save,schedule,search,send,settings,slow_motion_video,sports_esports,star,sticky_note_2,stop,subscript,superscript,support,swap_horiz,table,text_fields,timer,title,toll,touch_app,traffic,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
 <style>
 html,body{margin:0;height:100%;background:#05020a;overflow:hidden}
 a{color:inherit}a:hover{opacity:.8}
@@ -93,6 +93,17 @@ a{color:inherit}a:hover{opacity:.8}
 @keyframes fh-bar-fadeout{to{opacity:0}}
 @keyframes fh-bar-fadein{from{opacity:0}}
 @keyframes fh-menu-in{from{opacity:0;transform:scale(.97) translateY(-3px)}to{opacity:1;transform:none}}
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+.fh-blind.drag{transition:transform .5s cubic-bezier(.5,0,.3,1)!important}
+.fh-blind-p{clip-path:inset(0 0 calc((1 - var(--p)) * (100% - 0px)) 0 round 16px);opacity:clamp(0,calc(var(--p) * 12),1);pointer-events:none}
+.fh-blind[data-open] .fh-blind-p{pointer-events:auto}
+.fh-blind-it{opacity:clamp(0,calc((var(--p) - var(--d)) * 5),1);transform:translateY(calc((1 - clamp(0,calc((var(--p) - var(--d)) * 4),1)) * -14px)) scale(calc(.55 + .45 * clamp(0,calc((var(--p) - var(--d)) * 3),1)))}
+.fh-blind-it:hover .fh-blind-ic{transform:scale(1.08)}
+.fh-blind-ic{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.fh-cord-w{top:calc(var(--ph) * var(--p) + 52px * (1 - var(--p)) - 8px)}
+.fh-cord-r{height:calc(var(--rope) + 8px);transition:height .45s cubic-bezier(.3,1.4,.5,1)}
+.fh-cord-k{top:calc(var(--rope) + 4px);transition:top .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes fh-cord{0%,100%{transform:rotate(0)}30%{transform:rotate(5deg)}70%{transform:rotate(-5deg)}}
 [data-q="low"] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 [data-q="low"] .fh-still *{animation-play-state:paused!important}
 /* page Thèmes ouverte : le décor derrière ne bouge plus (rien à redessiner sous la page) */
@@ -431,6 +442,8 @@ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 -16px 30px rgba(var(-
   <div style="position: absolute; inset: 0; z-index: 5; pointer-events: none;">{{ picsEl }}</div>
   <div style="position: absolute; inset: 0; z-index: 5; pointer-events: none;">{{ notesEl }}</div>
   <sc-if value="{{ pins.show }}" hint-placeholder-val="{{ false }}">{{ pins.el }}</sc-if>
+  {{ betaEl }}
+  {{ cordEl }}
   <sc-if value="{{ bgPic.show }}" hint-placeholder-val="{{ false }}">{{ bgPic.el }}</sc-if>
 
   <sc-if value="{{ prog.show }}" hint-placeholder-val="{{ false }}">
@@ -441,7 +454,7 @@ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 -16px 30px rgba(var(-
   </sc-if>
 
   <div data-menu="none" style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: min(1180px, calc(100% - 24px)); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 10; color: {{ ui.fg }}; pointer-events: none;">
-    <div onPointerEnter="{{ barEnter }}" onPointerLeave="{{ barLeave }}" style="display: flex; align-items: center; gap: 4px; padding: 6px; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; border-radius: 16px; background: {{ ui.bar }}; border: 1px solid {{ ui.border }}; backdrop-filter: blur(22px) saturate(1.5); box-shadow: {{ ui.shadow }}; pointer-events: {{ chrome.pe }}; transform-origin: 50% 0; animation: {{ chrome.barAnim }};">
+    <div ref="{{ barRef }}" onPointerEnter="{{ barEnter }}" onPointerLeave="{{ barLeave }}" style="display: flex; align-items: center; gap: 4px; padding: 6px; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; border-radius: 16px; background: {{ ui.bar }}; border: 1px solid {{ ui.border }}; backdrop-filter: blur(22px) saturate(1.5); box-shadow: {{ ui.shadow }}; pointer-events: {{ chrome.pe }}; transform-origin: 50% 0; animation: {{ chrome.barAnim }};">
       <div data-tour="modes" style="position: relative; display: flex; gap: 2px; flex-shrink: 0;">
         <div ref="{{ modePillRef }}" style="position: absolute; left: 0; top: 0; width: 0; height: 38px; border-radius: 11px; pointer-events: none; opacity: 0; background: {{ pill.bg }}; box-shadow: {{ pill.ring }};"></div>
         <sc-for list="{{ modes }}" as="m" hint-placeholder-count="5">
@@ -1189,8 +1202,22 @@ const T_RAW = {
   tour4: "Format de l’heure, date, langue, position… et, tout en bas, les réglages avancés.|Time format, date, language, position… and advanced settings at the bottom.|Formato de la hora, fecha, idioma, posición… y abajo, los ajustes avanzados.|Zeitformat, Datum, Sprache, Position … und ganz unten die erweiterten Einstellungen.",
   tour5t: "Besoin d’aide ?|Need help?|¿Necesitas ayuda?|Hilfe gebraucht?",
   tour5: "Ce bouton lance le guide complet, où tu essaies tout toi-même. Bonne classe !|This button starts the full guide, where you try everything yourself. Have a great class!|Este botón inicia la guía completa, donde lo pruebas todo tú. ¡Buena clase!|Dieser Knopf startet die ganze Anleitung, in der du alles selbst ausprobierst. Viel Spaß im Unterricht!",
+  // page de test (?debug)
+  bTools: "Outils de classe|Classroom tools", bRand: "Tirage au sort|Random picker", bLight: "Feu tricolore|Traffic light", bWork: "Consignes|Work symbols", bCd: "Compte à rebours|Countdown", bCal: "Calendrier|Calendar",
+  bPullH: "Dérouler|Unroll", bPullClick: "Clic|Click", bPullHold: "Tirer|Pull", bPullHint: "garde appuyé ou tire vers le bas|hold or pull down", bOpenBig: "Ouvrir en grand|Open large", bPin: "Mettre sur l’horloge|Put on the clock", bEdit: "Modifier|Edit",
+  bDraw: "Tirer au sort|Draw a name", bGroups: "Faire des groupes|Make groups", bGroupOf: "Groupes de|Groups of", bGroup: "Groupe|Group", bNames: "Les prénoms (un par ligne)|Names (one per line)", bNoNames: "Ajoute les prénoms de ta classe|Add your class names", bAddNames: "Ajouter les prénoms|Add names",
+  bLeft: "{n} pas encore tirés|{n} not picked yet", bAgain: "Tout le monde est passé : on recommence|Everyone has been picked: starting over", bNoRepeat: "Chacun passe une fois avant de recommencer|Everyone once before repeating", bListName: "Liste|List", bList: "Liste|List", bNewList: "Nouvelle liste|New list", bDelList: "Supprimer cette liste|Delete this list",
+  bL_red: "Silence|Silence", bL_orange: "On chuchote|Whisper", bL_green: "On peut parler|You can talk",
+  bW_silence: "Silence|Silence", bW_whisper: "Chuchoter|Whisper", bW_hand: "Lever la main|Raise your hand", bW_listen: "Écouter|Listen", bW_alone: "Seul|On your own", bW_pair: "À deux|In pairs", bW_group: "En groupe|In groups", bW_write: "Écrire|Write", bW_read: "Lire|Read", bW_tidy: "Ranger|Tidy up", bWorkHint: "Choisis jusqu’à 4 consignes|Pick up to 4 symbols",
+  bCdNone: "Choisis une date|Pick a date", bCdBefore: "avant|until", bCdDays: "jours|days", bCdToday: "C’est le jour ! 🎉|It’s today! 🎉", bCdQuick: "Raccourcis|Shortcuts", bCdNext: "Prochaines vacances|Next holidays", bCdXmas: "Noël|Christmas", bCdXmasN: "Noël|Christmas", bCdNY: "Nouvel An|New Year", bCdNYN: "le Nouvel An|New Year", bCdSummer: "Grandes vacances|Summer holidays", bCdSummerN: "les grandes vacances|the summer holidays", bCdMine: "Ma date|My date", bCdNamePh: "Ex. : la sortie au musée|E.g. the museum trip", bZone: "Zone|Zone",
+  bCalAdd: "Ajouter|Add", bCalNew: "Nouvel événement|New event", bCalTitle: "Titre (ex. : contrôle de maths)|Title (e.g. maths test)", bCalRem: "Rappel|Reminder", bCalNone: "Pas de rappel|No reminder", bCalAt: "À l’heure|At the time", bCalBefore: "{n} min avant|{n} min before", bCal1h: "1 h avant|1 h before", bCalEve: "La veille|The day before", bCalToday: "Aujourd’hui|Today", bCalNoEv: "Rien de prévu|Nothing planned", bCalSoon: "Bientôt : Google Agenda|Coming soon: Google Calendar", bCalHoliday: "Vacances|Holidays", bCalAllDay: "Toute la journée|All day", bCalDel: "Supprimer|Delete",
+  bF_ny: "Jour de l’an|New Year’s Day", bF_easter: "Lundi de Pâques|Easter Monday", bF_may1: "Fête du Travail|Labour Day", bF_may8: "8 Mai 1945|Victory Day", bF_asc: "Ascension|Ascension", bF_pent: "Lundi de Pentecôte|Whit Monday", bF_jul14: "Fête nationale|Bastille Day", bF_aug15: "Assomption|Assumption", bF_nov1: "Toussaint|All Saints’ Day", bF_nov11: "Armistice|Armistice Day", bF_xmas: "Noël|Christmas",
 };
 const T = {}; for (const k in T_RAW) T[k] = four(T_RAW[k]);
+// vacances scolaires 2026-2027 (calendrier officiel), au cas où le site de l'Éducation nationale ne répond pas : [nom, début, rentrée] par zone
+const HOL_FALLBACK = [['Vacances de la Toussaint', 'ABC', '2026-10-17', '2026-11-02'], ['Vacances de Noël', 'ABC', '2026-12-19', '2027-01-04'], ['Vacances d\'Hiver', 'A', '2027-02-13', '2027-03-01'], ['Vacances d\'Hiver', 'B', '2027-02-20', '2027-03-08'], ['Vacances d\'Hiver', 'C', '2027-02-06', '2027-02-22'],
+  ['Vacances de Printemps', 'A', '2027-04-10', '2027-04-26'], ['Vacances de Printemps', 'B', '2027-04-17', '2027-05-03'], ['Vacances de Printemps', 'C', '2027-04-03', '2027-04-19'], ['Vacances d\'Été', 'ABC', '2027-07-03', '2027-09-01']]
+  .flatMap(([n, zs, a, b]) => zs.split('').map(z => ({ n, z, a: a + 'T00:00', b: b + 'T00:00' })));
 
 const FALLBACK = { modern: 'system-ui, sans-serif', elegant: 'Georgia, serif', poster: 'Impact, sans-serif', future: 'system-ui, sans-serif', retro: 'system-ui, sans-serif', pixel: 'ui-monospace, monospace', fun: 'system-ui, sans-serif', script: 'cursive', spooky: 'fantasy, cursive' };
 const FONTS = [
@@ -2157,7 +2184,7 @@ const BASE = {
   pos: 'c', datePos: 'below', gap: 100, msg: 'none', msgText: '', cities: [], progress: false, uiTheme: 'auto', autoHide: true, barHide: 'hide', hideDelay: 4, hideCursor: true,
   weird: 'none', weirdSpeed: 50, gridLit: '#4ade80', gridLine: '#ffffff', gridSize: 56, gridTilt: 52, gridTurn: -16, gridTrail: 50, gridIdle: true, mode: 'clock',
   coinFace: '', coinPile: '', coinSound: true, quality: 'medium', keys: true, decoTap: true, sky: 'auto', clockType: 'digital', anaNums: true, anaMins: false, anaColor: false, anaSec: true,
-  scene: 'winter', autoTheme: false, autoId: '', tmVisual: true, swVisual: true, pinTimer: false, pinSw: false, pinSnd: false, pinRiddle: false, pinCoin: false, pinPos: {}, pinScale: {}, showType: '', showUrl: '', showMedia: '', showPos: null, showSize: 64, sndThr: 65, sndSens: 50, sndBeep: false, alarmSnd: 'chime', alarmVol: 90,
+  scene: 'winter', autoTheme: false, autoId: '', tmVisual: true, swVisual: true, pinTimer: false, pinSw: false, pinSnd: false, pinRiddle: false, pinCoin: false, pinRand: false, pinLight: false, pinWork: false, pinCd: false, pinCal: false, light: 'green', work: ['silence', 'hand'], cdDate: '', cdTime: '', cdName: '', schoolZone: 'C', randGroup: 4, randNoRep: true, cordMode: 'click', pinPos: {}, pinScale: {}, showType: '', showUrl: '', showMedia: '', showPos: null, showSize: 64, sndThr: 65, sndSens: 50, sndBeep: false, alarmSnd: 'chime', alarmVol: 90,
 };
 // Thème par défaut : Halloween
 const HALLOWEEN = { font: 'Creepster', dateFont: 'Griffy', weight: 400, letterSpacing: 3, color: '#ff7a18', dateColor: '#f1e4ff', dateOpacity: 80, accent: '#a855f7', sepAccent: true, gradText: true, grad1: '#ffc35c', grad2: '#ff4a00', glow: 0, glowColor: '#ff5a00', shadow: 30, anim: 'melt', bgType: 'spooky', bgColor: '#05020a', bg1: '#2a0e45', bg2: '#05020a', bg3: '#ff6a00', vignette: 50, grain: 16 };
@@ -2580,6 +2607,13 @@ class Component extends DCLogic {
 
   newsOpen = () => { this.closeMenu(); this.setState({ news: NEWS }); };
   componentDidMount() {
+    // page de test : rappels de l'agenda, corde qui rentre au bout de 2 s, clic à côté du menu de la corde pour le fermer
+    if (window.FH_BETA) {
+      this.calI = setInterval(() => this.calTick(), 15000); setTimeout(() => this.calTick(), 1500);
+      this.setState({ cord: { ext: true } }); this.cordLeave();
+      const out = (e) => { if ((this.state.cord || {}).open && !(e.target.closest && e.target.closest('[data-cord]'))) this.cordSet(false); };
+      window.addEventListener('pointerdown', out, true); this.offs = this.offs || []; this.offs.push(() => { window.removeEventListener('pointerdown', out, true); clearInterval(this.calI); });
+    }
     const s = this.state.s;
     this.ensureFonts([s.font, s.dateFont]);
     this.warmT = setTimeout(() => (window.requestIdleCallback || setTimeout)(this.warmThemes), 1000);
@@ -2989,6 +3023,99 @@ class Component extends DCLogic {
     const cols = p.w > d.u * 1.5 ? 2 : 1, rows = p.h > d.u * 1.5 ? 2 : 1;
     this.pinSetSize(d.id, rows === 2 ? 'L' : cols === 2 ? 'M' : 'S');
   };
+  // ---------- page de test (?debug) : corde à tirer, tirage au sort, feu tricolore, consignes, compte à rebours, calendrier ----------
+  // listes de prénoms et agenda : gardés dans le navigateur (sur la page de test, à part du site normal)
+  randData = () => { const d = loadJSON('findheure:classes:v1', null); return d && Array.isArray(d.lists) && d.lists.length ? d : { lists: [{ id: 'c1', name: '', names: [] }], cur: 'c1' }; };
+  randSave = (d) => { try { localStorage.setItem('findheure:classes:v1', JSON.stringify(d)); } catch (e) {} this.setState(st => ({ randV: (st.randV || 0) + 1 })); };
+  randList = () => { const d = this.randData(); return d.lists.find(x => x.id === d.cur) || d.lists[0]; };
+  randSetNames = (txt) => { const d = this.randData(), l = d.lists.find(x => x.id === d.cur) || d.lists[0]; l.names = String(txt).split(/\n|,|;/).map(x => x.trim()).filter(Boolean).slice(0, 200); l.raw = txt; this.randSave(d); this.setState({ rand: { ...(this.state.rand || {}), used: [], groups: null, pick: null } }); };
+  randSetName = (name) => { const d = this.randData(), l = d.lists.find(x => x.id === d.cur) || d.lists[0]; l.name = String(name).slice(0, 40); this.randSave(d); };
+  randUse = (id) => { const d = this.randData(); d.cur = id; this.randSave(d); this.setState({ rand: { used: [], groups: null, pick: null } }); };
+  randNew = () => { const d = this.randData(), id = 'c' + Date.now().toString(36); d.lists.push({ id, name: '', names: [] }); d.cur = id; this.randSave(d); this.setState({ rand: { used: [], groups: null, pick: null } }); };
+  randDel = () => { const d = this.randData(); if (d.lists.length < 2) { d.lists = [{ id: 'c1', name: '', names: [] }]; d.cur = 'c1'; } else { d.lists = d.lists.filter(x => x.id !== d.cur); d.cur = d.lists[0].id; } this.randSave(d); this.setState({ rand: { used: [], groups: null, pick: null } }); };
+  rnd = (n) => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
+  randDraw = () => {
+    const names = this.randList().names, r = this.state.rand || {};
+    if (!names.length || r.spin) return;
+    const noRep = this.state.s.randNoRep !== false;
+    let used = (r.used || []).filter(n => names.includes(n)), pool = noRep ? names.filter(n => !used.includes(n)) : names, again = false;
+    if (!pool.length) { used = []; pool = names; again = true; }
+    const pick = pool[this.rnd(pool.length)];
+    this.setState({ rand: { ...r, spin: true, flash: names[this.rnd(names.length)], groups: null, again } });
+    let n = 0; clearInterval(this.randI);
+    this.randI = setInterval(() => { n++; if (n < 16) { this.setState(st => ({ rand: { ...st.rand, flash: names[this.rnd(names.length)] } })); return; }
+      clearInterval(this.randI); this.setState(st => ({ rand: { ...st.rand, spin: false, flash: null, pick, used: noRep ? [...used, pick] : used, n: (st.rand.n || 0) + 1 } })); }, 70);
+  };
+  randGroups = () => {
+    const names = this.randList().names.slice(); if (!names.length) return;
+    for (let i = names.length - 1; i > 0; i--) { const j = this.rnd(i + 1); [names[i], names[j]] = [names[j], names[i]]; }
+    const size = Math.max(2, Math.min(10, this.state.s.randGroup || 4)), k = Math.max(1, Math.round(names.length / size)), groups = Array.from({ length: k }, () => []);
+    names.forEach((x, i) => groups[i % k].push(x));
+    this.setState({ rand: { ...(this.state.rand || {}), groups, pick: null, gn: ((this.state.rand || {}).gn || 0) + 1 } });
+  };
+  // vacances scolaires (calendrier officiel de l'Éducation nationale), gardées une semaine dans le navigateur
+  holidaysGet = () => {
+    const c = loadJSON('findheure:vacances:v1', null);
+    if (c && Date.now() - c.t < 7 * 864e5) { if (!this.hol) this.hol = c.list; return this.hol; }
+    if (!this.holBusy) {
+      this.holBusy = true;
+      const y = new Date().getFullYear(), m = new Date().getMonth(), y0 = m >= 7 ? y : y - 1, yrs = [`${y0}-${y0 + 1}`, `${y0 + 1}-${y0 + 2}`];
+      const url = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/records?limit=100&select=description,start_date,end_date,zones&where=' + encodeURIComponent(`annee_scolaire in (${yrs.map(x => '"' + x + '"').join(',')}) and zones in ("Zone A","Zone B","Zone C")`);
+      fetch(url).then(r => r.json()).then(j => {
+        const seen = {}, list = [];
+        (j.results || []).forEach(r => { const z = (r.zones || '').slice(-1), k = r.description + z + r.start_date; if (seen[k] || !/^Vacances/.test(r.description)) return; seen[k] = 1; list.push({ n: r.description, z, a: r.start_date, b: r.end_date }); });
+        list.sort((p, q) => p.a < q.a ? -1 : 1);
+        this.hol = list; try { localStorage.setItem('findheure:vacances:v1', JSON.stringify({ t: Date.now(), list })); } catch (e) {}
+        this.holBusy = false; this.setState(st => ({ randV: (st.randV || 0) + 1 }));
+      }).catch(() => { this.holBusy = false; });
+    }
+    return this.hol || (c && c.list) || HOL_FALLBACK;
+  };
+  // les dates de l'API sont la veille à 23 h ou 22 h (heure de Paris = minuit) : on prend le jour local
+  holDay = (iso) => { const d = new Date(iso); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (d.getHours() >= 12 ? 1 : 0)); };
+  // agenda : événements avec rappel (petite carte en bas à droite + la sonnerie choisie)
+  calData = () => { const a = loadJSON('findheure:agenda:v1', []); return Array.isArray(a) ? a : []; };
+  calSave = (a) => { try { localStorage.setItem('findheure:agenda:v1', JSON.stringify(a)); } catch (e) {} this.setState(st => ({ randV: (st.randV || 0) + 1 })); };
+  calAdd = (ev) => { const a = this.calData(); a.push({ id: 'e' + Date.now().toString(36) + this.rnd(1000), ...ev }); a.sort((p, q) => (p.date + (p.time || '')) < (q.date + (q.time || '')) ? -1 : 1); this.calSave(a); };
+  calDel = (id) => this.calSave(this.calData().filter(x => x.id !== id));
+  calWhen = (ev) => { const [y, m, d] = ev.date.split('-').map(Number), [h, mi] = (ev.time || '08:00').split(':').map(Number); return new Date(y, m - 1, d, h, mi); };
+  calTick = () => {
+    const now = Date.now(), a = this.calData(); let changed = false; const fresh = [];
+    a.forEach(ev => { if (ev.rem == null || ev.rem < 0 || ev.done) return; const t = this.calWhen(ev).getTime() - ev.rem * 60000; if (now >= t) { ev.done = true; changed = true; if (now - t < 6 * 3600000) fresh.push(ev); } });
+    if (!changed) return;
+    this.calSave(a);
+    if (fresh.length) { this.setState(st => ({ notifs: [...(st.notifs || []), ...fresh.map(e => ({ id: e.id + now, ev: e }))].slice(-4) })); try { this.testAlarm(true); } catch (e) {} }
+  };
+  notifClose = (id) => this.setState(st => ({ notifs: (st.notifs || []).filter(x => x.id !== id) }));
+  // la corde : sortie au survol, rentrée 2 s après ; un clic (ou on tire) déroule le menu des outils
+  cordEnter = () => { clearTimeout(this.cordT); if (!(this.state.cord || {}).ext) this.setState(st => ({ cord: { ...(st.cord || {}), ext: true } })); };
+  cordLeave = () => { clearTimeout(this.cordT); this.cordT = setTimeout(() => { if (!(this.state.cord || {}).open && !this.cordPull) this.setState(st => ({ cord: { ...(st.cord || {}), ext: false } })); }, 2000); };
+  cordSet = (open) => { this.setState(st => ({ cord: { ...(st.cord || {}), open, drag: false, ext: true } })); if (!open) this.cordLeave(); };
+  cordRef = (el) => { this.cordEl = el; };
+  barRef = (el) => { this.barEl = el; if (this.barRO) this.barRO.disconnect(); if (el && window.ResizeObserver) { this.barRO = new ResizeObserver(() => { const w = Math.round(el.offsetWidth); if (w && Math.abs(w - (this.state.barW || 0)) > 2) this.setState({ barW: w }); }); this.barRO.observe(el); } };
+  cordP = (p) => { const el = this.cordEl; if (el) el.style.setProperty('--p', p.toFixed(4)); };
+  cordDown = (e) => {
+    if (this.state.s.cordMode !== 'pull') return;
+    e.preventDefault(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
+    const open = !!(this.state.cord || {}).open;
+    this.cordPull = { y0: e.clientY, t0: performance.now(), open, dy: 0, p: open ? 1 : 0 };
+    this.setState(st => ({ cord: { ...(st.cord || {}), drag: true, ext: true } }));
+    const step = () => { const c = this.cordPull; if (!c) return;
+      // garder appuyé déroule petit à petit ; tirer vers le bas (ou le haut pour remonter) va plus vite
+      const held = (performance.now() - c.t0) / 1400, amt = Math.min(1, Math.max(held, c.dy / 260));
+      c.p = c.open ? 1 - amt : amt; this.cordP(c.p); this.cordRaf = requestAnimationFrame(step); };
+    this.cordRaf = requestAnimationFrame(step);
+  };
+  cordMove = (e) => { const c = this.cordPull; if (c) c.dy = Math.max(0, c.open ? c.y0 - e.clientY : e.clientY - c.y0); };
+  cordUp = () => {
+    if (this.state.s.cordMode !== 'pull') { this.cordSet(!(this.state.cord || {}).open); return; }
+    const c = this.cordPull; this.cordPull = null; cancelAnimationFrame(this.cordRaf); if (!c) return;
+    const want = c.open ? c.p > 0.6 : c.p > 0.4;
+    // on relâche : le store finit sa course tout seul, en douceur
+    this.setState(st => ({ cord: { ...(st.cord || {}), drag: false } }), () => { if (this.cordEl) this.cordEl.style.removeProperty('--p'); this.cordSet(want); });
+    if (this.cordEl) this.cordEl.style.setProperty('--p', c.p.toFixed(4));
+  };
+  betaOpen = (id) => { this.setState({ big: id, cord: { ...(this.state.cord || {}), open: false } }); if (id === 'pa' || id === 'pk') this.holidaysGet(); };
   pinSetSize = (id, z) => this.setS({ pinSize: { ...(this.state.s.pinSize || {}), [id]: z } });
   pinReset = (id) => { const pp = { ...(this.state.s.pinPos || {}) }; delete pp[id]; this.setS({ pinPos: pp }); };
   pinZoom = (id, d) => { const ps = { ...(this.state.s.pinScale || {}) }; ps[id] = Math.round(Math.max(PIN_K[0], Math.min(PIN_K[1], (+ps[id] || 1) + d)) * 100) / 100; this.setS({ pinScale: ps }); };
@@ -3123,7 +3250,7 @@ class Component extends DCLogic {
     else { const sc = document.createElement('script'); sc.src = './docs.js'; sc.onload = go; sc.onerror = () => { this.toast(this.L().gRLoadErr); this.setState({ docs: false }); }; document.head.appendChild(sc); }
   };
   coinPinFlip = () => { if (this.state.pinCoinBusy) return; this.setState({ pinCoinBusy: true, pinCoinRes: null }); setTimeout(() => { const r = Math.random() < 0.5 ? 'face' : 'pile', n = { pile: 0, face: 0, ...(this.state.pinCoinN || {}) }; n[r]++; this.setState({ pinCoinBusy: false, pinCoinRes: r, pinCoinN: n }); }, 900); };
-  dockToggle = (k) => { const L = this.L(), on = !this.state.s[k]; if (!on) { const id = { pinTimer: 'pt', pinSw: 'ps', pinSnd: 'pn', pinRiddle: 'pr', pinCoin: 'pc' }[k]; if (this.state.pinOut === id) return; this.setState({ pinOut: id }); clearTimeout(this.pinOutT); this.pinOutT = setTimeout(() => { this.setState({ pinOut: null }); this.setS({ [k]: false }); }, 260); return; } this.setS({ [k]: on }); if (on) this.toast({ pinTimer: L.pinnedT, pinSw: L.pinnedS, pinSnd: L.pinnedSnd, pinCoin: L.wCoin, pinRiddle: L.gRPinned }[k]); if (k === 'pinRiddle' && on) this.rDayEnsure(this.gameLang()); if (k === 'pinSnd' && on) this.sndStart(); };
+  dockToggle = (k) => { const L = this.L(), on = !this.state.s[k]; if (!on) { const id = { pinTimer: 'pt', pinSw: 'ps', pinSnd: 'pn', pinRiddle: 'pr', pinCoin: 'pc', pinRand: 'pd', pinLight: 'pl', pinWork: 'pw', pinCd: 'pk', pinCal: 'pa' }[k]; if (this.state.pinOut === id) return; this.setState({ pinOut: id }); clearTimeout(this.pinOutT); this.pinOutT = setTimeout(() => { this.setState({ pinOut: null }); this.setS({ [k]: false }); }, 260); return; } this.setS({ [k]: on }); if (on) this.toast({ pinTimer: L.pinnedT, pinSw: L.pinnedS, pinSnd: L.pinnedSnd, pinCoin: L.wCoin, pinRiddle: L.gRPinned, pinRand: L.bRand, pinLight: L.bLight, pinWork: L.bWork, pinCd: L.bCd, pinCal: L.bCal }[k]); if (k === 'pinRiddle' && on) this.rDayEnsure(this.gameLang()); if (k === 'pinSnd' && on) this.sndStart(); };
 
   // ---------- menus comme le clic droit de Windows : sur l'heure, la date, le fond, une note, une image, une carte ----------
   menuEls = [];
@@ -5890,6 +6017,7 @@ class Component extends DCLogic {
         tog('autoHide', L.autoHide);
         if (s.autoHide) { seg('barHide', L.barHide, [['hide', L.bh_hide], ['icons', L.bh_icons]]); rng('hideDelay', L.hideDelay, 2, 20, 1, v => v + ' s'); }
         tog('hideCursor', L.hideCursor);
+        if (window.FH_BETA) seg('cordMode', L.bTools + ' · ' + L.bPullH, [['click', L.bPullClick], ['pull', L.bPullHold]]);
         H(L.hQuality);
         seg('quality', L.quality, QUALITIES.map(k => [k, L['q_' + k]]), { span: '1 / -1' });
         add({ label: L['qi_' + (s.quality || 'medium')], span: '1 / -1' });
@@ -5969,15 +6097,37 @@ class Component extends DCLogic {
       toolsEl = E('div', { style: { display: 'flex', flexDirection: 'column', alignItems: P[1], marginTop: Math.round(dPx * 0.9) + 'px', padding: '.9em 1.1em', borderRadius: Math.round(bfs * 1.6), background: glassDark ? 'rgba(16,14,20,.72)' : 'rgba(255,255,255,.9)', border: `1px solid ${glassDark ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.1)'}`, boxShadow: '0 14px 40px rgba(0,0,0,.18)', fontSize: bfs + 'px' } }, parts);
     }
 
+    // ---------- page de test : outils communs (cartes, grande vue, corde) ----------
+    const BETA = !!window.FH_BETA;
+    const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const fmtD = (d, o) => { const t = new Intl.DateTimeFormat(uiLoc, o).format(d); return t.charAt(0).toUpperCase() + t.slice(1); };
+    const WORK = [['silence', '🤫'], ['whisper', '🔉'], ['hand', '✋'], ['listen', '👂'], ['alone', '🧍'], ['pair', '👫'], ['group', '👥'], ['write', '✏️'], ['read', '📖'], ['tidy', '🧹']];
+    const LIGHTS = [['red', '#ef4444'], ['orange', '#f59e0b'], ['green', '#22c55e']];
+    // jours fériés (France)
+    const feries = (y) => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 19 * l) / 433), mo = Math.floor((h + l - 7 * m + 90) / 25), da = (h + l - 7 * m + 33 * mo + 19) % 32;
+      const ea = new Date(y, mo - 1, da), add = (n) => ymd(new Date(y, mo - 1, da + n));
+      return { [`${y}-01-01`]: L.bF_ny, [add(1)]: L.bF_easter, [`${y}-05-01`]: L.bF_may1, [`${y}-05-08`]: L.bF_may8, [add(39)]: L.bF_asc, [add(50)]: L.bF_pent, [`${y}-07-14`]: L.bF_jul14, [`${y}-08-15`]: L.bF_aug15, [`${y}-11-01`]: L.bF_nov1, [`${y}-11-11`]: L.bF_nov11, [`${y}-12-25`]: L.bF_xmas, _e: ea }; };
+    const ferie = (d) => feries(d.getFullYear())[ymd(d)] || '';
+    const holList = BETA && (s.pinCd || s.pinCal || st.big === 'pa' || st.big === 'pk') ? this.holidaysGet() : [];
+    const schZone = s.schoolZone || 'C';
+    const holOn = (d) => { const t = d.getTime(); const h = holList.find(x => x.z === schZone && t >= this.holDay(x.a).getTime() && t < this.holDay(x.b).getTime()); return h ? h.n : ''; };
+    // le compte à rebours : une date choisie, ou par défaut les prochaines vacances de la zone
+    const cdNow = () => {
+      const now = new Date();
+      if (s.cdDate) { const [y, m, d] = s.cdDate.split('-').map(Number), [hh, mm] = (s.cdTime || '00:00').split(':').map(Number); return { t: new Date(y, m - 1, d, hh, mm), name: s.cdName || '' }; }
+      const nx = holList.find(x => x.z === schZone && this.holDay(x.a) > now);
+      return nx ? { t: this.holDay(nx.a), name: nx.n.replace(/^Vacances/, li === 0 ? 'les vacances' : 'Vacances') } : null;
+    };
+    const cdParts = (c) => { const ms = c.t.getTime() - now.getTime(); if (ms <= 0) return { done: true }; const days = Math.ceil((new Date(c.t.getFullYear(), c.t.getMonth(), c.t.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5); return { ms, days, hms: hms(ms, true, true).join(':') }; };
     // minuteur / chrono / sonomètre épinglés : cartes déplaçables et redimensionnables sur l'écran de l'heure
     let pinsEl = null;
-    if (pinView(mode) && (s.pinTimer || s.pinSw || s.pinSnd || s.pinRiddle || s.pinCoin)) {
+    if (pinView(mode) && (s.pinTimer || s.pinSw || s.pinSnd || s.pinRiddle || s.pinCoin || (BETA && (s.pinRand || s.pinLight || s.pinWork || s.pinCd || s.pinCal)))) {
       const ink = ui.fg, acc = s.accent, accInk = bestInk(acc), ff = stack(f);
       const pinPos = s.pinPos || {}, kOf = (id) => Math.max(PIN_K[0], Math.min(PIN_K[1], +(s.pinScale || {})[id] || 1));
       const right = !/r$/.test(s.pos), top = s.pos[0] === 'b';
       const ib = (key, icon, title, onClick, primary, k, big) => E('button', { key, type: 'button', className: 'fh-btn fh-wb', title, 'aria-label': title, onClick, style: { width: Math.round((big ? 44 : 34) * k), height: Math.round((big ? 44 : 34) * k), padding: 0, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: primary ? 0 : `1px solid ${ui.border}`, background: primary ? acc : 'transparent', color: primary ? accInk : ui.fg2, cursor: 'pointer' } }, E('span', { style: { ...ICON, fontSize: Math.round((big ? 24 : 19) * k) } }, icon));
       const tb = (key, icon, title, onClick) => E('button', { key, type: 'button', className: 'fh-btn', title, 'aria-label': title, onClick, style: { width: 28, height: 28, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: `1px solid ${ui.border}`, background: ui.panel, color: ui.fg, cursor: 'pointer', boxShadow: '0 4px 14px rgba(0,0,0,.25)' } }, E('span', { style: { ...ICON, fontSize: 16 } }, icon));
-      const DEF_SZ = { pt: 'M', ps: 'M', pn: 'S', pr: 'M', pc: 'S' };
+      const DEF_SZ = { pt: 'M', ps: 'M', pn: 'S', pr: 'M', pc: 'S', pd: 'M', pl: 'S', pw: 'M', pk: 'M', pa: 'M' };
       const szOf = (id) => ({ S: 1, M: 1, L: 1 })[(s.pinSize || {})[id]] ? s.pinSize[id] : DEF_SZ[id];
       const row = (kids, extra) => E('div', { style: { display: 'flex', alignItems: 'center', gap: 6, ...extra } }, kids);
       const fill = { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' };
@@ -6072,8 +6222,220 @@ class Component extends DCLogic {
           return [coin(130 * k), r(42 * k), cnt(k), row([ib('go', 'casino', L.coinFlip, this.coinPinFlip, true, k, true)], { key: 'g', justifyContent: 'center', marginTop: 14 * k })];
         }, { close: unpin('pinCoin') }));
       }
+      // ---- page de test : les nouveaux outils en cartes ----
+      if (BETA && s.pinRand) {
+        const lst = this.randList(), r = st.rand || {}, names = lst.names, noRep = s.randNoRep !== false;
+        const left = noRep ? names.filter(n => !(r.used || []).includes(n)).length : names.length;
+        const shown = r.spin ? r.flash : r.pick;
+        const nm = (px, extra) => E('div', { key: 'nm', 'data-g': 'randnm', style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round(px)}px/1.1 ${ff}`, textAlign: 'center', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', opacity: r.spin ? 0.7 : 1, animation: !r.spin && r.pick ? 'fh-tabpop .5s cubic-bezier(.3,1.5,.5,1) both' : 'none', ...extra } }, shown || '?');
+        const empty = (k) => [small(L.bNoNames, 13 * k, { key: 'e', whiteSpace: 'normal', textAlign: 'center', color: ink }), row([ib('add', 'add', L.bAddNames, () => this.betaOpen('pd'), true, k)], { key: 'b', justifyContent: 'center', marginTop: 8 * k })];
+        cards.push(tile('pd', 'casino', L.bRand, (z, k) => {
+          if (!names.length) return empty(k);
+          const go = ib('go', 'casino', L.bDraw, this.randDraw, true, k, z === 'L');
+          if (z === 'S') return [nm(26 * k), row([go], { key: 'g', justifyContent: 'center', marginTop: 8 * k })];
+          const info = small(r.again && !r.spin ? L.bAgain : L.bLeft.replace('{n}', left), 12 * k, { key: 'i', textAlign: 'center', marginTop: 4 * k });
+          if (z === 'M') return [nm(40 * k), info, row([go, ib('gr', 'groups', L.bGroups, () => { this.randGroups(); this.betaOpen('pd'); }, false, k)], { key: 'g', justifyContent: 'center', gap: 8 * k, marginTop: 8 * k })];
+          return [nm(52 * k, { marginTop: 'auto' }), info, E('div', { key: 'sp', style: { flex: 1 } }), row([go, ib('gr', 'groups', L.bGroups, () => { this.randGroups(); this.betaOpen('pd'); }, false, k, true)], { key: 'g', justifyContent: 'center', gap: 10 * k })];
+        }, { head: lst.name || null, open: () => this.betaOpen('pd'), close: unpin('pinRand') }));
+      }
+      if (BETA && s.pinLight) {
+        const cur = s.light || 'green';
+        const lamp = (c, d) => E('button', { key: c[0], type: 'button', className: 'fh-btn', title: L['bL_' + c[0]], 'aria-pressed': cur === c[0], onClick: () => this.setS({ light: c[0] }),
+          style: { width: d, height: d, borderRadius: '50%', border: 0, padding: 0, cursor: 'pointer', background: cur === c[0] ? `radial-gradient(circle at 35% 30%, #fff8, ${c[1]} 45%)` : hexA(c[1], 0.18), boxShadow: cur === c[0] ? `0 0 ${Math.round(d * 0.5)}px ${c[1]}, inset 0 0 ${Math.round(d * 0.15)}px #0004` : `inset 0 ${Math.round(d * 0.08)}px ${Math.round(d * 0.2)}px #0008`, transition: 'background .25s, box-shadow .25s' } });
+        const housing = (d, horiz) => E('div', { key: 'h', style: { display: 'flex', flexDirection: horiz ? 'row' : 'column', gap: Math.round(d * 0.18), padding: Math.round(d * 0.2), borderRadius: Math.round(d * 0.45), background: '#1d1f24', boxShadow: '0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 #ffffff22', alignSelf: 'center' } }, LIGHTS.map(c => lamp(c, d)));
+        const lbl = (px) => E('div', { key: 'l', style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round(px)}px/1.15 ${ff}`, textAlign: 'center', color: ink } }, L['bL_' + cur]);
+        cards.push(tile('pl', 'traffic', L.bLight, (z, k, U, W, H, pad) => {
+          if (z === 'S') return [housing(Math.round((H - pad * 2 - 30 * k) / 3.2), false)];
+          if (z === 'M') return [row([housing(Math.round((H - pad * 2 - 24 * k) / 3.4), false), E('div', { key: 'x', style: { flex: 1 } }, lbl(26 * k))], { gap: 14 * k })];
+          return [housing(Math.round(Math.min((W - pad * 2) / 3.2, (H - pad * 2 - 80 * k) / 3.6)), false), lbl(30 * k)];
+        }, { open: () => this.betaOpen('pl'), close: unpin('pinLight') }));
+      }
+      if (BETA && s.pinWork) {
+        const sel = (s.work && s.work.length ? s.work : ['silence', 'hand']).map(id => WORK.find(w => w[0] === id)).filter(Boolean);
+        const sym = (w, px, lab) => E('div', { key: w[0], style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, minWidth: 0, flex: 1 } }, E('div', { style: { fontSize: Math.round(px), lineHeight: 1 } }, w[1]), lab ? small(L['bW_' + w[0]], Math.max(11, px * 0.26), { color: ink, fontWeight: 600, textAlign: 'center', maxWidth: '100%' }) : null);
+        cards.push(tile('pw', 'front_hand', L.bWork, (z, k, U, W, H, pad) => {
+          const n = sel.length, cols = z === 'S' ? Math.min(n, 2) : Math.min(n, z === 'M' ? 4 : 2), rows = Math.ceil(n / cols);
+          const px = Math.min((W - pad * 2) / cols * 0.6, (H - pad * 2 - 20 * k) / rows * (z === 'S' ? 0.6 : 0.55));
+          return [E('div', { key: 'g', style: { display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 8 * k, alignItems: 'center', flex: 1 } }, sel.slice(0, z === 'S' ? 4 : 8).map(w => sym(w, px, z !== 'S' || n === 1)))];
+        }, { open: () => this.betaOpen('pw'), close: unpin('pinWork') }));
+      }
+      if (BETA && s.pinCd) {
+        const c = cdNow(), pp = c ? cdParts(c) : null;
+        cards.push(tile('pk', 'hourglass_top', L.bCd, (z, k) => {
+          if (!c) return [small(L.bCdNone, 13 * k, { key: 'e', textAlign: 'center', color: ink, whiteSpace: 'normal' }), row([ib('ed', 'edit', L.bEdit, () => this.betaOpen('pk'), true, k)], { key: 'b', justifyContent: 'center', marginTop: 8 * k })];
+          const big = pp.done ? L.bCdToday : pp.days > 1 ? `${pp.days}` : pp.hms, unit = pp.done ? '' : pp.days > 1 ? L.bCdDays : '';
+          const nm = c.name ? `${L.bCdBefore} ${c.name}` : fmtD(c.t, { weekday: 'long', day: 'numeric', month: 'long' });
+          if (z === 'S') return [bigTxt(big, (pp.done ? 18 : pp.days > 1 ? 50 : 24) * k, { key: 'n', textAlign: 'center' }), small(unit ? `${unit} ${nm}` : nm, 11.5 * k, { key: 'u', textAlign: 'center', whiteSpace: 'normal', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2 })];
+          return [row([bigTxt(big, (pp.done ? 26 : pp.days > 1 ? (z === 'L' ? 110 : 64) : 40) * k), unit ? E('div', { key: 'u', style: { font: `${clampW(f, Math.max(400, wt))} ${Math.round(22 * k)}px/1 ${ff}`, color: ink } }, unit) : null], { key: 'r', justifyContent: 'center', alignItems: 'baseline', gap: 8 * k }),
+            small(nm, (z === 'L' ? 17 : 13.5) * k, { key: 'nm', textAlign: 'center', color: ink, fontWeight: 600, whiteSpace: 'normal', marginTop: 6 * k }),
+            z === 'L' ? small(fmtD(c.t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), 12.5 * k, { key: 'd', textAlign: 'center', marginTop: 4 * k }) : null];
+        }, { open: () => this.betaOpen('pk'), close: unpin('pinCd') }));
+      }
+      if (BETA && s.pinCal) {
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), evs = this.calData();
+        const next = evs.filter(e => this.calWhen(e) >= (e.time ? now : today)).slice(0, 4);
+        const evLine = (e, k) => E('div', { key: e.id, style: { display: 'flex', alignItems: 'center', gap: 6 * k, minWidth: 0, font: `500 ${Math.round(12.5 * k)}px/1.3 Geist, system-ui, sans-serif`, color: ink } },
+          E('span', { style: { width: 8 * k, height: 8 * k, borderRadius: 99, background: e.color || accUi, flexShrink: 0 } }),
+          E('span', { style: { color: ui.fg2, flexShrink: 0 } }, e.date === ymd(today) ? (e.time || L.bCalAllDay) : fmtD(this.calWhen(e), { day: 'numeric', month: 'short' })),
+          E('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, e.title));
+        const hd = (k, big) => row([E('div', { key: 'n', style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round((big ? 54 : 40) * k)}px/1 ${ff}`, color: accUi } }, String(today.getDate())),
+          E('div', { key: 't', style: { display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 } }, small(fmtD(today, { weekday: 'long' }), 14 * k, { color: ink, fontWeight: 700 }), small(fmtD(today, { month: 'long', year: 'numeric' }), 12 * k, { textTransform: 'capitalize' }), ferie(today) || holOn(today) ? small(ferie(today) || holOn(today), 11 * k, { color: accUi }) : null)], { key: 'hd', gap: 10 * k });
+        cards.push(tile('pa', 'calendar_today', L.bCal, (z, k) => {
+          const list = next.length ? next.slice(0, z === 'L' ? 4 : 2).map(e => evLine(e, k)) : [small(L.bCalNoEv, 12.5 * k, { key: 'no' })];
+          if (z === 'S') return [hd(k), E('div', { key: 'l', style: { marginTop: 8 * k, display: 'flex', flexDirection: 'column', gap: 4 * k } }, list.slice(0, 1))];
+          return [hd(k, z === 'L'), E('div', { key: 'l', style: { marginTop: 10 * k, display: 'flex', flexDirection: 'column', gap: 5 * k, minHeight: 0, overflow: 'hidden' } }, list), z === 'L' ? E('div', { key: 'sp', style: { flex: 1 } }) : null, z === 'L' ? row([ib('add', 'add', L.bCalAdd, () => this.betaOpen('pa'), true, k)], { key: 'b', justifyContent: 'flex-end' }) : null];
+        }, { open: () => this.betaOpen('pa'), close: unpin('pinCal') }));
+      }
       // un seul conteneur plein écran : les cartes « rangées » s'empilent dans le coin, les autres sont posées où on les a lâchées
       pinsEl = E('div', { style: { position: 'absolute', inset: 0, zIndex: 6, display: 'flex', flexDirection: 'column', flexWrap: right ? 'wrap-reverse' : 'wrap', alignContent: 'flex-start', justifyContent: top ? 'flex-start' : 'flex-end', alignItems: 'flex-start', gap: 12, columnGap: 12, padding: top ? '72px 18px 0' : right ? '0 18px 80px' : '0 18px 34px', boxSizing: 'border-box', pointerEvents: 'none' } }, cards);
+    }
+
+    // ---------- page de test : grande vue d'un outil, notifications de l'agenda, corde du haut ----------
+    let betaEl = null, cordEl = null;
+    if (BETA) {
+      const ff = stack(f), ink = ui.fg, kids = [];
+      const row2 = (kids2, extra) => E('div', { style: { display: 'flex', alignItems: 'center', gap: 8, ...(extra || {}) } }, kids2);
+      const btn = (key, label, onClick, o) => { o = o || {}; return E('button', { key, type: 'button', className: 'fh-btn', onClick, title: o.title || label, style: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7, height: o.h || 40, padding: label ? `0 ${o.icon ? 16 : 18}px 0 ${o.icon ? 12 : 18}px` : 0, width: label ? undefined : o.h || 40, borderRadius: 999, border: o.primary ? 0 : `1px solid ${ui.border}`, background: o.primary ? accUi : o.on ? hexA(accUi, 0.18) : hexA(ink, 0.06), color: o.primary ? bestInk(accUi) : ink, font: `600 ${o.fs || 14}px/1 Geist, system-ui, sans-serif`, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0, ...(o.style || {}) } }, o.icon ? E('span', { key: 'i', style: { ...ICON, fontSize: (o.fs || 14) + 6 } }, o.icon) : null, label || null); };
+      const field = (key, props, extra) => E('input', { key, onKeyDown: (e) => e.stopPropagation(), autoComplete: 'off', ...props, style: { height: 40, padding: '0 12px', borderRadius: 10, border: `1px solid ${ui.border}`, background: hexA(ink, 0.06), color: ink, font: '500 14px Geist, system-ui, sans-serif', outline: 0, boxSizing: 'border-box', colorScheme: ui.scheme || 'normal', ...(extra || {}) } });
+      const lab = (txt) => E('div', { key: 'lab-' + txt, style: { font: '650 12px/1 Geist, system-ui, sans-serif', letterSpacing: '.06em', textTransform: 'uppercase', color: ui.fg2, margin: '14px 0 8px' } }, txt);
+      // ---- la grande vue (« Ouvrir en grand ») ----
+      if (st.big && !st.docs) {
+        const id = st.big, close = () => this.setState({ big: null }), W = Math.min(st.vw - 32, 1100), H = Math.min(st.vh - 32, 720);
+        const title = { pd: L.bRand, pl: L.bLight, pw: L.bWork, pk: L.bCd, pa: L.bCal }[id], pinK = { pd: 'pinRand', pl: 'pinLight', pw: 'pinWork', pk: 'pinCd', pa: 'pinCal' }[id];
+        let body = null;
+        if (id === 'pd') {
+          const d = this.randData(), lst = this.randList(), r = st.rand || {}, shown = r.spin ? r.flash : r.pick, size = s.randGroup || 4;
+          const left = E('div', { key: 'l', style: { width: Math.min(300, W * 0.34), flexShrink: 0, display: 'flex', flexDirection: 'column', minHeight: 0 } },
+            lab(L.bListName), row2([E('select', { key: 'ls', value: d.cur, onChange: (e) => this.randUse(e.target.value), style: { flex: 1, minWidth: 0, height: 40, borderRadius: 10, border: `1px solid ${ui.border}`, background: hexA(ink, 0.06), color: ink, font: '500 14px Geist, system-ui, sans-serif', padding: '0 8px' } }, d.lists.map((x, i) => E('option', { key: x.id, value: x.id }, x.name || `${L.bList} ${i + 1}`))), btn('nl', '', this.randNew, { icon: 'add', title: L.bNewList }), btn('dl', '', this.randDel, { icon: 'delete', title: L.bDelList })]),
+            field('ln', { type: 'text', value: lst.name || '', placeholder: L.bListName, onChange: (e) => this.randSetName(e.target.value) }, { marginTop: 8, width: '100%' }),
+            lab(L.bNames + ` · ${lst.names.length}`),
+            E('textarea', { key: 'ta' + d.cur, defaultValue: lst.raw != null ? lst.raw : lst.names.join('\n'), placeholder: 'Alice\nBastien\nChloé\n…', onChange: (e) => this.randSetNames(e.target.value), onKeyDown: (e) => e.stopPropagation(), style: { flex: 1, minHeight: 120, resize: 'none', padding: 12, borderRadius: 12, border: `1px solid ${ui.border}`, background: hexA(ink, 0.06), color: ink, font: '500 14px/1.5 Geist, system-ui, sans-serif', outline: 0 } }),
+            E('label', { key: 'nr', style: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, font: '500 13px Geist, system-ui, sans-serif', color: ink, cursor: 'pointer' } }, E('input', { type: 'checkbox', checked: s.randNoRep !== false, onChange: (e) => this.setS({ randNoRep: e.target.checked }) }), L.bNoRepeat));
+          const right = E('div', { key: 'r', style: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: r.groups ? 'flex-start' : 'center', gap: 16, minHeight: 0 } },
+            r.groups ? E('div', { key: 'gr', style: { width: '100%', display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${Math.max(150, Math.round(W / 6))}px, 1fr))`, gap: 12, overflowY: 'auto', minHeight: 0, paddingBottom: 4 } }, r.groups.map((g, i) => E('div', { key: i + '-' + r.gn, style: { padding: '12px 14px', borderRadius: 16, background: hexA(ink, 0.06), border: `1px solid ${ui.border}`, animation: `fh-tabpop .45s cubic-bezier(.3,1.5,.5,1) ${i * 60}ms both` } },
+              E('div', { style: { font: `${clampW(f, Math.max(500, wt))} 20px/1.1 ${ff}`, color: accUi, marginBottom: 6 } }, `${L.bGroup} ${i + 1}`), ...g.map(n => E('div', { key: n, style: { font: '500 15px/1.45 Geist, system-ui, sans-serif', color: ink } }, n)))))
+              : E('div', { key: 'nm', style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round(Math.min(W * 0.09, 110))}px/1.1 ${ff}`, color: ink, textAlign: 'center', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', opacity: r.spin ? 0.6 : 1, animation: !r.spin && r.pick ? 'fh-tabpop .55s cubic-bezier(.3,1.5,.5,1) both' : 'none' } }, lst.names.length ? shown || '?' : L.bNoNames),
+            !r.groups && r.again && !r.spin ? E('div', { key: 'ag', style: { font: '500 14px Geist, system-ui, sans-serif', color: ui.fg2 } }, L.bAgain) : null,
+            row2([btn('go', L.bDraw, this.randDraw, { primary: true, icon: 'casino', h: 48, fs: 16 }), btn('gp', L.bGroups, this.randGroups, { icon: 'groups', h: 48, fs: 16, on: !!r.groups }),
+              E('div', { key: 'sz', style: { display: 'flex', alignItems: 'center', gap: 6, font: '500 14px Geist, system-ui, sans-serif', color: ink } }, L.bGroupOf, btn('m', '', () => this.setS({ randGroup: Math.max(2, size - 1) }), { icon: 'remove', h: 34 }), E('b', { style: { minWidth: 18, textAlign: 'center' } }, size), btn('p', '', () => this.setS({ randGroup: Math.min(10, size + 1) }), { icon: 'add', h: 34 }))], { flexWrap: 'wrap', justifyContent: 'center', gap: 10 }));
+          body = [left, right];
+        }
+        if (id === 'pl') {
+          const cur = s.light || 'green', d = Math.min((H - 190) / 3.4, 150);
+          body = [E('div', { key: 'c', style: { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 48 } },
+            E('div', { key: 'h', style: { display: 'flex', flexDirection: 'column', gap: d * 0.18, padding: d * 0.2, borderRadius: d * 0.45, background: '#1d1f24', boxShadow: '0 10px 30px rgba(0,0,0,.4), inset 0 1px 0 #ffffff22' } }, LIGHTS.map(c => E('button', { key: c[0], type: 'button', className: 'fh-btn', title: L['bL_' + c[0]], onClick: () => this.setS({ light: c[0] }), style: { width: d, height: d, borderRadius: '50%', border: 0, cursor: 'pointer', background: cur === c[0] ? `radial-gradient(circle at 35% 30%, #fff8, ${c[1]} 45%)` : hexA(c[1], 0.18), boxShadow: cur === c[0] ? `0 0 ${d * 0.6}px ${c[1]}` : `inset 0 ${d * 0.08}px ${d * 0.2}px #0008`, transition: 'all .25s' } }))),
+            E('div', { key: 't', style: { display: 'flex', flexDirection: 'column', gap: 14 } }, LIGHTS.map(c => btn(c[0], L['bL_' + c[0]], () => this.setS({ light: c[0] }), { h: 52, fs: 20, on: cur === c[0], style: { justifyContent: 'flex-start', borderColor: cur === c[0] ? c[1] : ui.border } }))))];
+        }
+        if (id === 'pw') {
+          const sel = s.work && s.work.length ? s.work : ['silence', 'hand'], tog = (wid) => { const has = sel.includes(wid), nx = has ? sel.filter(x => x !== wid) : [...sel, wid].slice(-4); this.setS({ work: nx.length ? nx : [wid] }); };
+          const n = sel.length, px = Math.min((W - 80) / n * 0.5, (H - 250) * 0.6);
+          body = [E('div', { key: 'c', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } },
+            E('div', { key: 's', style: { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30 } }, sel.map(wid => { const w = WORK.find(x => x[0] === wid); return w ? E('div', { key: wid, style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, animation: 'fh-tabpop .45s cubic-bezier(.3,1.5,.5,1) both' } }, E('div', { style: { fontSize: px, lineHeight: 1 } }, w[1]), E('div', { style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round(Math.max(20, px * 0.28))}px/1.1 ${ff}`, color: ink, textAlign: 'center' } }, L['bW_' + wid])) : null; })),
+            E('div', { key: 'p', style: { display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', paddingTop: 12, borderTop: `1px solid ${ui.border}` } }, WORK.map(w => btn(w[0], `${w[1]}  ${L['bW_' + w[0]]}`, () => tog(w[0]), { on: sel.includes(w[0]), h: 38 }))),
+            E('div', { key: 'h', style: { font: '500 12.5px Geist, system-ui, sans-serif', color: ui.fg2, textAlign: 'center', marginTop: 8 } }, L.bWorkHint))];
+        }
+        if (id === 'pk') {
+          const c = cdNow(), pp = c ? cdParts(c) : null, today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const nextH = (re) => holList.find(x => x.z === schZone && re.test(x.n) && this.holDay(x.a) > today);
+          const set = (date, name, time) => this.setS({ cdDate: date, cdName: name || '', cdTime: time || '' });
+          const y = now.getFullYear(), xmas = new Date(y, 11, 25) > now ? `${y}-12-25` : `${y + 1}-12-25`, nh = holList.find(x => x.z === schZone && this.holDay(x.a) > today), su = nextH(/Été/);
+          const sc = [[L.bCdNext, () => set('', '')], nh ? null : null, [L.bCdXmas, () => set(xmas, L.bCdXmasN)], [L.bCdNY, () => set(`${y + 1}-01-01`, L.bCdNYN)], su ? [L.bCdSummer, () => set(ymd(this.holDay(su.a)), L.bCdSummerN)] : null].filter(Boolean);
+          const big = !c ? '—' : pp.done ? L.bCdToday : pp.days > 1 ? `${pp.days} ${L.bCdDays}` : pp.hms;
+          body = [E('div', { key: 'c', style: { flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, minWidth: 0 } },
+            E('div', { key: 'n', style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round(Math.min(W * 0.11, 130))}px/1 ${ff}`, color: ink, fontFeatureSettings: '"tnum" 1', textAlign: 'center' } }, big),
+            c ? E('div', { key: 'w', style: { font: `${clampW(f, Math.max(400, wt))} 26px/1.2 ${ff}`, color: ink, textAlign: 'center' } }, c.name ? `${L.bCdBefore} ${c.name}` : '') : null,
+            c ? E('div', { key: 'd', style: { font: '500 15px Geist, system-ui, sans-serif', color: ui.fg2 } }, fmtD(c.t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) : null,
+            null),
+            E('div', { key: 'f', style: { width: Math.min(320, W * 0.34), flexShrink: 0, display: 'flex', flexDirection: 'column' } },
+              lab(L.bCdQuick), E('div', { key: 'q', style: { display: 'flex', flexWrap: 'wrap', gap: 8 } }, sc.map(([l, fn], i) => btn('q' + i, l, fn, { h: 36, fs: 13.5, on: i === 0 && !s.cdDate }))),
+              lab(L.bZone), E('div', { key: 'z', style: { display: 'flex', gap: 8 } }, ['A', 'B', 'C'].map(zz => btn('z' + zz, zz, () => this.setS({ schoolZone: zz }), { h: 36, on: schZone === zz, style: { minWidth: 48 } }))),
+              lab(L.bCdMine), field('nm', { type: 'text', value: s.cdName || '', placeholder: L.bCdNamePh, onChange: (e) => this.setS({ cdName: e.target.value.slice(0, 50), cdDate: s.cdDate || ymd(new Date(now.getTime() + 7 * 864e5)) }) }, { width: '100%' }),
+              row2([field('dt', { type: 'date', value: s.cdDate || '', onChange: (e) => this.setS({ cdDate: e.target.value }) }, { flex: 1, minWidth: 0 }), field('tm', { type: 'time', value: s.cdTime || '', onChange: (e) => this.setS({ cdTime: e.target.value }) }, { width: 110 })], { marginTop: 8 }))];
+        }
+        if (id === 'pa') {
+          const cm = st.calM || { y: now.getFullYear(), m: now.getMonth() }, first = new Date(cm.y, cm.m, 1), start = new Date(cm.y, cm.m, 1 - ((first.getDay() + 6) % 7)), evs = this.calData(), todayS = ymd(now);
+          const selD = st.calSel || todayS, go = (dm) => { const d = new Date(cm.y, cm.m + dm, 1); this.setState({ calM: { y: d.getFullYear(), m: d.getMonth() } }); };
+          const days = Array.from({ length: 42 }, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+          const cellH = Math.floor((H - 150) / 6);
+          const grid = E('div', { key: 'g', style: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' } },
+            row2([btn('pv', '', () => go(-1), { icon: 'arrow_back', h: 36 }), btn('nx', '', () => go(1), { icon: 'arrow_forward', h: 36 }), btn('td', L.bCalToday, () => this.setState({ calM: null, calSel: todayS }), { h: 36, fs: 13 }), E('div', { key: 't', style: { font: `${clampW(f, Math.max(500, wt))} 24px/1 ${ff}`, color: ink, marginLeft: 6 } }, fmtD(first, { month: 'long', year: 'numeric' }))], { marginBottom: 10 }),
+            E('div', { key: 'wd', style: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', font: '600 11.5px Geist, system-ui, sans-serif', color: ui.fg2, textTransform: 'uppercase', letterSpacing: '.05em', marginBottom: 4 } }, days.slice(0, 7).map((d, i) => E('div', { key: i, style: { padding: '0 6px' } }, fmtD(d, { weekday: 'short' })))),
+            E('div', { key: 'cells', style: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gridAutoRows: cellH, border: `1px solid ${ui.border}`, borderRadius: 12, overflow: 'hidden' } }, days.map((d, i) => {
+              const k = ymd(d), inM = d.getMonth() === cm.m, fe = ferie(d), ho = holOn(d), de = evs.filter(e => e.date === k), isT = k === todayS, isS = k === selD;
+              return E('button', { key: k, type: 'button', onClick: () => this.setState({ calSel: k }), style: { position: 'relative', textAlign: 'left', padding: '4px 6px', border: 0, borderRight: i % 7 < 6 ? `1px solid ${ui.border}` : 0, borderBottom: i < 35 ? `1px solid ${ui.border}` : 0, background: isS ? hexA(accUi, 0.16) : ho ? hexA('#22c55e', 0.09) : d.getDay() % 6 === 0 ? hexA(ink, 0.03) : 'transparent', color: ink, cursor: 'pointer', overflow: 'hidden', opacity: inM ? 1 : 0.45, display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 } },
+                E('span', { key: 'n', style: { alignSelf: 'flex-start', minWidth: 22, height: 22, padding: '0 4px', boxSizing: 'border-box', borderRadius: 99, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', font: '600 12.5px Geist, system-ui, sans-serif', background: isT ? accUi : 'transparent', color: isT ? bestInk(accUi) : ink } }, d.getDate()),
+                fe ? E('span', { key: 'f', style: { font: '600 10.5px/1.2 Geist, system-ui, sans-serif', color: '#e11d48', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, fe) : null,
+                ...de.slice(0, Math.max(1, Math.floor((cellH - 30) / 17))).map(e => E('span', { key: e.id, style: { font: '500 11px/1.4 Geist, system-ui, sans-serif', padding: '0 5px', borderRadius: 5, background: hexA(e.color || accUi, 0.85), color: bestInk(e.color || accUi), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, (e.time ? e.time + ' ' : '') + e.title)));
+            })),
+            E('div', { key: 'lg', style: { display: 'flex', gap: 14, marginTop: 8, font: '500 12px Geist, system-ui, sans-serif', color: ui.fg2 } }, E('span', { key: 'h' }, E('span', { style: { display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: hexA('#22c55e', 0.35), marginRight: 5 } }), `${L.bCalHoliday} (${L.bZone} ${schZone})`), E('span', { key: 'g' }, L.bCalSoon)));
+          const [sy, sm, sd] = selD.split('-').map(Number), sDate = new Date(sy, sm - 1, sd), dayEvs = evs.filter(e => e.date === selD), fm = st.calF || {};
+          const COLS = ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#a855f7', '#14b8a6'];
+          const addEv = () => { const t = (fm.title || '').trim(); if (!t) return; this.calAdd({ date: selD, time: fm.time || '', title: t.slice(0, 80), color: fm.color || COLS[0], rem: fm.rem == null ? (fm.time ? 0 : -1) : +fm.rem }); this.setState({ calF: { color: fm.color } }); };
+          const side = E('div', { key: 's', style: { width: Math.min(300, W * 0.3), flexShrink: 0, display: 'flex', flexDirection: 'column', minHeight: 0 } },
+            E('div', { key: 'd', style: { font: `${clampW(f, Math.max(500, wt))} 22px/1.15 ${ff}`, color: ink } }, fmtD(sDate, { weekday: 'long', day: 'numeric', month: 'long' })),
+            ferie(sDate) || holOn(sDate) ? E('div', { key: 'x', style: { font: '500 13px Geist, system-ui, sans-serif', color: accUi, marginTop: 4 } }, [ferie(sDate), holOn(sDate)].filter(Boolean).join(' · ')) : null,
+            E('div', { key: 'l', style: { display: 'flex', flexDirection: 'column', gap: 6, margin: '12px 0', overflowY: 'auto', minHeight: 0, maxHeight: H * 0.32 } }, dayEvs.length ? dayEvs.map(e => E('div', { key: e.id, style: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 10, background: hexA(e.color || accUi, 0.16), borderLeft: `4px solid ${e.color || accUi}` } },
+              E('div', { style: { flex: 1, minWidth: 0 } }, E('div', { style: { font: '600 14px/1.3 Geist, system-ui, sans-serif', color: ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, e.title), E('div', { style: { font: '500 12px Geist, system-ui, sans-serif', color: ui.fg2 } }, (e.time || L.bCalAllDay) + (e.rem >= 0 ? ' · 🔔' : ''))),
+              btn('x', '', () => this.calDel(e.id), { icon: 'delete', h: 30, title: L.bCalDel }))) : E('div', { key: 'no', style: { font: '500 13px Geist, system-ui, sans-serif', color: ui.fg2 } }, L.bCalNoEv)),
+            lab(L.bCalNew),
+            field('ti', { type: 'text', value: fm.title || '', placeholder: L.bCalTitle, onChange: (e) => this.setState({ calF: { ...fm, title: e.target.value } }), onKeyDown: (e) => { e.stopPropagation(); if (e.key === 'Enter') addEv(); } }, { width: '100%' }),
+            row2([field('tm', { type: 'time', value: fm.time || '', onChange: (e) => this.setState({ calF: { ...fm, time: e.target.value } }) }, { width: 110 }),
+              E('select', { key: 'rm', value: fm.rem == null ? (fm.time ? '0' : '-1') : String(fm.rem), onChange: (e) => this.setState({ calF: { ...fm, rem: +e.target.value } }), title: L.bCalRem, style: { flex: 1, minWidth: 0, height: 40, borderRadius: 10, border: `1px solid ${ui.border}`, background: hexA(ink, 0.06), color: ink, font: '500 13px Geist, system-ui, sans-serif', padding: '0 6px' } },
+                [[-1, '🔕 ' + L.bCalNone], [0, '🔔 ' + L.bCalAt], [5, '🔔 ' + L.bCalBefore.replace('{n}', 5)], [15, '🔔 ' + L.bCalBefore.replace('{n}', 15)], [30, '🔔 ' + L.bCalBefore.replace('{n}', 30)], [60, '🔔 ' + L.bCal1h], [1440, '🔔 ' + L.bCalEve]].map(([v, t]) => E('option', { key: v, value: String(v) }, t)))], { marginTop: 8 }),
+            row2(COLS.map(c => E('button', { key: c, type: 'button', title: c, onClick: () => this.setState({ calF: { ...fm, color: c } }), style: { width: 26, height: 26, borderRadius: 99, border: (fm.color || COLS[0]) === c ? `3px solid ${ink}` : '3px solid transparent', background: c, cursor: 'pointer', padding: 0 } })), { marginTop: 10, gap: 8 }),
+            btn('add', L.bCalAdd, addEv, { primary: true, icon: 'add', style: { marginTop: 12, alignSelf: 'flex-start' } }));
+          body = [grid, side];
+        }
+        kids.push(E('div', { key: 'big', 'data-menu': 'none', onPointerDown: (e) => { if (e.target === e.currentTarget) close(); }, onContextMenu: (e) => e.stopPropagation(), style: { position: 'absolute', inset: 0, zIndex: 40, background: 'rgba(8,8,12,.62)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'auto', animation: 'fh-fade .25s ease both' } },
+          E('div', { style: { width: W, height: H, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', padding: '16px 22px 20px', borderRadius: 26, background: ui.scheme === 'light' ? 'rgba(250,249,247,.97)' : 'rgba(24,22,28,.96)', backdropFilter: 'blur(22px)', border: `1px solid ${ui.border}`, boxShadow: '0 30px 80px rgba(0,0,0,.45)', color: ink, animation: 'fh-panel-open .38s cubic-bezier(.2,.9,.25,1.1) both' } },
+            row2([E('div', { key: 't', style: { flex: 1, font: '650 17px/1 Geist, system-ui, sans-serif' } }, title), !s[pinK] ? btn('pin', L.bPin, () => this.dockToggle(pinK), { icon: 'keep', h: 36, fs: 13 }) : null, btn('x', '', close, { icon: 'close', h: 36, title: L.close })], { marginBottom: 10 }),
+            E('div', { style: { flex: 1, minHeight: 0, display: 'flex', gap: 24 } }, body))));
+      }
+      // ---- rappels de l'agenda : petites cartes en bas à droite ----
+      if ((st.notifs || []).length) kids.push(E('div', { key: 'nt', style: { position: 'absolute', right: 18, bottom: 18, zIndex: 45, display: 'flex', flexDirection: 'column', gap: 10, pointerEvents: 'auto' } }, st.notifs.map(n => E('div', { key: n.id, 'data-menu': 'none', style: { width: 300, display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px 14px 14px 16px', borderRadius: 18, background: ui.scheme === 'light' ? 'rgba(250,249,247,.97)' : 'rgba(24,22,28,.96)', border: `1px solid ${ui.border}`, borderLeft: `5px solid ${n.ev.color || accUi}`, boxShadow: '0 14px 40px rgba(0,0,0,.35)', color: ink, animation: 'fh-panel-open .4s cubic-bezier(.2,.9,.25,1.1) both' } },
+        E('span', { key: 'i', style: { ...ICON, fontSize: 24, color: n.ev.color || accUi } }, 'notifications_active'),
+        E('div', { key: 't', style: { flex: 1, minWidth: 0 } }, E('div', { style: { font: '650 15px/1.3 Geist, system-ui, sans-serif' } }, n.ev.title), E('div', { style: { font: '500 12.5px Geist, system-ui, sans-serif', color: ui.fg2, marginTop: 3 } }, fmtD(this.calWhen(n.ev), { weekday: 'long', day: 'numeric', month: 'long' }) + (n.ev.time ? ' · ' + n.ev.time : ''))),
+        btn('x', '', () => this.notifClose(n.id), { icon: 'close', h: 30, title: L.close })))));
+      betaEl = kids.length ? E('div', { style: { position: 'absolute', inset: 0, zIndex: 60, pointerEvents: 'none' } }, kids) : null;
+      // ---- la corde au milieu de la barre : en la tirant, toute la barre se déroule comme un store, avec de grandes icônes ----
+      if (!st.docs && !st.tab && mode !== 'show' && st.thPage !== true) {
+        const c = st.cord || { ext: true }, pull = s.cordMode === 'pull', open = !!c.open, ext = c.ext || open;
+        const up = hidden && !open, BW = Math.max(320, Math.min(st.barW || 99999, st.vw - 24, 1180)), BH = 52;
+        const opaque = ui.scheme === 'light' ? 'rgba(250,249,247,.97)' : 'rgba(24,22,28,.96)';
+        const go = (fn) => () => { fn(); this.cordSet(false); };
+        const modesB = modes.map(m => ({ k: m.tour, icon: m.icon, label: m.label, act: go(() => this.setMode(m.tour.slice(5))), on: mode === m.tour.slice(5) }))
+          .concat([{ k: 'set', icon: 'settings', label: L.settings, act: go(this.openSettings) }, { k: 'fs', icon: st.fs ? 'fullscreen_exit' : 'fullscreen', label: L.fullscreen, act: go(this.toggleFs) }, { k: 'help', icon: 'help', label: L.help, act: go(this.startTour) }]);
+        const tools = [['pd', 'pinRand', 'casino', L.bRand], ['pl', 'pinLight', 'traffic', L.bLight], ['pw', 'pinWork', 'front_hand', L.bWork], ['pk', 'pinCd', 'hourglass_top', L.bCd], ['pa', 'pinCal', 'calendar_today', L.bCal]]
+          .map(([id, k, icon, label]) => ({ k: id, icon, label, on: !!s[k], act: go(() => this.dockToggle(k)), big: () => this.betaOpen(id) }));
+        const TW = 112, cols = Math.max(3, Math.floor((BW - 40) / TW)), rA = Math.ceil(modesB.length / cols), rB = Math.ceil(tools.length / cols);
+        const PH = 22 + rA * 100 + 44 + rB * 100 + 58, n0 = modesB.length;
+        // chaque icône arrive quand le store passe à sa hauteur (--d = moment où elle apparaît), puis grossit
+        const tileB = (it, i, row, sec) => { const d = Math.min(0.85, (22 + (sec ? rA * 100 + 44 : 0) + row * 100) / PH);
+          return E('button', { key: it.k, type: 'button', className: 'fh-btn fh-blind-it', onClick: it.act, title: it.label, style: { '--d': d.toFixed(3), position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '10px 4px', border: 0, borderRadius: 18, background: 'transparent', color: ink, cursor: 'pointer', font: '500 13px/1.2 Geist, system-ui, sans-serif', minWidth: 0 } },
+            E('span', { key: 'i', className: 'fh-blind-ic', style: { width: 58, height: 58, borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', background: it.on ? accUi : hexA(ink, 0.08), color: it.on ? bestInk(accUi) : ink, boxShadow: it.on ? `0 6px 18px ${hexA(accUi, 0.45)}` : 'none' } }, E('span', { style: { ...ICON, fontSize: 30 } }, it.icon)),
+            E('span', { key: 'l', style: { maxWidth: '100%', textAlign: 'center', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2 } }, it.label),
+            it.big ? E('span', { key: 'b', role: 'button', title: L.bOpenBig, onClick: (e) => { e.stopPropagation(); it.big(); }, style: { ...ICON, position: 'absolute', top: 4, right: 10, fontSize: 16, padding: 4, borderRadius: 8, color: ui.fg2, background: hexA(ink, 0.08) } }, 'open_in_full') : null); };
+        const grid = (list, sec) => E('div', { key: 'g' + sec, style: { display: 'grid', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: 100, padding: '0 20px' } }, list.map((it, i) => tileB(it, i, Math.floor(i / cols), sec)));
+        const rope = ext ? 44 : 6, knob = 20;
+        cordEl = E('div', { key: 'cord', ref: this.cordRef, 'data-menu': 'none', 'data-cord': 1, 'data-open': open ? '' : undefined, className: 'fh-blind' + (c.drag ? ' drag' : ''),
+          style: { '--p': open ? 1 : 0, '--rope': rope + 'px', '--ph': PH + 'px', position: 'absolute', top: 12, left: '50%', width: BW, marginLeft: -BW / 2, height: 0, zIndex: 11, pointerEvents: 'none', transform: up ? 'translateY(-60px)' : 'none', transition: 'transform .5s cubic-bezier(.5,0,.3,1), --p .75s cubic-bezier(.25,1.15,.35,1)' } },
+          // le store : même allure que la barre, il s'allonge vers le bas
+          E('div', { key: 'blind', className: 'fh-blind-p', onPointerDown: (e) => e.stopPropagation(), style: { position: 'absolute', left: 0, top: 0, width: BW, height: PH, boxSizing: 'border-box', paddingTop: 22, borderRadius: 16, background: opaque, border: `1px solid ${ui.border}`, boxShadow: ui.shadow, backdropFilter: 'blur(22px) saturate(1.5)', WebkitBackdropFilter: 'blur(22px) saturate(1.5)', color: ink } },
+            grid(modesB, 0),
+            E('div', { key: 'h', className: 'fh-blind-it', style: { '--d': ((22 + rA * 100) / PH).toFixed(3), height: 44, display: 'flex', alignItems: 'center', gap: 10, padding: '0 30px', font: '650 12px/1 Geist, system-ui, sans-serif', letterSpacing: '.08em', textTransform: 'uppercase', color: ui.fg2 } }, L.bTools, E('span', { style: { flex: 1, height: 1, background: ui.border } })),
+            grid(tools, 1),
+            E('div', { key: 'f', className: 'fh-blind-it', style: { '--d': 0.9, position: 'absolute', left: 0, right: 0, bottom: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, font: '500 12.5px Geist, system-ui, sans-serif', color: ui.fg2 } }, L.bPullH + ' :', ...[['click', L.bPullClick], ['pull', L.bPullHold]].map(([v, l]) => E('button', { key: v, type: 'button', onClick: () => this.setS({ cordMode: v }), style: { height: 28, padding: '0 12px', borderRadius: 99, border: `1px solid ${(s.cordMode || 'click') === v ? accUi : ui.border}`, background: (s.cordMode || 'click') === v ? hexA(accUi, 0.18) : 'transparent', color: ink, font: '600 12px Geist, system-ui, sans-serif', cursor: 'pointer' } }, l))),
+            // la barre lestée du bas du store
+            E('div', { key: 'rod', style: { position: 'absolute', left: 18, right: 18, bottom: -6, height: 12, borderRadius: 6, background: `linear-gradient(${hexA(ink, 0.6)}, ${hexA(ink, 0.32)})`, boxShadow: '0 3px 8px rgba(0,0,0,.35)' } })),
+          // la corde et son rond, accrochés au bas du store (ou de la barre quand il est enroulé)
+          E('div', { key: 'cw', className: 'fh-cord-w', style: { position: 'absolute', left: '50%', width: 0 } },
+            E('div', { key: 'r', className: 'fh-cord-r', style: { position: 'absolute', left: -1.5, top: 0, width: 3, borderRadius: 2, background: `linear-gradient(90deg, ${hexA(ink, 0.4)}, ${hexA(ink, 0.85)}, ${hexA(ink, 0.4)})` } }),
+            E('button', { key: 'k', type: 'button', className: 'fh-btn fh-cord-k', 'aria-label': L.bTools, title: L.bTools + (pull ? ' · ' + L.bPullHint : ''), 'aria-expanded': open, onPointerEnter: this.cordEnter, onPointerLeave: this.cordLeave, onPointerDown: this.cordDown, onPointerMove: this.cordMove, onPointerUp: this.cordUp, onPointerCancel: this.cordUp,
+              style: { position: 'absolute', left: -(knob / 2 + 10), width: knob + 20, height: knob + 26, padding: '0 10px 6px', border: 0, background: 'transparent', cursor: pull ? 'grab' : 'pointer', pointerEvents: 'auto', touchAction: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', animation: ext && !open && !c.drag ? 'fh-cord 2.6s ease-in-out infinite' : 'none', transformOrigin: '50% -40px' } },
+              // petite bague de métal qui serre la corde, puis le rond
+              E('span', { key: 'cap', style: { display: 'block', width: 8, height: 7, borderRadius: '3px 3px 2px 2px', background: `linear-gradient(90deg, ${hexA(ink, 0.5)}, ${hexA(ink, 0.95)}, ${hexA(ink, 0.5)})`, flexShrink: 0 } }),
+              E('span', { key: 'b', style: { display: 'block', marginTop: -2, width: knob, height: knob, borderRadius: '50%', flexShrink: 0, background: `radial-gradient(circle at 35% 30%, ${hexA('#ffffff', 0.9)}, ${accUi} 55%, ${hexA(accUi, 0.9)})`, boxShadow: `0 3px 8px rgba(0,0,0,.35), 0 0 0 2px ${hexA(ink, 0.25)}` } }))));
+      }
     }
 
     // ---------- menus « clic droit » : une liste simple, des sous-menus en cascade ----------
@@ -6178,12 +6540,12 @@ class Component extends DCLogic {
         { key: 'pf', icon: 'flip_to_front', label: L.mFront, act: () => this.patchPic(pic.id, { z: ++this.zTop }) },
         sep, { key: 'pd', icon: 'delete', label: L.picDel, danger: true, act: () => this.delPic(pic.id) }] : []);
       const pinItems = () => {
-        const key = { pt: 'pinTimer', ps: 'pinSw', pn: 'pinSnd', pr: 'pinRiddle', pc: 'pinCoin' }[M.id], full = { pt: 'timer', ps: 'stopwatch', pn: 'sound' }[M.id];
-        const z = ({ S: 1, M: 1, L: 1 })[(s.pinSize || {})[M.id]] ? s.pinSize[M.id] : { pt: 'M', ps: 'M', pn: 'S', pr: 'M', pc: 'S' }[M.id];
+        const key = { pt: 'pinTimer', ps: 'pinSw', pn: 'pinSnd', pr: 'pinRiddle', pc: 'pinCoin', pd: 'pinRand', pl: 'pinLight', pw: 'pinWork', pk: 'pinCd', pa: 'pinCal' }[M.id], full = { pt: 'timer', ps: 'stopwatch', pn: 'sound' }[M.id], bigT = ['pd', 'pl', 'pw', 'pk', 'pa'].includes(M.id);
+        const z = ({ S: 1, M: 1, L: 1 })[(s.pinSize || {})[M.id]] ? s.pinSize[M.id] : { pt: 'M', ps: 'M', pn: 'S', pr: 'M', pc: 'S', pd: 'M', pl: 'S', pw: 'M', pk: 'M', pa: 'M' }[M.id];
         return [head(L.wSize), ...[['S', L.wSzS, 'crop_square'], ['M', L.wSzM, 'crop_16_9'], ['L', L.wSzL, 'crop_din']].map(([v, label, icon]) => ({ key: 'z' + v, icon, label, check: z === v, act: () => this.pinSetSize(M.id, v), keep: true })), sep, { key: 'kb', icon: 'zoom_in', label: L.mBigger, act: () => this.pinZoom(M.id, 0.2), keep: true },
           { key: 'ks', icon: 'zoom_out', label: L.mSmaller, act: () => this.pinZoom(M.id, -0.2), keep: true },
           { key: 'kc', icon: 'picture_in_picture_alt', label: L.mCorner, act: () => this.pinReset(M.id) },
-          full ? { key: 'ko', icon: 'open_in_full', label: L.mOpen, act: () => this.setMode(full) } : null,
+          full ? { key: 'ko', icon: 'open_in_full', label: L.mOpen, act: () => this.setMode(full) } : bigT ? { key: 'ko', icon: 'open_in_full', label: L.bOpenBig, act: () => this.betaOpen(M.id) } : null,
           sep, { key: 'ku', icon: 'close', label: L.unpin, act: () => this.dockToggle(key) }].filter(Boolean);
       };
       const mmbSub = M.kind === 'mmb' && M.id !== 'title' ? this.mindSubOf(M.id) : null;
@@ -6585,7 +6947,7 @@ class Component extends DCLogic {
           side ? E('div', { key: 'tt', style: { display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px 12px', font: '650 16px/1.2 Geist, system-ui, sans-serif' } }, E('span', { style: { ...ICON, fontSize: 20 } }, 'settings'), L.settings) : null,
           ...SET_NAV.flatMap(([g, ids], gi) => [side ? E('div', { key: g, style: { padding: `${gi ? 14 : 4}px 12px 6px`, font: '600 10.5px/1 Geist, system-ui, sans-serif', letterSpacing: '.12em', textTransform: 'uppercase', color: ui.fg3 } }, L[g]) : (gi ? E('span', { key: g, style: { width: 1, flexShrink: 0, margin: '6px 4px', background: ui.border } }) : null), ...ids.map(item)]));
       })(), title: tabLabel, key: 'p-' + st.tab, anim: `fh-pin-${st.panelDir || 'd'} .42s cubic-bezier(.2,.8,.2,1) both` }, controls, presets, mine, fontCats, fontTiles, media, fontGridKey: 'fg-' + st.fontCat,
-      tools: { show: mode !== 'clock' && mode !== 'show' && mode !== 'mind' && mode !== 'games', el: toolsEl }, show: { on: !!showEl, el: showEl }, stageDisplay: st.docs || mode === 'show' || mode === 'mind' || mode === 'games' ? 'none' : 'flex', pins: { show: !!pinsEl && !st.docs, el: pinsEl }, tour: { show: !!tourEl, el: tourEl }, startTour: this.startTour, notesEl: st.docs ? null : notesEl, addNote: this.addNote, picsEl: st.docs ? null : picsEl, pickPic: this.pickPic, picRef: this.picRef, onPicFiles: this.onPicFiles, stopEv: this.stopEv, gridRef: this.gridRef,
+      tools: { show: mode !== 'clock' && mode !== 'show' && mode !== 'mind' && mode !== 'games', el: toolsEl }, show: { on: !!showEl, el: showEl }, stageDisplay: st.docs || mode === 'show' || mode === 'mind' || mode === 'games' ? 'none' : 'flex', pins: { show: !!pinsEl && !st.docs, el: pinsEl }, betaEl, cordEl, barRef: this.barRef, tour: { show: !!tourEl, el: tourEl }, startTour: this.startTour, notesEl: st.docs ? null : notesEl, addNote: this.addNote, picsEl: st.docs ? null : picsEl, pickPic: this.pickPic, picRef: this.picRef, onPicFiles: this.onPicFiles, stopEv: this.stopEv, gridRef: this.gridRef,
       bgPic: (() => {
         const m = s.bgType === 'image' && mode !== 'show' && !st.tab && st.media.find(x => x.id === s.bgImage);
         if (!m) return { show: false, el: null };
