@@ -34,7 +34,7 @@
     P.setItem = function (k, v) { return set.call(this, this === ls ? map(k) : k, v); };
     P.removeItem = function (k) { return del.call(this, this === ls ? map(k) : k); };
   } catch (e) { /* stockage indisponible : rien à séparer */ }
-  const pill = () => { const d = document.createElement('div'); d.textContent = '🧪 Page de test';
+  const pill = () => { const d = document.createElement('div'); d.innerHTML = '<span style="font-family:\'Material Symbols Rounded\';font-size:16px;vertical-align:-3px;margin-right:6px;font-feature-settings:\'liga\'">science</span>Page de test';
     d.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483000;padding:6px 12px;border-radius:999px;background:rgba(20,16,30,.78);color:#fff;font:600 13px/1 Geist,system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3)';
     document.body.appendChild(d); };
   if (document.body) pill(); else document.addEventListener('DOMContentLoaded', pill);
@@ -55,7 +55,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Griffy&family=Caveat:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add,add_photo_alternate,air,animation,apps,arrow_back,arrow_downward,arrow_forward,auto_awesome,autorenew,blur_on,bookmark_add,border_style,bug_report,calendar_today,campaign,casino,chat,check,check_circle,checklist,chevron_right,close,close_fullscreen,contact_support,content_copy,crop_16_9,crop_din,crop_landscape,crop_portrait,crop_square,delete,description,done_all,download,edit,emoji_symbols,error,event,expand_more,exposure_zero,find_replace,flag,flip_to_front,format_align_center,format_align_justify,format_align_left,format_align_right,format_bold,format_clear,format_color_fill,format_color_text,format_indent_decrease,format_indent_increase,format_ink_highlighter,format_italic,format_line_spacing,format_list_bulleted,format_list_numbered,format_size,format_strikethrough,format_underlined,front_hand,fullscreen,fullscreen_exit,gradient,grid_view,groups,help,horizontal_rule,hourglass_top,hub,image,insert_page_break,keep,keep_off,landscape,lightbulb,link,mark_chat_unread,mic,mic_off,more_vert,music_note,new_releases,notifications,notifications_active,notifications_off,open_in_full,open_in_new,open_with,palette,pause,pause_circle,picture_in_picture_alt,pie_chart,play_arrow,play_circle,print,public,push_pin,quiz,rate_review,redo,remove,reorder,replay,restart_alt,save,schedule,search,send,settings,slow_motion_video,sports_esports,star,sticky_note_2,stop,subscript,superscript,support,swap_horiz,table,text_fields,timer,title,toll,touch_app,traffic,translate,tune,undo,upload_file,visibility,visibility_off,volume_off,volume_up,wallpaper,watch,wb_twilight,web,zoom_in,zoom_out&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=ac_unit,add,add_photo_alternate,agriculture,air,animation,apartment,apps,arrow_back,arrow_downward,arrow_forward,attractions,auto_awesome,autorenew,beach_access,bedtime,blur_on,bookmark_add,border_style,bug_report,cake,calendar_today,campaign,camping,casino,castle,celebration,chat,check,check_circle,checklist,chevron_right,church,cleaning_services,close,close_fullscreen,cloud,contact_support,content_copy,cottage,crop_16_9,crop_din,crop_landscape,crop_portrait,crop_square,cyclone,delete,description,diamond,directions_boat,directions_bus,done_all,download,eco,edit,egg,emoji_events,emoji_symbols,error,event,expand_more,exposure_zero,extension,favorite,filter_vintage,find_replace,fireplace,flag,flip_to_front,format_align_center,format_align_justify,format_align_left,format_align_right,format_bold,format_clear,format_color_fill,format_color_text,format_indent_decrease,format_indent_increase,format_ink_highlighter,format_italic,format_line_spacing,format_list_bulleted,format_list_numbered,format_size,format_strikethrough,format_underlined,front_hand,fullscreen,fullscreen_exit,gradient,grid_on,grid_view,group,groups,hearing,help,horizontal_rule,hourglass_top,hub,ice_skating,image,insert_page_break,keep,keep_off,landscape,lightbulb,link,local_fire_department,local_florist,mark_chat_unread,menu_book,mic,mic_off,more_horiz,more_vert,music_note,new_releases,nightlife,nights_stay,notifications,notifications_active,notifications_off,nutrition,open_in_full,open_in_new,open_with,palette,park,pause,pause_circle,person,pets,photo_camera,picture_in_picture_alt,pie_chart,play_arrow,play_circle,print,psychology,public,push_pin,quiz,rainy,rate_review,redeem,redo,remove,reorder,replay,restart_alt,rocket_launch,satellite_alt,save,schedule,science,search,send,sentiment_dissatisfied,sentiment_satisfied,sentiment_very_dissatisfied,sentiment_very_satisfied,set_meal,settings,severe_cold,skull,slow_motion_video,spa,spellcheck,sports_esports,square,star,sticky_note_2,stop,subscript,sunny,superscript,support,swap_horiz,table,terminal,text_fields,timer,title,today,toll,touch_app,traffic,translate,tune,undo,upload_file,visibility,visibility_off,volume_down,volume_off,volume_up,wallpaper,watch,water,wb_twilight,weather_snowy,web,wine_bar,zoom_in,zoom_out&display=block">
 <style>
 html,body{margin:0;height:100%;background:#05020a;overflow:hidden}
 a{color:inherit}a:hover{opacity:.8}
@@ -516,7 +516,7 @@ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 -16px 30px rgba(var(-
                       <button data-tour="{{ p.tour }}" onClick="{{ p.pick }}" style="position: relative; height: 108px; border-radius: 14px; overflow: hidden; cursor: pointer; padding: 0; border: 0; display: flex; align-items: center; justify-content: center; background: {{ p.bg }}; box-shadow: {{ p.ring }};">
                         <span style="{{ p.text }}">{{ p.sample }}</span>
                         <span style="position: absolute; left: 8px; bottom: 8px; padding: 4px 7px; border-radius: 7px; font: 600 11px/1 Geist, system-ui, sans-serif; background: rgba(10,10,10,.62); color: #fff;">{{ p.name }}</span>
-                        <span style="position: absolute; right: 9px; top: 7px; font-size: 20px; line-height: 1;">{{ p.deco }}</span>
+                        <span style="position: absolute; right: 9px; top: 7px; line-height: 1; color: #ffffff; text-shadow: 0 1px 6px rgba(0,0,0,.55);">{{ p.deco }}</span>
                       </button>
                     </sc-for>
                   </div>
@@ -690,13 +690,14 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.47.0', d: '2026-12-14', items: ['Des icônes à la place des emojis dans tout le site : page Thèmes et ses filtres, menu des décors, jeux, sonomètre, pile ou face, messages au-dessus de l’heure. Les petits animaux et objets des décors restent dessinés comme avant.|Icons instead of emojis across the site: Themes page and filters, scenery menu, games, sound meter, coin, messages above the clock. The little animals and objects in the scenery stay as before.'] },
   { v: '2.46.1', d: '2026-12-14', items: ['Les couleurs de l’interface suivent le décor : en changeant seulement de décor, les boutons, pastilles et séparateurs prennent la couleur de son thème, au lieu de rester violets.|Interface colours follow the scenery: when you change only the scenery, buttons, dots and separators take its theme colour instead of staying purple.'] },
   { v: '2.46.0', d: '2026-12-09', items: ['Widgets à la taille qu’on veut : la poignée du coin agrandit ou rétrécit librement, le widget garde exactement cette taille et son contenu suit. Petit, Moyen et Grand restent dans son menu pour revenir à une taille standard.|Widgets at any size: the corner handle resizes freely, the widget keeps exactly that size and its content follows. Small, Medium and Large are still in its menu to go back to a standard size.'] },
   { v: '2.45.1', d: '2026-12-09', items: ['Les petits messages (« Chrono affiché sur l’horloge »…) ne cachent plus la barre des widgets : elle monte un instant pour leur laisser la place en dessous.|Small messages (“Stopwatch shown on the clock”…) no longer cover the widget bar: it moves up for a moment to make room below.'] },
   { v: '2.45.0', d: '2026-12-09', items: ['Widgets mieux rangés : à partir de 3, ils se placent tout seuls en deux colonnes de chaque côté de l’heure, et rapetissent juste ce qu’il faut pour tenir. Au 4e ajouté, tout se range (avec « Annuler ») ; « Ranger les widgets » dans le menu du fond.|Tidier widgets: from 3 on, they line up by themselves in two columns on each side of the clock, shrinking just enough to fit. Adding a 4th tidies everything (with “Undo”); “Tidy up widgets” in the background menu.'] },
   { v: '2.44.1', d: '2026-12-09', items: ['Correction : les widgets posés sur l’horloge (minuteur, chrono, sonomètre, devinette, pile ou face) se déplacent de nouveau où on veut en les faisant glisser.|Fix: widgets on the clock (timer, stopwatch, sound meter, riddle, coin) can be dragged anywhere again.'] },
-  { v: '2.44.0', d: '2026-12-08', items: ['Deux vidéos de Noël en fond, en boucle sans coupure : un feu de bois qui crépite et la neige qui tombe sous un lampadaire (filtre 📷 Photos & vidéos dans la page Thèmes).|Two Christmas videos as backgrounds, looping seamlessly: a crackling log fire and snow falling under a streetlight (📷 Photos & videos filter on the Themes page).'] },
-  { v: '2.43.0', d: '2026-12-07', items: ['Nouveau : 16 thèmes « photos animées » (filtre 📷 Photos dans la page Thèmes). De vraies photos dont certaines parties bougent : feuilles et branches au vent, eau de la rivière et vagues, nuages qui passent, soleil et lune qui brillent, chat et loup qui respirent et clignent des yeux, neige qui tombe ou qui scintille, oiseaux au loin. Chaque photo a sa propre police (16 nouvelles polices) et des couleurs tirées de l’image.|New: 16 “living photo” themes (📷 Photos filter on the Themes page). Real photos where some parts move: leaves and branches in the wind, river water and waves, passing clouds, glowing sun and moon, a cat and a wolf that breathe and blink, falling or sparkling snow, distant birds. Each photo has its own font (16 new fonts) and colours taken from the picture.'] },
+  { v: '2.44.0', d: '2026-12-08', items: ['Deux vidéos de Noël en fond, en boucle sans coupure : un feu de bois qui crépite et la neige qui tombe sous un lampadaire (filtre Photos & vidéos dans la page Thèmes).|Two Christmas videos as backgrounds, looping seamlessly: a crackling log fire and snow falling under a streetlight (Photos & videos filter on the Themes page).'] },
+  { v: '2.43.0', d: '2026-12-07', items: ['Nouveau : 16 thèmes « photos animées » (filtre Photos dans la page Thèmes). De vraies photos dont certaines parties bougent : feuilles et branches au vent, eau de la rivière et vagues, nuages qui passent, soleil et lune qui brillent, chat et loup qui respirent et clignent des yeux, neige qui tombe ou qui scintille, oiseaux au loin. Chaque photo a sa propre police (16 nouvelles polices) et des couleurs tirées de l’image.|New: 16 “living photo” themes (Photos filter on the Themes page). Real photos where some parts move: leaves and branches in the wind, river water and waves, passing clouds, glowing sun and moon, a cat and a wolf that breathe and blink, falling or sparkling snow, distant birds. Each photo has its own font (16 new fonts) and colours taken from the picture.'] },
   { v: '2.42.3', d: '2026-12-03', items: ['Au coin du feu en Ultra : le mouvement de caméra revient (la pièce suit la souris ou dérive doucement, en vraie 3D), toujours sans étoiles dans la maison. Image 3D plus nette en qualité Haute et Ultra.|By the fireside in Ultra: camera motion is back (the room follows the mouse or drifts gently, in true 3D), still without stars inside the house. Sharper 3D image in High and Ultra quality.'] },
   { v: '2.42.2', d: '2026-12-03', items: ['Au coin du feu : au premier chargement, le dessin reste affiché sans bouger avec un message « chargement du fond 3D » et une barre de progression ; la 3D apparaît en fondu seulement quand elle est prête, sans figer la page. Plus d’étoiles dans la maison en qualité Ultra, et plus de saccades.|By the fireside: on first load, the drawing stays still with a “loading the 3D background” message and progress bar; the 3D fades in only when ready, without freezing the page. No more stars inside the house in Ultra quality, and no more stutter.', 'Page vierge beaucoup plus réactive : le décor derrière la feuille est une image fixe (floutée une seule fois) et le décor animé est en pause pendant qu’on écrit.|Much more responsive blank page: the scenery behind the sheet is a still image (blurred once) and the animated scenery is paused while you write.'] },
   { v: '2.42.1', d: '2026-12-03', items: ['Quelques améliorations sur le mode 3D d’Au coin du feu : plus fluide (et plus léger sur les vieux ordinateurs), la page s’affiche tout de suite, lumière du soleil plus douce qui n’entre que par la fenêtre, plaid bien posé sur le fauteuil.|A few improvements to the 3D By the fireside: smoother (and lighter on old computers), the page shows right away, softer sunlight coming only through the window, throw properly draped on the armchair.'] },
@@ -723,7 +724,7 @@ const NEWS = [
   { v: '2.30.0', d: '2026-11-21', items: ['Paramètres réorganisés : des rubriques à gauche (Horloge, Date, Langue et région, À l’écran, Thèmes, Police, Couleurs, Fond, Effets, Interface), une seule affichée à la fois.|Settings reorganized: sections on the left (Clock, Date, Language & region, On screen, Themes, Font, Colors, Background, Effects, Interface), one shown at a time.'] },
   { v: '2.29.0', d: '2026-11-21', items: ['Fête de la musique : nouveau décor, avec le groupe sur scène, l’écran géant, la boule à facettes, les lasers, la foule qui saute et les confettis.|Music Day: new scene with the band on stage, a giant screen, a disco ball, lasers, a jumping crowd and confetti.'] },
   { v: '2.28.0', d: '2026-11-21', items: ['Cinq nouvelles choses à toucher dans chaque décor (43 thèmes) : animaux qui sortent ou traversent, bulles de BD, fumée, nuages qui pleuvent, éclairs, ballons, objets lancés…|Five new things to tap in every scene (43 themes): animals peeking or crossing, speech bubbles, smoke, rain clouds, lightning, balloons, thrown objects…', 'Halloween a maintenant sa vraie miniature dans la page Thèmes.|Halloween now has its real thumbnail on the Themes page.', 'Clic sur le fond : marche aussi juste au-dessus de l’heure avec les polices qui débordent.|Background click now also works just above the clock with overflowing fonts.'] },
-  { v: '2.27.0', d: '2026-11-20', items: ['Page Thèmes : recherche (« neige », « nuit », « mer »…), filtres par saison, favoris ⭐ épinglés en haut, et décor animé dans la carte au survol.|Themes page: search (“snow”, “night”, “sea”…), season filters, ⭐ favorites pinned on top, and the live scene inside the card on hover.'] },
+  { v: '2.27.0', d: '2026-11-20', items: ['Page Thèmes : recherche (« neige », « nuit », « mer »…), filtres par saison, favoris épinglés en haut, et décor animé dans la carte au survol.|Themes page: search (“snow”, “night”, “sea”…), season filters, favorites pinned on top, and the live scene inside the card on hover.'] },
   { v: '2.26.0', d: '2026-11-20', items: ['Thèmes : une page à eux, en grandes cartes, ouverte par une transition propre au thème actuel (feuille d’automne, chauves-souris, givre, papier cadeau…).|Themes: their own page with big cards, opened by a transition matching the current theme (autumn leaf, bats, frost, gift wrap…).'] },
   { v: '2.25.0', d: '2026-11-20', items: ['Les 12 nouveaux décors ont été redessinés : plus de détails, de vrais arbres, des sols partout.|The 12 new scenes have been redrawn: more detail, real trees, proper ground everywhere.', 'La carte mentale n’est plus en bêta.|The mind map is no longer in beta.'] },
   { v: '2.24.0', d: '2026-11-20', items: ['Trois nouveaux décors d’été : Camping, Île tropicale et Fête foraine.|Three new summer scenes: Camping, Tropical island and Funfair.'] },
@@ -1071,7 +1072,7 @@ const T_RAW = {
   barHide: "La barre au repos|Bar when idle|Barra en reposo|Leiste bei Inaktivität", bh_hide: "Disparaît|Disappears|Desaparece|Verschwindet", bh_icons: "Se replie (icônes)|Shrinks to icons|Solo iconos|Nur Symbole",
   hideDelay: "Délai avant masquage|Hide after|Ocultar tras|Ausblenden nach", hideCursor: "Masquer le curseur au repos|Hide cursor when idle|Ocultar el cursor en reposo|Mauszeiger bei Inaktivität ausblenden",
   cat_spooky: "Halloween|Halloween|Halloween|Halloween", spooky: "Halloween|Halloween|Halloween|Halloween", grid: "Grille|Grid|Cuadrícula|Raster",
-  m_spooky: "Halloween|Halloween|Halloween|Halloween", happyHalloween: "Joyeux Halloween 🎃|Happy Halloween 🎃|¡Feliz Halloween! 🎃|Fröhliches Halloween 🎃",
+  m_spooky: "Halloween|Halloween|Halloween|Halloween", happyHalloween: "Joyeux Halloween|Happy Halloween|¡Feliz Halloween!|Fröhliches Halloween",
   gridLit: "Couleur des cases|Cell color|Color de las casillas|Zellenfarbe", gridLine: "Couleur des lignes|Line color|Color de las líneas|Linienfarbe",
   gridSize: "Taille des cases|Cell size|Tamaño de las casillas|Zellengröße", gridTilt: "Inclinaison|Tilt|Inclinación|Neigung", gridTurn: "Rotation|Rotation|Rotación|Drehung",
   gridTrail: "Longueur de la traînée|Trail length|Longitud de la estela|Spurlänge", gridIdle: "Étincelles au repos|Idle sparkles|Destellos en reposo|Funkeln im Ruhezustand",
@@ -1090,7 +1091,7 @@ const T_RAW = {
   noteNew: "Nouvelle note (N)|New note (N)|Nueva nota (N)|Neue Notiz (N)", notePh: "Écris quelque chose…|Write something…|Escribe algo…|Schreib etwas…",
   noteDel: "Supprimer la note|Delete note|Eliminar nota|Notiz löschen",
   md_coin: "Pile ou face|Heads or tails|Cara o cruz|Kopf oder Zahl", coinFace: "Face|Heads|Cara|Kopf", coinPile: "Pile|Tails|Cruz|Zahl", coinFlip: "Lancer la pièce|Flip the coin|Lanzar la moneda|Münze werfen",
-  coinBroke: "Pièce brisée !|Coin broken!|¡Moneda rota!|Münze zerbrochen!", coinBrokeSub: "Pas de surprise aujourd’hui 😉|No surprise today 😉|Hoy no hay sorpresa 😉|Heute keine Überraschung 😉", coinMenu: "Ce que veut dire chaque côté|What each side means|Qué significa cada lado|Was jede Seite bedeutet", coinPh: "à écrire (facultatif)|type here (optional)|escribe aquí (opcional)|hier eintippen (optional)", coinAir: "La pièce est en l’air…|The coin is in the air…|La moneda está en el aire…|Die Münze fliegt…", coinSound: "Son de la pièce|Coin sound|Sonido de la moneda|Münzgeräusch",
+  coinBroke: "Pièce brisée !|Coin broken!|¡Moneda rota!|Münze zerbrochen!", coinBrokeSub: "Pas de surprise aujourd’hui|No surprise today|Hoy no hay sorpresa|Heute keine Überraschung", coinMenu: "Ce que veut dire chaque côté|What each side means|Qué significa cada lado|Was jede Seite bedeutet", coinPh: "à écrire (facultatif)|type here (optional)|escribe aquí (opcional)|hier eintippen (optional)", coinAir: "La pièce est en l’air…|The coin is in the air…|La moneda está en el aire…|Die Münze fliegt…", coinSound: "Son de la pièce|Coin sound|Sonido de la moneda|Münzgeräusch",
   md_show: "Site ou image|Website or image|Sitio o imagen|Website oder Bild",
   md_mind: "Carte mentale|Mind map|Mapa mental|Mindmap",
   gRAiSub: "Décrivez le sujet, l’IA invente une devinette|Describe the topic, the AI makes up a riddle|Describa el tema, la IA inventa una adivinanza|Beschreibe das Thema, die KI erfindet ein Rätsel",
@@ -1120,7 +1121,7 @@ const T_RAW = {
   gSomeone: "Quelqu’un choisit le mot|Someone picks the word|Alguien elige la palabra|Jemand wählt das Wort", gSomeoneSub: "Il le tape en secret, la classe devine|They type it in secret, the class guesses|Lo escribe en secreto, la clase adivina|Geheim eintippen, die Klasse rät",
   gAuto: "Un mot au hasard|A random word|Una palabra al azar|Ein zufälliges Wort", gAutoSub: "Dans une catégorie : littérature, sport, cuisine…|From a category: literature, sport, food…|De una categoría: literatura, deporte, comida…|Aus einer Kategorie: Literatur, Sport, Essen…",
   gDrawing: "Dessin|Drawing|Dibujo|Zeichnung", gClassic: "Classique|Classic|Clásico|Klassisch", gGentle: "Ballons|Balloons|Globos|Ballons", gSecret: "Le mot secret|The secret word|La palabra secreta|Das geheime Wort", gSecretPh: "Tape le mot…|Type the word…|Escribe la palabra…|Wort eingeben…",
-  gHint: "Indice (facultatif)|Hint (optional)|Pista (opcional)|Hinweis (optional)", gBadWord: "Au moins 3 lettres, sans chiffres ni symboles.|At least 3 letters, no numbers or symbols.|Al menos 3 letras, sin números ni símbolos.|Mindestens 3 Buchstaben, ohne Zahlen oder Zeichen.", gPlay: "Jouer|Play|Jugar|Spielen", gShow: "Afficher|Show|Mostrar|Anzeigen", gHide: "Cacher|Hide|Ocultar|Verbergen",
+  gHint: "Indice (facultatif)|Hint (optional)|Pista (opcional)|Hinweis (optional)", gHintW: "Indice|Hint|Pista|Hinweis", gBadWord: "Au moins 3 lettres, sans chiffres ni symboles.|At least 3 letters, no numbers or symbols.|Al menos 3 letras, sin números ni símbolos.|Mindestens 3 Buchstaben, ohne Zahlen oder Zeichen.", gPlay: "Jouer|Play|Jugar|Spielen", gShow: "Afficher|Show|Mostrar|Anzeigen", gHide: "Cacher|Hide|Ocultar|Verbergen",
   gRandom: "Au hasard|Random|Al azar|Zufällig", gPickCat: "Choisis une catégorie|Pick a category|Elige una categoría|Wähle eine Kategorie", gErrors: "Erreurs|Mistakes|Errores|Fehler", gWin: "Bravo, trouvé !|Well done!|¡Bien hecho!|Super, gefunden!", gLose: "Perdu !|Out of tries!|¡Perdiste!|Verloren!",
   gAgain: "Rejouer|Play again|Otra vez|Nochmal", gMenu: "Changer de partie|Change game|Cambiar de partida|Anders spielen", gBack: "Retour|Back|Volver|Zurück", gPairs: "Paires|Pairs|Parejas|Paare", gLangW: "Mots en|Words in|Palabras en|Wörter auf",
   gMine: "Mes jeux|My games|Mis juegos|Meine Spiele", gCreate: "Créer mon jeu|Create my game|Crear mi juego|Eigenes Spiel", gNoGames: "Crée ton propre jeu avec tes emojis ou les images de ton ordinateur.|Make your own game with your emojis or pictures from your computer.|Crea tu propio juego con tus emojis o imágenes de tu ordenador.|Erstelle dein eigenes Spiel mit Emojis oder Bildern von deinem Computer.",
@@ -1186,12 +1187,12 @@ const T_RAW = {
   picHint: "Glisser pour déplacer · coin en bas à droite pour la taille|Drag to move · bottom-right corner to resize|Arrastra para mover · esquina inferior derecha para el tamaño|Ziehen zum Verschieben · Ecke unten rechts für die Größe",
   noteSmaller: "Texte plus petit|Smaller text|Texto más pequeño|Kleinere Schrift", noteBigger: "Texte plus grand|Bigger text|Texto más grande|Größere Schrift",
   m_theme: "Message du thème|Theme greeting|Mensaje del tema|Gruß des Themas",
-  g_winter: "Bel hiver ❄️|Happy winter ❄️|Feliz invierno ❄️|Schönen Winter ❄️", g_spring: "Joyeux printemps 🌸|Happy spring 🌸|Feliz primavera 🌸|Schönen Frühling 🌸",
-  g_summer: "Bel été ☀️|Happy summer ☀️|Feliz verano ☀️|Schönen Sommer ☀️", g_autumn: "Bel automne 🍂|Happy autumn 🍂|Feliz otoño 🍂|Schönen Herbst 🍂", g_camping: "Bel été 🏕️|Happy summer 🏕️|Feliz verano 🏕️|Schönen Sommer 🏕️", g_tropical: "Bel été 🏝️|Happy summer 🏝️|Feliz verano 🏝️|Schönen Sommer 🏝️", g_fair: "Bel été 🎡|Happy summer 🎡|Feliz verano 🎡|Schönen Sommer 🎡", g_zen: "Bon printemps 🌸|Happy spring 🌸|Feliz primavera 🌸|Schönen Frühling 🌸", g_farm: "Bon printemps 🐣|Happy spring 🐣|Feliz primavera 🐣|Schönen Frühling 🐣", g_kites: "Bon printemps 🪁|Happy spring 🪁|Feliz primavera 🪁|Schönen Frühling 🪁", g_alpine: "Bel hiver ❄️|Happy winter ❄️|Feliz invierno ❄️|Schönen Winter ❄️", g_polar: "Bel hiver ❄️|Happy winter ❄️|Feliz invierno ❄️|Schönen Winter ❄️", g_skating: "Bel hiver ⛸️|Happy winter ⛸️|Feliz invierno ⛸️|Schönen Winter ⛸️", g_rainwood: "Bel automne 🍂|Happy autumn 🍂|Feliz otoño 🍂|Schönen Herbst 🍂", g_vineyard: "Bonnes vendanges 🍇|Happy harvest 🍇|Feliz vendimia 🍇|Schöne Weinlese 🍇", g_orchard: "Bel automne 🍎|Happy autumn 🍎|Feliz otoño 🍎|Schönen Herbst 🍎",
-  g_fireplace: "Bonnes fêtes au coin du feu 🔥|Happy holidays by the fire 🔥|Felices fiestas junto al fuego 🔥|Frohe Feiertage am Kamin 🔥", g_torrent: "Au fil de l’eau 💧|Down the stream 💧|Río abajo 💧|Den Bach hinab 💧", g_xmas: "Joyeux Noël 🎄|Merry Christmas 🎄|Feliz Navidad 🎄|Frohe Weihnachten 🎄", g_newyear: "Bonne année ! 🎆|Happy New Year! 🎆|¡Feliz año nuevo! 🎆|Frohes neues Jahr! 🎆",
-  g_valentine: "Joyeuse Saint-Valentin 💘|Happy Valentine’s Day 💘|Feliz San Valentín 💘|Alles Liebe zum Valentinstag 💘", g_april: "Poisson d’avril ! 🐟|April Fools! 🐟|¡Inocente! 🐟|April, April! 🐟",
-  g_easter: "Joyeuses Pâques 🐣|Happy Easter 🐣|Felices Pascuas 🐣|Frohe Ostern 🐣", g_music: "Fête de la musique 🎶|Happy Music Day 🎶|Feliz Día de la música 🎶|Fête de la Musique 🎶",
-  g_bastille: "Bon 14 Juillet ! 🎆|Happy Bastille Day! 🎆|¡Feliz 14 de julio! 🎆|Schönen 14. Juli! 🎆", g_rentree: "Bonne rentrée ! ✏️|Happy back to school! ✏️|¡Feliz vuelta al cole! ✏️|Guten Schulstart! ✏️",
+  g_winter: "Bel hiver|Happy winter|Feliz invierno|Schönen Winter", g_spring: "Joyeux printemps|Happy spring|Feliz primavera|Schönen Frühling",
+  g_summer: "Bel été|Happy summer|Feliz verano|Schönen Sommer", g_autumn: "Bel automne|Happy autumn|Feliz otoño|Schönen Herbst", g_camping: "Bel été|Happy summer|Feliz verano|Schönen Sommer", g_tropical: "Bel été|Happy summer|Feliz verano|Schönen Sommer", g_fair: "Bel été|Happy summer|Feliz verano|Schönen Sommer", g_zen: "Bon printemps|Happy spring|Feliz primavera|Schönen Frühling", g_farm: "Bon printemps|Happy spring|Feliz primavera|Schönen Frühling", g_kites: "Bon printemps|Happy spring|Feliz primavera|Schönen Frühling", g_alpine: "Bel hiver|Happy winter|Feliz invierno|Schönen Winter", g_polar: "Bel hiver|Happy winter|Feliz invierno|Schönen Winter", g_skating: "Bel hiver|Happy winter|Feliz invierno|Schönen Winter", g_rainwood: "Bel automne|Happy autumn|Feliz otoño|Schönen Herbst", g_vineyard: "Bonnes vendanges|Happy harvest|Feliz vendimia|Schöne Weinlese", g_orchard: "Bel automne|Happy autumn|Feliz otoño|Schönen Herbst",
+  g_fireplace: "Bonnes fêtes au coin du feu|Happy holidays by the fire|Felices fiestas junto al fuego|Frohe Feiertage am Kamin", g_torrent: "Au fil de l’eau|Down the stream|Río abajo|Den Bach hinab", g_xmas: "Joyeux Noël|Merry Christmas|Feliz Navidad|Frohe Weihnachten", g_newyear: "Bonne année !|Happy New Year!|¡Feliz año nuevo!|Frohes neues Jahr!",
+  g_valentine: "Joyeuse Saint-Valentin|Happy Valentine’s Day|Feliz San Valentín|Alles Liebe zum Valentinstag", g_april: "Poisson d’avril !|April Fools!|¡Inocente!|April, April!",
+  g_easter: "Joyeuses Pâques|Happy Easter|Felices Pascuas|Frohe Ostern", g_music: "Fête de la musique|Happy Music Day|Feliz Día de la música|Fête de la Musique",
+  g_bastille: "Bon 14 Juillet !|Happy Bastille Day!|¡Feliz 14 de julio!|Schönen 14. Juli!", g_rentree: "Bonne rentrée !|Happy back to school!|¡Feliz vuelta al cole!|Guten Schulstart!",
   scene: "Décors animés|Animated scenes|Decorados animados|Animierte Kulissen", sceneDecor: "Décor|Scenery|Decorado|Kulisse",
   hSeasons: "Saisons & fêtes|Seasons & holidays|Estaciones y fiestas|Jahreszeiten & Feste", hStyles: "Autres thèmes|Other themes|Otros temas|Weitere Themen", hPhotos: "Photos animées et vidéos|Living photos & videos|Fotos animadas y vídeos|Lebende Fotos & Videos",
   autoTheme: "Changer de thème tout seul selon la date|Change theme automatically by date|Cambiar de tema solo según la fecha|Thema automatisch nach Datum wechseln",
@@ -1216,7 +1217,7 @@ const T_RAW = {
   bLeft: "{n} pas encore tirés|{n} not picked yet", bAgain: "Tout le monde est passé : on recommence|Everyone has been picked: starting over", bNoRepeat: "Chacun passe une fois avant de recommencer|Everyone once before repeating", bListName: "Liste|List", bList: "Liste|List", bNewList: "Nouvelle liste|New list", bDelList: "Supprimer cette liste|Delete this list",
   bL_red: "Silence|Silence", bL_orange: "On chuchote|Whisper", bL_green: "On peut parler|You can talk",
   bW_silence: "Silence|Silence", bW_whisper: "Chuchoter|Whisper", bW_hand: "Lever la main|Raise your hand", bW_listen: "Écouter|Listen", bW_alone: "Seul|On your own", bW_pair: "À deux|In pairs", bW_group: "En groupe|In groups", bW_write: "Écrire|Write", bW_read: "Lire|Read", bW_tidy: "Ranger|Tidy up", bWorkHint: "Choisis jusqu’à 4 consignes|Pick up to 4 symbols",
-  bCdNone: "Choisis une date|Pick a date", bCdBefore: "avant|until", bCdDays: "jours|days", bCdToday: "C’est le jour ! 🎉|It’s today! 🎉", bCdQuick: "Raccourcis|Shortcuts", bCdNext: "Prochaines vacances|Next holidays", bCdXmas: "Noël|Christmas", bCdXmasN: "Noël|Christmas", bCdNY: "Nouvel An|New Year", bCdNYN: "le Nouvel An|New Year", bCdSummer: "Grandes vacances|Summer holidays", bCdSummerN: "les grandes vacances|the summer holidays", bCdMine: "Ma date|My date", bCdUnder: "Compte à rebours sous la date|Countdown under the date", bCdNamePh: "Ex. : la sortie au musée|E.g. the museum trip", bZone: "Zone|Zone",
+  bCdNone: "Choisis une date|Pick a date", bCdBefore: "avant|until", bCdDays: "jours|days", bCdToday: "C’est le jour !|It’s today!", bCdQuick: "Raccourcis|Shortcuts", bCdNext: "Prochaines vacances|Next holidays", bCdXmas: "Noël|Christmas", bCdXmasN: "Noël|Christmas", bCdNY: "Nouvel An|New Year", bCdNYN: "le Nouvel An|New Year", bCdSummer: "Grandes vacances|Summer holidays", bCdSummerN: "les grandes vacances|the summer holidays", bCdMine: "Ma date|My date", bCdUnder: "Compte à rebours sous la date|Countdown under the date", bCdNamePh: "Ex. : la sortie au musée|E.g. the museum trip", bZone: "Zone|Zone",
   bCalAdd: "Ajouter|Add", bCalNew: "Nouvel événement|New event", bCalTitle: "Titre (ex. : contrôle de maths)|Title (e.g. maths test)", bCalRem: "Rappel|Reminder", bCalNone: "Pas de rappel|No reminder", bCalAt: "À l’heure|At the time", bCalBefore: "{n} min avant|{n} min before", bCal1h: "1 h avant|1 h before", bCalEve: "La veille|The day before", bCalToday: "Aujourd’hui|Today", bCalNoEv: "Rien de prévu|Nothing planned", bCalSoon: "Bientôt : Google Agenda|Coming soon: Google Calendar", bCalHoliday: "Vacances|Holidays", bCalAllDay: "Toute la journée|All day", bCalDel: "Supprimer|Delete",
   bF_ny: "Jour de l’an|New Year’s Day", bF_easter: "Lundi de Pâques|Easter Monday", bF_may1: "Fête du Travail|Labour Day", bF_may8: "8 Mai 1945|Victory Day", bF_asc: "Ascension|Ascension", bF_pent: "Lundi de Pentecôte|Whit Monday", bF_jul14: "Fête nationale|Bastille Day", bF_aug15: "Assomption|Assumption", bF_nov1: "Toussaint|All Saints’ Day", bF_nov11: "Armistice|Armistice Day", bF_xmas: "Noël|Christmas",
 };
@@ -1341,7 +1342,7 @@ function showUrl(u, forTab) {
 }
 // sonomètre : couleur et mot selon le niveau (0–100) et le seuil
 const sndColor = (lv, thr) => (lv >= thr ? '#ef4444' : lv >= thr * 0.85 ? '#f59e0b' : lv >= thr * 0.6 ? '#eab308' : '#22c55e');
-const sndZone = (lv, thr) => (lv >= thr ? ['z_loud', '🙉'] : lv >= thr * 0.85 ? ['z_up', '😬'] : lv >= thr * 0.6 ? ['z_ok', '🙂'] : ['z_calm', '😌']);
+const sndZone = (lv, thr) => (lv >= thr ? ['z_loud', 'sentiment_very_dissatisfied'] : lv >= thr * 0.85 ? ['z_up', 'sentiment_dissatisfied'] : lv >= thr * 0.6 ? ['z_ok', 'sentiment_satisfied'] : ['z_calm', 'sentiment_very_satisfied']);
 // mêmes couleurs, assombries pour rester lisibles sur un fond clair
 const SND_DARK = { '#22c55e': '#15803d', '#eab308': '#a16207', '#f59e0b': '#b45309', '#ef4444': '#b91c1c' };
 // Sonneries de fin du minuteur : synthétisées une fois (rendu hors ligne, compressé et normalisé pour porter loin), puis jouées en boucle
@@ -1407,62 +1408,62 @@ const SCENE_STYLES = ['paper', 'neon', 'terminal', 'sunset', 'candy', 'brutal', 
 const SCENE_PHOTOS = ['ph_arbre', 'ph_plage', 'ph_citadelle', 'ph_riviere', 'ph_fleur', 'ph_canal', 'ph_chat', 'ph_toit', 'ph_sommet', 'ph_loupblanc', 'ph_loup', 'ph_plateau', 'ph_lavande', 'ph_soir', 'ph_cielfeu', 'ph_lune', 'vd_feu', 'vd_neige'];
 const isPhotoScene = (id) => SCENE_PHOTOS.includes(id);
 const SCENE_IDS = [...SCENE_FETES, ...SCENE_STYLES, ...SCENE_PHOTOS];
-const DECO = { vd_feu: '🔥', vd_neige: '🌨️', ph_arbre: '🌳', ph_plage: '🏖️', ph_citadelle: '🏰', ph_riviere: '🏞️', ph_fleur: '🌼', ph_canal: '🌉', ph_chat: '🐈', ph_toit: '🏡', ph_sommet: '🏔️', ph_loupblanc: '🐺', ph_loup: '🐺', ph_plateau: '❄️', ph_lavande: '🦋', ph_soir: '🌇', ph_cielfeu: '🌆', ph_lune: '🌙', fireplace: '🔥', torrent: '💧', rentree: '✏️', autumn: '🍂', rainwood: '🌧️', vineyard: '🍇', orchard: '🍎', alpine: '🏔️', polar: '🌌', skating: '⛸️', zen: '🌸', farm: '🐄', kites: '🪁', camping: '🏕️', tropical: '🏝️', fair: '🎡', halloween: '🎃', winter: '❄️', xmas: '🎄', newyear: '🎆', valentine: '💘', spring: '🌸', april: '🐟', easter: '🐣', music: '🎶', summer: '☀️', bastille: '🎇', paper: '📝', neon: '🌃', terminal: '💻', sunset: '🌅', candy: '🍭', brutal: '◼️', cosmos: '🪐', arcade: '👾', luxe: '✨', matrix: '🔴', glacier: '🧊', iso: '🏙️', gothic: '🕯️', london: '💂', gotham: '🦇', holo: '🛰️', trippy: '🌀' };
+const DECO = { vd_feu: 'local_fire_department', vd_neige: 'weather_snowy', ph_arbre: 'park', ph_plage: 'beach_access', ph_citadelle: 'castle', ph_riviere: 'water', ph_fleur: 'local_florist', ph_canal: 'directions_boat', ph_chat: 'pets', ph_toit: 'cottage', ph_sommet: 'landscape', ph_loupblanc: 'pets', ph_loup: 'pets', ph_plateau: 'ac_unit', ph_lavande: 'filter_vintage', ph_soir: 'wb_twilight', ph_cielfeu: 'cloud', ph_lune: 'bedtime', fireplace: 'fireplace', torrent: 'water', rentree: 'edit', autumn: 'eco', rainwood: 'rainy', vineyard: 'wine_bar', orchard: 'nutrition', alpine: 'landscape', polar: 'ac_unit', skating: 'ice_skating', zen: 'spa', farm: 'agriculture', kites: 'air', camping: 'camping', tropical: 'beach_access', fair: 'attractions', halloween: 'skull', winter: 'ac_unit', xmas: 'redeem', newyear: 'celebration', valentine: 'favorite', spring: 'local_florist', april: 'set_meal', easter: 'egg', music: 'music_note', summer: 'sunny', bastille: 'flag', paper: 'description', neon: 'nightlife', terminal: 'terminal', sunset: 'wb_twilight', candy: 'cake', brutal: 'square', cosmos: 'rocket_launch', arcade: 'sports_esports', luxe: 'diamond', matrix: 'grid_on', glacier: 'severe_cold', iso: 'apartment', gothic: 'church', london: 'directions_bus', gotham: 'nights_stay', holo: 'satellite_alt', trippy: 'cyclone' };
 const TOUR = [['clock'], ['bgspot'], ['modes'], ['settings'], ['help']];
 // Salutations (option « Salutation » du message au-dessus de l'heure) : selon le moment de la journée et le jour,
 // tirées d'une réserve et changées toutes les demi-heures (stables entre-temps). Une liste par langue de l'interface.
 const GREETS = [
   { // français
-    early: ['Bonjour !', 'Bien le bonjour ☀️', 'Bonjour, lève-tôt !', 'Un bon café et c’est parti ☕', 'Belle journée qui commence', 'Le soleil se lève, nous aussi 🌅', 'Bonjour à tous, bien réveillés ?', 'Debout les champions !'],
-    morning: ['Bonjour à tous !', 'Bonjour la classe !', 'Bienvenue en classe 👋', 'Belle matinée à tous', 'Prêts pour une belle journée ?', 'On s’installe calmement', 'Bonne matinée ☀️', 'Bonjour, on se met au travail !', 'Hello tout le monde !', 'Une nouvelle journée pour apprendre ✨', 'Bonjour ! On sort ses affaires 📚', 'Bonne journée à tous', 'Content de vous voir !', 'En avant pour une belle journée 🚀'],
-    lunch: ['Bon appétit ! 🍽️', 'C’est bientôt l’heure de manger', 'Bon appétit à tous', 'Pause déjeuner bien méritée', 'Bonne pause de midi 🥪', 'On reprend des forces !'],
-    afternoon: ['Bon après-midi !', 'Bon après-midi à tous', 'Rebonjour ! 👋', 'Bon retour en classe', 'On garde le rythme 💪', 'Encore un petit effort !', 'Bon courage pour cet après-midi', 'Concentration maximale 🎯', 'On y est presque !', 'Belle fin de journée en vue 🌤️', 'Allez, on s’accroche !'],
-    late: ['Bonne fin de journée !', 'À demain ! 👋', 'Bravo pour aujourd’hui 👏', 'Merci pour cette belle journée', 'Bonne soirée !', 'Bien joué aujourd’hui ⭐', 'Reposez-vous bien', 'Encore une belle journée de faite'],
-    evening: ['Bonsoir !', 'Bonne soirée ✨', 'Bonsoir à tous', 'Belle soirée !', 'Encore au travail ? Bravo !', 'Une bonne soirée bien calme'],
-    night: ['Bonne nuit 🌙', 'Il se fait tard…', 'Doux rêves ✨', 'Bonne nuit, à demain !', 'L’heure de dormir 😴', 'Les étoiles sont de sortie ⭐'],
-    mon: ['Bon lundi !', 'Bonne semaine à tous !', 'Bon début de semaine 🚀', 'Nouvelle semaine, nouveaux défis'],
+    early: ['Bonjour !', 'Bien le bonjour', 'Bonjour, lève-tôt !', 'Un bon café et c’est parti', 'Belle journée qui commence', 'Le soleil se lève, nous aussi', 'Bonjour à tous, bien réveillés ?', 'Debout les champions !'],
+    morning: ['Bonjour à tous !', 'Bonjour la classe !', 'Bienvenue en classe', 'Belle matinée à tous', 'Prêts pour une belle journée ?', 'On s’installe calmement', 'Bonne matinée', 'Bonjour, on se met au travail !', 'Hello tout le monde !', 'Une nouvelle journée pour apprendre', 'Bonjour ! On sort ses affaires', 'Bonne journée à tous', 'Content de vous voir !', 'En avant pour une belle journée'],
+    lunch: ['Bon appétit !', 'C’est bientôt l’heure de manger', 'Bon appétit à tous', 'Pause déjeuner bien méritée', 'Bonne pause de midi', 'On reprend des forces !'],
+    afternoon: ['Bon après-midi !', 'Bon après-midi à tous', 'Rebonjour !', 'Bon retour en classe', 'On garde le rythme', 'Encore un petit effort !', 'Bon courage pour cet après-midi', 'Concentration maximale', 'On y est presque !', 'Belle fin de journée en vue', 'Allez, on s’accroche !'],
+    late: ['Bonne fin de journée !', 'À demain !', 'Bravo pour aujourd’hui', 'Merci pour cette belle journée', 'Bonne soirée !', 'Bien joué aujourd’hui', 'Reposez-vous bien', 'Encore une belle journée de faite'],
+    evening: ['Bonsoir !', 'Bonne soirée', 'Bonsoir à tous', 'Belle soirée !', 'Encore au travail ? Bravo !', 'Une bonne soirée bien calme'],
+    night: ['Bonne nuit', 'Il se fait tard…', 'Doux rêves', 'Bonne nuit, à demain !', 'L’heure de dormir', 'Les étoiles sont de sortie'],
+    mon: ['Bon lundi !', 'Bonne semaine à tous !', 'Bon début de semaine', 'Nouvelle semaine, nouveaux défis'],
     wed: ['Bon mercredi !', 'Mercredi : déjà la moitié de la semaine'],
-    fri: ['Bon vendredi !', 'Bientôt le week-end 🎉', 'Dernier effort avant le week-end', 'Vivement le week-end !'], friEnd: ['Bon week-end à tous !', 'Bon week-end ! 🎉', 'À lundi ! 👋', 'Profitez bien du week-end'],
-    weekend: ['Bon week-end !', 'Profitez bien du week-end ☀️', 'Repos bien mérité', 'Belle journée de repos'], sat: ['Bon samedi !'], sun: ['Bon dimanche !'],
+    fri: ['Bon vendredi !', 'Bientôt le week-end', 'Dernier effort avant le week-end', 'Vivement le week-end !'], friEnd: ['Bon week-end à tous !', 'Bon week-end !', 'À lundi !', 'Profitez bien du week-end'],
+    weekend: ['Bon week-end !', 'Profitez bien du week-end', 'Repos bien mérité', 'Belle journée de repos'], sat: ['Bon samedi !'], sun: ['Bon dimanche !'],
   },
   { // English
-    early: ['Good morning!', 'Rise and shine ☀️', 'Morning, early birds!', 'Coffee first, then let’s go ☕', 'A brand new day', 'Up with the sun 🌅'],
-    morning: ['Good morning, everyone!', 'Good morning, class!', 'Welcome to class 👋', 'Have a lovely morning', 'Ready for a great day?', 'Let’s settle in calmly', 'Hello, everyone!', 'A new day to learn ✨', 'Books out, let’s start 📚', 'Have a great day', 'Great to see you!', 'Let’s make it a great day 🚀'],
-    lunch: ['Enjoy your lunch! 🍽️', 'Almost lunchtime', 'Lunch break, well earned', 'Enjoy the break 🥪', 'Time to recharge!'],
-    afternoon: ['Good afternoon!', 'Good afternoon, everyone', 'Welcome back! 👋', 'Keep it up 💪', 'Just a little more effort!', 'Stay focused 🎯', 'Almost there!', 'You’ve got this!'],
-    late: ['Have a nice evening!', 'See you tomorrow! 👋', 'Well done today 👏', 'Thanks for a great day', 'Great work today ⭐', 'Rest well'],
-    evening: ['Good evening!', 'Have a lovely evening ✨', 'Good evening, everyone', 'Still working? Well done!'],
-    night: ['Good night 🌙', 'It’s getting late…', 'Sweet dreams ✨', 'Good night, see you tomorrow!', 'Time to sleep 😴'],
-    mon: ['Happy Monday!', 'Have a great week!', 'New week, new goals 🚀'],
+    early: ['Good morning!', 'Rise and shine', 'Morning, early birds!', 'Coffee first, then let’s go', 'A brand new day', 'Up with the sun'],
+    morning: ['Good morning, everyone!', 'Good morning, class!', 'Welcome to class', 'Have a lovely morning', 'Ready for a great day?', 'Let’s settle in calmly', 'Hello, everyone!', 'A new day to learn', 'Books out, let’s start', 'Have a great day', 'Great to see you!', 'Let’s make it a great day'],
+    lunch: ['Enjoy your lunch!', 'Almost lunchtime', 'Lunch break, well earned', 'Enjoy the break', 'Time to recharge!'],
+    afternoon: ['Good afternoon!', 'Good afternoon, everyone', 'Welcome back!', 'Keep it up', 'Just a little more effort!', 'Stay focused', 'Almost there!', 'You’ve got this!'],
+    late: ['Have a nice evening!', 'See you tomorrow!', 'Well done today', 'Thanks for a great day', 'Great work today', 'Rest well'],
+    evening: ['Good evening!', 'Have a lovely evening', 'Good evening, everyone', 'Still working? Well done!'],
+    night: ['Good night', 'It’s getting late…', 'Sweet dreams', 'Good night, see you tomorrow!', 'Time to sleep'],
+    mon: ['Happy Monday!', 'Have a great week!', 'New week, new goals'],
     wed: ['Happy Wednesday!', 'Halfway through the week!'],
-    fri: ['Happy Friday!', 'The weekend is near 🎉', 'One last push before the weekend'], friEnd: ['Have a great weekend!', 'See you on Monday! 👋', 'Enjoy your weekend 🎉'],
-    weekend: ['Happy weekend!', 'Enjoy your weekend ☀️', 'Time to relax'], sat: ['Happy Saturday!'], sun: ['Happy Sunday!'],
+    fri: ['Happy Friday!', 'The weekend is near', 'One last push before the weekend'], friEnd: ['Have a great weekend!', 'See you on Monday!', 'Enjoy your weekend'],
+    weekend: ['Happy weekend!', 'Enjoy your weekend', 'Time to relax'], sat: ['Happy Saturday!'], sun: ['Happy Sunday!'],
   },
   { // español
-    early: ['¡Buenos días!', '¡Arriba, que sale el sol! ☀️', '¡Buenos días, madrugadores!', 'Primero un café y a empezar ☕', 'Empieza un nuevo día 🌅'],
-    morning: ['¡Buenos días a todos!', '¡Buenos días, clase!', 'Bienvenidos a clase 👋', 'Que tengáis una buena mañana', '¿Listos para un gran día?', 'Nos sentamos con calma', '¡Hola a todos!', 'Un nuevo día para aprender ✨', 'Sacamos las cosas y empezamos 📚', '¡Qué alegría veros!'],
-    lunch: ['¡Buen provecho! 🍽️', 'Ya casi es hora de comer', 'Pausa merecida', '¡Recargamos energía! 🥪'],
-    afternoon: ['¡Buenas tardes!', 'Buenas tardes a todos', '¡Bienvenidos de nuevo! 👋', 'Seguimos con ritmo 💪', '¡Un último esfuerzo!', 'Máxima concentración 🎯', '¡Ya casi estamos!'],
-    late: ['¡Buen final de día!', '¡Hasta mañana! 👋', 'Bravo por hoy 👏', 'Gracias por este gran día', '¡Buen trabajo hoy! ⭐', 'Descansad bien'],
-    evening: ['¡Buenas noches!', 'Que tengáis buena noche ✨', '¿Todavía trabajando? ¡Bravo!'],
-    night: ['Buenas noches 🌙', 'Se hace tarde…', 'Dulces sueños ✨', 'Hora de dormir 😴'],
-    mon: ['¡Feliz lunes!', '¡Buena semana a todos!', 'Nueva semana, nuevos retos 🚀'],
+    early: ['¡Buenos días!', '¡Arriba, que sale el sol!', '¡Buenos días, madrugadores!', 'Primero un café y a empezar', 'Empieza un nuevo día'],
+    morning: ['¡Buenos días a todos!', '¡Buenos días, clase!', 'Bienvenidos a clase', 'Que tengáis una buena mañana', '¿Listos para un gran día?', 'Nos sentamos con calma', '¡Hola a todos!', 'Un nuevo día para aprender', 'Sacamos las cosas y empezamos', '¡Qué alegría veros!'],
+    lunch: ['¡Buen provecho!', 'Ya casi es hora de comer', 'Pausa merecida', '¡Recargamos energía!'],
+    afternoon: ['¡Buenas tardes!', 'Buenas tardes a todos', '¡Bienvenidos de nuevo!', 'Seguimos con ritmo', '¡Un último esfuerzo!', 'Máxima concentración', '¡Ya casi estamos!'],
+    late: ['¡Buen final de día!', '¡Hasta mañana!', 'Bravo por hoy', 'Gracias por este gran día', '¡Buen trabajo hoy!', 'Descansad bien'],
+    evening: ['¡Buenas noches!', 'Que tengáis buena noche', '¿Todavía trabajando? ¡Bravo!'],
+    night: ['Buenas noches', 'Se hace tarde…', 'Dulces sueños', 'Hora de dormir'],
+    mon: ['¡Feliz lunes!', '¡Buena semana a todos!', 'Nueva semana, nuevos retos'],
     wed: ['¡Feliz miércoles!', '¡Ya estamos a mitad de semana!'],
-    fri: ['¡Feliz viernes!', 'Ya llega el fin de semana 🎉', '¡Un último esfuerzo antes del finde!'], friEnd: ['¡Buen fin de semana!', '¡Hasta el lunes! 👋', 'Disfrutad del finde 🎉'],
-    weekend: ['¡Buen fin de semana!', 'Disfrutad del fin de semana ☀️', 'Descanso merecido'], sat: ['¡Feliz sábado!'], sun: ['¡Feliz domingo!'],
+    fri: ['¡Feliz viernes!', 'Ya llega el fin de semana', '¡Un último esfuerzo antes del finde!'], friEnd: ['¡Buen fin de semana!', '¡Hasta el lunes!', 'Disfrutad del finde'],
+    weekend: ['¡Buen fin de semana!', 'Disfrutad del fin de semana', 'Descanso merecido'], sat: ['¡Feliz sábado!'], sun: ['¡Feliz domingo!'],
   },
   { // Deutsch
-    early: ['Guten Morgen!', 'Aufstehen, die Sonne scheint ☀️', 'Morgen, Frühaufsteher!', 'Erst Kaffee, dann los ☕', 'Ein neuer Tag beginnt 🌅'],
-    morning: ['Guten Morgen zusammen!', 'Guten Morgen, Klasse!', 'Willkommen im Unterricht 👋', 'Einen schönen Vormittag', 'Bereit für einen tollen Tag?', 'Wir kommen in Ruhe an', 'Hallo zusammen!', 'Ein neuer Tag zum Lernen ✨', 'Sachen raus, es geht los 📚', 'Schön, euch zu sehen!'],
-    lunch: ['Guten Appetit! 🍽️', 'Gleich gibt es Mittagessen', 'Wohlverdiente Mittagspause', 'Kraft tanken! 🥪'],
-    afternoon: ['Guten Tag!', 'Einen schönen Nachmittag', 'Willkommen zurück! 👋', 'Dranbleiben 💪', 'Noch ein kleiner Endspurt!', 'Volle Konzentration 🎯', 'Fast geschafft!'],
-    late: ['Einen schönen Feierabend!', 'Bis morgen! 👋', 'Toll gemacht heute 👏', 'Danke für den schönen Tag', 'Gute Arbeit heute ⭐', 'Erholt euch gut'],
-    evening: ['Guten Abend!', 'Einen schönen Abend ✨', 'Noch fleißig? Bravo!'],
-    night: ['Gute Nacht 🌙', 'Es wird spät …', 'Süße Träume ✨', 'Zeit zum Schlafen 😴'],
-    mon: ['Einen guten Start in die Woche!', 'Schöne Woche allen!', 'Neue Woche, neue Ziele 🚀'],
+    early: ['Guten Morgen!', 'Aufstehen, die Sonne scheint', 'Morgen, Frühaufsteher!', 'Erst Kaffee, dann los', 'Ein neuer Tag beginnt'],
+    morning: ['Guten Morgen zusammen!', 'Guten Morgen, Klasse!', 'Willkommen im Unterricht', 'Einen schönen Vormittag', 'Bereit für einen tollen Tag?', 'Wir kommen in Ruhe an', 'Hallo zusammen!', 'Ein neuer Tag zum Lernen', 'Sachen raus, es geht los', 'Schön, euch zu sehen!'],
+    lunch: ['Guten Appetit!', 'Gleich gibt es Mittagessen', 'Wohlverdiente Mittagspause', 'Kraft tanken!'],
+    afternoon: ['Guten Tag!', 'Einen schönen Nachmittag', 'Willkommen zurück!', 'Dranbleiben', 'Noch ein kleiner Endspurt!', 'Volle Konzentration', 'Fast geschafft!'],
+    late: ['Einen schönen Feierabend!', 'Bis morgen!', 'Toll gemacht heute', 'Danke für den schönen Tag', 'Gute Arbeit heute', 'Erholt euch gut'],
+    evening: ['Guten Abend!', 'Einen schönen Abend', 'Noch fleißig? Bravo!'],
+    night: ['Gute Nacht', 'Es wird spät …', 'Süße Träume', 'Zeit zum Schlafen'],
+    mon: ['Einen guten Start in die Woche!', 'Schöne Woche allen!', 'Neue Woche, neue Ziele'],
     wed: ['Schönen Mittwoch!', 'Bergfest – die halbe Woche ist geschafft!'],
-    fri: ['Schönen Freitag!', 'Bald ist Wochenende 🎉', 'Letzter Endspurt vor dem Wochenende'], friEnd: ['Schönes Wochenende!', 'Bis Montag! 👋', 'Genießt das Wochenende 🎉'],
-    weekend: ['Schönes Wochenende!', 'Genießt das Wochenende ☀️', 'Zeit zum Ausruhen'], sat: ['Schönen Samstag!'], sun: ['Schönen Sonntag!'],
+    fri: ['Schönen Freitag!', 'Bald ist Wochenende', 'Letzter Endspurt vor dem Wochenende'], friEnd: ['Schönes Wochenende!', 'Bis Montag!', 'Genießt das Wochenende'],
+    weekend: ['Schönes Wochenende!', 'Genießt das Wochenende', 'Zeit zum Ausruhen'], sat: ['Schönen Samstag!'], sun: ['Schönen Sonntag!'],
   },
 ];
 function greeting(li, p) {
@@ -2174,6 +2175,8 @@ const LONG_TOUR = [
 const NOTE_FS = [14, 80], PIN_K = [0.6, 3], PIC_W = [0.04, 0.9];
 const NOTE_C = ['#ffb35c', '#ffe066', '#ffadc8', '#a0e7ff', '#b8f2a6', '#d4b8ff'];
 const ICON = { fontFamily: "'Material Symbols Rounded'", fontWeight: 'normal', fontStyle: 'normal', lineHeight: 1, display: 'inline-block', whiteSpace: 'nowrap', letterSpacing: 'normal', textTransform: 'none', direction: 'ltr', fontFeatureSettings: "'liga'" };
+// une icône (nom Material, ex. « casino ») ; tout autre texte est rendu tel quel
+const EMI = (v, px, st) => (typeof v === 'string' && /^[a-z_]+$/.test(v) ? React.createElement('span', { className: 'fh-emi', 'aria-hidden': true, style: { ...ICON, fontSize: px || '1.15em', ...(st || {}) } }, v) : v);
 const POSK = ['tl', 't', 'tr', 'l', 'c', 'r', 'bl', 'b', 'br'];
 const POS = { tl: ['flex-start', 'flex-start', 'left'], t: ['flex-start', 'center', 'center'], tr: ['flex-start', 'flex-end', 'right'], l: ['center', 'flex-start', 'left'], c: ['center', 'center', 'center'], r: ['center', 'flex-end', 'right'], bl: ['flex-end', 'flex-start', 'left'], b: ['flex-end', 'center', 'center'], br: ['flex-end', 'flex-end', 'right'] };
 const SW_INK = ['#f4efe6', '#ffffff', '#111111', '#ff7a18', '#ff6a3d', '#ffc53d', '#d4f25a', '#4ade80', '#41e0b0', '#4ea8ff', '#9d8cff', '#a855f7', '#ff6fb5'];
@@ -2271,7 +2274,7 @@ const PRESETS = [
 // en changeant seulement de décor, les couleurs de l'interface (accent, lueur) prennent celles de son thème
 const sceneAccent = (id) => { const p = PRESETS.find(x => x.s.scene === id && x.s.bgType === 'scene'); return p && p.s.accent ? { accent: p.s.accent, glowColor: p.s.glowColor || p.s.accent } : {}; };
 const thKey = (p) => p.id || p.s.scene || p.n[0];
-const TH_CATS = [['all', 'apps'], ['autumn', '🍂'], ['winter', '❄️'], ['noel', '🎄'], ['spring', '🌸'], ['summer', '☀️'], ['fetes', '🎉'], ['photos', '📷'], ['styles', '🎨']];
+const TH_CATS = [['all', 'apps'], ['autumn', 'eco'], ['winter', 'ac_unit'], ['noel', 'redeem'], ['spring', 'local_florist'], ['summer', 'sunny'], ['fetes', 'celebration'], ['photos', 'photo_camera'], ['styles', 'palette']];
 const TH_CAT = {
   rentree: 'autumn fetes', autumn: 'autumn', rainwood: 'autumn', vineyard: 'autumn', orchard: 'autumn', halloween: 'autumn fetes',
   winter: 'winter', alpine: 'winter', polar: 'winter', skating: 'winter noel', xmas: 'winter fetes noel', fireplace: 'winter fetes noel', newyear: 'winter fetes', valentine: 'winter fetes',
@@ -4114,7 +4117,7 @@ class Component extends DCLogic {
     if (src.custom) {
       const gm = this.gMineGet().find(x => x.id === src.custom); if (!gm) return;
       items = gShuffle(gm.items).slice(0, 12).map((x, i) => ({ id: 'i' + i, e: x.e || '', img: x.img || null, w: x.w }));
-      title = gm.name; emoji = '🧩';
+      title = gm.name; emoji = 'extension';
     } else {
       const C = GDATA().cats, cat = src.cat === 'rand' ? C[Math.floor(Math.random() * C.length)] : C.find(c => c.id === src.cat); if (!cat) return;
       items = gShuffle(cat.items).slice(0, o.pairs).map((x, i) => ({ id: 'i' + i, e: x.e, w: x[o.wl] }));
@@ -4307,16 +4310,16 @@ class Component extends DCLogic {
     if (!st.gameDD) return null;
     const D = st.gameDD, w = 290, x = Math.max(8, Math.min(st.vw - w - 8, D.x + D.w / 2 - 70)), panelBg = dark ? 'rgba(31,30,29,.98)' : 'rgba(251,250,248,.99)', cur = st.s.mode === 'games' ? this.gameNow(st).kind : null;
     const row = (key, emo, label, sub, act, on) => E('button', { key, type: 'button', className: 'fh-mi', role: 'menuitem', 'data-game': act ? key : undefined, disabled: !act, onClick: act || undefined, style: { display: 'flex', alignItems: 'center', gap: 12, width: '100%', padding: '9px 10px', border: 0, borderRadius: 10, background: on ? hexA(st.s.accent, dark ? 0.18 : 0.12) : 'transparent', color: ui.fg, textAlign: 'left', cursor: act ? 'pointer' : 'default', opacity: act ? 1 : 0.55, '--mh': ui.hover, animation: `fh-row .28s ease ${key === 'hang' ? 0 : key === 'match' ? 40 : 80}ms both` } },
-      E('span', { style: { fontSize: 24, width: 30, textAlign: 'center', flexShrink: 0, lineHeight: 1 } }, emo),
+      E('span', { style: { fontSize: 24, width: 30, textAlign: 'center', flexShrink: 0, lineHeight: 1 } }, EMI(emo, 24)),
       E('span', { style: { display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 } },
         E('span', { style: { font: `${act ? 600 : 500} 14.5px/1.15 Geist, system-ui, sans-serif`, fontStyle: act ? 'normal' : 'italic' } }, label),
         sub ? E('span', { style: { font: '400 12px/1.25 Geist, system-ui, sans-serif', color: ui.fg3 } }, sub) : null));
     return E('div', { key: 'gdd', className: 'fh-menu', 'data-menu': 'none', 'data-game-dd': '', role: 'menu', style: { position: 'fixed', left: x, top: D.y, zIndex: 72, width: w, boxSizing: 'border-box', padding: 6, borderRadius: 14, background: panelBg, border: `1px solid ${ui.border}`, boxShadow: ui.shadow, animation: 'fh-pop .3s cubic-bezier(.2,.9,.3,1.2) both', transformOrigin: 'top center' } },
-      row('hang', '🔤', L.gHang, L.gHangSub, () => this.gamePick('hang'), cur === 'hang'),
-      row('match', '🧩', L.gMatch, L.gMatchSub, () => this.gamePick('match'), cur === 'match'),
-      row('riddle', '🧠', L.gRiddle, L.gRiddleSub, () => this.gamePick('riddle'), cur === 'riddle'),
+      row('hang', 'spellcheck', L.gHang, L.gHangSub, () => this.gamePick('hang'), cur === 'hang'),
+      row('match', 'extension', L.gMatch, L.gMatchSub, () => this.gamePick('match'), cur === 'match'),
+      row('riddle', 'psychology', L.gRiddle, L.gRiddleSub, () => this.gamePick('riddle'), cur === 'riddle'),
       E('div', { key: 'sep', style: { height: 1, margin: '5px 8px', background: ui.border } }),
-      row('soon', '✨', L.gSoon, null, null, false));
+      row('soon', 'more_horiz', L.gSoon, null, null, false));
   };
   // ---------- l'écran des jeux ----------
   gamesView = (E, st, L, font, dk) => {
@@ -4337,17 +4340,17 @@ class Component extends DCLogic {
     const back = (to) => btn('back', L.gBack, to, { icon: 'arrow_back', h: 40, fs: 14 });
     const head = (emo, title, right, onBack) => E('div', { key: 'head', style: { display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 18 } },
       onBack ? back(onBack) : null,
-      E('div', { style: { display: 'flex', alignItems: 'center', gap: 12, flex: 1, minWidth: 200 } }, emo ? E('span', { style: { fontSize: 36, lineHeight: 1 } }, emo) : null, E('div', { style: { font: titleF(Math.round(Math.max(24, Math.min(40, vw * 0.028)))), color: ink, letterSpacing: (th.letterSpacing || 0) / 100 * 0.4 + 'em' } }, title)),
+      E('div', { style: { display: 'flex', alignItems: 'center', gap: 12, flex: 1, minWidth: 200 } }, emo ? E('span', { style: { fontSize: 36, lineHeight: 1 } }, EMI(emo, 36)) : null, E('div', { style: { font: titleF(Math.round(Math.max(24, Math.min(40, vw * 0.028)))), color: ink, letterSpacing: (th.letterSpacing || 0) / 100 * 0.4 + 'em' } }, title)),
       right || null);
     const wrap = (kids, o = {}) => E('div', { key: 'wrap', 'data-menu': 'none', 'data-tour': 'games', className: 'fh-g-root', style: { position: 'absolute', inset: 0, zIndex: 3, display: 'flex', alignItems: o.top ? 'flex-start' : 'center', justifyContent: 'center', padding: '86px 18px 22px', boxSizing: 'border-box', overflowY: 'auto', color: ink, '--a': accRgb } },
       E('div', { key: g.kind + g.phase, style: { width: `min(${o.w || 1080}px, 100%)`, boxSizing: 'border-box', padding: o.pad || '24px 28px 26px', borderRadius: 28, background: panel, backdropFilter: 'blur(16px) saturate(1.2)', WebkitBackdropFilter: 'blur(16px) saturate(1.2)', boxShadow: `0 30px 80px -30px rgba(0,0,0,.55), inset 0 0 0 1px ${line}`, animation: 'fh-pop .45s cubic-bezier(.2,.9,.3,1.15) both' } }, kids),
       // (hors du panneau : son flou décalerait tout ce qui est en position fixe, comme l'emoji qu'on traîne ou les confettis)
       ...(o.outside || []));
     const choice = (key, emo, title, sub, onClick, dg) => E('button', { key, type: 'button', className: 'fh-btn fh-g-card', onClick, 'data-g': dg, style: { flex: '1 1 260px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, padding: '22px 22px 20px', borderRadius: 20, border: 0, cursor: 'pointer', textAlign: 'left', color: ink, background: field, boxShadow: `inset 0 0 0 1px ${line}` } },
-      E('span', { style: { fontSize: 44, lineHeight: 1 } }, emo), E('span', { style: { font: titleF(24), color: ink } }, title), E('span', { style: { font: ui(400, 14), color: ink2 } }, sub));
+      E('span', { style: { fontSize: 44, lineHeight: 1 } }, EMI(emo, 44)), E('span', { style: { font: titleF(24), color: ink } }, title), E('span', { style: { font: ui(400, 14), color: ink2 } }, sub));
     // grille des catégories (le pendu et l'association s'en servent)
     const catGrid = (onPick) => E('div', { key: 'cats', className: 'fh-g-cats', style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 8 } },
-      E('button', { key: 'rand', type: 'button', className: 'fh-btn fh-g-cat', 'data-cat': 'rand', onClick: () => onPick('rand'), style: { display: 'flex', alignItems: 'center', gap: 10, padding: '11px 12px', borderRadius: 14, border: 0, cursor: 'pointer', color: accInk, background: acc, font: ui(650, 14), textAlign: 'left' } }, E('span', { style: { fontSize: 24, lineHeight: 1 } }, '🎲'), L.gRandom),
+      E('button', { key: 'rand', type: 'button', className: 'fh-btn fh-g-cat', 'data-cat': 'rand', onClick: () => onPick('rand'), style: { display: 'flex', alignItems: 'center', gap: 10, padding: '11px 12px', borderRadius: 14, border: 0, cursor: 'pointer', color: accInk, background: acc, font: ui(650, 14), textAlign: 'left' } }, E('span', { style: { fontSize: 24, lineHeight: 1 } }, EMI('casino', 24)), L.gRandom),
       ...GDATA().cats.map((c, i) => E('button', { key: c.id, type: 'button', className: 'fh-btn fh-g-cat', 'data-cat': c.id, onClick: () => onPick(c.id), style: { display: 'flex', alignItems: 'center', gap: 10, padding: '11px 12px', borderRadius: 14, border: 0, cursor: 'pointer', color: ink, background: field, boxShadow: `inset 0 0 0 1px ${line}`, font: ui(550, 13.5), textAlign: 'left', animation: `fh-row .3s ease ${Math.min(i, 30) * 12}ms both` } }, E('span', { style: { fontSize: 24, lineHeight: 1, flexShrink: 0 } }, c.e), E('span', { style: { minWidth: 0 } }, c.name[lang]))));
     const kids = [];
 
@@ -4355,8 +4358,8 @@ class Component extends DCLogic {
     if (g.phase === 'hedit') {
       const h = g.hed || { rows: [], title: '' };
       const inp = { height: 42, padding: '0 14px', borderRadius: 12, border: 0, outline: 0, font: ui(500, 15), color: ink, background: field, boxShadow: `inset 0 0 0 1px ${line}`, boxSizing: 'border-box' };
-      return wrap([head('✨', L.gAiCheckT, null, () => this.gSet({ phase: 'setup', hed: null })),
-        h.fresh ? E('div', { key: 'note', 'data-g': 'ainote', style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', marginBottom: 14, borderRadius: 14, background: hexA(acc, dk ? 0.16 : 0.12), boxShadow: `inset 0 0 0 1px ${hexA(acc, 0.4)}`, font: ui(500, 14), color: ink } }, E('span', { style: { fontSize: 20 } }, '✨'), L.gAiCheck) : null,
+      return wrap([head('auto_awesome', L.gAiCheckT, null, () => this.gSet({ phase: 'setup', hed: null })),
+        h.fresh ? E('div', { key: 'note', 'data-g': 'ainote', style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', marginBottom: 14, borderRadius: 14, background: hexA(acc, dk ? 0.16 : 0.12), boxShadow: `inset 0 0 0 1px ${hexA(acc, 0.4)}`, font: ui(500, 14), color: ink } }, EMI('auto_awesome', 20, { color: acc }), L.gAiCheck) : null,
         E('input', { key: 'title', type: 'text', value: h.title, placeholder: L.gName, maxLength: 40, 'data-g': 'htitle', onChange: (e) => this.hedSet(x => ({ ...x, title: e.target.value, err: false })), style: { ...inp, width: '100%', height: 48, font: titleF(22), marginBottom: 14 } }),
         E('div', { key: 'rows', style: { display: 'flex', flexDirection: 'column', gap: 8 } }, ...h.rows.map((r, i) => {
           const bad = h.err && r.w.trim() && !this.hOk(r.w.trim());
@@ -4377,7 +4380,7 @@ class Component extends DCLogic {
     if (g.phase === 'ai') {
       const left = this.iaLeft(), busy = !!g.aiBusy, ex = g.kind === 'hang' ? L.gAiExHang : g.kind === 'riddle' ? L.gRAiEx : L.gAiExMatch;
       const errTxt = { limit: L.gAiLimit, no_key: L.gAiOff, network: L.gAiNet, busy: L.gAiBusyErr, refused: g.aiReason || L.gAiRefused }[g.aiErr] || (g.aiErr ? L.gAiFail : '');
-      return wrap([head(g.kind === 'hang' ? '🔤' : g.kind === 'riddle' ? '🧠' : '🧩', `✨ ${L.gAiChoice}`, E('span', { key: 'left', 'data-g': 'ialeft', style: { font: ui(600, 13.5), color: left ? ink2 : '#e5484d' } }, L.gAiLeft.replace('{n}', left)), () => this.gSet({ phase: 'setup' })),
+      return wrap([head(g.kind === 'hang' ? 'spellcheck' : g.kind === 'riddle' ? 'psychology' : 'extension', L.gAiChoice, E('span', { key: 'left', 'data-g': 'ialeft', style: { font: ui(600, 13.5), color: left ? ink2 : '#e5484d' } }, L.gAiLeft.replace('{n}', left)), () => this.gSet({ phase: 'setup' })),
         E('textarea', { key: 'p', autoFocus: true, rows: 3, maxLength: 300, value: g.aiDraft || '', disabled: busy, placeholder: ex, 'data-g': 'aiprompt', onChange: (e) => this.gSet({ aiDraft: e.target.value, aiErr: null }), onKeyDown: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.iaGo(); } },
           style: { width: '100%', boxSizing: 'border-box', padding: '14px 16px', borderRadius: 16, border: 0, outline: 0, resize: 'none', font: ui(500, 17), color: ink, background: field, boxShadow: `inset 0 0 0 1.5px ${g.aiErr ? '#e5484d' : line}` } }),
         g.kind === 'match' ? E('div', { key: 'wl', style: { marginTop: 12 } }, seg('wl', L.gLangW, [['en', 'English'], ['fr', 'Français'], ['es', 'Español']], this.gameOpts.wl, (v) => this.gameOptsSet({ wl: v }))) : null,
@@ -4394,18 +4397,18 @@ class Component extends DCLogic {
         if (!list && R !== null && !(R && R.p)) this.rLoad(lang).catch(() => {});
         const v = this.rMem(), seenN = ((v.seen && v.seen[lang]) || []).length, d = v.day && v.day[lang], playedToday = !!(d && d.date === this.rToday());
         const lv = this.gameOpts.rl, busy = g.phase === 'load' || (!list && R !== null);
-        return wrap([head('🧠', L.gRiddle, list ? E('span', { key: 'seen', 'data-g': 'rseen', style: { font: ui(600, 13.5), color: ink2 } }, L.gRSeen.replace('{n}', Math.min(seenN, list.length)).replace('{t}', list.length)) : null),
+        return wrap([head('psychology', L.gRiddle, list ? E('span', { key: 'seen', 'data-g': 'rseen', style: { font: ui(600, 13.5), color: ink2 } }, L.gRSeen.replace('{n}', Math.min(seenN, list.length)).replace('{t}', list.length)) : null),
           E('div', { key: 'ch', style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 } },
-            choice('day', '📅', L.gRDay, playedToday ? L.gRDayDone : L.gRDaySub, () => this.rStart('day'), 'rday'),
-            choice('other', '🎲', L.gROther, L.gROtherSub, () => this.rStart('other'), 'rother'),
-            choice('mine', '✏️', L.gRMake, L.gRMakeSub, () => this.rEdOpen(null), 'rmake'),
-            choice('ai', '✨', L.gAiChoice, L.gRAiSub, () => this.gSet({ phase: 'ai', aiErr: null }), 'rai')),
+            choice('day', 'today', L.gRDay, playedToday ? L.gRDayDone : L.gRDaySub, () => this.rStart('day'), 'rday'),
+            choice('other', 'casino', L.gROther, L.gROtherSub, () => this.rStart('other'), 'rother'),
+            choice('mine', 'edit', L.gRMake, L.gRMakeSub, () => this.rEdOpen(null), 'rmake'),
+            choice('ai', 'auto_awesome', L.gAiChoice, L.gRAiSub, () => this.gSet({ phase: 'ai', aiErr: null }), 'rai')),
           E('div', { key: 'lv', style: { marginTop: 18, display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' } }, seg('lv', L.gRLevel, [[0, L.gRL0], [1, L.gRL1], [2, L.gRL2], [3, L.gRL3]], lv, (x) => this.gameOptsSet({ rl: x })),
             E('div', { style: { flex: 1 } }), btn('pin', th.pinRiddle ? L.gRUnpin : L.gRPin, this.rPin, { icon: th.pinRiddle ? 'keep_off' : 'keep', h: 40, fs: 14, dg: 'rpin' })),
           this.rMine().length ? E('div', { key: 'mine', 'data-g': 'rmine', style: { marginTop: 22 } },
             E('div', { style: { font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 10 } }, `${L.gRMine} · ${this.rMine().length}`),
             E('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } }, ...this.rMine().map(m => E('div', { key: m.id, 'data-rmine': m.id, style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 10px 10px 14px', borderRadius: 14, background: field, boxShadow: `inset 0 0 0 1px ${line}` } },
-              E('span', { style: { fontSize: 20 } }, m.ai ? '✨' : '✏️'),
+              EMI(m.ai ? 'auto_awesome' : 'edit', 20, { color: acc }),
               E('span', { style: { flex: 1, minWidth: 0, font: ui(500, 14.5), color: ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, title: m.q }, m.q),
               btn('p' + m.id, L.gRPlay, () => this.rMinePlay(m.id), { icon: 'play_arrow', h: 36, fs: 13.5, primary: true }),
               btn('e' + m.id, '', () => this.rEdOpen(m.id), { icon: 'edit', h: 36, title: L.gREdit }),
@@ -4416,7 +4419,7 @@ class Component extends DCLogic {
         const d = g.red || { q: '', a: '', alts: '', h: '', lv: 1 };
         const inp = { width: '100%', boxSizing: 'border-box', padding: '12px 14px', borderRadius: 14, border: 0, outline: 0, font: ui(500, 16), color: ink, background: field, boxShadow: `inset 0 0 0 1px ${line}` };
         const lab = (t) => E('div', { style: { font: ui(600, 13), color: ink2, margin: '14px 0 6px' } }, t);
-        return wrap([head('✏️', L.gREdT, null, () => this.gSet({ phase: 'setup', red: null })),
+        return wrap([head('edit', L.gREdT, null, () => this.gSet({ phase: 'setup', red: null })),
           lab(L.gREdQ), E('textarea', { key: 'q', autoFocus: true, rows: 3, maxLength: 320, value: d.q, placeholder: L.gREdQPh, 'data-g': 'redq', onChange: (e) => this.rEdSet({ q: e.target.value }), style: { ...inp, resize: 'vertical', font: ui(600, 18), boxShadow: `inset 0 0 0 ${d.err && d.q.trim().length < 5 ? 2 : 1}px ${d.err && d.q.trim().length < 5 ? '#e5484d' : line}` } }),
           lab(L.gREdA), E('input', { key: 'a', type: 'text', maxLength: 40, value: d.a, placeholder: L.gREdAPh, 'data-g': 'reda', onChange: (e) => this.rEdSet({ a: e.target.value }), style: { ...inp, font: titleF(20), boxShadow: `inset 0 0 0 ${d.err && !d.a.trim() ? 2 : 1}px ${d.err && !d.a.trim() ? '#e5484d' : line}` } }),
           lab(L.gREdAlts), E('input', { key: 'alts', type: 'text', maxLength: 200, value: d.alts, placeholder: L.gREdAltsPh, 'data-g': 'redalts', onChange: (e) => this.rEdSet({ alts: e.target.value }), style: inp }),
@@ -4428,7 +4431,7 @@ class Component extends DCLogic {
             btn('saveplay', L.gSavePlay, () => this.rEdSave(true), { icon: 'play_arrow', primary: true, dg: 'redsave' }))], { w: 760, top: true });
       }
       const r = g.r, wide = vw > 860, qpx = Math.round(Math.max(22, Math.min(40, vw * 0.026)) * (r.q.length > 160 ? 0.8 : 1));
-      const lvl = r.lv ? ['', L.gRL1, L.gRL2, L.gRL3][r.lv] : '✨';
+      const lvl = r.lv ? ['', L.gRL1, L.gRL2, L.gRL3][r.lv] : EMI('auto_awesome', 15);
       const chip = (p) => {
         const ok = p.st === 'ok', no = p.st === 'no';
         return E('div', { key: p.k, 'data-rprop': p.st || 'new', className: ok ? 'fh-r-ok' : no ? 'fh-r-no' : 'fh-r-new', style: { position: 'relative', display: 'flex', alignItems: 'center', gap: 8, padding: '9px 12px 9px 14px', borderRadius: 14, background: ok ? 'rgba(47,158,68,.16)' : field, boxShadow: ok ? 'inset 0 0 0 3px #2f9e44, 0 0 0 4px rgba(47,158,68,.18)' : `inset 0 0 0 1px ${line}`, color: no ? ink3 : ink, font: titleF(20) } },
@@ -4438,11 +4441,11 @@ class Component extends DCLogic {
       };
       const pending = g.props.some(p => !p.st) || String(g.draft || '').trim();
       const left = E('div', { key: 'q', style: { flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 } },
-        E('div', { style: { display: 'flex', alignItems: 'center', gap: 8, font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em' } }, g.src === 'day' ? '📅 ' + L.gRDay : g.src === 'ai' ? '✨ ' + L.gAiChoice : g.src === 'mine' ? '✏️ ' + L.gRMine : '🎲 ' + L.gRiddle, E('span', { style: { padding: '3px 9px', borderRadius: 99, background: field, textTransform: 'none', letterSpacing: 0 } }, lvl)),
+        E('div', { style: { display: 'flex', alignItems: 'center', gap: 8, font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em' } }, g.src === 'day' ? L.gRDay : g.src === 'ai' ? L.gAiChoice : g.src === 'mine' ? L.gRMine : L.gRiddle, E('span', { style: { padding: '3px 9px', borderRadius: 99, background: field, textTransform: 'none', letterSpacing: 0 } }, lvl)),
         E('div', { 'data-g': 'rq', style: { font: ui(650, qpx), lineHeight: 1.32, color: ink, whiteSpace: 'pre-line', textWrap: 'pretty' } }, r.q),
-        g.hint && r.h ? E('div', { key: 'hint', 'data-g': 'rhint', style: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 16, background: hexA(acc, dk ? 0.18 : 0.12), boxShadow: `inset 0 0 0 1px ${hexA(acc, 0.4)}`, font: ui(500, 17), color: ink, animation: 'fh-mi-in .45s cubic-bezier(.2,.8,.2,1) both' } }, E('span', { style: { fontSize: 22, lineHeight: 1 } }, '💡'), r.h) : null,
+        g.hint && r.h ? E('div', { key: 'hint', 'data-g': 'rhint', style: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 16, background: hexA(acc, dk ? 0.18 : 0.12), boxShadow: `inset 0 0 0 1px ${hexA(acc, 0.4)}`, font: ui(500, 17), color: ink, animation: 'fh-mi-in .45s cubic-bezier(.2,.8,.2,1) both' } }, EMI('lightbulb', 22, { color: acc }), r.h) : null,
         g.found || g.show ? E('div', { key: 'ans', 'data-g': 'rans', style: { display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '14px 18px', borderRadius: 18, background: g.found ? 'rgba(47,158,68,.14)' : field, boxShadow: g.found ? 'inset 0 0 0 2px #2f9e44' : `inset 0 0 0 1px ${line}`, animation: 'fh-tabpop .6s cubic-bezier(.3,1.5,.5,1) both' } },
-          E('span', { style: { font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em' } }, g.found ? '🎉 ' + L.gRFound : L.gRAnswer), E('span', { style: { font: titleF(28), color: ink } }, r.a)) : null,
+          E('span', { style: { font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em' } }, g.found ? L.gRFound : L.gRAnswer), E('span', { style: { font: titleF(28), color: ink } }, r.a)) : null,
         g.found || g.show ? null : E('div', { key: 'in', style: { display: 'flex', gap: 10, flexWrap: 'wrap' } },
           E('input', { type: 'text', value: g.draft || '', maxLength: 40, placeholder: L.gRGuessPh, autoFocus: true, 'data-g': 'rin', onChange: (e) => this.gSet({ draft: e.target.value }), onKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); if (e.ctrlKey || e.metaKey) this.rCheck(); else this.rAdd(); } },
             style: { flex: '1 1 220px', minWidth: 0, height: 52, padding: '0 18px', borderRadius: 16, border: 0, outline: 0, font: titleF(22), color: ink, background: field, boxShadow: `inset 0 0 0 1.5px ${line}`, boxSizing: 'border-box' } }),
@@ -4464,24 +4467,24 @@ class Component extends DCLogic {
     // ==================== LE PENDU ====================
     if (g.kind === 'hang') {
       if (g.phase === 'setup') {
-        return wrap([head('🔤', L.gHang),
+        return wrap([head('spellcheck', L.gHang),
           E('div', { key: 'ch', style: { display: 'flex', gap: 14, flexWrap: 'wrap' } },
-            choice('someone', '🤫', L.gSomeone, L.gSomeoneSub, () => this.gSet({ phase: 'secret', draft: '', hintDraft: '', err: false, peek: false }), 'someone'),
-            choice('auto', '🎲', L.gAuto, L.gAutoSub, () => this.gSet({ phase: 'cats' }), 'auto'),
-            choice('ai', '✨', L.gAiChoice, L.gAiChoiceSub, this.iaOpen, 'ai')),
+            choice('someone', 'visibility_off', L.gSomeone, L.gSomeoneSub, () => this.gSet({ phase: 'secret', draft: '', hintDraft: '', err: false, peek: false }), 'someone'),
+            choice('auto', 'casino', L.gAuto, L.gAutoSub, () => this.gSet({ phase: 'cats' }), 'auto'),
+            choice('ai', 'auto_awesome', L.gAiChoice, L.gAiChoiceSub, this.iaOpen, 'ai')),
           E('div', { key: 'opt', style: { marginTop: 20 } }, seg('style', L.gDrawing, [['classic', L.gClassic], ['balloons', L.gGentle]], this.gameOpts.style, (v) => this.gameOptsSet({ style: v }))),
           // les listes de mots déjà faites par l'IA, à rejouer
           this.hLists().length ? E('div', { key: 'lists', style: { marginTop: 22 } },
             E('div', { style: { font: ui(650, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.08em', marginBottom: 10 } }, L.gLists),
             E('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 8 } }, ...this.hLists().map(x => E('div', { key: x.id, style: { display: 'flex', alignItems: 'center', gap: 2, padding: '4px 4px 4px 12px', borderRadius: 999, background: field, boxShadow: `inset 0 0 0 1px ${line}` } },
-              E('button', { type: 'button', className: 'fh-btn', 'data-list': x.id, onClick: () => this.hList(x.id, 0), style: { border: 0, background: 'transparent', color: ink, cursor: 'pointer', font: ui(600, 14), padding: '4px 4px' } }, `✨ ${x.title}`, E('span', { style: { color: ink3, fontWeight: 500, marginLeft: 6 } }, x.words.length)),
+              E('button', { type: 'button', className: 'fh-btn', 'data-list': x.id, onClick: () => this.hList(x.id, 0), style: { border: 0, background: 'transparent', color: ink, cursor: 'pointer', font: ui(600, 14), padding: '4px 4px' } }, x.title, E('span', { style: { color: ink3, fontWeight: 500, marginLeft: 6 } }, x.words.length)),
               btn('e' + x.id, '', () => this.hedOpen(x.id), { icon: 'edit', h: 28, title: L.gEdit }),
               btn('d' + x.id, '', () => this.hListDel(x.id), { icon: 'close', h: 28, title: L.gDelete }))))) : null], { w: 900 });
       }
-      if (g.phase === 'cats') return wrap([head('🎲', L.gPickCat, null, () => this.gSet({ phase: 'setup' })), catGrid(this.hAuto)], { top: true });
+      if (g.phase === 'cats') return wrap([head('casino', L.gPickCat, null, () => this.gSet({ phase: 'setup' })), catGrid(this.hAuto)], { top: true });
       if (g.phase === 'secret') {
         const inp = { height: 52, padding: '0 18px', borderRadius: 14, border: 0, outline: 0, font: titleF(24), color: ink, background: field, boxShadow: `inset 0 0 0 1.5px ${g.err ? '#e5484d' : line}`, width: '100%', boxSizing: 'border-box' };
-        return wrap([head('🤫', L.gSecret, null, () => this.gSet({ phase: 'setup' })),
+        return wrap([head('visibility_off', L.gSecret, null, () => this.gSet({ phase: 'setup' })),
           E('div', { key: 'f', style: { display: 'flex', flexDirection: 'column', gap: 12 } },
             E('div', { style: { position: 'relative' } },
               E('input', { key: 'w', type: g.peek ? 'text' : 'password', autoFocus: true, autoComplete: 'off', spellCheck: false, value: g.draft || '', placeholder: L.gSecretPh, maxLength: 30, 'data-g': 'secret', onChange: (e) => this.gSet({ draft: e.target.value, err: false }), onKeyDown: (e) => { if (e.key === 'Enter') this.hSecretGo(); }, style: { ...inp, paddingRight: 60, letterSpacing: g.peek ? '.04em' : '.2em' } }),
@@ -4494,7 +4497,7 @@ class Component extends DCLogic {
       const word = g.word || '', letters = [...word], end = g.phase === 'end', left = HANG_MAX - g.wrong;
       const nL = Math.max(...word.split(' ').map(x => x.length)), boxW = Math.max(26, Math.min(64, (Math.min(vw, 1080) - 380) / Math.max(6, nL) * 0.92));
       const cat = g.cat ? GDATA().cats.find(c => c.id === g.cat) : null;
-      const info = cat ? `${cat.e} ${cat.name[lang]}` : g.src === 'list' ? `✨ ${g.listT} · ${g.idx + 1}/${g.listN}${g.hint ? ' · 💡 ' + g.hint : ''}` : g.hint ? `💡 ${g.hint}` : '';
+      const info = cat ? `${cat.e} ${cat.name[lang]}` : g.src === 'list' ? `${g.listT} · ${g.idx + 1}/${g.listN}${g.hint ? ' · ' + L.gHintW + ' : ' + g.hint : ''}` : g.hint ? `${L.gHintW} : ${g.hint}` : '';
       const drawSize = Math.round(Math.max(200, Math.min(300, vh * 0.36)));
       const draw = this.gameOpts.style === 'balloons' ? this.hBalloons(E, g, pal, ink, drawSize) : this.hGallows(E, g, ink, drawSize);
       // un groupe par mot : à la ligne entre deux mots, jamais au milieu d'un mot
@@ -4513,10 +4516,10 @@ class Component extends DCLogic {
       const status = E('div', { key: 'st', style: { display: 'flex', alignItems: 'center', gap: 8, font: ui(600, 14), color: ink2 } },
         E('span', null, L.gErrors), E('span', { 'data-g': 'wrong', style: { font: titleF(22), color: g.wrong >= HANG_MAX - 2 ? '#e5484d' : ink } }, `${g.wrong} / ${HANG_MAX}`));
       const endEl = end ? E('div', { key: 'end', 'data-g': 'end', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 6, animation: 'fh-pop .5s cubic-bezier(.2,.9,.3,1.2) both' } },
-        E('div', { style: { display: 'flex', alignItems: 'center', gap: 14 } }, g.emoji ? E('span', { style: { fontSize: 54, lineHeight: 1, animation: 'fh-g-letter .7s cubic-bezier(.2,.9,.3,1.4) both' } }, g.emoji) : null,
+        E('div', { style: { display: 'flex', alignItems: 'center', gap: 14 } }, g.emoji ? E('span', { style: { fontSize: 54, lineHeight: 1, animation: 'fh-g-letter .7s cubic-bezier(.2,.9,.3,1.4) both' } }, EMI(g.emoji, 54)) : null,
           E('div', { style: { font: titleF(30), color: g.win ? ink : '#e5484d' } }, g.win ? L.gWin : L.gLose)),
         E('div', { style: { display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' } }, btn('again', g.src === 'list' ? L.gNextWord : L.gAgain, this.hAgain, { primary: true, icon: g.src === 'list' ? 'arrow_forward' : 'replay', dg: 'again' }), btn('menu', L.gMenu, () => this.gSet({ phase: 'setup' }), { icon: 'tune' }))) : null;
-      return wrap([head('🔤', L.gHang, status, () => this.gSet({ phase: 'setup' })),
+      return wrap([head('spellcheck', L.gHang, status, () => this.gSet({ phase: 'setup' })),
         E('div', { key: 'board', style: { display: 'flex', alignItems: 'center', gap: 28, flexWrap: 'wrap', justifyContent: 'center' } },
           E('div', { key: 'draw', style: { flexShrink: 0, width: drawSize, height: drawSize } }, draw),
           E('div', { key: 'right', style: { flex: '1 1 380px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 } },
@@ -4528,7 +4531,7 @@ class Component extends DCLogic {
     // ==================== ASSOCIE LES EMOJIS ====================
     if (g.phase === 'setup') {
       const mine = this.gMineGet();
-      return wrap([head('🧩', L.gMatch),
+      return wrap([head('extension', L.gMatch),
         E('div', { key: 'opts', style: { display: 'flex', gap: 22, flexWrap: 'wrap', marginBottom: 16 } },
           seg('pairs', L.gPairs, [[6, '6'], [8, '8'], [12, '12']], this.gameOpts.pairs, (v) => this.gameOptsSet({ pairs: v })),
           seg('wl', L.gLangW, [['en', 'English'], ['fr', 'Français'], ['es', 'Español']], this.gameOpts.wl, (v) => this.gameOptsSet({ wl: v }))),
@@ -4540,15 +4543,15 @@ class Component extends DCLogic {
         mine.length ? E('div', { key: 'mine', style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 8 } }, ...mine.map(m => E('div', { key: m.id, style: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px 8px 12px', borderRadius: 14, background: field, boxShadow: `inset 0 0 0 1px ${line}` } },
           E('button', { type: 'button', className: 'fh-btn', 'data-mine': m.id, onClick: () => this.mStart({ custom: m.id }), style: { flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 10, border: 0, background: 'transparent', color: ink, cursor: 'pointer', textAlign: 'left', padding: 0 } },
             E('span', { style: { display: 'flex', gap: 2, flexShrink: 0 } }, ...m.items.slice(0, 3).map((x, k) => x.img ? E('img', { key: k, src: x.img, alt: '', style: { width: 24, height: 24, objectFit: 'cover', borderRadius: 6 } }) : E('span', { key: k, style: { fontSize: 20, lineHeight: '24px' } }, x.e))),
-            E('span', { style: { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', font: ui(600, 14) } }, (m.ai ? '✨ ' : '') + m.name)),
+            E('span', { style: { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', font: ui(600, 14) } }, m.name)),
           btn('e' + m.id, '', () => this.edOpen(m.id), { icon: 'edit', h: 32, title: L.gEdit }),
           btn('d' + m.id, '', () => this.gMineDel(m.id), { icon: 'delete', h: 32, title: L.gDelete })))) : E('div', { key: 'none', style: { font: ui(400, 14), color: ink3 } }, L.gNoGames)], { top: true });
     }
     if (g.phase === 'edit') {
       const ed = g.ed || { rows: [], name: '' };
       const inp = { height: 42, padding: '0 14px', borderRadius: 12, border: 0, outline: 0, font: ui(500, 15), color: ink, background: field, boxShadow: `inset 0 0 0 1px ${line}`, boxSizing: 'border-box' };
-      const aiNote = (key) => E('div', { key, 'data-g': 'ainote', style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', marginBottom: 14, borderRadius: 14, background: hexA(acc, dk ? 0.16 : 0.12), boxShadow: `inset 0 0 0 1px ${hexA(acc, 0.4)}`, font: ui(500, 14), color: ink } }, E('span', { style: { fontSize: 20 } }, '✨'), L.gAiCheck);
-      return wrap([head(ed.ai ? '✨' : '✏️', ed.ai ? L.gAiCheckT : L.gCreate, null, () => this.gSet({ phase: 'setup', ed: null })),
+      const aiNote = (key) => E('div', { key, 'data-g': 'ainote', style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', marginBottom: 14, borderRadius: 14, background: hexA(acc, dk ? 0.16 : 0.12), boxShadow: `inset 0 0 0 1px ${hexA(acc, 0.4)}`, font: ui(500, 14), color: ink } }, EMI('auto_awesome', 20, { color: acc }), L.gAiCheck);
+      return wrap([head(ed.ai ? 'auto_awesome' : 'edit', ed.ai ? L.gAiCheckT : L.gCreate, null, () => this.gSet({ phase: 'setup', ed: null })),
         ed.fresh ? aiNote('note') : null,
         E('input', { key: 'name', type: 'text', value: ed.name, placeholder: L.gName, maxLength: 40, autoFocus: !ed.name, 'data-g': 'name', onChange: (e) => this.edSet(x => ({ ...x, name: e.target.value, err: false })), style: { ...inp, width: '100%', height: 48, font: titleF(22), marginBottom: 14 } }),
         E('div', { key: 'rows', style: { display: 'flex', flexDirection: 'column', gap: 8 } }, ...ed.rows.map((r, i) => E('div', { key: i, 'data-row': i, style: { display: 'flex', alignItems: 'center', gap: 8 } },
@@ -4596,7 +4599,7 @@ class Component extends DCLogic {
       E('span', null, `${done.length} / ${n}`), E('span', null, L.gErrors + ' ', E('b', { 'data-g': 'errors', style: { font: titleF(20), color: ink } }, g.errors)));
     const ghost = st.gDrag && byId[st.gDrag.id] ? E('div', { key: 'ghost', 'data-gghost': '', style: { position: 'fixed', left: st.gDrag.x - tileS / 2, top: st.gDrag.y - tileS / 2, width: tileS, height: tileS, zIndex: 90, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 20, background: panel, boxShadow: `inset 0 0 0 2.5px ${acc}, 0 24px 50px -16px rgba(0,0,0,.6)`, transform: 'rotate(-6deg) scale(1.08)' } }, emo(byId[st.gDrag.id], tileS)) : null;
     const endEl = end ? E('div', { key: 'end', 'data-g': 'end', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, padding: '10px 0 4px', animation: 'fh-pop .5s cubic-bezier(.2,.9,.3,1.2) both' } },
-      E('div', { style: { fontSize: 56, lineHeight: 1 } }, '🏆'),
+      E('div', { style: { lineHeight: 1, color: acc } }, EMI('emoji_events', 64)),
       E('div', { style: { font: titleF(32), color: ink, textAlign: 'center' } }, L.gDone),
       E('div', { style: { font: ui(500, 15), color: ink2 } }, `${L.gTime} ${tStr} · ${L.gErrors} ${g.errors}`),
       E('div', { style: { display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', marginTop: 4 } }, btn('again', L.gAgain, this.mAgain, { primary: true, icon: 'replay', dg: 'again' }), btn('menu', L.gMenu, () => this.gSet({ phase: 'setup' }), { icon: 'tune' }))) : null;
@@ -5675,7 +5678,7 @@ class Component extends DCLogic {
           E('g', { ref: this.sndRefs.needle, transform: 'rotate(-90)' }, E('line', { x1: 0, y1: 8, x2: 0, y2: -80, stroke: s.color, strokeWidth: 5, strokeLinecap: 'round' })),
           E('circle', { r: 11, fill: s.color }), E('circle', { r: 5, fill: sCol })),
         E('div', { style: { display: 'flex', alignItems: 'center', gap: '.35em', marginTop: Math.round(gw * 0.02), font: `${clampW(f, 800)} ${Math.round(Math.max(22, gw * 0.07))}px/1.1 ${stack(f)}`, color: st.snd.on ? (lum(s.color) < 0.3 ? SND_DARK[sCol] || sCol : sCol) : s.color, textShadow: legib, transition: 'color .3s ease' } },
-          E('span', { style: { fontSize: '1.3em' } }, st.snd.on ? sZone[1] : '🎤'), E('span', null, st.snd.on ? L[sZone[0]] : L.md_snd)));
+          EMI(st.snd.on ? sZone[1] : 'mic', '1.3em'), E('span', null, st.snd.on ? L[sZone[0]] : L.md_snd)));
     }
     if (visual && mode === 'timer') {
       // le disque rapetisse pour laisser la place aux boutons (réglages visibles tant que le minuteur ne tourne pas)
@@ -5960,10 +5963,10 @@ class Component extends DCLogic {
       const pctF = new Intl.NumberFormat(uiLoc, { style: 'percent', maximumFractionDigits: 0 }), pct = (v) => pctF.format(v / 100), raw = (v) => String(v);
       const t = st.tab;
       if (t === 'presets') {
-        const card = (pr, i) => { const ps = { ...VDEF, ...pr.s }; const active = VKEYS.every(k => s[k] === ps[k]); return { tour: 'card-' + (pr.id || pr.s.scene || i), name: pr.n[li], sample, deco: DECO[pr.id] || '', bg: preview(ps), text: this.cardText(ps), ring: active ? ringOn : ringOff, pick: () => this.pickPreset(ps, pr.n[li]) }; };
+        const card = (pr, i) => { const ps = { ...VDEF, ...pr.s }; const active = VKEYS.every(k => s[k] === ps[k]); return { tour: 'card-' + (pr.id || pr.s.scene || i), name: pr.n[li], sample, deco: DECO[pr.id] ? EMI(DECO[pr.id], 20) : '', bg: preview(ps), text: this.cardText(ps), ring: active ? ringOn : ringOff, pick: () => this.pickPreset(ps, pr.n[li]) }; };
         const todayPr = PRESETS.find(x => x.id === themeOfDay(now));
         H(L.hSeasons);
-        add({ isTog: true, tour: 'tog-auto', label: `${L.autoTheme} · ${L.today} : ${todayPr ? todayPr.n[li] : ''} ${DECO[todayPr && todayPr.id] || ''}`, span: '1 / -1', toggle: () => { if (s.autoTheme) this.setS({ autoTheme: false }); else { this.autoOn(); } }, trackBg: s.autoTheme ? ui.invBg : ui.track, knobBg: s.autoTheme ? ui.invFg : '#ffffff', knobX: s.autoTheme ? '14px' : '0px' });
+        add({ isTog: true, tour: 'tog-auto', label: `${L.autoTheme} · ${L.today} : ${todayPr ? todayPr.n[li] : ''}`, span: '1 / -1', toggle: () => { if (s.autoTheme) this.setS({ autoTheme: false }); else { this.autoOn(); } }, trackBg: s.autoTheme ? ui.invBg : ui.track, knobBg: s.autoTheme ? ui.invFg : '#ffffff', knobX: s.autoTheme ? '14px' : '0px' });
         add({ isPresets: true, span: '1 / -1', hasLabel: false, list: PRESETS.filter(x => x.fete).map(card) });
         H(L.hPhotos);
         add({ isPresets: true, span: '1 / -1', hasLabel: false, list: PRESETS.filter(x => x.ph).map(card) });
@@ -5994,7 +5997,7 @@ class Component extends DCLogic {
       }
       if (t === 'bg') {
         seg('bgType', L.bgType, [['solid', L.solid], ['gradient', L.gradient], ['aurora', L.animated], ['grid', L.grid], ['scene', L.scene], ['spooky', L.spooky], ['image', L.image]], { span: '1 / -1' });
-        if (s.bgType === 'scene') { add({ isChips: true, label: L.sceneDecor, span: '1 / -1', options: SCENE_IDS.filter(id => !window.FHScenes || FHScenes.has(id)).map(id => { const pr = PRESETS.find(x => x.id === id || x.s.scene === id), on = s.scene === id; return { label: `${DECO[id]} ${pr ? pr.n[li] : id}`, pick: () => this.setS({ scene: id, ...sceneAccent(id) }), bg: on ? ui.invBg : 'transparent', fg: on ? ui.invFg : ui.fg2, border: on ? ui.invBg : ui.border }; }) }); col('bg2', L.sky, SW_BG); col('bg1', L.color + ' 2', SW_BG); col('bg3', L.horizon, SW_BG); }
+        if (s.bgType === 'scene') { add({ isChips: true, label: L.sceneDecor, span: '1 / -1', options: SCENE_IDS.filter(id => !window.FHScenes || FHScenes.has(id)).map(id => { const pr = PRESETS.find(x => x.id === id || x.s.scene === id), on = s.scene === id; return { label: pr ? pr.n[li] : id, pick: () => this.setS({ scene: id, ...sceneAccent(id) }), bg: on ? ui.invBg : 'transparent', fg: on ? ui.invFg : ui.fg2, border: on ? ui.invBg : ui.border }; }) }); col('bg2', L.sky, SW_BG); col('bg1', L.color + ' 2', SW_BG); col('bg3', L.horizon, SW_BG); }
         if (s.bgType === 'grid') { col('bgColor', L.bgColor, SW_BG); col('gridLit', L.gridLit, SW_INK); col('gridLine', L.gridLine, SW_INK); rng('gridSize', L.gridSize, 24, 120, 1, v => v + ' px'); rng('gridTilt', L.gridTilt, 0, 68, 1, v => v + '°'); rng('gridTurn', L.gridTurn, -45, 45, 1, v => v + '°'); rng('gridTrail', L.gridTrail, 0, 100, 1, raw); tog('gridIdle', L.gridIdle); }
         if (s.bgType === 'spooky') { col('bg1', L.sky, SW_BG); col('bg2', L.deep, SW_BG); col('bg3', L.horizon, SW_BG); }
         if (s.bgType === 'solid') col('bgColor', L.bgColor, SW_BG);
@@ -6154,7 +6157,7 @@ class Component extends DCLogic {
     const BETA = !!window.FH_BETA;
     const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const fmtD = (d, o) => { const t = new Intl.DateTimeFormat(uiLoc, o).format(d); return t.charAt(0).toUpperCase() + t.slice(1); };
-    const WORK = [['silence', '🤫'], ['whisper', '🔉'], ['hand', '✋'], ['listen', '👂'], ['alone', '🧍'], ['pair', '👫'], ['group', '👥'], ['write', '✏️'], ['read', '📖'], ['tidy', '🧹']];
+    const WORK = [['silence', 'volume_off'], ['whisper', 'volume_down'], ['hand', 'front_hand'], ['listen', 'hearing'], ['alone', 'person'], ['pair', 'group'], ['group', 'groups'], ['write', 'edit'], ['read', 'menu_book'], ['tidy', 'cleaning_services']];
     const LIGHTS = [['red', '#ef4444'], ['orange', '#f59e0b'], ['green', '#22c55e']];
     // jours fériés (France)
     const feries = (y) => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 19 * l) / 433), mo = Math.floor((h + l - 7 * m + 90) / 25), da = (h + l - 7 * m + 33 * mo + 19) % 32;
@@ -6256,7 +6259,7 @@ class Component extends DCLogic {
           const bw = W - pad * 2, bar = E('div', { key: 'bar', style: { position: 'relative', width: '100%', height: Math.round(12 * k), margin: `${8 * k}px 0 ${4 * k}px`, borderRadius: 6 * k, background: hexA(ink, 0.15) } },
             E('div', { ref: this.sndRefs.bar, style: { position: 'absolute', inset: 0, borderRadius: 6 * k, transformOrigin: '0 50%', transform: 'scaleX(0)', background: sCol } }),
             E('div', { style: { position: 'absolute', top: -3, bottom: -3, left: `calc(${sThr}% - 1px)`, width: 2, borderRadius: 1, background: ink } }));
-          const emo = (px) => E('div', { key: 'e', style: { fontSize: Math.round(px), lineHeight: 1, textAlign: 'center', transition: 'transform .3s cubic-bezier(.3,1.5,.5,1)', transform: st.snd.alert ? 'scale(1.15)' : 'none' } }, st.snd.on ? sZone[1] : '🎤');
+          const emo = (px) => E('div', { key: 'e', style: { fontSize: Math.round(px), lineHeight: 1, textAlign: 'center', transition: 'transform .3s cubic-bezier(.3,1.5,.5,1)', transform: st.snd.alert ? 'scale(1.15)' : 'none' } }, EMI(st.snd.on ? sZone[1] : 'mic', Math.round(px), { color: st.snd.on ? sCol : undefined }));
           const txt = st.snd.err || (st.snd.on ? L[sZone[0]] : L.sndAsk);
           const mic = st.snd.on ? null : row([ib('mic', 'mic', L.sndOn, this.sndStart, true, k)], { key: 'm', justifyContent: 'center', marginTop: 6 * k });
           if (z === 'M') return [row([emo(64 * k), E('div', { key: 'r', style: { flex: 1, minWidth: 0 } }, small(txt, 14 * k, { color: ink, fontWeight: 600, whiteSpace: 'normal', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, lineHeight: 1.25 }), st.snd.on ? bar : mic)], { gap: 14 * k })];
@@ -6277,7 +6280,7 @@ class Component extends DCLogic {
           const q = E('div', { key: 'q', 'data-g': 'pinrq', style: { font: `600 ${Math.round((z === 'S' ? 13 : z === 'M' ? 14.5 : 17) * k)}px/1.32 Geist, system-ui, sans-serif`, display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: z === 'L' ? 9 : showA ? 1 : z === 'S' ? 3 : 2, overflow: 'hidden', textWrap: 'pretty', cursor: z === 'L' ? 'inherit' : 'zoom-in' }, title: rd ? rd.q : '', 'data-q': z === 'L' ? undefined : 1, onClick: z === 'L' ? undefined : () => this.pinSetSize('pr', 'L') }, rd ? rd.q : L.gRLoading);
           if (z !== 'L') return [q, ans(k), inp(k)];
           const hintOn = st.pinRHint && rd && rd.h;
-          return [q, hintOn ? E('div', { key: 'h', style: { marginTop: 8 * k, font: `500 ${Math.round(13.5 * k)}px/1.35 Geist, system-ui, sans-serif`, color: ui.fg2, animation: 'fh-mi-in .35s ease both' } }, '💡 ' + rd.h) : null, ans(k),
+          return [q, hintOn ? E('div', { key: 'h', style: { marginTop: 8 * k, font: `500 ${Math.round(13.5 * k)}px/1.35 Geist, system-ui, sans-serif`, color: ui.fg2, animation: 'fh-mi-in .35s ease both' } }, EMI('lightbulb', 15, { color: accUi, marginRight: 4, verticalAlign: '-3px' }), rd.h) : null, ans(k),
             res === 'no' && st.pinRLast ? E('div', { key: 'n', style: { marginTop: 8 * k, font: `500 ${Math.round(13 * k)}px Geist, system-ui, sans-serif`, color: '#ef4444' } }, E('s', null, st.pinRLast), ' · ' + L.gRNope) : null,
             E('div', { key: 'sp', style: { flex: 1 } }),
             rd && !done ? row([rd.h && !st.pinRHint ? ib('hint', 'lightbulb', L.gRHint, () => this.setState({ pinRHint: true }), false, k) : null, ib('ans', st.pinRAns ? 'visibility_off' : 'visibility', st.pinRAns ? L.gRHide : L.gRShow, () => this.setState({ pinRAns: !st.pinRAns }), false, k), st.pinRN ? small(L.wTries.replace('{n}', st.pinRN), 12 * k, { marginLeft: 'auto' }) : null], { key: 'x', marginBottom: 8 * k }) : null,
@@ -6287,7 +6290,7 @@ class Component extends DCLogic {
       if (s.pinCoin) {
         const busy = !!st.pinCoinBusy, res = st.pinCoinRes, n = st.pinCoinN || { pile: 0, face: 0 };
         const coin = (px) => E('button', { key: 'c', type: 'button', className: 'fh-btn', title: L.coinFlip, 'aria-label': L.coinFlip, onClick: this.coinPinFlip, style: { border: 0, background: 'transparent', padding: 0, cursor: 'pointer', lineHeight: 1, alignSelf: 'center' } },
-          E('span', { className: busy ? 'fh-pc-spin' : res ? 'fh-pc-land' : '', key: busy ? 'b' : 'r' + (res || '') + (n.pile + n.face), style: { fontSize: Math.round(px), display: 'inline-block' } }, '🪙'));
+          E('span', { className: busy ? 'fh-pc-spin' : res ? 'fh-pc-land' : '', key: busy ? 'b' : 'r' + (res || '') + (n.pile + n.face), style: { display: 'inline-block', color: accUi } }, EMI('toll', Math.round(px))));
         const r = (px) => E('div', { key: 'r', 'data-g': 'pcres', style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round(px)}px/1.1 ${ff}`, textAlign: 'center', animation: res && !busy ? 'fh-tabpop .5s cubic-bezier(.3,1.5,.5,1) both' : 'none' } }, busy ? '…' : res ? (res === 'face' ? L.coinFace : L.coinPile) : '?');
         const cnt = (k) => n.pile + n.face ? small(`${L.coinPile} ${n.pile} · ${L.coinFace} ${n.face}`, 12.5 * k, { key: 'n', textAlign: 'center', marginTop: 6 * k }) : null;
         cards.push(tile('pc', 'toll', L.wCoin, (z, k) => {
@@ -6326,7 +6329,7 @@ class Component extends DCLogic {
       }
       if (BETA && s.pinWork) {
         const sel = (s.work && s.work.length ? s.work : ['silence', 'hand']).map(id => WORK.find(w => w[0] === id)).filter(Boolean);
-        const sym = (w, px, lab) => E('div', { key: w[0], style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, minWidth: 0, flex: 1 } }, E('div', { style: { fontSize: Math.round(px), lineHeight: 1 } }, w[1]), lab ? small(L['bW_' + w[0]], Math.max(11, px * 0.26), { color: ink, fontWeight: 600, textAlign: 'center', maxWidth: '100%' }) : null);
+        const sym = (w, px, lab) => E('div', { key: w[0], style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, minWidth: 0, flex: 1 } }, E('div', { style: { lineHeight: 1, color: accUi } }, EMI(w[1], Math.round(px))), lab ? small(L['bW_' + w[0]], Math.max(11, px * 0.26), { color: ink, fontWeight: 600, textAlign: 'center', maxWidth: '100%' }) : null);
         cards.push(tile('pw', 'front_hand', L.bWork, (z, k, U, W, H, pad) => {
           const n = sel.length, cols = z === 'S' ? Math.min(n, 2) : Math.min(n, z === 'M' ? 4 : 2), rows = Math.ceil(n / cols);
           const px = Math.min((W - pad * 2) / cols * 0.6, (H - pad * 2 - 20 * k) / rows * (z === 'S' ? 0.6 : 0.55));
@@ -6408,8 +6411,8 @@ class Component extends DCLogic {
           const sel = s.work && s.work.length ? s.work : ['silence', 'hand'], tog = (wid) => { const has = sel.includes(wid), nx = has ? sel.filter(x => x !== wid) : [...sel, wid].slice(-4); this.setS({ work: nx.length ? nx : [wid] }); };
           const n = sel.length, px = Math.min((W - 80) / n * 0.5, (H - 250) * 0.6);
           body = [E('div', { key: 'c', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } },
-            E('div', { key: 's', style: { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30 } }, sel.map(wid => { const w = WORK.find(x => x[0] === wid); return w ? E('div', { key: wid, style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, animation: 'fh-tabpop .45s cubic-bezier(.3,1.5,.5,1) both' } }, E('div', { style: { fontSize: px, lineHeight: 1 } }, w[1]), E('div', { style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round(Math.max(20, px * 0.28))}px/1.1 ${ff}`, color: ink, textAlign: 'center' } }, L['bW_' + wid])) : null; })),
-            E('div', { key: 'p', style: { display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', paddingTop: 12, borderTop: `1px solid ${ui.border}` } }, WORK.map(w => btn(w[0], `${w[1]}  ${L['bW_' + w[0]]}`, () => tog(w[0]), { on: sel.includes(w[0]), h: 38 }))),
+            E('div', { key: 's', style: { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30 } }, sel.map(wid => { const w = WORK.find(x => x[0] === wid); return w ? E('div', { key: wid, style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, animation: 'fh-tabpop .45s cubic-bezier(.3,1.5,.5,1) both' } }, E('div', { style: { lineHeight: 1, color: accUi } }, EMI(w[1], px)), E('div', { style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round(Math.max(20, px * 0.28))}px/1.1 ${ff}`, color: ink, textAlign: 'center' } }, L['bW_' + wid])) : null; })),
+            E('div', { key: 'p', style: { display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', paddingTop: 12, borderTop: `1px solid ${ui.border}` } }, WORK.map(w => btn(w[0], L['bW_' + w[0]], () => tog(w[0]), { on: sel.includes(w[0]), h: 38, icon: w[1] }))),
             E('div', { key: 'h', style: { font: '500 12.5px Geist, system-ui, sans-serif', color: ui.fg2, textAlign: 'center', marginTop: 8 } }, L.bWorkHint))];
         }
         if (id === 'pk') {
@@ -6454,13 +6457,13 @@ class Component extends DCLogic {
             E('div', { key: 'd', style: { font: `${clampW(f, Math.max(500, wt))} 22px/1.15 ${ff}`, color: ink } }, fmtD(sDate, { weekday: 'long', day: 'numeric', month: 'long' })),
             ferie(sDate) || holOn(sDate) ? E('div', { key: 'x', style: { font: '500 13px Geist, system-ui, sans-serif', color: accUi, marginTop: 4 } }, [ferie(sDate), holOn(sDate)].filter(Boolean).join(' · ')) : null,
             E('div', { key: 'l', style: { display: 'flex', flexDirection: 'column', gap: 6, margin: '12px 0', overflowY: 'auto', minHeight: 0, maxHeight: H * 0.32 } }, dayEvs.length ? dayEvs.map(e => E('div', { key: e.id, style: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 10, background: hexA(e.color || accUi, 0.16), borderLeft: `4px solid ${e.color || accUi}` } },
-              E('div', { style: { flex: 1, minWidth: 0 } }, E('div', { style: { font: '600 14px/1.3 Geist, system-ui, sans-serif', color: ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, e.title), E('div', { style: { font: '500 12px Geist, system-ui, sans-serif', color: ui.fg2 } }, (e.time || L.bCalAllDay) + (e.rem >= 0 ? ' · 🔔' : ''))),
+              E('div', { style: { flex: 1, minWidth: 0 } }, E('div', { style: { font: '600 14px/1.3 Geist, system-ui, sans-serif', color: ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, e.title), E('div', { style: { font: '500 12px Geist, system-ui, sans-serif', color: ui.fg2 } }, (e.time || L.bCalAllDay), e.rem >= 0 ? EMI('notifications', 14, { marginLeft: 6, verticalAlign: '-2px' }) : null)),
               btn('x', '', () => this.calDel(e.id), { icon: 'delete', h: 30, title: L.bCalDel }))) : E('div', { key: 'no', style: { font: '500 13px Geist, system-ui, sans-serif', color: ui.fg2 } }, L.bCalNoEv)),
             lab(L.bCalNew),
             field('ti', { type: 'text', value: fm.title || '', placeholder: L.bCalTitle, onChange: (e) => this.setState({ calF: { ...fm, title: e.target.value } }), onKeyDown: (e) => { e.stopPropagation(); if (e.key === 'Enter') addEv(); } }, { width: '100%' }),
             row2([field('tm', { type: 'time', value: fm.time || '', onChange: (e) => this.setState({ calF: { ...fm, time: e.target.value } }) }, { width: 110 }),
               E('select', { key: 'rm', value: fm.rem == null ? (fm.time ? '0' : '-1') : String(fm.rem), onChange: (e) => this.setState({ calF: { ...fm, rem: +e.target.value } }), title: L.bCalRem, style: { flex: 1, minWidth: 0, height: 40, borderRadius: 10, border: `1px solid ${ui.border}`, background: hexA(ink, 0.06), color: ink, font: '500 13px Geist, system-ui, sans-serif', padding: '0 6px' } },
-                [[-1, '🔕 ' + L.bCalNone], [0, '🔔 ' + L.bCalAt], [5, '🔔 ' + L.bCalBefore.replace('{n}', 5)], [15, '🔔 ' + L.bCalBefore.replace('{n}', 15)], [30, '🔔 ' + L.bCalBefore.replace('{n}', 30)], [60, '🔔 ' + L.bCal1h], [1440, '🔔 ' + L.bCalEve]].map(([v, t]) => E('option', { key: v, value: String(v) }, t)))], { marginTop: 8 }),
+                [[-1, L.bCalNone], [0, L.bCalAt], [5, L.bCalBefore.replace('{n}', 5)], [15, L.bCalBefore.replace('{n}', 15)], [30, L.bCalBefore.replace('{n}', 30)], [60, L.bCal1h], [1440, L.bCalEve]].map(([v, t]) => E('option', { key: v, value: String(v) }, t)))], { marginTop: 8 }),
             row2(COLS.map(c => E('button', { key: c, type: 'button', title: c, onClick: () => this.setState({ calF: { ...fm, color: c } }), style: { width: 26, height: 26, borderRadius: 99, border: (fm.color || COLS[0]) === c ? `3px solid ${ink}` : '3px solid transparent', background: c, cursor: 'pointer', padding: 0 } })), { marginTop: 10, gap: 8 }),
             btn('add', L.bCalAdd, addEv, { primary: true, icon: 'add', style: { marginTop: 12, alignSelf: 'flex-start' } }));
           body = [grid, side];
@@ -6672,7 +6675,7 @@ class Component extends DCLogic {
           style: { display: 'flex', alignItems: 'center', gap: 10, minHeight: 34, padding: '0 10px', borderRadius: 7, cursor: it.disabled ? 'default' : 'pointer', opacity: it.disabled ? 0.45 : 1, background: opened ? ui.active : 'transparent', color: it.danger ? '#e5484d' : ink, font: '500 13.5px/1.25 Geist, system-ui, sans-serif', whiteSpace: 'nowrap' } },
           lead,
           E('span', { style: { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', ...(it.font ? { fontFamily: it.font, fontSize: 16 } : null) } }, it.label),
-          it.emoji ? E('span', { style: { fontSize: 15, lineHeight: 1 } }, it.emoji) : null,
+          it.emoji ? EMI(it.emoji, 18, { opacity: 0.85 }) : null,
           it.hint ? E('span', { style: { maxWidth: 110, overflow: 'hidden', textOverflow: 'ellipsis', color: ui.fg3, fontSize: 12 } }, it.hint) : null,
           (it.icon || it.thumb) && it.check != null ? ico(it.check ? 'check' : '', 17, ink) : null,
           it.sub ? ico('chevron_right', 18, ui.fg3) : null);
@@ -6700,7 +6703,7 @@ class Component extends DCLogic {
 
     // tuto : projecteur sur l'élément, flèche dessinée à la main et texte juste dessous
     // page « Thèmes » : 4 grandes cartes par ligne, qui arrivent une à une de gauche à droite, ligne après ligne
-    // en haut : recherche (« neige », « nuit », « mer »…), filtres par saison, et les favoris ⭐ épinglés
+    // en haut : recherche (« neige », « nuit », « mer »…), filtres par saison, et les favoris épinglés
     let thpEl = null;
     if (st.thPage) {
       const vw = st.vw, pad = vw < 640 ? 16 : vw < 1100 ? 32 : 56, cols = vw >= 900 ? 4 : vw >= 600 ? 3 : 2, gap = vw < 640 ? 14 : 28;
@@ -6723,7 +6726,7 @@ class Component extends DCLogic {
               // aperçu animé : le vrai décor qui bouge, dans la carte, quand la souris reste dessus
               hov && canLive ? E('div', { key: 'live', style: { position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', background: sceneBase(ps), animation: 'fh-fade .45s ease both', '--fhsx': 'initial', '--fhsy': 'initial', '--fhso': 'initial' } }, FHS2.render(ps.scene, E, ps, { vw: Math.round(cardW), vh: cardH })) : null,
               E('span', { style: txt }, sample),
-              deco ? E('span', { style: { position: 'absolute', right: 12, top: 10, fontSize: Math.round(Math.max(18, Math.min(28, cardW * 0.07))), lineHeight: 1 } }, deco) : null,
+              deco ? E('span', { style: { position: 'absolute', right: 12, top: 10, lineHeight: 1, textShadow: '0 1px 6px rgba(0,0,0,.55)', color: '#ffffff' } }, EMI(deco, Math.round(Math.max(20, Math.min(28, cardW * 0.07))))) : null,
               active ? E('span', { style: { position: 'absolute', left: 10, top: 10, width: 28, height: 28, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: accUi, color: bestInk(accUi), boxShadow: '0 3px 10px rgba(0,0,0,.3)' } }, E('span', { style: { ...ICON, fontSize: 19 } }, 'check')) : null),
             favKey ? E('button', { type: 'button', className: 'fh-star' + (isFav ? ' on' : ''), title: isFav ? L.thUnfav : L.thFav, 'aria-pressed': isFav, onClick: (e) => { e.stopPropagation(); this.thpFav(favKey); },
               style: { position: 'absolute', right: 10, bottom: 10, width: 36, height: 36, borderRadius: '50%', border: 0, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', background: 'rgba(12,10,16,.62)', color: isFav ? '#ffcf3d' : '#ffffff', boxShadow: '0 3px 10px rgba(0,0,0,.3)' } },
@@ -6736,7 +6739,7 @@ class Component extends DCLogic {
       const btn = (key, icon, label, onClick, on) => E('button', { key, type: 'button', className: 'fh-btn', onClick, title: label || L.close, style: { display: 'inline-flex', alignItems: 'center', gap: 7, height: 40, padding: label ? '0 16px 0 12px' : 0, width: label ? undefined : 40, justifyContent: 'center', borderRadius: 999, border: `1px solid ${on ? accUi : ui.border}`, background: on ? hexA(accUi, 0.18) : hexA(ui.fg, 0.06), color: ui.fg, font: '600 14px/1 Geist, system-ui, sans-serif', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 } },
         E('span', { style: { ...ICON, fontSize: 20, color: on ? accUi : ui.fg2 } }, icon), label || null);
       const chip = ([id, ic]) => { const on = st.thpCat === id; return E('button', { key: 'c-' + id, type: 'button', className: 'fh-btn', 'aria-pressed': on, onClick: () => this.setState({ thpCat: id }), style: { display: 'inline-flex', alignItems: 'center', gap: 6, height: 34, padding: '0 14px 0 11px', borderRadius: 999, border: `1px solid ${on ? accUi : ui.border}`, background: on ? accUi : 'transparent', color: on ? bestInk(accUi) : ui.fg, font: '600 13.5px/1 Geist, system-ui, sans-serif', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 } },
-        id === 'all' ? E('span', { style: { ...ICON, fontSize: 17 } }, ic) : E('span', { style: { fontSize: 15, lineHeight: 1 } }, ic), L['thc_' + id]); };
+        E('span', { style: { ...ICON, fontSize: 17 } }, ic), L['thc_' + id]); };
       const search = E('label', { key: 'q', style: { display: 'flex', alignItems: 'center', gap: 8, height: 40, flex: '1 1 220px', maxWidth: 420, minWidth: 0, padding: '0 12px', borderRadius: 999, border: `1px solid ${st.thpQ ? accUi : ui.border}`, background: hexA(ui.fg, 0.06), boxSizing: 'border-box', cursor: 'text' } },
         E('span', { style: { ...ICON, fontSize: 20, color: ui.fg2 } }, 'search'),
         E('input', { ref: this.thpSearchRef, type: 'search', value: st.thpQ, placeholder: L.thSearch, 'aria-label': L.thSearch, onChange: (e) => this.setState({ thpQ: e.target.value.slice(0, 40) }), onKeyDown: (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (st.thpQ) this.setState({ thpQ: '' }); else { e.target.blur(); this.closeThemes(); } } },
@@ -6765,7 +6768,7 @@ class Component extends DCLogic {
         E('div', { style: { maxWidth: cw, margin: '0 auto', padding: `0 0 ${pad + 20}px` } },
           ...sections,
           empty ? E('div', { key: 'none', style: { padding: '70px 0', textAlign: 'center', color: ui.fg2, font: '500 16px/1.5 Geist, system-ui, sans-serif' } },
-            E('div', { style: { fontSize: 44, marginBottom: 10 } }, '🔍'), L.thNone.replace('{q}', st.thpQ),
+            E('div', { style: { marginBottom: 10 } }, EMI('search', 44)), L.thNone.replace('{q}', st.thpQ),
             E('div', { style: { marginTop: 16 } }, E('button', { type: 'button', className: 'fh-btn', onClick: () => this.setState({ thpQ: '', thpCat: 'all' }), style: { height: 38, padding: '0 16px', borderRadius: 999, border: `1px solid ${ui.border}`, background: hexA(ui.fg, 0.06), color: ui.fg, font: '600 14px/1 Geist, system-ui, sans-serif', cursor: 'pointer' } }, L.thShowAll))) : null));
     }
 
@@ -6787,7 +6790,7 @@ class Component extends DCLogic {
         E('div', { style: { font: '400 15.5px/1.5 Geist, system-ui, sans-serif', textWrap: 'pretty', textShadow: '0 1px 8px rgba(0,0,0,.5)' } }, cur.x),
         // étape où l'utilisateur fait lui-même : consigne bien visible, puis « Bravo » quand c'est fait
         act ? E('div', { key: st.tourOk ? 'ok' : 'do', style: { display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 14, padding: '9px 16px', borderRadius: 14, background: st.tourOk ? '#2fbf71' : gold, color: '#141210', font: '600 15px/1.35 Geist, system-ui, sans-serif', textAlign: 'left', boxShadow: '0 6px 24px rgba(0,0,0,.35)', animation: st.tourOk ? 'fh-tabpop .5s cubic-bezier(.3,1.5,.5,1) both' : 'fh-tour-in .45s ease both' } },
-          st.tourOk ? `✓ ${L.tourDone}` : E(React.Fragment, null, E('span', { style: { fontSize: 20 } }, '👉'), E('span', null, E('b', null, L.tourDo + ' : '), cur.d))) : null,
+          st.tourOk ? `✓ ${L.tourDone}` : E(React.Fragment, null, EMI('touch_app', 20, { color: accUi }), E('span', null, E('b', null, L.tourDo + ' : '), cur.d))) : null,
         E('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 10, marginTop: 16 } },
           step > 0 ? tbtn('prev', L.tourPrev, () => this.tourGo(-1), false) : null,
           act ? (st.tourOk ? null : tbtn('skip1', L.tourSkipStep, () => this.tourGo(1), false)) : tbtn('next', last ? L.tourEnd : L.tourNext + ' →', () => this.tourGo(1), true)),
@@ -7015,8 +7018,8 @@ class Component extends DCLogic {
       clock: { el: clockEl, cursor: st.idle && s.hideCursor && !st.tab ? 'none' : st.moveMode === 'drag' ? 'grabbing' : 'pointer', gap: Math.round(fontPx * 0.035 * s.gap / 100) + 'px' },
       msg: { show: !!msgText, text: msgText, style: { ...dateStyle, order: -1, fontSize: Math.round(dPx * 1.2) + 'px', color: s.dateColor, opacity: Math.min(1, dateOp + 0.15), animation: mode === 'timer' && tm.done ? 'fh-pulse 1s ease-in-out infinite' : undefined } },
       date: (() => { const cdOn = BETA && s.cdUnder, c = cdOn ? cdNow() : null, pp = c ? cdParts(c) : null;
-        const cdT = !c ? '' : `⏳ ${pp.done ? L.bCdToday : (pp.days > 1 ? `${pp.days} ${L.bCdDays}` : pp.hms) + (c.name ? ` ${L.bCdBefore} ${c.name}` : '')}`;
-        return { show: mode === 'clock' && !!(s.showDate || zoneText || cdT), hasText: !!dateText, text: dateText, hasZone: !!zoneText, zone: zoneText, hasCd: !!cdT, cd: cdT, style: dateStyle }; })(),
+        const cdT = !c ? '' : `${pp.done ? L.bCdToday : (pp.days > 1 ? `${pp.days} ${L.bCdDays}` : pp.hms) + (c.name ? ` ${L.bCdBefore} ${c.name}` : '')}`;
+        return { show: mode === 'clock' && !!(s.showDate || zoneText || cdT), hasText: !!dateText, text: dateText, hasZone: !!zoneText, zone: zoneText, hasCd: !!cdT, cd: cdT ? E('span', null, EMI('hourglass_top', '0.95em', { verticalAlign: '-0.14em', marginRight: '0.3em', opacity: 0.85 }), cdT) : '', style: dateStyle }; })(),
       cities: { show: mode === 'clock' && citiesList.length > 0, list: citiesList, style: { order: 3, display: 'flex', flexWrap: 'wrap', justifyContent: P[1], gap: '1em 2.4em', marginTop: Math.round(dPx * 0.9) + 'px', fontFamily: stack(df), fontWeight: clampW(df, 400), fontSize: Math.round(dPx * 0.8) + 'px', lineHeight: 1.1, color: dateColor, opacity: dateOp, textShadow: legib } },
       prog: { ...(mode === 'timer' ? { show: tm.dur > 0 && (tmRun || tm.done || tmLeft !== tm.dur), width: (tmFrac * 100).toFixed(3) + '%', label: pct0.format(tmFrac) } : { show: mode === 'clock' && !!s.progress, width: (dayPct * 100).toFixed(3) + '%', label: `${pct0.format(dayPct)} ${L.ofDay}` }), track: hexA(s.color, 0.16), fill: s.accent, labelColor: s.color, labelBg: lum(s.color) > 0.3 ? 'rgba(0,0,0,.5)' : 'rgba(255,255,255,.72)' },
       chrome: { barAnim: (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? (hidden || st.docs ? 'fh-bar-fadeout .4s ease forwards' : 'fh-bar-fadein .3s ease both') : hidden || st.docs ? 'fh-bar-out .5s cubic-bezier(.5,0,.75,.3) forwards' : 'fh-bar-in .72s cubic-bezier(.22,.8,.3,1) both', labels: st.vw > 820, btnPad: st.vw > 820 ? (compact ? '0 9px' : '0 13px 0 10px') : '0', ez: '.6s cubic-bezier(.45,0,.2,1)', lblCol: compact ? '0fr' : '1fr', lblOp: compact ? 0 : 1, lblFade: compact ? '.22s ease' : '.32s ease .14s', setBg: st.tab ? ui.active : 'transparent', tabsFlex: st.vw < 1240 ? '1 0 100%' : '1', tabsOrder: st.vw < 1240 ? 9 : 0, sepDisplay: st.vw < 1240 ? 'none' : 'block', opacity: hidden || st.docs ? 0 : 1, pe: hidden || st.docs ? 'none' : 'auto', brand: st.vw > 560, wide: st.vw > 1520, surprisePad: st.vw > 1520 ? '0 12px 0 9px' : '0', fsIcon: st.fs ? 'fullscreen_exit' : 'fullscreen', dotRing: hexA(s.accent, 0.22), pumpkin: spooky },
