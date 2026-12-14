@@ -690,6 +690,7 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.46.1', d: '2026-12-14', items: ['Les couleurs de l’interface suivent le décor : en changeant seulement de décor, les boutons, pastilles et séparateurs prennent la couleur de son thème, au lieu de rester violets.|Interface colours follow the scenery: when you change only the scenery, buttons, dots and separators take its theme colour instead of staying purple.'] },
   { v: '2.46.0', d: '2026-12-09', items: ['Widgets à la taille qu’on veut : la poignée du coin agrandit ou rétrécit librement, le widget garde exactement cette taille et son contenu suit. Petit, Moyen et Grand restent dans son menu pour revenir à une taille standard.|Widgets at any size: the corner handle resizes freely, the widget keeps exactly that size and its content follows. Small, Medium and Large are still in its menu to go back to a standard size.'] },
   { v: '2.45.1', d: '2026-12-09', items: ['Les petits messages (« Chrono affiché sur l’horloge »…) ne cachent plus la barre des widgets : elle monte un instant pour leur laisser la place en dessous.|Small messages (“Stopwatch shown on the clock”…) no longer cover the widget bar: it moves up for a moment to make room below.'] },
   { v: '2.45.0', d: '2026-12-09', items: ['Widgets mieux rangés : à partir de 3, ils se placent tout seuls en deux colonnes de chaque côté de l’heure, et rapetissent juste ce qu’il faut pour tenir. Au 4e ajouté, tout se range (avec « Annuler ») ; « Ranger les widgets » dans le menu du fond.|Tidier widgets: from 3 on, they line up by themselves in two columns on each side of the clock, shrinking just enough to fit. Adding a 4th tidies everything (with “Undo”); “Tidy up widgets” in the background menu.'] },
@@ -2267,6 +2268,8 @@ const PRESETS = [
   { n: 'Psyché|Trippy|Psicodélico|Psychedelisch', s: { font: 'Shrikhand', weight: 400, color: '#ffffff', dateColor: '#fff3fb', dateOpacity: 85, accent: '#ffe14d', glow: 0, glowColor: '#ff4fd8', shadow: 30, gradText: true, grad1: '#fff1a8', grad2: '#ff4fd8', bgType: 'scene', scene: 'trippy', bg1: '#7b2ff7', bg2: '#12002b', bg3: '#00c2a8', bgSpeed: 70, vignette: 30, anim: 'jelly', weird: 'wave' } },
 ].map(p => ({ id: p.id || '', fete: !!p.id && !p.ph, ph: !!p.ph, n: four(p.n), s: p.s }));
 // page Thèmes : clé d'un thème (favoris), saisons pour les filtres, et mots pour la recherche (« neige », « nuit », « mer »…)
+// en changeant seulement de décor, les couleurs de l'interface (accent, lueur) prennent celles de son thème
+const sceneAccent = (id) => { const p = PRESETS.find(x => x.s.scene === id && x.s.bgType === 'scene'); return p && p.s.accent ? { accent: p.s.accent, glowColor: p.s.glowColor || p.s.accent } : {}; };
 const thKey = (p) => p.id || p.s.scene || p.n[0];
 const TH_CATS = [['all', 'apps'], ['autumn', '🍂'], ['winter', '❄️'], ['noel', '🎄'], ['spring', '🌸'], ['summer', '☀️'], ['fetes', '🎉'], ['photos', '📷'], ['styles', '🎨']];
 const TH_CAT = {
@@ -2493,6 +2496,7 @@ class Component extends DCLogic {
   state = (() => {
     // premier passage : le thème suit la date (Halloween seulement à Halloween, Noël en décembre…)
     const s = { ...DEFAULTS, ...(loadJSON(SKEY, null) || { autoTheme: true }) };
+    if (s.bgType === 'scene' && String(s.accent).toLowerCase() === HALLOWEEN.accent && s.scene !== 'spooky') Object.assign(s, sceneAccent(s.scene));
     // réglages abîmés (ou d'une vieille version) : une valeur du mauvais type reprend sa valeur par défaut au lieu de faire planter la page
     for (const k in DEFAULTS) {
       const d = DEFAULTS[k], v = s[k];
@@ -5990,7 +5994,7 @@ class Component extends DCLogic {
       }
       if (t === 'bg') {
         seg('bgType', L.bgType, [['solid', L.solid], ['gradient', L.gradient], ['aurora', L.animated], ['grid', L.grid], ['scene', L.scene], ['spooky', L.spooky], ['image', L.image]], { span: '1 / -1' });
-        if (s.bgType === 'scene') { add({ isChips: true, label: L.sceneDecor, span: '1 / -1', options: SCENE_IDS.filter(id => !window.FHScenes || FHScenes.has(id)).map(id => { const pr = PRESETS.find(x => x.id === id || x.s.scene === id), on = s.scene === id; return { label: `${DECO[id]} ${pr ? pr.n[li] : id}`, pick: () => this.setS({ scene: id }), bg: on ? ui.invBg : 'transparent', fg: on ? ui.invFg : ui.fg2, border: on ? ui.invBg : ui.border }; }) }); col('bg2', L.sky, SW_BG); col('bg1', L.color + ' 2', SW_BG); col('bg3', L.horizon, SW_BG); }
+        if (s.bgType === 'scene') { add({ isChips: true, label: L.sceneDecor, span: '1 / -1', options: SCENE_IDS.filter(id => !window.FHScenes || FHScenes.has(id)).map(id => { const pr = PRESETS.find(x => x.id === id || x.s.scene === id), on = s.scene === id; return { label: `${DECO[id]} ${pr ? pr.n[li] : id}`, pick: () => this.setS({ scene: id, ...sceneAccent(id) }), bg: on ? ui.invBg : 'transparent', fg: on ? ui.invFg : ui.fg2, border: on ? ui.invBg : ui.border }; }) }); col('bg2', L.sky, SW_BG); col('bg1', L.color + ' 2', SW_BG); col('bg3', L.horizon, SW_BG); }
         if (s.bgType === 'grid') { col('bgColor', L.bgColor, SW_BG); col('gridLit', L.gridLit, SW_INK); col('gridLine', L.gridLine, SW_INK); rng('gridSize', L.gridSize, 24, 120, 1, v => v + ' px'); rng('gridTilt', L.gridTilt, 0, 68, 1, v => v + '°'); rng('gridTurn', L.gridTurn, -45, 45, 1, v => v + '°'); rng('gridTrail', L.gridTrail, 0, 100, 1, raw); tog('gridIdle', L.gridIdle); }
         if (s.bgType === 'spooky') { col('bg1', L.sky, SW_BG); col('bg2', L.deep, SW_BG); col('bg3', L.horizon, SW_BG); }
         if (s.bgType === 'solid') col('bgColor', L.bgColor, SW_BG);
@@ -6532,7 +6536,7 @@ class Component extends DCLogic {
         ...(s.msg === 'custom' ? [{ key: 'msgt', input: true, value: s.msgText, ph: L.msgPh, onText: (v) => this.setS({ msgText: v.slice(0, 80) }) }] : [])];
       const scenes = () => SCENE_IDS.filter(id => !window.FHScenes || FHScenes.has(id)).map(id => {
         const pr = PRESETS.find(x => x.id === id || x.s.scene === id);
-        return { key: 'sc=' + id, label: pr ? pr.n[li] : id, emoji: DECO[id] || '', thumb: pr ? preview({ ...VDEF, ...pr.s }) : undefined, check: s.bgType === 'scene' && s.scene === id, act: () => this.setS({ bgType: 'scene', scene: id }), keep: true };
+        return { key: 'sc=' + id, label: pr ? pr.n[li] : id, emoji: DECO[id] || '', thumb: pr ? preview({ ...VDEF, ...pr.s }) : undefined, check: s.bgType === 'scene' && s.scene === id, act: () => this.setS({ bgType: 'scene', scene: id, ...sceneAccent(id) }), keep: true };
       });
       const hasPics = st.media.some(m => m.type !== 'pdf');
       const bgCols = () => {
