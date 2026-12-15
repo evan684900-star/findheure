@@ -60,7 +60,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const CSS = `
-.fhd{position:absolute;inset:0;z-index:76;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:400 14px/1.4 Lexend Deca,system-ui,sans-serif;animation:fhd-in .35s cubic-bezier(.2,.8,.2,1) both}
+.fhd{position:absolute;inset:0;z-index:76;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:400 14px/1.4 Geist,system-ui,sans-serif;animation:fhd-in .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes fhd-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .fhd *{box-sizing:border-box}
 .fhd-ic{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;user-select:none}
@@ -68,7 +68,7 @@
 .fhd-top{display:flex;align-items:center;gap:10px;padding:10px 16px 6px;flex-wrap:wrap}
 .fhd-logo{width:34px;height:40px;border-radius:6px;background:var(--acc);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
 .fhd-logo .fhd-ic{font-size:24px}
-.fhd-title{font:500 18px/1.2 Lexend Deca,system-ui,sans-serif;color:var(--fg);background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 8px;min-width:120px;max-width:min(520px,50vw);outline:0}
+.fhd-title{font:500 18px/1.2 Geist,system-ui,sans-serif;color:var(--fg);background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 8px;min-width:120px;max-width:min(520px,50vw);outline:0}
 .fhd-title:hover{border-color:var(--line)}.fhd-title:focus{border-color:var(--acc)}
 .fhd-st{font-size:12.5px;color:var(--fg2);white-space:nowrap}
 .fhd-sp{flex:1}
@@ -79,9 +79,9 @@
 .fhd-t:hover{background:var(--hover)}.fhd-t.on{background:var(--on);color:var(--onfg)}
 .fhd-t .sw{position:absolute;left:7px;right:7px;bottom:4px;height:3px;border-radius:2px}
 .fhd-sep{width:1px;height:20px;background:var(--line);margin:0 5px}
-.fhd-sel{height:30px;border:0;border-radius:6px;background:transparent;color:var(--fg);padding:0 6px;cursor:pointer;font:500 13.5px Lexend Deca,system-ui,sans-serif;max-width:150px}
+.fhd-sel{height:30px;border:0;border-radius:6px;background:transparent;color:var(--fg);padding:0 6px;cursor:pointer;font:500 13.5px Geist,system-ui,sans-serif;max-width:150px}
 .fhd-sel:hover{background:var(--hover)}.fhd-sel option{color:#1f1d2b;background:#fff}
-.fhd-size{width:42px;height:28px;text-align:center;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--fg);font:500 13.5px Lexend Deca,system-ui,sans-serif}
+.fhd-size{width:42px;height:28px;text-align:center;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--fg);font:500 13.5px Geist,system-ui,sans-serif}
 .fhd-scroll{flex:1;overflow:auto;padding:22px 16px 60px;background:var(--desk);position:relative}
 .fhd-page{margin:0 auto;background:#fff;color:#1f1f1f;box-shadow:0 1px 3px rgba(60,64,67,.15),0 4px 14px rgba(60,64,67,.12);width:816px;min-height:1056px;padding:96px;outline:0;font:11pt/1.5 Arial,sans-serif;caret-color:#1a73e8;word-wrap:break-word}
 .fhd-page.land{width:1056px;min-height:816px}
@@ -98,7 +98,7 @@
 .fhd-page img{max-width:100%;height:auto;cursor:pointer}.fhd-page img.sel{outline:2px solid #1a73e8;outline-offset:2px}
 .fhd-page hr{border:0;border-top:1px solid #9aa0a6;margin:10pt 0}
 .fhd-page a{color:#1155cc}
-.fhd-page .fhd-pb{border-top:1px dashed #bdc1c6;margin:22pt -96px;height:0;position:relative}.fhd-page .fhd-pb:after{content:attr(data-l);position:absolute;right:8px;top:-9px;font:500 10px Lexend Deca,sans-serif;color:#9aa0a6;background:#fff;padding:0 4px}
+.fhd-page .fhd-pb{border-top:1px dashed #bdc1c6;margin:22pt -96px;height:0;position:relative}.fhd-page .fhd-pb:after{content:attr(data-l);position:absolute;right:8px;top:-9px;font:500 10px Geist,sans-serif;color:#9aa0a6;background:#fff;padding:0 4px}
 .fhd-pop{position:fixed;z-index:90;background:var(--pop);color:var(--fg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:8px}
 .fhd-pal{display:grid;grid-template-columns:repeat(10,20px);gap:4px}.fhd-pal button{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.12);cursor:pointer;padding:0}
 .fhd-grid{display:grid;grid-template-columns:repeat(10,18px);gap:3px}.fhd-grid i{width:18px;height:18px;border:1px solid var(--line);border-radius:3px;display:block;cursor:pointer}.fhd-grid i.on{background:var(--acc);border-color:var(--acc)}
@@ -111,7 +111,7 @@
 .fhd-voice{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#e5484d;color:#fff;font-weight:600;box-shadow:0 6px 20px rgba(229,72,77,.4);animation:fhd-pulse 1.4s ease-in-out infinite}
 @keyframes fhd-pulse{50%{box-shadow:0 6px 30px rgba(229,72,77,.7)}}
 .fhd-list{flex:1;overflow:auto;padding:10px 24px 40px}
-.fhd-h{font:600 15px Lexend Deca,system-ui,sans-serif;margin:16px 0 12px;color:var(--fg2)}
+.fhd-h{font:600 15px Geist,system-ui,sans-serif;margin:16px 0 12px;color:var(--fg2)}
 .fhd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;max-width:1100px}
 .fhd-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--chip);cursor:pointer;position:relative;text-align:left;padding:0}
 .fhd-card:hover{border-color:var(--acc)}
@@ -206,7 +206,7 @@
         return h('div', { class: 'fhd-card', style: { animationDelay: Math.min(i + 1, 12) * 40 + 'ms' }, role: 'button', tabindex: '0', 'data-doc': m.id, onclick: () => showEdit(m.id), onkeydown: (e) => { if (e.key === 'Enter') showEdit(m.id); } }, div, h('div', { class: 'fhd-cardt' }, h('b', null, m.title || t('untitled')), h('span', null, t('edited', { d: fmt(m.at) }))), menuBtn);
       };
       root.append(
-        h('div', { class: 'fhd-top' }, h('div', { class: 'fhd-logo' }, ic('description')), h('div', { style: { font: '500 20px Lexend Deca,system-ui,sans-serif' } }, t('docs')), h('div', { class: 'fhd-sp' }), ...bgBtns(), h('button', { class: 'fhd-b', title: t('close'), 'data-fhd': 'close', onclick: () => doClose() }, ic('close'))),
+        h('div', { class: 'fhd-top' }, h('div', { class: 'fhd-logo' }, ic('description')), h('div', { style: { font: '500 20px Geist,system-ui,sans-serif' } }, t('docs')), h('div', { class: 'fhd-sp' }), ...bgBtns(), h('button', { class: 'fhd-b', title: t('close'), 'data-fhd': 'close', onclick: () => doClose() }, ic('close'))),
         h('div', { class: 'fhd-list' },
           h('div', { class: 'fhd-cards', style: { maxWidth: '1100px' } }, h('button', { class: 'fhd-card', 'data-fhd': 'new', onclick: () => showEdit(createDoc()) }, h('div', { class: 'fhd-thumb blank' }, ic('add')), h('div', { class: 'fhd-cardt' }, h('b', null, t('blank'))))),
           h('div', { class: 'fhd-h' }, t('recent')),
