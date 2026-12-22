@@ -800,6 +800,7 @@ const NEWS_HI = [
 const NEWSHIKEY = 'findheure:newshi:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.51.8', d: '2026-12-22', items: ['Un nouveau son caché dans Pile ou face. À toi de le trouver.|A new hidden sound in Heads or tails. Yours to find.'] },
   { v: '2.51.7', d: '2026-12-22', items: ['La pièce tinte pour de vrai quand elle retombe et rebondit.|The coin really chimes when it lands and bounces.'] },
   { v: '2.51.6', d: '2026-12-22', items: ['Le tac va avec le tic : deux vrais sons qui alternent.|The tock joins the tick: two real sounds taking turns.'] },
   { v: '2.51.5', d: '2026-12-22', items: ['Le tic-tac de l’horloge a un vrai son de bois.|The clock’s ticking has a real wooden sound.'] },
@@ -5196,7 +5197,7 @@ class Component extends DCLogic {
     const spin = this.coinSpin, toss = this.coinToss, sh = this.coinSh; if (this.state.coinBusy || !spin || !toss) return;
     const rnd = (n) => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
     const res = rnd(2) ? 'pile' : 'face', reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (this.state.s.coinSound !== false) { this.sfxLoad('piece-ting'); this.sfxLoad('piece-tinte'); } // prêts avant que la pièce retombe
+    if (this.state.s.coinSound !== false) { this.sfxLoad('piece-ting'); this.sfxLoad('piece-tinte'); if ([this.state.s.coinFace, this.state.s.coinPile].some(coinEgg)) this.sfxLoad('piece-casse'); } // prêts avant que la pièce retombe
     // petit secret : « devoir surprise » ou « évaluation surprise » sur un des côtés → la pièce se brise en l'air
     if (!reduce && [this.state.s.coinFace, this.state.s.coinPile].some(coinEgg)) { this.coinBreak(); return; }
     const from = this.coinAng, base = from - (((from % 360) + 360) % 360), to = base + (reduce ? 1 : 5 + rnd(3)) * 360 + (res === 'pile' ? 180 : 0);
@@ -5295,7 +5296,7 @@ class Component extends DCLogic {
       toss.style.opacity = '0';
       go(sh, [{ transform: 'scale(.5)', opacity: 0.3 }, { transform: 'scale(.3)', opacity: 0 }], { duration: 300, easing: 'ease-out' });
       if (r.width) this.decoTap({ x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2, fx: 'planet', c: this.state.s.accent });
-      this.coinShatter();
+      this.coinCasse();
     }, T1 + T2);
     // 4) la pièce se reforme à sa place
     later(() => {
@@ -5342,6 +5343,7 @@ class Component extends DCLogic {
   // la pièce touche la table : l'enregistrement contient la chute et ses rebonds (le 3e tintement tombe avec le rebond à l'écran) ;
   // un simple tintement quand elle se reforme ou sans animation
   coinLand = () => { if (this.state.s.coinSound !== false) this.sfx('piece-ting', 0.55, true, () => { this.coinTing(1); setTimeout(() => this.coinTing(0.4), 300); }); };
+  coinCasse = () => { if (this.state.s.coinSound !== false) this.sfx('piece-casse', 0.6, true, this.coinShatter); };
   coinTinte = () => { if (this.state.s.coinSound !== false) this.sfx('piece-tinte', 0.4, true, () => this.coinTing(0.6)); };
   // secours synthétisé du « ting » : quelques notes aiguës qui ne s'accordent pas, comme du métal
   coinTing = (k) => {
