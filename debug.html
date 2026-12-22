@@ -800,6 +800,7 @@ const NEWS_HI = [
 const NEWSHIKEY = 'findheure:newshi:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.51.2', d: '2026-12-22', items: ['Deux nouveaux sons : l’alerte du sonomètre et la mauvaise réponse dans les jeux.|Two new sounds: the sound meter alert and wrong answers in games.'] },
   { v: '2.51.1', d: '2026-12-22', items: ['La sonnerie Réveil a aussi son vrai son.|The Alarm clock ringtone now has a real sound too.'] },
   { v: '2.51.0', d: '2026-12-22', items: ['De vrais sons, faits maison : carillon, cloche et gong pour le minuteur, un pop pour les widgets, un roulement et un ta-da pour le tirage au sort.|Real homemade sounds: chime, bell and gong for the timer, a pop for widgets, a drum roll and a ta-da for the random picker.', 'Pour couper les petits sons : clic sur le fond, puis Ambiance.|To turn small sounds off: click the background, then Ambience.'] },
   { v: '2.50.0', d: '2026-12-22', items: ['10 nouvelles photos qui bougent : le train traverse le pont, le moulin tourne, les requins nagent, la chouette bat des ailes… Elles sont dans Thèmes, filtre Photos.|10 new moving photos: the train crosses the bridge, the windmill turns, the sharks swim, the owl flaps its wings… Find them in Themes, Photos filter.'] },
@@ -1150,7 +1151,7 @@ const T_RAW = {
   a_none: "Aucune|None|Ninguna|Keine", a_fade: "Fondu|Fade|Fundido|Blende", a_slide: "Glisse|Slide|Deslizar|Gleiten", a_drop: "Chute|Drop|Caída|Fallen",
   a_flip: "Bascule|Flip|Giro|Kippen", a_blur: "Flou|Blur|Desenfoque|Unschärfe", a_pop: "Pop|Pop|Pop|Pop",
   breathe: "Respiration lente|Slow breathing|Respiración lenta|Langsames Atmen", vignette: "Vignettage|Vignette|Viñeta|Vignette", grain: "Grain|Grain|Grano|Körnung",
-  scanlines: "Lignes d’écran cathodique|CRT scanlines|Líneas de pantalla CRT|Röhren-Scanlines", sfx: "Petits sons (widgets, tirage)|Small sounds (widgets, picker)|Sonidos cortos (widgets, sorteo)|Kleine Töne (Widgets, Auslosung)", tick: "Son tic-tac|Ticking sound|Sonido tic-tac|Tick-Tack-Geräusch",
+  scanlines: "Lignes d’écran cathodique|CRT scanlines|Líneas de pantalla CRT|Röhren-Scanlines", sfx: "Petits sons (widgets, tirage, jeux)|Small sounds (widgets, picker, games)|Sonidos cortos (widgets, sorteo, juegos)|Kleine Töne (Widgets, Auslosung, Spiele)", tick: "Son tic-tac|Ticking sound|Sonido tic-tac|Tick-Tack-Geräusch",
   hQuality: "Qualité de l’image|Image quality|Calidad de imagen|Bildqualität", quality: "Qualité|Quality|Calidad|Qualität",
   q_ultra: "Ultra|Ultra|Ultra|Ultra", q_high: "Haute|High|Alta|Hoch", q_medium: "Moyenne|Medium|Media|Mittel", q_low: "Faible|Low|Baja|Niedrig",
   qi_ultra: "Tout à fond : profondeur 3D qui suit la souris, reflets, étoiles filantes, deux fois plus de particules. Il faut un ordinateur récent.|Everything maxed out: 3D depth following the mouse, the time reflected in water, a shadow following the sun, a glow around the mouse, shooting stars, twice as many particles. For a recent computer.|Todo al máximo: profundidad 3D que sigue al ratón, la hora reflejada en el agua, sombra que sigue al sol, halo alrededor del ratón, estrellas fugaces, el doble de partículas. Para un ordenador reciente.|Alles auf Maximum: 3D-Tiefe mit der Maus, Spiegelung der Uhrzeit im Wasser, Schatten nach dem Sonnenstand, Lichtschein um die Maus, Sternschnuppen, doppelt so viele Partikel. Für einen neueren Computer.",
@@ -3063,13 +3064,15 @@ class Component extends DCLogic {
   unlockAudio = () => { const ac = this.ac; if (ac && ac.state !== 'running' && ac.state !== 'closed') { const r = ac.resume(); if (r && r.catch) r.catch(() => {}); } };
   alarmBuf = (ac, kind) => { const m = this.alarmBufs || (this.alarmBufs = {}), k = kind + '@' + ac.sampleRate; return m[k] || (m[k] = renderAlarm(kind, ac.sampleRate, ac)); };
   // petits sons (dossier sons/) : pop des widgets, roulement et « ta-da » du tirage ; se coupent avec le réglage sfx
-  sfx = (name, vol) => {
-    if (this.state.s.sfx === false) return;
+  // must : joué même si les petits sons sont coupés (alerte du sonomètre, qui a son propre bouton) ; ko : secours si le fichier manque
+  sfx = (name, vol, must, ko) => {
+    if (!must && this.state.s.sfx === false) return;
     const ac = this.audio(); if (!ac) return;
     const m = this.sfxBufs || (this.sfxBufs = {}), t = performance.now();
     (m[name] || (m[name] = loadSound(ac, name).then(b => { if (!b) delete m[name]; return b; }))).then((b) => {
       // chargé trop tard (réseau lent) : mieux vaut rien qu'un son en retard
-      if (!b || performance.now() - t > 600) return;
+      if (!b) { if (ko) ko(); return; }
+      if (performance.now() - t > (must ? 3000 : 600)) return;
       try { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; g.gain.value = vol; src.connect(g); g.connect(ac.destination); src.start(); (this.sfxLog || (this.sfxLog = [])).push(name); if (this.sfxLog.length > 20) this.sfxLog.shift(); } catch (e) {}
     });
   };
@@ -3211,6 +3214,7 @@ class Component extends DCLogic {
     const st = this.state, g = String(st.pinRG || '').trim(); if (!g) return;
     const rl = this.gameLang(), rd = this.rDayGet(rl); if (!rd) return;
     const ok = rMatch(g, { ...rd, alts: rd.alts || [] }, rl);
+    if (!ok) this.sfx('jeu-faux', 0.5);
     this.setState({ pinRG: '', pinRLast: g, pinRRes: ok ? 'ok' : 'no', pinRN: (st.pinRN || 0) + 1, pinRFlash: (st.pinRFlash || 0) + 1 });
     if (ok) { const m = this.rMem(); if (m.day && m.day[rl]) { m.day[rl].done = true; this.rMemSet(m); } }
   };
@@ -3394,6 +3398,7 @@ class Component extends DCLogic {
     if (!quiet) this.setState(st => ({ snd: { ...st.snd, on: false, lv: 0, alert: false } }));
   };
   sndToggle = () => { if (this.snd) this.sndStop(); else this.sndStart(); };
+  sndAlert = () => this.sfx('bruit-alerte', 0.35, true, this.sndChime);
   sndChime = () => {
     const ac = this.audio(); if (!ac) return;
     try { const t0 = ac.currentTime; [[660, 0], [440, 0.22]].forEach(([fq, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = fq; g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(0.12, t0 + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.4); o.connect(g); g.connect(ac.destination); o.start(t0 + d); o.stop(t0 + d + 0.45); }); } catch (e) {}
@@ -3408,7 +3413,7 @@ class Component extends DCLogic {
     const lv = x.lv, thr = +s.sndThr || 65;
     if (lv >= thr) { x.over += dt; x.under = 0; } else { x.under += dt; x.over = 0; }
     let changed = false;
-    if (!x.alert && x.over > 0.6) { x.alert = true; changed = true; this.setState(st => ({ snd: { ...st.snd, count: st.snd.count + 1 } })); if (s.sndBeep) this.sndChime(); }
+    if (!x.alert && x.over > 0.6) { x.alert = true; changed = true; this.setState(st => ({ snd: { ...st.snd, count: st.snd.count + 1 } })); if (s.sndBeep) this.sndAlert(); }
     if (x.alert && x.under > 1.5) { x.alert = false; changed = true; }
     // dessin direct, sans re-rendre toute la page 60 fois par seconde
     const col = sndColor(lv, thr);
@@ -4254,6 +4259,7 @@ class Component extends DCLogic {
     const g = this.gameNow(); if (g.kind !== 'hang' || g.phase !== 'play') return;
     const l = this.hNorm(ch); if (!/^[a-z]$/.test(l) || g.guessed.includes(l)) return;
     const guessed = [...g.guessed, l], hit = [...g.word].some(c => this.hIsL(c) && this.hNorm(c) === l), wrong = g.wrong + (hit ? 0 : 1);
+    if (!hit) this.sfx('jeu-faux', 0.5);
     const win = [...g.word].filter(this.hIsL).every(c => guessed.includes(this.hNorm(c)));
     this.gSet({ guessed, wrong, last: { l, hit, k: Date.now() }, ...(win || wrong >= HANG_MAX ? { phase: 'end', win } : {}) });
   };
@@ -4327,7 +4333,7 @@ class Component extends DCLogic {
       const land = () => { delete this.mFly[id]; this.gSet(gg => ({ ok: { id, k: Date.now() }, ...(gg.phase === 'play' && gg.done.length === gg.items.length ? { phase: 'end', t1: Date.now() } : {}) })); };
       const flew = this.mFlyTo(id, land);
       this.gSet({ done, sel: null, bad: null, ...(flew ? {} : { ok: { id, k: Date.now() }, ...(end ? { phase: 'end', t1: Date.now() } : {}) }) });
-    } else this.gSet({ errors: g.errors + 1, sel: null, bad: { slot, id, k: Date.now() } });
+    } else this.sfx('jeu-faux', 0.5), this.gSet({ errors: g.errors + 1, sel: null, bad: { slot, id, k: Date.now() } });
   };
   // glisser un emoji (souris ou doigt) ; un simple clic le sélectionne, puis un clic sur un nom le pose
   mDown = (e, id) => {
@@ -4419,6 +4425,7 @@ class Component extends DCLogic {
     const g = this.gameNow(); if (g.found || !g.props.some(p => !p.st)) return;
     let found = false;
     const props = g.props.map(p => { if (p.st) return p; const ok = rMatch(p.t, g.r, g.r.lang); if (ok) found = true; return { ...p, st: ok ? 'ok' : 'no' }; });
+    if (!found) this.sfx('jeu-faux', 0.5);
     this.gSet({ props, found, tried: true, flash: (g.flash || 0) + 1 });
     if (found && g.src === 'day') { const m = this.rMem(); if (m.day && m.day[g.r.lang]) { m.day[g.r.lang].done = true; this.rMemSet(m); } }
   };
