@@ -800,6 +800,7 @@ const NEWS_HI = [
 const NEWSHIKEY = 'findheure:newshi:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.51.6', d: '2026-12-22', items: ['Le tac va avec le tic : deux vrais sons qui alternent.|The tock joins the tick: two real sounds taking turns.'] },
   { v: '2.51.5', d: '2026-12-22', items: ['Le tic-tac de l’horloge a un vrai son de bois.|The clock’s ticking has a real wooden sound.'] },
   { v: '2.51.4', d: '2026-12-22', items: ['Une petite musique quand on gagne au pendu ou aux emojis.|A little tune when you win at hangman or the emoji game.'] },
   { v: '2.51.3', d: '2026-12-22', items: ['Un petit son aussi quand la réponse est bonne.|A little sound for right answers too.'] },
@@ -3068,7 +3069,7 @@ class Component extends DCLogic {
   alarmBuf = (ac, kind) => { const m = this.alarmBufs || (this.alarmBufs = {}), k = kind + '@' + ac.sampleRate; return m[k] || (m[k] = renderAlarm(kind, ac.sampleRate, ac)); };
   // petits sons (dossier sons/) : pop des widgets, roulement et « ta-da » du tirage ; se coupent avec le réglage sfx
   // must : joué même si les petits sons sont coupés (alerte du sonomètre, qui a son propre bouton) ; ko : secours si le fichier manque
-  sfx = (name, vol, must, ko, rate) => {
+  sfx = (name, vol, must, ko) => {
     if (!must && this.state.s.sfx === false) return;
     const ac = this.audio(); if (!ac) return;
     const m = this.sfxBufs || (this.sfxBufs = {}), t = performance.now();
@@ -3076,7 +3077,7 @@ class Component extends DCLogic {
       // chargé trop tard (réseau lent) : mieux vaut rien qu'un son en retard
       if (!b) { if (ko) ko(); return; }
       if (performance.now() - t > (must ? 3000 : 600)) return;
-      try { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; if (rate) src.playbackRate.value = rate; g.gain.value = vol; src.connect(g); g.connect(ac.destination); src.start(); (this.sfxLog || (this.sfxLog = [])).push(name); if (this.sfxLog.length > 20) this.sfxLog.shift(); } catch (e) {}
+      try { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; g.gain.value = vol; src.connect(g); g.connect(ac.destination); src.start(); (this.sfxLog || (this.sfxLog = [])).push(name); if (this.sfxLog.length > 20) this.sfxLog.shift(); } catch (e) {}
     });
   };
   // le « pop » tombe quand la punaise se plante dans la feuille
@@ -3124,8 +3125,7 @@ class Component extends DCLogic {
     this.setS(patch);
     setTimeout(() => { if (this.state.tm.endAt) this.planAlarm(this.state.tm.endAt); if (preview) this.testAlarm(true); }, 0);
   };
-  // tic-tac : en attendant un enregistrement du « tac », c'est le « tic » joué un peu plus grave
-  playTick = (alt) => this.sfx('tic', 0.12, true, () => this.synthTick(alt), alt ? 0.84 : 1);
+  playTick = (alt) => this.sfx(alt ? 'tac' : 'tic', 0.12, true, () => this.synthTick(alt));
   synthTick = (alt) => {
     try {
       const ac = this.audio(); if (!ac) return;
