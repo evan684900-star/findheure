@@ -800,6 +800,7 @@ const NEWS_HI = [
 const NEWSHIKEY = 'findheure:newshi:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.51.4', d: '2026-12-22', items: ['Une petite musique quand on gagne au pendu ou aux emojis.|A little tune when you win at hangman or the emoji game.'] },
   { v: '2.51.3', d: '2026-12-22', items: ['Un petit son aussi quand la réponse est bonne.|A little sound for right answers too.'] },
   { v: '2.51.2', d: '2026-12-22', items: ['Deux nouveaux sons : l’alerte du sonomètre et la mauvaise réponse dans les jeux.|Two new sounds: the sound meter alert and wrong answers in games.'] },
   { v: '2.51.1', d: '2026-12-22', items: ['La sonnerie Réveil a aussi son vrai son.|The Alarm clock ringtone now has a real sound too.'] },
@@ -4260,8 +4261,8 @@ class Component extends DCLogic {
     const g = this.gameNow(); if (g.kind !== 'hang' || g.phase !== 'play') return;
     const l = this.hNorm(ch); if (!/^[a-z]$/.test(l) || g.guessed.includes(l)) return;
     const guessed = [...g.guessed, l], hit = [...g.word].some(c => this.hIsL(c) && this.hNorm(c) === l), wrong = g.wrong + (hit ? 0 : 1);
-    this.sfx(hit ? 'jeu-bon' : 'jeu-faux', 0.5);
     const win = [...g.word].filter(this.hIsL).every(c => guessed.includes(this.hNorm(c)));
+    this.sfx(win ? 'jeu-gagne' : hit ? 'jeu-bon' : 'jeu-faux', win ? 0.6 : 0.5);
     this.gSet({ guessed, wrong, last: { l, hit, k: Date.now() }, ...(win || wrong >= HANG_MAX ? { phase: 'end', win } : {}) });
   };
   hAgain = () => { const g = this.gameNow(); if (g.src === 'auto') this.hAuto(g.rand ? 'rand' : g.cat); else if (g.src === 'list') this.hList(g.list, g.idx + 1); else this.gSet({ phase: 'secret', draft: '', hintDraft: '', err: false, peek: false }); };
@@ -4330,10 +4331,10 @@ class Component extends DCLogic {
     const g = this.gameNow(); if (g.kind !== 'match' || g.phase !== 'play' || g.done.includes(slot) || g.done.includes(id)) return;
     if (id === slot) {
       const done = [...g.done, id], end = done.length === g.items.length;
-      this.sfx('jeu-bon', 0.5);
+      if (!end) this.sfx('jeu-bon', 0.5);
       // l'emoji vole jusqu'au petit carré de son nom en rétrécissant ; la case rebondit quand il y entre (la fin de partie attend qu'il soit arrivé)
-      const land = () => { delete this.mFly[id]; this.gSet(gg => ({ ok: { id, k: Date.now() }, ...(gg.phase === 'play' && gg.done.length === gg.items.length ? { phase: 'end', t1: Date.now() } : {}) })); };
-      const flew = this.mFlyTo(id, land);
+      const land = () => { delete this.mFly[id]; if (end) this.sfx('jeu-gagne', 0.6); this.gSet(gg => ({ ok: { id, k: Date.now() }, ...(gg.phase === 'play' && gg.done.length === gg.items.length ? { phase: 'end', t1: Date.now() } : {}) })); };
+      const flew = this.mFlyTo(id, land); if (end && !flew) this.sfx('jeu-gagne', 0.6);
       this.gSet({ done, sel: null, bad: null, ...(flew ? {} : { ok: { id, k: Date.now() }, ...(end ? { phase: 'end', t1: Date.now() } : {}) }) });
     } else this.sfx('jeu-faux', 0.5), this.gSet({ errors: g.errors + 1, sel: null, bad: { slot, id, k: Date.now() } });
   };
