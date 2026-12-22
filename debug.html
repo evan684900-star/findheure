@@ -705,8 +705,102 @@ const UI_LOC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 // style : une ligne courte par changement, factuelle, comme les notes de version d'un éditeur (pas de phrases explicatives)
 // v = numéro affiché comme titre (sert aussi à savoir ce qui a déjà été vu), d = date de sortie
 // chaque texte : « français|anglais » (l'espagnol et l'allemand reprennent l'anglais)
+// Petit bonjour en haut de « Quoi de neuf ? » : une ouverture (o) + une phrase, selon l'heure, le jour, la saison et les fêtes.
+// Les phrases déjà vues sont retenues (newsHi) : aucune ne revient avant que toutes celles du moment soient passées. Une liste par langue.
+const NEWS_HI = [
+  { o: { am: "Salut !|Bonjour !|Coucou !|Hello !|Bien le bonjour !|Tiens, salut !|Ah, te voilà !|Hé, bonjour !|Salut toi !|Yo !", pm: "Salut !|Re !|Coucou !|Te revoilà !|Hello !|Tiens, salut !|Ah, te voilà !|Rebonjour !|Salut toi !|Hop, salut !", eve: "Bonsoir !|Salut !|Coucou !|Tiens, bonsoir !|Ah, te voilà !|Re !|Hello !|Bonsoir toi !|Hé, salut !|Te revoilà !" },
+    any: "Ça va ?|Quoi de beau ?|Installe-toi.|Content de te revoir.|Tu tombes bien.|J’ai bricolé deux ou trois trucs.|Ça bouge par ici.|J’ai fait un peu de ménage.|Regarde, c’est tout frais.|La peinture est encore fraîche.|Deux minutes et je te laisse.|Promis, c’est court.|Fais comme chez toi.|Tu m’as manqué.|On t’a gardé une place.|J’ai du nouveau pour toi.|J’avais hâte de te montrer.|Tu vas voir, c’est mieux.|Rien de grave, juste des nouveautés.|Pas de devoirs aujourd’hui, promis.|Pas d’interro surprise, promis.|Range ton cahier, c’est juste une info.|Tout le monde est là ?|La craie est prête.|Le tableau est propre.|Qui a encore pris l’éponge ?|Il est où, le bouchon du feutre ?|Le vidéoprojecteur marche, lui ?|Le feutre rouge marche encore, profites-en.|La photocopieuse est réparée ? Non ? Bon.|Bourrage papier ? Pas ici.|Ta clé USB est restée dans l’ordinateur, non ?|T’as retrouvé tes clés ?|Tu as pensé à boire un verre d’eau ?|Pose ton sac deux secondes.|Le mot de passe du Wi-Fi, je ne l’ai pas non plus.|Ils ont été sages ?|Ça bavarde au fond ?|Le sonomètre a survécu ?|Au moins, ici, personne ne lève la main pour les toilettes.|J’ai compté, il ne manque personne.|Madame, monsieur, j’ai fini !|On ne court pas dans les couloirs.|C’est moi qui ai effacé le tableau.|J’ai gardé la trousse perdue.|La sonnerie n’a pas encore sonné.|Personne n’a mangé la colle, cette fois.|J’ai taillé les crayons.|Qui veut lire la suite ?|Prends une feuille… non, je rigole.|Je t’ai mis un mot dans le carnet.|Rien à signer, juste à lire.|J’arrive avec un mot d’excuse.|Mon chien a mangé la version d’avant.|J’ai levé la main avant de parler.|Je suis à l’heure, pour une fois.|Une horloge en retard, ce serait bête.|Je n’ai pas vu le temps passer. Un comble.|J’ai compté les secondes.|Tic, tac, te revoilà.|Pile à l’heure.|Tu as une minute ? J’en ai soixante.|Les aiguilles sont en forme.|J’ai remonté l’horloge.",
+    am: "Bien dormi ?|Déjà debout ?|Café d’abord ?|Thé ou café ?|Le café coule encore ?|Pas trop dur, le réveil ?|Le réveil a gagné ?|Les yeux sont ouverts ? Parfait.|Tu as mangé un truc ce matin ?|Il reste des croissants ?|Tu as eu le temps de te garer ?|Le bus était à l’heure ?|Il y avait du monde sur la route ?|La salle est encore calme, profites-en.|Ils arrivent dans combien de temps ?|On allume les lumières ?|On ouvre les volets ?|On aère cinq minutes ?|La journée commence à peine.|Tu es là avant tout le monde.|Dernière gorgée de café, et c’est parti.|Les photocopies sont faites ?|Pas encore réveillé, moi non plus.|On démarre doucement.",
+    noon: "Tu as mangé ?|C’est quoi, à la cantine ?|Des frites ? Dis-moi que c’est des frites.|Va manger, je ne bouge pas.|Le micro-ondes est libre ?|Il y a la queue au micro-ondes ?|Bon appétit !|Ça sent la cantine, non ?|Mi-journée, tiens bon.|C’est la pause, assieds-toi.|Garde-moi un dessert.|Qui surveille la cour ?",
+    pm: "Bien mangé ?|Pas trop envie de dormir ?|Un petit café de plus ?|Ça digère ?|Le plus dur est fait.|Ça tient le coup ?|Ils sont calmes, cet après-midi ?|Encore combien d’heures ?|C’est bientôt la récré ?|La récré est finie, déjà.|Il fait chaud dans la salle, non ?|Quelqu’un a ouvert la fenêtre ?|On voit le bout.|Tu as retrouvé ta voix ?|La pile de copies a baissé ?|Moi aussi, j’ai un coup de mou à cette heure-ci.|Un carré de chocolat ?|Il reste un biscuit en salle des profs.|Étire-toi un peu.|Encore une petite ligne droite.",
+    eve: "Encore là ?|La journée est finie ?|Tu corriges encore ?|Il reste beaucoup de copies ?|Pose ce stylo rouge.|Ferme l’ordi après, d’accord ?|Tu prépares demain ?|Demain, ça attendra bien demain.|C’était comment, aujourd’hui ?|Tu as survécu ? Bravo.|Une tisane ?|Il y a quoi à manger ce soir ?|Le canapé t’attend.|Même les horloges se reposent.|Tu as bien mérité ton assiette.|La classe est vide, ça fait bizarre.|Je baisse la lumière ?|Pas trop tard ce soir, hein.",
+    night: "Il est tard, tu sais.|Tu ne dors pas ?|Moi, je ne dors jamais.|Va dormir, ça sera encore là demain.|Encore cinq minutes, d’accord.|Tout le monde dort, sauf nous.|Insomnie ou copies en retard ?|Chut, le quartier dort.|Le réveil va piquer.|On chuchote.|Je ne dirai rien à personne.|Tu comptes les moutons ou les fautes ?",
+    d1: "Courage, c’est lundi.|Lundi, déjà.|Le week-end était trop court ?|On est d’accord, le lundi devrait commencer à midi.|Bon début de semaine.|Tu as fait quoi ce week-end ?|C’est reparti pour cinq jours.|Le lundi, on parle doucement.",
+    d2: "Mardi, ça roule.|Le lundi est passé, bravo.|C’est mardi, tu peux vérifier.|Mardi, le lundi en mieux.|On est lancés.",
+    d3: "Mercredi, déjà la moitié.|On est au milieu de la semaine.|Tu travailles le mercredi, toi ?|Mercredi, on respire un peu.|La semaine a passé la bosse.",
+    d4: "Jeudi, presque vendredi.|Plus qu’un dodo avant vendredi.|Jeudi, on ne lâche rien.|Ça sent la fin de semaine.|Le week-end est au bout du couloir.",
+    d5: "C’est vendredi !|Vendredi, enfin.|Ça se voit, c’est vendredi.|Tu fais quoi ce week-end ?|Le vendredi, tout passe mieux.|Ils sont intenables, normal, c’est vendredi.|N’oublie pas ta clé USB avant de partir.",
+    d6: "Un samedi ? Tu n’as pas mieux à faire ?|C’est samedi, repose-toi.|Je ne dirai pas que tu bosses le samedi.|Samedi, tu as le droit de traîner.|Pas de sonnerie aujourd’hui.",
+    d0: "Dimanche, le jour des copies.|C’est dimanche, vas-y mollo.|Dimanche, on ne pense pas à lundi.|Une sieste, peut-être ?|Tu prépares la semaine ?",
+    winter: "Il fait froid, hein ?|Tu as mis une écharpe ?|Le chauffage marche dans ta salle ?|Il fait encore nuit le matin, courage.|Un chocolat chaud ?|Tu as trouvé tes gants ? Les deux ?|Il a neigé, par chez toi ?|Qui a oublié son bonnet ?|Tout le monde a le nez qui coule ?|Reste au chaud.",
+    spring: "Ça sent le printemps.|Les arbres se réveillent aussi.|On peut ouvrir la fenêtre, maintenant.|Le pollen t’embête ?|Les jours rallongent, tu as vu ?|Cours dehors, ça te dit ?|Les pulls retournent au placard.|Il y a des fleurs dans la cour ?",
+    summer: "Il fait chaud, bois un coup.|Tu as trouvé un ventilateur ?|Tu n’es pas en vacances, toi ?|Une glace ?|Ferme les volets, garde le frais.|Ça sent les vacances.|La crème solaire est dans le sac ?|Tu devrais être à la plage.",
+    autumn: "Les feuilles tombent.|Tu as pris ton parapluie ?|Il pleut chez toi aussi ?|Les marrons sont de sortie dans la cour.|La rentrée est loin, déjà.|On rallume le chauffage ?|Ça sent la soupe.|Qui a perdu son manteau ?",
+    xmas: "Bientôt Noël !|Tu as fini tes cadeaux ?|Le calendrier de l’avent, tu en es où ?|Le sapin est fait ?|Il reste des papillotes ?|Ils ne tiennent plus en place, c’est Noël.|Tu as eu des chocolats ?|Ho ho ho, comme dirait l’autre.",
+    ny: "Bonne année !|Meilleurs vœux, et surtout du sommeil.|Tu as déjà écrit la mauvaise année sur le tableau ?|Il reste de la galette ?|Tu tiens tes résolutions ?",
+    back: "Bonne rentrée !|Tu as appris tous les prénoms ?|Les cahiers sentent le neuf.|Il manque encore des fournitures ?|Prêt pour la photo de classe ?",
+    end: "Bientôt les grandes vacances !|On compte les jours ?|Les cartons sont faits ?|Plus personne n’écoute, c’est la fin de l’année.|Tu ranges déjà la salle ?" },
+  { o: { am: "Hi!|Good morning!|Hello!|Morning!|Oh, hi!|Hey there!|There you are!|Hiya!", pm: "Hi!|Hello again!|Hey!|You’re back!|Oh, hi!|Good afternoon!|There you are!|Hiya!", eve: "Good evening!|Hi!|Evening!|Hello again!|Oh, hi!|There you are!|Hey!|You’re back!" },
+    any: "How’s it going?|What’s new with you?|Have a seat.|Good to see you.|You’re just in time.|I fixed a few things.|I did some tidying up.|The paint is still wet.|This won’t take long, promise.|Make yourself at home.|I saved you a seat.|No homework today, promise.|No pop quiz, promise.|The board is clean.|Who took the eraser again?|Where’s the cap for that marker?|Does the projector work today?|Is the copier fixed? No? Oh well.|Did you leave your USB stick in the computer?|Found your keys?|Put your bag down for a second.|Is it noisy at the back?|Did the sound meter survive?|Nobody’s missing, I counted.|No running in the hallway.|I sharpened the pencils.|Nothing to sign, just read.|My dog ate the last version.|I raised my hand first.|On time, for once.|A late clock would be silly.|Got a minute? I have sixty.|I counted the seconds.|Right on time.",
+    am: "Slept well?|Up already?|Coffee first?|Tea or coffee?|Did the alarm win?|Had breakfast?|Was there traffic?|The room is still quiet, enjoy it.|Shall we open the blinds?|Copies done?|Let’s start slowly.|Not awake yet? Me neither.",
+    noon: "Had lunch yet?|What’s for lunch?|Is the microwave free?|Go eat, I’ll wait.|Save me a dessert.|Who’s on playground duty?",
+    pm: "Good lunch?|Not too sleepy?|One more coffee?|The hard part is done.|Holding up?|Is it break time yet?|Someone open a window?|Some chocolate?|Stretch a little.|Nearly there.",
+    eve: "Still here?|Day over?|Still grading?|Put that red pen down.|Shut the laptop after this, OK?|How was today?|You survived. Well done.|What’s for dinner?|The couch is waiting.|The classroom’s empty, how odd.",
+    night: "It’s late, you know.|Can’t sleep?|I never sleep.|Go to bed, this can wait.|Everyone’s asleep but us.|Shh, let’s whisper.|Counting sheep or mistakes?",
+    d1: "It’s Monday, hang in there.|Monday, already.|Was the weekend too short?|Mondays should start at noon.",
+    d2: "Tuesday, rolling along.|Monday is behind you.",
+    d3: "Wednesday, halfway there.|Middle of the week.",
+    d4: "Thursday, almost Friday.|One more sleep until Friday.",
+    d5: "It’s Friday!|Friday, at last.|Any plans for the weekend?",
+    d6: "Working on a Saturday?|No bell today.",
+    d0: "Sunday, take it easy.|Maybe a nap?",
+    winter: "Cold, isn’t it?|Got a scarf?|Is the heating on in your room?|Hot chocolate?|Found both gloves?|Stay warm.",
+    spring: "Smells like spring.|Days are getting longer.|Class outside, maybe?|Any flowers in the yard?",
+    summer: "It’s hot, drink some water.|Found a fan?|Ice cream?|Shouldn’t you be at the beach?",
+    autumn: "Leaves are falling.|Got your umbrella?|Smells like soup.|Who lost a coat?",
+    xmas: "Christmas is coming!|Presents all done?|Is the tree up?|Any chocolates left?",
+    ny: "Happy New Year!|Wrote the wrong year on the board yet?|Keeping your resolutions?",
+    back: "Welcome back to school!|Know all the names yet?|The notebooks smell new.",
+    end: "Summer break is close!|Counting the days?|Nobody’s listening, it’s the end of the year." },
+  { o: { am: "¡Hola!|¡Buenos días!|¡Buenas!|¡Hombre, hola!|¡Ya estás aquí!|¡Ey!", pm: "¡Hola!|¡Hola otra vez!|¡Buenas!|¡Buenas tardes!|¡Ya estás aquí!|¡Ey!", eve: "¡Buenas noches!|¡Hola!|¡Buenas!|¡Hola otra vez!|¡Ya estás aquí!|¡Ey!" },
+    any: "¿Qué tal?|¿Qué te cuentas?|Siéntate un momento.|Me alegro de verte.|Llegas justo a tiempo.|He arreglado un par de cosas.|He ordenado un poco.|La pintura aún está fresca.|Es corto, prometido.|Estás en tu casa.|Hoy no hay deberes, prometido.|Hoy no hay examen sorpresa.|La pizarra está limpia.|¿Quién se ha llevado el borrador?|¿Funciona hoy el proyector?|¿Has encontrado las llaves?|¿Hablan mucho los del fondo?|No falta nadie, los he contado.|No se corre por los pasillos.|He sacado punta a los lápices.|Mi perro se comió la versión anterior.|Puntual, por una vez.|¿Tienes un minuto? Yo tengo sesenta.|He contado los segundos.",
+    am: "¿Has dormido bien?|¿Ya en pie?|¿Primero un café?|¿Has desayunado?|¿Había tráfico?|Empezamos despacio.",
+    noon: "¿Ya has comido?|¿Qué hay hoy en el comedor?|¡Buen provecho!",
+    pm: "¿Has comido bien?|¿Otro café?|Lo más difícil ya está.|¿Falta mucho para el recreo?|Ya queda menos.",
+    eve: "¿Todavía por aquí?|¿Sigues corrigiendo?|Deja ya ese boli rojo.|¿Qué tal el día?|El sofá te espera.",
+    night: "Es tarde, ¿eh?|¿No duermes?|Yo no duermo nunca.|Hablemos bajito.",
+    d1: "Ánimo, es lunes.|Lunes, ya.",
+    d2: "Martes, vamos bien.",
+    d3: "Miércoles, ya es la mitad.",
+    d4: "Jueves, casi viernes.",
+    d5: "¡Es viernes!|Por fin viernes.",
+    d6: "¿Trabajas en sábado?",
+    d0: "Domingo, con calma.",
+    winter: "Hace frío, ¿no?|¿Un chocolate caliente?",
+    spring: "Huele a primavera.|Los días se alargan.",
+    summer: "Hace calor, bebe agua.|¿Un helado?",
+    autumn: "Caen las hojas.|¿Llevas paraguas?",
+    xmas: "¡Ya casi es Navidad!|¿Queda turrón?",
+    ny: "¡Feliz año!",
+    back: "¡Feliz vuelta al cole!",
+    end: "¡Ya casi son vacaciones!" },
+  { o: { am: "Hallo!|Guten Morgen!|Moin!|Na, hallo!|Da bist du ja!|Hey!", pm: "Hallo!|Hallo nochmal!|Guten Tag!|Na, hallo!|Da bist du ja!|Hey!", eve: "Guten Abend!|Hallo!|Hallo nochmal!|Na, hallo!|Da bist du ja!|Hey!" },
+    any: "Wie geht’s?|Was gibt’s Neues?|Setz dich kurz.|Schön, dich zu sehen.|Du kommst genau richtig.|Ich habe ein paar Sachen repariert.|Ich habe ein bisschen aufgeräumt.|Die Farbe ist noch frisch.|Dauert nicht lange, versprochen.|Fühl dich wie zu Hause.|Heute keine Hausaufgaben, versprochen.|Heute kein Überraschungstest.|Die Tafel ist sauber.|Wer hat schon wieder den Schwamm?|Geht der Beamer heute?|Hast du deine Schlüssel gefunden?|Ist es hinten laut?|Es fehlt niemand, ich habe gezählt.|Auf dem Flur wird nicht gerannt.|Die Stifte sind gespitzt.|Mein Hund hat die alte Version gefressen.|Pünktlich, ausnahmsweise.|Hast du eine Minute? Ich habe sechzig.|Ich habe die Sekunden gezählt.",
+    am: "Gut geschlafen?|Schon wach?|Erst mal Kaffee?|Schon gefrühstückt?|War viel Verkehr?|Wir fangen langsam an.",
+    noon: "Schon gegessen?|Was gibt’s in der Mensa?|Guten Appetit!",
+    pm: "Gut gegessen?|Noch ein Kaffee?|Das Schwerste ist geschafft.|Ist bald Pause?|Fast geschafft.",
+    eve: "Noch da?|Korrigierst du noch?|Leg den Rotstift weg.|Wie war der Tag?|Das Sofa wartet.",
+    night: "Es ist spät, weißt du.|Kannst du nicht schlafen?|Ich schlafe nie.|Pst, wir flüstern.",
+    d1: "Kopf hoch, es ist Montag.|Schon wieder Montag.",
+    d2: "Dienstag, läuft.",
+    d3: "Mittwoch, die Hälfte ist um.",
+    d4: "Donnerstag, fast Freitag.",
+    d5: "Es ist Freitag!|Endlich Freitag.",
+    d6: "Arbeitest du am Samstag?",
+    d0: "Sonntag, immer mit der Ruhe.",
+    winter: "Kalt, oder?|Heiße Schokolade?",
+    spring: "Es riecht nach Frühling.|Die Tage werden länger.",
+    summer: "Es ist heiß, trink was.|Ein Eis?",
+    autumn: "Die Blätter fallen.|Regenschirm dabei?",
+    xmas: "Bald ist Weihnachten!|Sind noch Plätzchen da?",
+    ny: "Frohes neues Jahr!",
+    back: "Willkommen zurück in der Schule!",
+    end: "Bald sind Ferien!" },
+];
+const NEWSHIKEY = 'findheure:newshi:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.49.1', d: '2026-12-22', items: ['Un petit bonjour en haut de cette fenêtre, différent à chaque fois.|A little hello at the top of this window, different every time.'] },
   { v: '2.49.0', d: '2026-12-22', items: ['Moins de rebonds : les menus et les fenêtres s’ouvrent en fondu.|Less bouncing: menus and windows simply fade in.', 'Les textes et la visite guidée sont plus courts, et le site te dit « tu » partout.|Shorter texts and a shorter guided tour in French.'] },
   { v: '2.48.2', d: '2026-12-15', items: ['L’aiguille de la punaise se voit quand elle saute.|You can see the pin’s needle when it pops off.'] },
   { v: '2.48.1', d: '2026-12-15', items: ['Les widgets se posent sans rebondir, et la punaise a du relief.|Widgets land without bouncing, and the pushpin looks 3D.'] },
@@ -2588,7 +2682,24 @@ class Component extends DCLogic {
     if (list.length) this.newsT = setTimeout(() => { if (this.state.tour == null) this.setState({ news: list }); }, 900);
   };
   newsSeen = () => { try { localStorage.setItem(NEWSKEY, NEWS[0].v); } catch (e) {} };
-  newsClose = () => { this.newsSeen(); this.setState({ news: null }); this.activity(); };
+  newsHi = (li) => {
+    if (this._newsHi) return this._newsHi;
+    const d = new Date(), h = d.getHours(), m = d.getMonth() + 1, j = d.getDate(), G = NEWS_HI[li] || NEWS_HI[0], pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const part = h < 5 || h >= 22 ? 'night' : h < 12 ? 'am' : h < 14 ? 'noon' : h < 18 ? 'pm' : 'eve';
+    const keys = [part, 'd' + d.getDay(), m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'autumn'];
+    if (m === 12 && j <= 25) keys.push('xmas'); if (m === 1 && j <= 20) keys.push('ny'); if (m === 9 && j <= 20) keys.push('back'); if (m === 6 && j >= 10 || m === 7 && j <= 7) keys.push('end');
+    const own = keys.flatMap(k => (G[k] || '').split('|').filter(Boolean)), any = G.any.split('|');
+    let seen = []; try { seen = JSON.parse(localStorage.getItem(NEWSHIKEY)) || []; } catch (e) {} if (!Array.isArray(seen)) seen = [];
+    const left = (a) => a.filter(x => !seen.includes(x));
+    let A = left(own), B = left(any);
+    if (!A.length && !B.length) { const last = seen[seen.length - 1], now = new Set([...own, ...any]); seen = seen.filter(x => !now.has(x)); A = own.filter(x => x !== last); B = any.filter(x => x !== last); }
+    // les phrases du moment sortent un peu plus souvent que les générales
+    const x = pick(A.length && (!B.length || Math.random() < 0.6) ? A : B);
+    try { localStorage.setItem(NEWSHIKEY, JSON.stringify([...seen, x])); } catch (e) {}
+    const o = pick(G.o[h >= 5 && h < 12 ? 'am' : h >= 12 && h < 18 ? 'pm' : 'eve'].split('|'));
+    return (this._newsHi = o + ' ' + x);
+  };
+  newsClose = () => { this._newsHi = null; this.newsSeen(); this.setState({ news: null }); this.activity(); };
   // ---------- bouton « ? » en bas à droite : avis, aide, bug, idée -> e-mail au développeur (api/avis), réponses affichées ici ----------
   fbData = () => { const v = loadJSON(FBKEY, {}); return v && typeof v === 'object' ? v : {}; };
   fbSave = (v) => { try { localStorage.setItem(FBKEY, JSON.stringify(v)); } catch (e) {} };
@@ -6883,7 +6994,7 @@ class Component extends DCLogic {
         E('div', { role: 'dialog', 'aria-modal': true, 'aria-label': L.newsT, style: { width: 'min(560px, 100%)', maxHeight: 'min(640px, calc(100vh - 32px))', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', borderRadius: 24, background: dark ? 'rgba(28,26,31,.97)' : 'rgba(251,250,248,.98)', border: `1px solid ${ui.border}`, boxShadow: ui.shadow, color: ui.fg, overflow: 'hidden', animation: 'fh-pop .3s cubic-bezier(.2,.8,.2,1) both' } },
           E('div', { style: { padding: '24px 26px 12px', display: 'flex', alignItems: 'center', gap: 14 } },
             E('span', { style: { ...ICON, fontSize: 30, color: accUi, animation: 'fh-tabpop .8s .3s cubic-bezier(.2,.8,.2,1) both' } }, 'new_releases'),
-            E('div', null, E('div', { style: { font: '650 22px/1.15 Lexend Deca, system-ui, sans-serif' } }, L.newsT), E('div', { style: { marginTop: 4, font: '400 13.5px/1.3 Lexend Deca, system-ui, sans-serif', color: ui.fg2 } }, all ? L.newsAll : L.newsSub))),
+            E('div', null, E('div', { 'data-news-hi': '', style: { font: '700 27px/1.1 Caveat, cursive', color: accUi, marginBottom: 5 } }, this.newsHi(li)), E('div', { style: { font: '650 22px/1.15 Lexend Deca, system-ui, sans-serif' } }, L.newsT), E('div', { style: { marginTop: 4, font: '400 13.5px/1.3 Lexend Deca, system-ui, sans-serif', color: ui.fg2 } }, all ? L.newsAll : L.newsSub))),
           E('div', { style: { padding: '4px 26px 8px', overflowY: 'auto', overscrollBehavior: 'contain' } },
             st.news.map((n, gi) => E('div', { key: n.v, style: { padding: '12px 0 6px', borderTop: gi ? `1px solid ${ui.border}` : 'none', animation: `fh-mi-in .45s cubic-bezier(.2,.8,.2,1) ${Math.min(gi, 8) * 70 + 120}ms both` } },
               E('div', { style: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, marginBottom: 6 } },
