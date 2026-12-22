@@ -800,6 +800,7 @@ const NEWS_HI = [
 const NEWSHIKEY = 'findheure:newshi:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.52.0', d: '2026-12-22', items: ['Les derniers sons faits maison sont là : la sonnerie d’école, la corde qu’on tire et la pièce qu’on lance.|The last homemade sounds are here: the school bell, the pull cord and the coin toss.'] },
   { v: '2.51.9', d: '2026-12-22', items: ['Le feu tricolore fait clic quand on change de couleur.|The traffic light clicks when you change its colour.'] },
   { v: '2.51.8', d: '2026-12-22', items: ['Un nouveau son caché dans Pile ou face. À toi de le trouver.|A new hidden sound in Heads or tails. Yours to find.'] },
   { v: '2.51.7', d: '2026-12-22', items: ['La pièce tinte pour de vrai quand elle retombe et rebondit.|The coin really chimes when it lands and bounces.'] },
@@ -1158,7 +1159,7 @@ const T_RAW = {
   a_none: "Aucune|None|Ninguna|Keine", a_fade: "Fondu|Fade|Fundido|Blende", a_slide: "Glisse|Slide|Deslizar|Gleiten", a_drop: "Chute|Drop|Caída|Fallen",
   a_flip: "Bascule|Flip|Giro|Kippen", a_blur: "Flou|Blur|Desenfoque|Unschärfe", a_pop: "Pop|Pop|Pop|Pop",
   breathe: "Respiration lente|Slow breathing|Respiración lenta|Langsames Atmen", vignette: "Vignettage|Vignette|Viñeta|Vignette", grain: "Grain|Grain|Grano|Körnung",
-  scanlines: "Lignes d’écran cathodique|CRT scanlines|Líneas de pantalla CRT|Röhren-Scanlines", sfx: "Petits sons (widgets, outils, jeux)|Small sounds (widgets, tools, games)|Sonidos cortos (widgets, herramientas, juegos)|Kleine Töne (Widgets, Werkzeuge, Spiele)", tick: "Son tic-tac|Ticking sound|Sonido tic-tac|Tick-Tack-Geräusch",
+  scanlines: "Lignes d’écran cathodique|CRT scanlines|Líneas de pantalla CRT|Röhren-Scanlines", sfx: "Petits sons (widgets, corde, outils, jeux)|Small sounds (widgets, cord, tools, games)|Sonidos cortos (widgets, herramientas, juegos)|Kleine Töne (Widgets, Werkzeuge, Spiele)", tick: "Son tic-tac|Ticking sound|Sonido tic-tac|Tick-Tack-Geräusch",
   hQuality: "Qualité de l’image|Image quality|Calidad de imagen|Bildqualität", quality: "Qualité|Quality|Calidad|Qualität",
   q_ultra: "Ultra|Ultra|Ultra|Ultra", q_high: "Haute|High|Alta|Hoch", q_medium: "Moyenne|Medium|Media|Mittel", q_low: "Faible|Low|Baja|Niedrig",
   qi_ultra: "Tout à fond : profondeur 3D qui suit la souris, reflets, étoiles filantes, deux fois plus de particules. Il faut un ordinateur récent.|Everything maxed out: 3D depth following the mouse, the time reflected in water, a shadow following the sun, a glow around the mouse, shooting stars, twice as many particles. For a recent computer.|Todo al máximo: profundidad 3D que sigue al ratón, la hora reflejada en el agua, sombra que sigue al sol, halo alrededor del ratón, estrellas fugaces, el doble de partículas. Para un ordenador reciente.|Alles auf Maximum: 3D-Tiefe mit der Maus, Spiegelung der Uhrzeit im Wasser, Schatten nach dem Sonnenstand, Lichtschein um die Maus, Sternschnuppen, doppelt so viele Partikel. Für einen neueren Computer.",
@@ -1482,9 +1483,9 @@ const sndZone = (lv, thr) => (lv >= thr ? ['z_loud', 'sentiment_very_dissatisfie
 const SND_DARK = { '#22c55e': '#15803d', '#eab308': '#a16207', '#f59e0b': '#b45309', '#ef4444': '#b91c1c' };
 // Sonneries de fin du minuteur : synthétisées une fois (rendu hors ligne, compressé et normalisé pour porter loin), puis jouées en boucle
 const ALARMS = ['chime', 'bell', 'school', 'digital', 'gong'];
-const ALARM_CYCLE = { chime: 3.1, bell: 3.2, school: 3.2, digital: 2.03, gong: 4 };
+const ALARM_CYCLE = { chime: 3.1, bell: 3.2, school: 3.1, digital: 2.03, gong: 4 };
 // sonneries enregistrées (dossier sons/) ; les autres, ou un fichier qui ne se charge pas, sont synthétisées
-const ALARM_FILE = { chime: 'sonnerie-carillon', bell: 'sonnerie-cloche', digital: 'sonnerie-reveil', gong: 'sonnerie-gong' };
+const ALARM_FILE = { chime: 'sonnerie-carillon', bell: 'sonnerie-cloche', school: 'sonnerie-ecole', digital: 'sonnerie-reveil', gong: 'sonnerie-gong' };
 const ALARM_LEN = 60; // secondes de sonnerie avant l'arrêt automatique
 const HAS_AUDIO = !!(window.AudioContext || window.webkitAudioContext);
 const alarmGain = (v) => Math.pow(Math.max(5, Math.min(100, +v || 90)) / 100, 1.6);
@@ -1519,7 +1520,12 @@ function alarmVoice(ctx, dest, t, kind) {
   }
 }
 // lit un fichier de sons/ et le décode pour le contexte audio donné (null si ça échoue)
-const loadSound = (ctx, name) => fetch('./sons/' + name + '.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+const SND_BYTES = {};
+const soundBytes = (name) => SND_BYTES[name] || (SND_BYTES[name] = fetch('./sons/' + name + '.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => { delete SND_BYTES[name]; throw e; }));
+// au premier clic sur la page, les petits sons sont téléchargés (environ 150 Ko) pour partir sans retard ensuite
+const SND_SMALL = ['widget-pop', 'widget-retire', 'corde-zip', 'piece-lancer', 'piece-ting', 'tirage-roulement', 'tirage-tada', 'jeu-bon', 'jeu-faux', 'jeu-gagne', 'feu-clic'];
+window.addEventListener('pointerdown', () => { if (navigator.connection && navigator.connection.saveData) return; setTimeout(() => SND_SMALL.forEach(n => soundBytes(n).catch(() => {})), 300); }, { once: true, capture: true });
+const loadSound = (ctx, name) => soundBytes(name).then(x => x.slice(0))
   .then(ab => new Promise((ok, ko) => { const p = ctx.decodeAudioData(ab, ok, ko); if (p && p.catch) p.catch(ko); })).catch(() => null);
 // rendu de deux cycles : on rejoue ensuite le 2e en boucle (il contient la fin du 1er, donc la boucle est sans coupure)
 function renderAlarm(kind, sr, ctx) {
@@ -3314,7 +3320,7 @@ class Component extends DCLogic {
   // la corde : sortie au survol, rentrée 2 s après ; un clic (ou on tire) déroule le menu des outils
   cordEnter = () => { clearTimeout(this.cordT); if (!(this.state.cord || {}).ext) this.setState(st => ({ cord: { ...(st.cord || {}), ext: true } })); };
   cordLeave = () => { clearTimeout(this.cordT); this.cordT = setTimeout(() => { if (!(this.state.cord || {}).open && !this.cordPull) this.setState(st => ({ cord: { ...(st.cord || {}), ext: false } })); }, 2000); };
-  cordSet = (open) => { this.setState(st => ({ cord: { ...(st.cord || {}), open, drag: false, ext: true } })); if (!open) this.cordLeave(); this.activity(); };
+  cordSet = (open) => { if (open && !(this.state.cord || {}).open) this.sfx('corde-zip', 0.45); this.setState(st => ({ cord: { ...(st.cord || {}), open, drag: false, ext: true } })); if (!open) this.cordLeave(); this.activity(); };
   cordRef = (el) => { this.cordEl = el; if (el && !this.cordPh) this.cordStart(); };
   // la corde comme un vrai pendule : elle se balance quand la souris la frôle ou quand la barre bouge, rebondit en se déroulant ;
   // sa hauteur suit la barre image par image (elle reste accrochée en haut de l'écran quand la barre est cachée)
@@ -5200,6 +5206,7 @@ class Component extends DCLogic {
     const rnd = (n) => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
     const res = rnd(2) ? 'pile' : 'face', reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (this.state.s.coinSound !== false) { this.sfxLoad('piece-ting'); this.sfxLoad('piece-tinte'); if ([this.state.s.coinFace, this.state.s.coinPile].some(coinEgg)) this.sfxLoad('piece-casse'); } // prêts avant que la pièce retombe
+    if (!reduce && this.state.s.coinSound !== false) this.sfx('piece-lancer', 0.35, true);
     // petit secret : « devoir surprise » ou « évaluation surprise » sur un des côtés → la pièce se brise en l'air
     if (!reduce && [this.state.s.coinFace, this.state.s.coinPile].some(coinEgg)) { this.coinBreak(); return; }
     const from = this.coinAng, base = from - (((from % 360) + 360) % 360), to = base + (reduce ? 1 : 5 + rnd(3)) * 360 + (res === 'pile' ? 180 : 0);
