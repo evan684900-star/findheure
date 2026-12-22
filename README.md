@@ -2,7 +2,7 @@
 
 Horloge plein écran personnalisable, en une seule page (`index.html` + `support.js`, décors dans `scenes.js`).
 
-**Page de test** : `findheure/?debug` (redirige vers `debug.html`, qui charge `docs-debug.js`). C’est une version en avance sur le site principal (`index.html`, `docs.js`) ; pour la sortir, recopier `debug.html` → `index.html` et `docs-debug.js` → `docs.js` (en remettant `./docs.js` et la détection de `?debug`). Une pastille « 🧪 Page de test » s’affiche en bas à gauche, et `window.FH_BETA` vaut `true` : les nouveautés en essai ne s’activent que là, le site normal ne change pas. Réglages séparés : tout ce qui est enregistré va dans `findheure-debug:…` (copie des réglages normaux à la première visite).
+**Page de test** : `findheure/?debug` (redirige vers `debug.html`, qui charge `docs-debug.js` et `photos-debug.js`). C’est une version en avance sur le site principal (`index.html`, `docs.js`, `photos.js`) ; pour la sortir, recopier `debug.html` → `index.html` `docs-debug.js` → `docs.js` et `photos-debug.js` → `photos.js` (en remettant `./docs.js`, `./photos.js` et la détection de `?debug`). Une pastille « 🧪 Page de test » s’affiche en bas à gauche, et `window.FH_BETA` vaut `true` : les nouveautés en essai ne s’activent que là, le site normal ne change pas. Réglages séparés : tout ce qui est enregistré va dans `findheure-debug:…` (copie des réglages normaux à la première visite).
 
 **Le principe : on clique sur ce qu’on veut changer.** Un menu s’ouvre là où on a cliqué, comme le clic droit sur Windows (le clic droit marche aussi) :
 - Dans chaque menu, les lignes apparaissent l’une après l’autre, très vite, jusqu’à la fin de la liste.
