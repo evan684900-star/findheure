@@ -800,6 +800,7 @@ const NEWS_HI = [
 const NEWSHIKEY = 'findheure:newshi:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.51.7', d: '2026-12-22', items: ['La pièce tinte pour de vrai quand elle retombe et rebondit.|The coin really chimes when it lands and bounces.'] },
   { v: '2.51.6', d: '2026-12-22', items: ['Le tac va avec le tic : deux vrais sons qui alternent.|The tock joins the tick: two real sounds taking turns.'] },
   { v: '2.51.5', d: '2026-12-22', items: ['Le tic-tac de l’horloge a un vrai son de bois.|The clock’s ticking has a real wooden sound.'] },
   { v: '2.51.4', d: '2026-12-22', items: ['Une petite musique quand on gagne au pendu ou aux emojis.|A little tune when you win at hangman or the emoji game.'] },
@@ -3069,11 +3070,12 @@ class Component extends DCLogic {
   alarmBuf = (ac, kind) => { const m = this.alarmBufs || (this.alarmBufs = {}), k = kind + '@' + ac.sampleRate; return m[k] || (m[k] = renderAlarm(kind, ac.sampleRate, ac)); };
   // petits sons (dossier sons/) : pop des widgets, roulement et « ta-da » du tirage ; se coupent avec le réglage sfx
   // must : joué même si les petits sons sont coupés (alerte du sonomètre, qui a son propre bouton) ; ko : secours si le fichier manque
+  sfxLoad = (name) => { const m = this.sfxBufs || (this.sfxBufs = {}), ac = this.audio(); if (!ac) return Promise.resolve(null); return m[name] || (m[name] = loadSound(ac, name).then(b => { if (!b) delete m[name]; return b; })); };
   sfx = (name, vol, must, ko) => {
     if (!must && this.state.s.sfx === false) return;
     const ac = this.audio(); if (!ac) return;
-    const m = this.sfxBufs || (this.sfxBufs = {}), t = performance.now();
-    (m[name] || (m[name] = loadSound(ac, name).then(b => { if (!b) delete m[name]; return b; }))).then((b) => {
+    const t = performance.now();
+    this.sfxLoad(name).then((b) => {
       // chargé trop tard (réseau lent) : mieux vaut rien qu'un son en retard
       if (!b) { if (ko) ko(); return; }
       if (performance.now() - t > (must ? 3000 : 600)) return;
@@ -5194,6 +5196,7 @@ class Component extends DCLogic {
     const spin = this.coinSpin, toss = this.coinToss, sh = this.coinSh; if (this.state.coinBusy || !spin || !toss) return;
     const rnd = (n) => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
     const res = rnd(2) ? 'pile' : 'face', reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (this.state.s.coinSound !== false) { this.sfxLoad('piece-ting'); this.sfxLoad('piece-tinte'); } // prêts avant que la pièce retombe
     // petit secret : « devoir surprise » ou « évaluation surprise » sur un des côtés → la pièce se brise en l'air
     if (!reduce && [this.state.s.coinFace, this.state.s.coinPile].some(coinEgg)) { this.coinBreak(); return; }
     const from = this.coinAng, base = from - (((from % 360) + 360) % 360), to = base + (reduce ? 1 : 5 + rnd(3)) * 360 + (res === 'pile' ? 180 : 0);
@@ -5216,11 +5219,10 @@ class Component extends DCLogic {
       go(sh, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.5)', opacity: 0.3, offset: 0.46 }, { transform: 'scale(1)', opacity: 1, offset: 0.8 }, { transform: 'scale(.94)', opacity: 0.9, offset: 0.9 }, { transform: 'scale(1)', opacity: 1 }], { duration: L2 });
       // en touchant la table, elle oscille un peu avant de s'immobiliser
       setTimeout(() => go(spin, [{ transform: `rotateX(${to}deg)` }, { transform: `rotateX(${to + 9}deg)` }, { transform: `rotateX(${to - 4}deg)` }, { transform: `rotateX(${to + 1.5}deg)` }, { transform: `rotateX(${to}deg)` }], { duration: 480, easing: 'ease-out' }), F);
-      setTimeout(() => this.coinTing(1), F);
+      setTimeout(this.coinLand, F);
       // des étincelles autour de la pièce quand elle touche la table
       setTimeout(() => { const r = toss.getBoundingClientRect(); if (r.width) this.decoTap({ x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2, fx: 'planet', c: this.state.s.accent }); }, F);
-      setTimeout(() => this.coinTing(0.4), L2);
-    } else setTimeout(() => this.coinTing(0.8), F);
+    } else setTimeout(this.coinTinte, F);
     setTimeout(() => {
       anims.forEach(a => { try { a.cancel(); } catch (e) {} });
       this.coinAng = to; spin.style.transform = `rotateX(${to}deg)`;
@@ -5303,7 +5305,7 @@ class Component extends DCLogic {
       if (toss.animate) toss.animate([{ transform: 'scale(.15)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: 0.6 }, { transform: 'scale(.97)', offset: 0.82 }, { transform: 'scale(1)' }], { duration: 620, easing: 'cubic-bezier(.3,.8,.4,1)' });
       if (sh && sh.animate) sh.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 500, easing: 'ease-out' });
       if (!box.matches(':hover')) box.classList.remove('fh-live');
-      this.coinShine(); this.coinTing(0.35);
+      this.coinShine(); this.coinTinte();
       this.setState(s0 => ({ coinBusy: false, coinRes: 'broken', coinN: s0.coinN + 1 }));
     }, T1 + T2 + T3 + 150);
     this.coinTimers = timers;
@@ -5337,7 +5339,11 @@ class Component extends DCLogic {
       }
     } catch (e) {}
   };
-  // le « ting » de la pièce sur la table : quelques notes aiguës qui ne s'accordent pas, comme du métal
+  // la pièce touche la table : l'enregistrement contient la chute et ses rebonds (le 3e tintement tombe avec le rebond à l'écran) ;
+  // un simple tintement quand elle se reforme ou sans animation
+  coinLand = () => { if (this.state.s.coinSound !== false) this.sfx('piece-ting', 0.55, true, () => { this.coinTing(1); setTimeout(() => this.coinTing(0.4), 300); }); };
+  coinTinte = () => { if (this.state.s.coinSound !== false) this.sfx('piece-tinte', 0.4, true, () => this.coinTing(0.6)); };
+  // secours synthétisé du « ting » : quelques notes aiguës qui ne s'accordent pas, comme du métal
   coinTing = (k) => {
     if (this.state.s.coinSound === false) return;
     try {
