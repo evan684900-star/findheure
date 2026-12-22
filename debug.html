@@ -800,6 +800,7 @@ const NEWS_HI = [
 const NEWSHIKEY = 'findheure:newshi:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.51.9', d: '2026-12-22', items: ['Le feu tricolore fait clic quand on change de couleur.|The traffic light clicks when you change its colour.'] },
   { v: '2.51.8', d: '2026-12-22', items: ['Un nouveau son caché dans Pile ou face. À toi de le trouver.|A new hidden sound in Heads or tails. Yours to find.'] },
   { v: '2.51.7', d: '2026-12-22', items: ['La pièce tinte pour de vrai quand elle retombe et rebondit.|The coin really chimes when it lands and bounces.'] },
   { v: '2.51.6', d: '2026-12-22', items: ['Le tac va avec le tic : deux vrais sons qui alternent.|The tock joins the tick: two real sounds taking turns.'] },
@@ -1157,7 +1158,7 @@ const T_RAW = {
   a_none: "Aucune|None|Ninguna|Keine", a_fade: "Fondu|Fade|Fundido|Blende", a_slide: "Glisse|Slide|Deslizar|Gleiten", a_drop: "Chute|Drop|Caída|Fallen",
   a_flip: "Bascule|Flip|Giro|Kippen", a_blur: "Flou|Blur|Desenfoque|Unschärfe", a_pop: "Pop|Pop|Pop|Pop",
   breathe: "Respiration lente|Slow breathing|Respiración lenta|Langsames Atmen", vignette: "Vignettage|Vignette|Viñeta|Vignette", grain: "Grain|Grain|Grano|Körnung",
-  scanlines: "Lignes d’écran cathodique|CRT scanlines|Líneas de pantalla CRT|Röhren-Scanlines", sfx: "Petits sons (widgets, tirage, jeux)|Small sounds (widgets, picker, games)|Sonidos cortos (widgets, sorteo, juegos)|Kleine Töne (Widgets, Auslosung, Spiele)", tick: "Son tic-tac|Ticking sound|Sonido tic-tac|Tick-Tack-Geräusch",
+  scanlines: "Lignes d’écran cathodique|CRT scanlines|Líneas de pantalla CRT|Röhren-Scanlines", sfx: "Petits sons (widgets, outils, jeux)|Small sounds (widgets, tools, games)|Sonidos cortos (widgets, herramientas, juegos)|Kleine Töne (Widgets, Werkzeuge, Spiele)", tick: "Son tic-tac|Ticking sound|Sonido tic-tac|Tick-Tack-Geräusch",
   hQuality: "Qualité de l’image|Image quality|Calidad de imagen|Bildqualität", quality: "Qualité|Quality|Calidad|Qualität",
   q_ultra: "Ultra|Ultra|Ultra|Ultra", q_high: "Haute|High|Alta|Hoch", q_medium: "Moyenne|Medium|Media|Mittel", q_low: "Faible|Low|Baja|Niedrig",
   qi_ultra: "Tout à fond : profondeur 3D qui suit la souris, reflets, étoiles filantes, deux fois plus de particules. Il faut un ordinateur récent.|Everything maxed out: 3D depth following the mouse, the time reflected in water, a shadow following the sun, a glow around the mouse, shooting stars, twice as many particles. For a recent computer.|Todo al máximo: profundidad 3D que sigue al ratón, la hora reflejada en el agua, sombra que sigue al sol, halo alrededor del ratón, estrellas fugaces, el doble de partículas. Para un ordenador reciente.|Alles auf Maximum: 3D-Tiefe mit der Maus, Spiegelung der Uhrzeit im Wasser, Schatten nach dem Sonnenstand, Lichtschein um die Maus, Sternschnuppen, doppelt so viele Partikel. Für einen neueren Computer.",
@@ -3255,6 +3256,7 @@ class Component extends DCLogic {
   randNew = () => { const d = this.randData(), id = 'c' + Date.now().toString(36); d.lists.push({ id, name: '', names: [] }); d.cur = id; this.randSave(d); this.setState({ rand: { used: [], groups: null, pick: null } }); };
   randDel = () => { const d = this.randData(); if (d.lists.length < 2) { d.lists = [{ id: 'c1', name: '', names: [] }]; d.cur = 'c1'; } else { d.lists = d.lists.filter(x => x.id !== d.cur); d.cur = d.lists[0].id; } this.randSave(d); this.setState({ rand: { used: [], groups: null, pick: null } }); };
   rnd = (n) => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
+  setLight = (c) => { if ((this.state.s.light || 'green') !== c) this.sfx('feu-clic', 0.5); this.setS({ light: c }); };
   randDraw = () => {
     const names = this.randList().names, r = this.state.rand || {};
     if (!names.length || r.spin) return;
@@ -6533,7 +6535,7 @@ class Component extends DCLogic {
       }
       if (BETA && s.pinLight) {
         const cur = s.light || 'green';
-        const lamp = (c, d) => E('button', { key: c[0], type: 'button', className: 'fh-btn', title: L['bL_' + c[0]], 'aria-pressed': cur === c[0], onClick: () => this.setS({ light: c[0] }),
+        const lamp = (c, d) => E('button', { key: c[0], type: 'button', className: 'fh-btn', title: L['bL_' + c[0]], 'aria-pressed': cur === c[0], onClick: () => this.setLight(c[0]),
           style: { width: d, height: d, borderRadius: '50%', border: 0, padding: 0, cursor: 'pointer', background: cur === c[0] ? `radial-gradient(circle at 35% 30%, #fff8, ${c[1]} 45%)` : hexA(c[1], 0.18), boxShadow: cur === c[0] ? `0 0 ${Math.round(d * 0.5)}px ${c[1]}, inset 0 0 ${Math.round(d * 0.15)}px #0004` : `inset 0 ${Math.round(d * 0.08)}px ${Math.round(d * 0.2)}px #0008`, transition: 'background .25s, box-shadow .25s' } });
         const housing = (d, horiz) => E('div', { key: 'h', style: { display: 'flex', flexDirection: horiz ? 'row' : 'column', gap: Math.round(d * 0.18), padding: Math.round(d * 0.2), borderRadius: Math.round(d * 0.45), background: '#1d1f24', boxShadow: '0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 #ffffff22', alignSelf: 'center' } }, LIGHTS.map(c => lamp(c, d)));
         const lbl = (px) => E('div', { key: 'l', style: { font: `${clampW(f, Math.max(500, wt))} ${Math.round(px)}px/1.15 ${ff}`, textAlign: 'center', color: ink } }, L['bL_' + cur]);
@@ -6620,8 +6622,8 @@ class Component extends DCLogic {
         if (id === 'pl') {
           const cur = s.light || 'green', d = Math.min((H - 190) / 3.4, 150);
           body = [E('div', { key: 'c', style: { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 48 } },
-            E('div', { key: 'h', style: { display: 'flex', flexDirection: 'column', gap: d * 0.18, padding: d * 0.2, borderRadius: d * 0.45, background: '#1d1f24', boxShadow: '0 10px 30px rgba(0,0,0,.4), inset 0 1px 0 #ffffff22' } }, LIGHTS.map(c => E('button', { key: c[0], type: 'button', className: 'fh-btn', title: L['bL_' + c[0]], onClick: () => this.setS({ light: c[0] }), style: { width: d, height: d, borderRadius: '50%', border: 0, cursor: 'pointer', background: cur === c[0] ? `radial-gradient(circle at 35% 30%, #fff8, ${c[1]} 45%)` : hexA(c[1], 0.18), boxShadow: cur === c[0] ? `0 0 ${d * 0.6}px ${c[1]}` : `inset 0 ${d * 0.08}px ${d * 0.2}px #0008`, transition: 'all .25s' } }))),
-            E('div', { key: 't', style: { display: 'flex', flexDirection: 'column', gap: 14 } }, LIGHTS.map(c => btn(c[0], L['bL_' + c[0]], () => this.setS({ light: c[0] }), { h: 52, fs: 20, on: cur === c[0], style: { justifyContent: 'flex-start', borderColor: cur === c[0] ? c[1] : ui.border } }))))];
+            E('div', { key: 'h', style: { display: 'flex', flexDirection: 'column', gap: d * 0.18, padding: d * 0.2, borderRadius: d * 0.45, background: '#1d1f24', boxShadow: '0 10px 30px rgba(0,0,0,.4), inset 0 1px 0 #ffffff22' } }, LIGHTS.map(c => E('button', { key: c[0], type: 'button', className: 'fh-btn', title: L['bL_' + c[0]], onClick: () => this.setLight(c[0]), style: { width: d, height: d, borderRadius: '50%', border: 0, cursor: 'pointer', background: cur === c[0] ? `radial-gradient(circle at 35% 30%, #fff8, ${c[1]} 45%)` : hexA(c[1], 0.18), boxShadow: cur === c[0] ? `0 0 ${d * 0.6}px ${c[1]}` : `inset 0 ${d * 0.08}px ${d * 0.2}px #0008`, transition: 'all .25s' } }))),
+            E('div', { key: 't', style: { display: 'flex', flexDirection: 'column', gap: 14 } }, LIGHTS.map(c => btn(c[0], L['bL_' + c[0]], () => this.setLight(c[0]), { h: 52, fs: 20, on: cur === c[0], style: { justifyContent: 'flex-start', borderColor: cur === c[0] ? c[1] : ui.border } }))))];
         }
         if (id === 'pw') {
           const sel = s.work && s.work.length ? s.work : ['silence', 'hand'], tog = (wid) => { const has = sel.includes(wid), nx = has ? sel.filter(x => x !== wid) : [...sel, wid].slice(-4); this.setS({ work: nx.length ? nx : [wid] }); };
