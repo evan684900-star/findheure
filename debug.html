@@ -448,7 +448,7 @@ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 -16px 30px rgba(var(-
         <div data-menu="date" style="{{ cities.style }}">
           <sc-for list="{{ cities.list }}" as="c" hint-placeholder-count="0">
             <div style="display: flex; flex-direction: column; gap: .4em; align-items: {{ pos.ai }};">
-              <div style="font-size: .62em; letter-spacing: .14em; text-transform: uppercase; opacity: .7;">{{ c.name }}</div>
+              <div style="font-size: .7em; opacity: .75;">{{ c.name }}</div>
               <div style="font-size: 1.15em;">{{ c.time }}</div>
             </div>
           </sc-for>
@@ -482,7 +482,7 @@ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 -16px 30px rgba(var(-
         <sc-for list="{{ modes }}" as="m" hint-placeholder-count="5">
           <button data-tour="{{ m.tour }}" title="{{ m.title }}" onClick="{{ m.pick }}" onPointerEnter="{{ m.enter }}" onPointerLeave="{{ m.leave }}" style="position: relative; height: 38px; min-width: 38px; padding: {{ chrome.btnPad }}; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 11px; background: {{ m.bg }}; box-shadow: {{ m.ring }}; color: {{ m.fg }}; cursor: pointer; font: 500 13px/1 Lexend Deca, system-ui, sans-serif; white-space: nowrap; transition: padding {{ chrome.ez }}, background .15s, color .15s;" style-hover="background: {{ m.hover }};">
             <span style="font-family: 'Material Symbols Rounded'; line-height: 1; display: inline-block; white-space: nowrap; letter-spacing: normal; text-transform: none; direction: ltr; font-feature-settings: 'liga'; font-size: 20px; animation: {{ m.anim }};">{{ m.icon }}</span>
-            <sc-if value="{{ chrome.labels }}" hint-placeholder-val="{{ true }}"><span style="display: grid; grid-template-columns: {{ chrome.lblCol }}; opacity: {{ chrome.lblOp }}; transition: grid-template-columns {{ chrome.ez }}, opacity {{ chrome.lblFade }};"><span style="min-width: 0; overflow: hidden;"><span style="display: block; white-space: nowrap; padding-left: 7px;">{{ m.label }}<sc-if value="{{ m.beta }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 6px; padding: 2px 5px 2px; border-radius: 6px; vertical-align: 1px; font: 700 9.5px/1 Lexend Deca, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: {{ m.betaFg }}; background: {{ m.betaBg }};">{{ L.beta }}</span></sc-if></span></span></span></sc-if>
+            <sc-if value="{{ chrome.labels }}" hint-placeholder-val="{{ true }}"><span style="display: grid; grid-template-columns: {{ chrome.lblCol }}; opacity: {{ chrome.lblOp }}; transition: grid-template-columns {{ chrome.ez }}, opacity {{ chrome.lblFade }};"><span style="min-width: 0; overflow: hidden;"><span style="display: block; white-space: nowrap; padding-left: 7px;">{{ m.label }}<sc-if value="{{ m.beta }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 6px; padding: 2px 5px 2px; border-radius: 6px; vertical-align: 1px; font: 600 10.5px/1 Lexend Deca, system-ui, sans-serif; color: {{ m.betaFg }}; background: {{ m.betaBg }};">{{ L.beta }}</span></sc-if></span></span></span></sc-if>
           </button>
         </sc-for>
       </div>
@@ -521,7 +521,7 @@ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 -16px 30px rgba(var(-
             <sc-for list="{{ controls }}" as="c" hint-placeholder-count="6">
               <div style="grid-column: {{ c.span }}; display: flex; flex-direction: column; gap: 9px; min-width: 0; opacity: {{ c.op }}; padding-top: {{ c.padTop }}; animation: fh-rise .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: {{ c.delay }};">
                 <sc-if value="{{ c.isHead }}" hint-placeholder-val="{{ false }}">
-                  <div style="display: flex; align-items: center; gap: 12px; font: 600 11px/1 Lexend Deca, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: {{ ui.fg3 }};"><span>{{ c.label }}</span><span style="flex: 1; height: 1px; background: {{ ui.border }};"></span></div>
+                  <div style="display: flex; align-items: center; gap: 12px; font: 700 21px/1.1 Caveat, cursive; color: {{ ui.fg2 }};"><span>{{ c.label }}</span></div>
                 </sc-if>
                 <sc-if value="{{ c.hasLabel }}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 500 12.5px/1.25 Lexend Deca, system-ui, sans-serif; color: {{ ui.fg2 }};">
@@ -803,6 +803,7 @@ const NEWS_HI = [
 const NEWSHIKEY = 'findheure:newshi:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.55.0', d: '2026-12-28', items: ['Les titres des menus sont écrits à la main, fini les petites majuscules.|Menu headings are handwritten, no more tiny capitals.', 'La boule de la corde ne passe plus devant le texte, et « Compte à rebours » n’est plus coupé.|The cord’s knob no longer covers the text, and “Countdown” is no longer cut off.'] },
   { v: '2.54.0', d: '2026-12-28', items: ['Les widgets glissent jusqu’à leur place quand ils se rangent.|Widgets slide into place when they tidy up.', 'À l’ouverture, le décor apparaît, puis l’heure, puis le reste.|On opening, the scenery appears, then the time, then everything else.', 'Réparé : à partir de 3 widgets, on peut de nouveau en déplacer un sans qu’il se décroche.|Fixed: with 3 widgets or more, dragging one no longer lets go of it.'] },
   { v: '2.53.0', d: '2026-12-28', items: ['Les menus et les fenêtres se ferment aussi en douceur.|Menus and windows now close smoothly too.', 'Tirage au sort : les prénoms défilent comme un rouleau, puis ralentissent.|Random picker: names roll like a reel, then slow down.', 'Le feu tricolore s’allume et s’éteint comme une vraie ampoule.|The traffic light turns on and off like a real bulb.'] },
   { v: '2.52.0', d: '2026-12-22', items: ['Les derniers sons faits maison sont là : la sonnerie d’école, la corde qu’on tire et la pièce qu’on lance.|The last homemade sounds are here: the school bell, the pull cord and the coin toss.'] },
@@ -4039,7 +4040,7 @@ class Component extends DCLogic {
         o.set ? this.binEl(E, o.set, L.mindDelSet, ui.fg3) : null);
       let i = 0;
       const kids = [row('blank', '', L.mindBlank, this.mindBlank, { bold: true, lead: false, trail: 'add', i: i++ }),
-        E('div', { key: 'h', style: { padding: '10px 10px 5px', font: '600 10.5px/1 Lexend Deca, system-ui, sans-serif', letterSpacing: '.1em', textTransform: 'uppercase', color: ui.fg3 } }, L.mindSets)];
+        E('div', { key: 'h', style: { padding: '10px 10px 5px', font: '700 19px/1.1 Caveat, cursive', color: ui.fg3 } }, L.mindSets)];
       if (!sets.length) kids.push(E('div', { key: 'none', style: { padding: '6px 10px 10px', font: '400 13px/1.35 Lexend Deca, system-ui, sans-serif', color: ui.fg3 } }, L.mindNone));
       sets.slice(0, 5).forEach(p => kids.push(row('p' + p.id, p.id === cur ? 'check' : 'hub', p.name, () => { if (!(this.trashing || {})[p.id]) this.mindLoad(p.id); }, { on: p.id === cur, meta: nIdeas(p), i: i++, set: p.id })));
       if (sets.length) kids.push(E('div', { key: 'sep', style: { height: 1, margin: '5px 8px', background: ui.border } }), row('all', 'grid_view', sets.length > 5 ? `${L.mindAll} (${sets.length})` : L.mindAll, this.mindShowAll, { i: i++ }));
@@ -4646,7 +4647,7 @@ class Component extends DCLogic {
     const btn = (key, label, onClick, o = {}) => E('button', { key, type: 'button', className: 'fh-btn fh-g-btn', onClick, disabled: o.disabled, title: o.title, 'data-g': o.dg, style: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, height: o.h || 44, padding: o.icon && !label ? 0 : '0 20px', width: o.icon && !label ? (o.h || 44) : undefined, borderRadius: 999, border: 0, cursor: o.disabled ? 'default' : 'pointer', font: ui(650, o.fs || 15), color: o.primary ? accInk : ink, background: o.primary ? `linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,0) 55%), ${acc}` : o.on ? hexA(acc, dk ? 0.3 : 0.2) : field, boxShadow: o.primary ? `inset 0 1px 0 rgba(255,255,255,.4), 0 10px 24px -10px rgba(${accRgb},.9)` : o.on ? `inset 0 0 0 1.5px ${hexA(acc, 0.7)}` : `inset 0 0 0 1px ${line}`, opacity: o.disabled ? 0.45 : 1, flexShrink: 0, ...(o.style || {}) } },
       o.icon ? E('span', { style: { ...ICON, fontSize: 20 } }, o.icon) : null, label);
     const seg = (key, label, opts, cur, pick) => E('div', { key, style: { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' } },
-      E('span', { style: { font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em' } }, label),
+      E('span', { style: { font: ui(600, 13), color: ink2, letterSpacing: '.06em' } }, label),
       E('div', { style: { display: 'flex', gap: 4, padding: 4, borderRadius: 999, background: field } }, ...opts.map(([v, l]) => E('button', { key: String(v), type: 'button', className: 'fh-btn', onClick: () => pick(v), style: { height: 34, padding: '0 14px', border: 0, borderRadius: 999, cursor: 'pointer', font: ui(600, 14), color: cur === v ? accInk : ink, background: cur === v ? acc : 'transparent' } }, l))));
     const back = (to) => btn('back', L.gBack, to, { icon: 'arrow_back', h: 40, fs: 14 });
     const head = (emo, title, right, onBack) => E('div', { key: 'head', style: { display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 18 } },
@@ -4717,7 +4718,7 @@ class Component extends DCLogic {
           E('div', { key: 'lv', style: { marginTop: 18, display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' } }, seg('lv', L.gRLevel, [[0, L.gRL0], [1, L.gRL1], [2, L.gRL2], [3, L.gRL3]], lv, (x) => this.gameOptsSet({ rl: x })),
             E('div', { style: { flex: 1 } }), btn('pin', th.pinRiddle ? L.gRUnpin : L.gRPin, this.rPin, { icon: th.pinRiddle ? 'keep_off' : 'keep', h: 40, fs: 14, dg: 'rpin' })),
           this.rMine().length ? E('div', { key: 'mine', 'data-g': 'rmine', style: { marginTop: 22 } },
-            E('div', { style: { font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 10 } }, `${L.gRMine} · ${this.rMine().length}`),
+            E('div', { style: { font: '700 22px/1.1 Caveat, cursive', color: ink2, marginBottom: 10 } }, `${L.gRMine} · ${this.rMine().length}`),
             E('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } }, ...this.rMine().map(m => E('div', { key: m.id, 'data-rmine': m.id, style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 10px 10px 14px', borderRadius: 14, background: field, boxShadow: `inset 0 0 0 1px ${line}` } },
               EMI(m.ai ? 'auto_awesome' : 'edit', 20, { color: acc }),
               E('span', { style: { flex: 1, minWidth: 0, font: ui(500, 14.5), color: ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, title: m.q }, m.q),
@@ -4752,11 +4753,11 @@ class Component extends DCLogic {
       };
       const pending = g.props.some(p => !p.st) || String(g.draft || '').trim();
       const left = E('div', { key: 'q', style: { flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 } },
-        E('div', { style: { display: 'flex', alignItems: 'center', gap: 8, font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em' } }, g.src === 'day' ? L.gRDay : g.src === 'ai' ? L.gAiChoice : g.src === 'mine' ? L.gRMine : L.gRiddle, E('span', { style: { padding: '3px 9px', borderRadius: 99, background: field, textTransform: 'none', letterSpacing: 0 } }, lvl)),
+        E('div', { style: { display: 'flex', alignItems: 'center', gap: 8, font: ui(600, 13), color: ink2, letterSpacing: '.06em' } }, g.src === 'day' ? L.gRDay : g.src === 'ai' ? L.gAiChoice : g.src === 'mine' ? L.gRMine : L.gRiddle, E('span', { style: { padding: '3px 9px', borderRadius: 99, background: field, textTransform: 'none', letterSpacing: 0 } }, lvl)),
         E('div', { 'data-g': 'rq', style: { font: ui(650, qpx), lineHeight: 1.32, color: ink, whiteSpace: 'pre-line', textWrap: 'pretty' } }, r.q),
         g.hint && r.h ? E('div', { key: 'hint', 'data-g': 'rhint', style: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 16, background: hexA(acc, dk ? 0.18 : 0.12), boxShadow: `inset 0 0 0 1px ${hexA(acc, 0.4)}`, font: ui(500, 17), color: ink, animation: 'fh-mi-in .45s cubic-bezier(.2,.8,.2,1) both' } }, EMI('lightbulb', 22, { color: acc }), r.h) : null,
         g.found || g.show ? E('div', { key: 'ans', 'data-g': 'rans', style: { display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '14px 18px', borderRadius: 18, background: g.found ? 'rgba(47,158,68,.14)' : field, boxShadow: g.found ? 'inset 0 0 0 2px #2f9e44' : `inset 0 0 0 1px ${line}`, animation: 'fh-tabpop .6s cubic-bezier(.2,.8,.2,1) both' } },
-          E('span', { style: { font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em' } }, g.found ? L.gRFound : L.gRAnswer), E('span', { style: { font: titleF(28), color: ink } }, r.a)) : null,
+          E('span', { style: { font: ui(600, 13), color: ink2, letterSpacing: '.06em' } }, g.found ? L.gRFound : L.gRAnswer), E('span', { style: { font: titleF(28), color: ink } }, r.a)) : null,
         g.found || g.show ? null : E('div', { key: 'in', style: { display: 'flex', gap: 10, flexWrap: 'wrap' } },
           E('input', { type: 'text', value: g.draft || '', maxLength: 40, placeholder: L.gRGuessPh, autoFocus: true, 'data-g': 'rin', onChange: (e) => this.gSet({ draft: e.target.value }), onKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); if (e.ctrlKey || e.metaKey) this.rCheck(); else this.rAdd(); } },
             style: { flex: '1 1 220px', minWidth: 0, height: 52, padding: '0 18px', borderRadius: 16, border: 0, outline: 0, font: titleF(22), color: ink, background: field, boxShadow: `inset 0 0 0 1.5px ${line}`, boxSizing: 'border-box' } }),
@@ -4771,7 +4772,7 @@ class Component extends DCLogic {
           g.src === 'ai' ? btn('keep', g.kept ? L.gRKept : L.gRKeep, this.rKeep, { icon: g.kept ? 'check' : 'bookmark_add', h: 40, fs: 14, disabled: g.kept, dg: 'rkeep' }) : null,
           g.src === 'day' ? btn('pin', th.pinRiddle ? L.gRUnpin : L.gRPin, this.rPin, { icon: th.pinRiddle ? 'keep_off' : 'keep', h: 40, fs: 14, dg: 'rpin2' }) : null));
       const side = E('div', { key: 'side', style: { flex: wide ? '0 0 300px' : '1 1 100%', display: 'flex', flexDirection: 'column', gap: 8, padding: 16, borderRadius: 20, background: field, boxShadow: `inset 0 0 0 1px ${line}`, alignSelf: 'stretch', minHeight: wide ? 260 : 0 } },
-        E('div', { style: { font: ui(600, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 2 } }, `${L.gRProps}${g.props.length ? ' · ' + g.props.length : ''}`),
+        E('div', { style: { font: ui(600, 13), color: ink2, marginBottom: 2 } }, `${L.gRProps}${g.props.length ? ' · ' + g.props.length : ''}`),
         g.props.length ? E('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } }, ...g.props.map(chip)) : E('div', { style: { font: ui(400, 14), color: ink3, lineHeight: 1.45 } }, L.gRPropsEmpty));
       return wrap([E('div', { key: 'grid', style: { display: 'flex', gap: 22, flexWrap: 'wrap', alignItems: 'flex-start' } }, left, side)], { w: 1120, outside: [g.found ? this.gConfetti(E, pal) : null] });
     }
@@ -4786,7 +4787,7 @@ class Component extends DCLogic {
           E('div', { key: 'opt', style: { marginTop: 20 } }, seg('style', L.gDrawing, [['classic', L.gClassic], ['balloons', L.gGentle]], this.gameOpts.style, (v) => this.gameOptsSet({ style: v }))),
           // les listes de mots déjà faites par l'IA, à rejouer
           this.hLists().length ? E('div', { key: 'lists', style: { marginTop: 22 } },
-            E('div', { style: { font: ui(650, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.08em', marginBottom: 10 } }, L.gLists),
+            E('div', { style: { font: '700 22px/1.1 Caveat, cursive', color: ink2, marginBottom: 10 } }, L.gLists),
             E('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 8 } }, ...this.hLists().map(x => E('div', { key: x.id, style: { display: 'flex', alignItems: 'center', gap: 2, padding: '4px 4px 4px 12px', borderRadius: 999, background: field, boxShadow: `inset 0 0 0 1px ${line}` } },
               E('button', { type: 'button', className: 'fh-btn', 'data-list': x.id, onClick: () => this.hList(x.id, 0), style: { border: 0, background: 'transparent', color: ink, cursor: 'pointer', font: ui(600, 14), padding: '4px 4px' } }, x.title, E('span', { style: { color: ink3, fontWeight: 500, marginLeft: 6 } }, x.words.length)),
               btn('e' + x.id, '', () => this.hedOpen(x.id), { icon: 'edit', h: 28, title: L.gEdit }),
@@ -4848,7 +4849,7 @@ class Component extends DCLogic {
           seg('wl', L.gLangW, [['en', 'English'], ['fr', 'Français'], ['es', 'Español']], this.gameOpts.wl, (v) => this.gameOptsSet({ wl: v }))),
         catGrid((id) => this.mStart({ cat: id })),
         E('div', { key: 'mineH', style: { display: 'flex', alignItems: 'center', gap: 12, margin: '24px 0 10px' } },
-          E('div', { style: { flex: 1, font: ui(650, 13), color: ink2, textTransform: 'uppercase', letterSpacing: '.08em' } }, L.gMine),
+          E('div', { style: { flex: 1, font: '700 22px/1.1 Caveat, cursive', color: ink2, letterSpacing: '.08em' } }, L.gMine),
           btn('aimatch', L.gAiChoice, this.iaOpen, { icon: 'auto_awesome', h: 38, fs: 14, dg: 'aimatch' }),
           btn('create', L.gCreate, () => this.edOpen(null), { icon: 'add', h: 38, fs: 14, dg: 'create' })),
         mine.length ? E('div', { key: 'mine', style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 8 } }, ...mine.map(m => E('div', { key: m.id, style: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px 8px 12px', borderRadius: 14, background: field, boxShadow: `inset 0 0 0 1px ${line}` } },
@@ -6086,7 +6087,7 @@ class Component extends DCLogic {
         E('span', { style: { minWidth: '3.3em', font: `700 ${fs}px/1 ${stack(dfC)}`, color: pInk } }, label + ' :'),
         E('input', { type: 'text', value: s[k] || '', maxLength: 60, placeholder: L.coinPh, 'aria-label': label, onChange: (e) => this.setS({ [k]: e.target.value.slice(0, 60) }), style: { flex: 1, minWidth: 0, height: '2.4em', padding: '0 .8em', borderRadius: 10, border: `1px solid ${hexA(pInk, 0.22)}`, background: hexA(pInk, 0.07), color: pInk, font: `500 ${fs}px/1 Lexend Deca, system-ui, sans-serif`, outline: 'none', userSelect: 'text' } }));
       const menuEl = E('div', { key: 'cmenu', 'data-tools': '', 'data-menu': 'none', 'data-tour': 'coin-menu', style: { width: Math.round(Math.min(380, Math.max(260, st.vw * 0.27))), boxSizing: 'border-box', padding: '1em 1em 1.1em', borderRadius: 18, background: glassDark ? 'rgba(16,14,20,.72)' : 'rgba(255,255,255,.88)', border: `1px solid ${glassDark ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.1)'}`, boxShadow: '0 14px 40px rgba(0,0,0,.25)', backdropFilter: 'blur(14px)', display: 'flex', flexDirection: 'column', gap: '.5em', textAlign: 'left' } },
-        E('div', { style: { padding: '0 .2em .2em', font: `600 ${Math.round(fs * 0.75)}px/1.2 Lexend Deca, system-ui, sans-serif`, letterSpacing: '.1em', textTransform: 'uppercase', color: hexA(pInk, 0.6) } }, L.coinMenu),
+        E('div', { style: { padding: '0 .2em .2em', font: `600 ${Math.round(fs * 0.75)}px/1.2 Lexend Deca, system-ui, sans-serif`, color: hexA(pInk, 0.6) } }, L.coinMenu),
         field('coinFace', L.coinFace, !st.coinBusy && res === 'face'), field('coinPile', L.coinPile, !st.coinBusy && res === 'pile'));
       const sideBySide = st.vw >= 820;
       coinEl = E('div', { key: 'mode-coin', style: { display: 'flex', flexDirection: sideBySide ? 'row' : 'column', alignItems: 'center', gap: Math.round(sideBySide ? D * 0.4 : D * 0.15), animation: 'fh-mode-in .6s cubic-bezier(.2,.8,.2,1) both' } },
@@ -6118,10 +6119,9 @@ class Component extends DCLogic {
     const dateStyle = { order: s.datePos === 'above' ? 0 : 2, fontFamily: stack(df), fontWeight: clampW(df, 400), fontStyle: s.dateFont === 'same' && s.italic ? 'italic' : 'normal', fontSize: dPx + 'px', lineHeight: 1.25, color: dateColor, opacity: dateOp, letterSpacing: s.dateUpper ? '.14em' : '.01em', textTransform: s.dateUpper ? 'uppercase' : 'none', textWrap: 'balance', maxWidth: '90vw', textShadow: [g > 0 ? `0 0 .5em ${hexA(gc, (g * 0.55).toFixed(2))}` : '', legib || ''].filter(Boolean).join(', ') || undefined, transition: this.vtNow ? 'none' : 'color .4s ease, opacity .3s ease' };
     const greet = greeting(li, p);
     const endStr = tmRun ? fmt(locale, { hour: '2-digit', minute: '2-digit', hour12: !!s.hour12, timeZone: tz }).format(new Date(tm.endAt)) : '';
-    const msgText = mode === 'timer' ? (tm.done ? L.done : tmRun ? `${L.endsAt} ${endStr}` : L.md_timer)
-      : mode === 'stopwatch' ? (sw.laps.length ? `${L.lap} ${sw.laps.length + 1}` : L.md_sw)
-      : mode === 'sound' ? L.md_snd
-      : mode === 'coin' ? L.md_coin
+    const msgText = mode === 'timer' ? (tm.done ? L.done : tmRun ? `${L.endsAt} ${endStr}` : '')
+      : mode === 'stopwatch' ? (sw.laps.length ? `${L.lap} ${sw.laps.length + 1}` : '')
+      : mode === 'sound' || mode === 'coin' ? ''
       : s.msg === 'greet' ? greet : s.msg === 'custom' ? s.msgText : s.msg === 'theme' ? (s.bgType === 'spooky' ? L.happyHalloween : s.bgType === 'scene' ? L['g_' + s.scene] || '' : '') : '';
     const citiesList = (s.cities || []).slice(0, 4).map(z => { const q = zp(now, z); const hh = s.hour12 ? (q.h % 12 || 12) : q.h; return { name: tzLabel(z), time: `${num(hh, s.leadingZero)}${sep1}${num(q.m, true)}${s.hour12 ? ' ' + dayPeriod(locale, now, z, q.h) : ''}` }; });
 
@@ -6698,7 +6698,7 @@ class Component extends DCLogic {
       const row2 = (kids2, extra) => E('div', { style: { display: 'flex', alignItems: 'center', gap: 8, ...(extra || {}) } }, kids2);
       const btn = (key, label, onClick, o) => { o = o || {}; return E('button', { key, type: 'button', className: 'fh-btn', onClick, title: o.title || label, style: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7, height: o.h || 40, padding: label ? `0 ${o.icon ? 16 : 18}px 0 ${o.icon ? 12 : 18}px` : 0, width: label ? undefined : o.h || 40, borderRadius: 999, border: o.primary ? 0 : `1px solid ${ui.border}`, background: o.primary ? accUi : o.on ? hexA(accUi, 0.18) : hexA(ink, 0.06), color: o.primary ? bestInk(accUi) : ink, font: `600 ${o.fs || 14}px/1 Lexend Deca, system-ui, sans-serif`, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0, ...(o.style || {}) } }, o.icon ? E('span', { key: 'i', style: { ...ICON, fontSize: (o.fs || 14) + 6 } }, o.icon) : null, label || null); };
       const field = (key, props, extra) => E('input', { key, onKeyDown: (e) => e.stopPropagation(), autoComplete: 'off', ...props, style: { height: 40, padding: '0 12px', borderRadius: 10, border: `1px solid ${ui.border}`, background: hexA(ink, 0.06), color: ink, font: '500 14px Lexend Deca, system-ui, sans-serif', outline: 0, boxSizing: 'border-box', colorScheme: ui.scheme || 'normal', ...(extra || {}) } });
-      const lab = (txt) => E('div', { key: 'lab-' + txt, style: { font: '650 12px/1 Lexend Deca, system-ui, sans-serif', letterSpacing: '.06em', textTransform: 'uppercase', color: ui.fg2, margin: '14px 0 8px' } }, txt);
+      const lab = (txt) => E('div', { key: 'lab-' + txt, style: { font: '650 13px/1 Lexend Deca, system-ui, sans-serif', color: ui.fg2, margin: '14px 0 8px' } }, txt);
       // ---- la grande vue (« Ouvrir en grand ») ----
       if (st.big && !st.docs) {
         const id = st.big, close = () => this.setState({ big: null }), W = Math.min(st.vw - 32, 1100), H = Math.min(st.vh - 32, 720);
@@ -6761,7 +6761,7 @@ class Component extends DCLogic {
           const cellH = Math.floor((H - 150) / 6);
           const grid = E('div', { key: 'g', style: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' } },
             row2([btn('pv', '', () => go(-1), { icon: 'arrow_back', h: 36 }), btn('nx', '', () => go(1), { icon: 'arrow_forward', h: 36 }), btn('td', L.bCalToday, () => this.setState({ calM: null, calSel: todayS }), { h: 36, fs: 13 }), E('div', { key: 't', style: { font: `${clampW(f, Math.max(500, wt))} 24px/1 ${ff}`, color: ink, marginLeft: 6 } }, fmtD(first, { month: 'long', year: 'numeric' }))], { marginBottom: 10 }),
-            E('div', { key: 'wd', style: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', font: '600 11.5px Lexend Deca, system-ui, sans-serif', color: ui.fg2, textTransform: 'uppercase', letterSpacing: '.05em', marginBottom: 4 } }, days.slice(0, 7).map((d, i) => E('div', { key: i, style: { padding: '0 6px' } }, fmtD(d, { weekday: 'short' })))),
+            E('div', { key: 'wd', style: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', font: '600 13px Lexend Deca, system-ui, sans-serif', color: ui.fg2, marginBottom: 4 } }, days.slice(0, 7).map((d, i) => E('div', { key: i, style: { padding: '0 6px' } }, fmtD(d, { weekday: 'short' })))),
             E('div', { key: 'cells', style: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gridAutoRows: cellH, border: `1px solid ${ui.border}`, borderRadius: 12, overflow: 'hidden' } }, days.map((d, i) => {
               const k = ymd(d), inM = d.getMonth() === cm.m, fe = ferie(d), ho = holOn(d), de = evs.filter(e => e.date === k), isT = k === todayS, isS = k === selD;
               return E('button', { key: k, type: 'button', onClick: () => this.setState({ calSel: k }), style: { position: 'relative', textAlign: 'left', padding: '4px 6px', border: 0, borderRight: i % 7 < 6 ? `1px solid ${ui.border}` : 0, borderBottom: i < 35 ? `1px solid ${ui.border}` : 0, background: isS ? hexA(accUi, 0.16) : ho ? hexA('#22c55e', 0.09) : d.getDay() % 6 === 0 ? hexA(ink, 0.03) : 'transparent', color: ink, cursor: 'pointer', overflow: 'hidden', opacity: inM ? 1 : 0.45, display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 } },
@@ -6809,22 +6809,22 @@ class Component extends DCLogic {
           .concat([{ k: 'set', icon: 'settings', label: L.settings, act: go(this.openSettings) }, { k: 'fs', icon: st.fs ? 'fullscreen_exit' : 'fullscreen', label: L.fullscreen, act: go(this.toggleFs) }, { k: 'help', icon: 'help', label: L.help, act: go(this.startTour) }]);
         const tools = [['pd', 'pinRand', 'casino', L.bRand], ['pl', 'pinLight', 'traffic', L.bLight], ['pw', 'pinWork', 'front_hand', L.bWork], ['pk', 'pinCd', 'hourglass_top', L.bCd], ['pa', 'pinCal', 'calendar_today', L.bCal]]
           .map(([id, k, icon, label]) => ({ k: id, icon, label, on: !!s[k], act: go(() => this.dockToggle(k)), big: () => this.betaOpen(id) }));
-        const TW = 112, cols = Math.max(3, Math.floor((BW - 40) / TW)), rA = Math.ceil(modesB.length / cols), rB = Math.ceil(tools.length / cols);
-        const PH = 22 + rA * 100 + 44 + rB * 100 + 58, n0 = modesB.length;
+        const TW = 112, RH = 116, cols = Math.max(3, Math.floor((BW - 40) / TW)), rA = Math.ceil(modesB.length / cols), rB = Math.ceil(tools.length / cols);
+        const PH = 22 + rA * RH + 44 + rB * RH + 58, n0 = modesB.length;
         // chaque icône arrive quand le store passe à sa hauteur (--d = moment où elle apparaît), puis grossit
-        const tileB = (it, i, row, sec) => { const d = Math.min(0.85, (22 + (sec ? rA * 100 + 44 : 0) + row * 100) / PH);
+        const tileB = (it, i, row, sec) => { const d = Math.min(0.85, (22 + (sec ? rA * RH + 44 : 0) + row * RH) / PH);
           return E('button', { key: it.k, type: 'button', className: 'fh-btn fh-blind-it', onClick: it.act, title: it.label, style: { '--d': d.toFixed(3), position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '10px 4px', border: 0, borderRadius: 18, background: 'transparent', color: ink, cursor: 'pointer', font: '500 13px/1.2 Lexend Deca, system-ui, sans-serif', minWidth: 0 } },
             E('span', { key: 'i', className: 'fh-blind-ic', style: { width: 58, height: 58, borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', background: it.on ? accUi : hexA(ink, 0.08), color: it.on ? bestInk(accUi) : ink, boxShadow: it.on ? `0 6px 18px ${hexA(accUi, 0.45)}` : 'none' } }, E('span', { style: { ...ICON, fontSize: 30 } }, it.icon)),
             E('span', { key: 'l', style: { maxWidth: '100%', textAlign: 'center', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2 } }, it.label),
             it.big ? E('span', { key: 'b', role: 'button', title: L.bOpenBig, onClick: (e) => { e.stopPropagation(); it.big(); }, style: { ...ICON, position: 'absolute', top: 4, right: 10, fontSize: 16, padding: 4, borderRadius: 8, color: ui.fg2, background: hexA(ink, 0.08) } }, 'open_in_full') : null); };
-        const grid = (list, sec) => E('div', { key: 'g' + sec, style: { display: 'grid', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: 100, padding: '0 20px' } }, list.map((it, i) => tileB(it, i, Math.floor(i / cols), sec)));
+        const grid = (list, sec) => E('div', { key: 'g' + sec, style: { display: 'grid', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: RH, padding: '0 20px' } }, list.map((it, i) => tileB(it, i, Math.floor(i / cols), sec)));
         const rope = ext ? 44 : 6, knob = 20;
         cordEl = E('div', { key: 'cord', ref: this.cordRef, 'data-menu': 'none', 'data-cord': 1, 'data-open': open ? '' : undefined, className: 'fh-blind' + (c.drag ? ' drag' : ''),
           style: { '--p': open ? 1 : 0, '--ph': PH + 'px', position: 'absolute', top: 12, left: '50%', width: BW, marginLeft: -BW / 2, height: 0, zIndex: 11, pointerEvents: 'none', transition: '--p .75s cubic-bezier(.25,1.15,.35,1)' } },
           // le store : même allure que la barre, il s'allonge vers le bas
           E('div', { key: 'blind', className: 'fh-blind-p', onPointerDown: (e) => e.stopPropagation(), style: { position: 'absolute', left: 0, top: 0, width: BW, height: PH, boxSizing: 'border-box', paddingTop: 22, borderRadius: 16, background: opaque, border: `1px solid ${ui.border}`, boxShadow: ui.shadow, backdropFilter: 'blur(22px) saturate(1.5)', WebkitBackdropFilter: 'blur(22px) saturate(1.5)', color: ink } },
             grid(modesB, 0),
-            E('div', { key: 'h', className: 'fh-blind-it', style: { '--d': ((22 + rA * 100) / PH).toFixed(3), height: 44, display: 'flex', alignItems: 'center', gap: 10, padding: '0 30px', font: '650 12px/1 Lexend Deca, system-ui, sans-serif', letterSpacing: '.08em', textTransform: 'uppercase', color: ui.fg2 } }, L.bTools, E('span', { style: { flex: 1, height: 1, background: ui.border } })),
+            E('div', { key: 'h', className: 'fh-blind-it', style: { '--d': ((22 + rA * RH) / PH).toFixed(3), height: 44, display: 'flex', alignItems: 'center', gap: 10, padding: '0 30px', font: '700 23px/1.1 Caveat, cursive', color: ui.fg2 } }, L.bTools),
             grid(tools, 1),
             E('div', { key: 'f', className: 'fh-blind-it', style: { '--d': 0.9, position: 'absolute', left: 0, right: 0, bottom: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, font: '500 12.5px Lexend Deca, system-ui, sans-serif', color: ui.fg2 } }, L.bPullH + ' :', ...[['click', L.bPullClick], ['pull', L.bPullHold]].map(([v, l]) => E('button', { key: v, type: 'button', onClick: () => this.setS({ cordMode: v }), style: { height: 28, padding: '0 12px', borderRadius: 99, border: `1px solid ${(s.cordMode || 'click') === v ? accUi : ui.border}`, background: (s.cordMode || 'click') === v ? hexA(accUi, 0.18) : 'transparent', color: ink, font: '600 12px Lexend Deca, system-ui, sans-serif', cursor: 'pointer' } }, l))),
             // la barre lestée du bas du store
@@ -6978,7 +6978,7 @@ class Component extends DCLogic {
       const ring = (on) => (on ? `0 0 0 2px ${panelBg}, 0 0 0 4px ${ink}` : `inset 0 0 0 1px ${hexA(ink, 0.22)}`);
       const rowEl = (it, i, level) => {
         if (it.sep) return E('div', { key: 'sep' + i, style: { height: 1, margin: '5px 8px', background: ui.border } });
-        if (it.head) return E('div', { key: 'h' + i, style: { padding: '10px 12px 5px', font: '600 10.5px/1 Lexend Deca, system-ui, sans-serif', letterSpacing: '.1em', textTransform: 'uppercase', color: ui.fg3 } }, it.head);
+        if (it.head) return E('div', { key: 'h' + i, style: { padding: '10px 12px 5px', font: '700 18px/1.1 Caveat, cursive', color: ui.fg3 } }, it.head);
         if (it.swatches) return E('div', { key: it.key, style: { display: 'flex', flexWrap: 'wrap', gap: 7, padding: '8px 10px 10px', maxWidth: 236 } },
           ...it.swatches.map(c => E('button', { key: c, type: 'button', title: c, onClick: () => it.pick(c), style: { width: 26, height: 26, padding: 0, border: 0, borderRadius: '50%', background: c, cursor: 'pointer', boxShadow: ring(it.cur === c.toLowerCase()) } })),
           it.noCustom ? null : E('label', { key: 'cu', title: L.custom, style: { position: 'relative', width: 26, height: 26, borderRadius: '50%', cursor: 'pointer', background: 'conic-gradient(#f43f5e, #f59e0b, #84cc16, #06b6d4, #6366f1, #d946ef, #f43f5e)', boxShadow: ring(it.cur !== '-' && !it.swatches.some(c => c.toLowerCase() === it.cur)) } },
@@ -7055,7 +7055,7 @@ class Component extends DCLogic {
       };
       const pr = (pre) => (x) => { const ps = { ...VDEF, ...x.s }, nm = x.n[li], k = thKey(x); return card(pre + k, nm, ps, DECO[x.id || x.s.scene] || '', VKEYS.every(kk => s[kk] === ps[kk]), () => this.thpPickPreset(ps, nm), k); };
       const grid = (key, kids) => E('div', { key, style: { display: 'grid', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: `${gap + 6}px ${gap}px` } }, kids);
-      const head = (key, label, icon) => E('h2', { key, style: { display: 'flex', alignItems: 'center', gap: 7, margin: '30px 0 16px', font: '650 13px/1 Lexend Deca, system-ui, sans-serif', letterSpacing: '.08em', textTransform: 'uppercase', color: ui.fg2 } }, icon ? E('span', { style: { ...ICON, fontSize: 17, color: '#f5b400', fontVariationSettings: "'FILL' 1" } }, icon) : null, label);
+      const head = (key, label, icon) => E('h2', { key, style: { display: 'flex', alignItems: 'center', gap: 7, margin: '30px 0 16px', font: '700 27px/1.1 Caveat, cursive', color: ui.fg2 } }, icon ? E('span', { style: { ...ICON, fontSize: 17, color: '#f5b400', fontVariationSettings: "'FILL' 1" } }, icon) : null, label);
       const btn = (key, icon, label, onClick, on) => E('button', { key, type: 'button', className: 'fh-btn', onClick, title: label || L.close, style: { display: 'inline-flex', alignItems: 'center', gap: 7, height: 40, padding: label ? '0 16px 0 12px' : 0, width: label ? undefined : 40, justifyContent: 'center', borderRadius: 999, border: `1px solid ${on ? accUi : ui.border}`, background: on ? hexA(accUi, 0.18) : hexA(ui.fg, 0.06), color: ui.fg, font: '600 14px/1 Lexend Deca, system-ui, sans-serif', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 } },
         E('span', { style: { ...ICON, fontSize: 20, color: on ? accUi : ui.fg2 } }, icon), label || null);
       const chip = ([id, ic]) => { const on = st.thpCat === id; return E('button', { key: 'c-' + id, type: 'button', className: 'fh-btn', 'aria-pressed': on, onClick: () => this.setState({ thpCat: id }), style: { display: 'inline-flex', alignItems: 'center', gap: 6, height: 34, padding: '0 14px 0 11px', borderRadius: 999, border: `1px solid ${on ? accUi : ui.border}`, background: on ? accUi : 'transparent', color: on ? bestInk(accUi) : ui.fg, font: '600 13.5px/1 Lexend Deca, system-ui, sans-serif', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 } },
@@ -7311,11 +7311,11 @@ class Component extends DCLogic {
             E('div', { style: { display: 'flex', gap: 8, marginTop: 18 } },
               E('input', { type: 'url', className: 'fh-input', value: st.showDraft, placeholder: L.showUrlPh, onChange: (e) => this.setState({ showDraft: e.target.value.slice(0, 2000) }), onKeyDown: (e) => { if (e.key === 'Enter') this.showGo(); }, style: { flex: 1, minWidth: 0, height: 42, boxSizing: 'border-box', padding: '0 14px', borderRadius: 12, border: `1px solid ${ui.border}`, background: ui.field, color: ui.fg, font: '500 14px/1 Lexend Deca, system-ui, sans-serif', outline: 'none', userSelect: 'text' } }),
               E('button', { type: 'button', className: 'fh-btn', onClick: this.showGo, style: { height: 42, padding: '0 18px', borderRadius: 12, border: 0, background: ui.invBg, color: ui.invFg, font: '600 14px/1 Lexend Deca, system-ui, sans-serif', cursor: 'pointer' } }, L.showGo)),
-            E('div', { style: { display: 'flex', alignItems: 'center', gap: 12, margin: '16px 0', color: ui.fg3, font: '500 12px/1 Lexend Deca, system-ui, sans-serif', textTransform: 'uppercase', letterSpacing: '.1em' } }, E('span', { style: { flex: 1, height: 1, background: ui.border } }), L.showOr, E('span', { style: { flex: 1, height: 1, background: ui.border } })),
+            E('div', { style: { display: 'flex', alignItems: 'center', gap: 12, margin: '16px 0', color: ui.fg3, font: '500 13px/1 Lexend Deca, system-ui, sans-serif', letterSpacing: '.1em' } }, E('span', { style: { flex: 1, height: 1, background: ui.border } }), L.showOr, E('span', { style: { flex: 1, height: 1, background: ui.border } })),
             E('button', { type: 'button', className: 'fh-btn', onClick: this.showPick, style: { width: '100%', height: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, border: `1.5px dashed ${ui.fg3}`, background: 'transparent', color: ui.fg, font: '600 14px/1 Lexend Deca, system-ui, sans-serif', cursor: 'pointer' } }, E('span', { style: { ...ICON, fontSize: 20 } }, 'upload_file'), L.showFile),
             E('input', { type: 'file', ref: this.showFileRef, accept: 'image/*,video/*,application/pdf', onChange: this.showFiles, style: { display: 'none' } }),
             files.length ? E('div', { style: { marginTop: 16 } },
-              E('div', { style: { font: '600 11px/1 Lexend Deca, system-ui, sans-serif', letterSpacing: '.1em', textTransform: 'uppercase', color: ui.fg3, marginBottom: 8 } }, L.showRecent),
+              E('div', { style: { font: '600 13px/1 Lexend Deca, system-ui, sans-serif', color: ui.fg3, marginBottom: 8 } }, L.showRecent),
               E('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 8 } }, files.map(m => E('button', { key: m.id, type: 'button', className: 'fh-btn', title: m.name, onClick: () => this.setS({ showType: 'media', showMedia: m.id }), style: { width: 96, height: 62, padding: 0, borderRadius: 10, overflow: 'hidden', border: `1px solid ${ui.border}`, cursor: 'pointer', background: m.type === 'image' ? `center / cover no-repeat url("${m.url}"), #222` : '#1b1b1d', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '700 13px/1 Lexend Deca, system-ui, sans-serif' } }, m.type === 'pdf' ? 'PDF' : m.type === 'video' ? E('span', { style: { ...ICON, fontSize: 24 } }, 'play_arrow') : null)))) : null,
             E('div', { style: { marginTop: 16, font: '400 12.5px/1.5 Lexend Deca, system-ui, sans-serif', color: ui.fg3 } }, L.showHelp)));
       }
@@ -7329,7 +7329,7 @@ class Component extends DCLogic {
       sndAlert: { on: !!st.snd.alert && (mode === 'sound' || (pinView(mode) && !!s.pinSnd)) },
       alarm: { on: !!st.ringing, bg: `radial-gradient(ellipse at center, ${hexA(s.accent, 0)} 30%, ${hexA(s.accent, 0.5)} 100%)` },
       fx: { hasVignette: s.vignette > 0, vignette: `radial-gradient(ellipse 120% 95% at 50% 45%, rgba(0,0,0,0) 42%, rgba(0,0,0,${(s.vignette * 0.0075).toFixed(3)}) 100%)`, hasGrain: s.grain > 0, grainImg: GRAIN, grainOp: (s.grain / 100 * 0.22).toFixed(3), scan: !!s.scanlines },
-      pos: { jc: P[0], ai: P[1], ta: P[2], pad: s.pos === 'c' ? '0 4vw' : 'max(84px, 9vmin) 7vmin 9vmin' },
+      pos: { jc: P[0], ai: P[1], ta: P[2], pad: s.pos === 'c' ? (mode === 'timer' || mode === 'stopwatch' ? '88px 4vw 0' : '0 4vw') : 'max(84px, 9vmin) 7vmin 9vmin' },
       // voile doux derrière l'heure sur les décors : les chiffres restent lisibles même devant un dessin chargé
       sky: { on: !!skyL, el: skyEl },
       q: { level: s.quality || 'medium', on: !!qEl, el: qEl, farRef: this.farRef, skyRef: this.skyRef },
@@ -7352,7 +7352,7 @@ class Component extends DCLogic {
           E('span', { style: { ...ICON, fontSize: 19, color: on ? ui.invFg : ui.fg2 } }, SET_ICON[id]), label); };
         return E('nav', { 'aria-label': L.settings, className: side ? '' : 'fh-chips', style: side ? { width: 212, flexShrink: 0, boxSizing: 'border-box', padding: '16px 10px 16px 12px', borderRight: `1px solid ${ui.border}`, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 2 } : { display: 'flex', gap: 4, overflowX: 'auto', padding: '10px 12px', borderBottom: `1px solid ${ui.border}` } },
           side ? E('div', { key: 'tt', style: { display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px 12px', font: '650 16px/1.2 Lexend Deca, system-ui, sans-serif' } }, E('span', { style: { ...ICON, fontSize: 20 } }, 'settings'), L.settings) : null,
-          ...SET_NAV.flatMap(([g, ids], gi) => [side ? E('div', { key: g, style: { padding: `${gi ? 14 : 4}px 12px 6px`, font: '600 10.5px/1 Lexend Deca, system-ui, sans-serif', letterSpacing: '.12em', textTransform: 'uppercase', color: ui.fg3 } }, L[g]) : (gi ? E('span', { key: g, style: { width: 1, flexShrink: 0, margin: '6px 4px', background: ui.border } }) : null), ...ids.map(item)]));
+          ...SET_NAV.flatMap(([g, ids], gi) => [side ? E('div', { key: g, style: { padding: `${gi ? 14 : 4}px 12px 6px`, font: '700 19px/1.1 Caveat, cursive', color: ui.fg3 } }, L[g]) : (gi ? E('span', { key: g, style: { width: 1, flexShrink: 0, margin: '6px 4px', background: ui.border } }) : null), ...ids.map(item)]));
       })(), title: tabLabel, key: 'p-' + st.tab, anim: `fh-pin-${st.panelDir || 'd'} .42s cubic-bezier(.2,.8,.2,1) both` }, controls, presets, mine, fontCats, fontTiles, media, fontGridKey: 'fg-' + st.fontCat,
       tools: { show: mode !== 'clock' && mode !== 'show' && mode !== 'mind' && mode !== 'games', el: toolsEl }, show: { on: !!showEl, el: showEl }, stageDisplay: st.docs || mode === 'show' || mode === 'mind' || mode === 'games' ? 'none' : 'flex', pins: { show: !!pinsEl && !st.docs, el: pinsEl }, betaEl, cordEl, barRef: this.barRef, tour: { show: !!tourEl, el: tourEl }, startTour: this.startTour, notesEl: st.docs ? null : notesEl, addNote: this.addNote, picsEl: st.docs ? null : picsEl, pickPic: this.pickPic, picRef: this.picRef, onPicFiles: this.onPicFiles, stopEv: this.stopEv, gridRef: this.gridRef,
       bgPic: (() => {
