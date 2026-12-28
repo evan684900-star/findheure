@@ -803,6 +803,7 @@ const NEWS_HI = [
 const NEWSHIKEY = 'findheure:newshi:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.54.0', d: '2026-12-28', items: ['Les widgets glissent jusqu’à leur place quand ils se rangent.|Widgets slide into place when they tidy up.', 'À l’ouverture, le décor apparaît, puis l’heure, puis le reste.|On opening, the scenery appears, then the time, then everything else.', 'Réparé : à partir de 3 widgets, on peut de nouveau en déplacer un sans qu’il se décroche.|Fixed: with 3 widgets or more, dragging one no longer lets go of it.'] },
   { v: '2.53.0', d: '2026-12-28', items: ['Les menus et les fenêtres se ferment aussi en douceur.|Menus and windows now close smoothly too.', 'Tirage au sort : les prénoms défilent comme un rouleau, puis ralentissent.|Random picker: names roll like a reel, then slow down.', 'Le feu tricolore s’allume et s’éteint comme une vraie ampoule.|The traffic light turns on and off like a real bulb.'] },
   { v: '2.52.0', d: '2026-12-22', items: ['Les derniers sons faits maison sont là : la sonnerie d’école, la corde qu’on tire et la pièce qu’on lance.|The last homemade sounds are here: the school bell, the pull cord and the coin toss.'] },
   { v: '2.51.9', d: '2026-12-22', items: ['Le feu tricolore fait clic quand on change de couleur.|The traffic light clicks when you change its colour.'] },
@@ -2735,7 +2736,7 @@ class Component extends DCLogic {
     // vu = un numéro de version, ou une date (ancien format)
     const at = NEWS.findIndex(n => n.v === seen);
     const list = at >= 0 ? NEWS.slice(0, at) : seen && /^\d{4}-/.test(seen) ? NEWS.filter(n => n.d > seen) : NEWS;
-    if (list.length) this.newsT = setTimeout(() => { if (this.state.tour == null) this.setState({ news: list }); }, 900);
+    if (list.length) this.newsT = setTimeout(() => { if (this.state.tour == null) this.setState({ news: list }); }, this.intro ? 2300 : 900);
   };
   newsSeen = () => { try { localStorage.setItem(NEWSKEY, NEWS[0].v); } catch (e) {} };
   newsHi = (li) => {
@@ -2848,7 +2849,7 @@ class Component extends DCLogic {
     this.exitObs.observe(document.body, { childList: true, subtree: true });
   };
   componentDidMount() {
-    this.exitStart();
+    this.exitStart(); this.pinGlide(); this.introStart();
     // page de test : rappels de l'agenda, corde qui rentre au bout de 2 s, clic à côté du menu de la corde pour le fermer
     if (window.FH_BETA) {
       this.calI = setInterval(() => this.calTick(), 15000); setTimeout(() => this.calTick(), 1500);
@@ -2935,7 +2936,52 @@ class Component extends DCLogic {
     el.style.transition = first || this.pillFollow ? 'none' : `transform .45s ${ease}, width .45s ${ease}`;
     el.style.transform = `translateX(${x}px)`; el.style.width = w + 'px'; el.style.opacity = '1';
   };
+  // ---------- widgets qui se rangent : chaque feuille glisse de son ancienne place à la nouvelle, puis sa punaise se replante ----------
+  // (en changeant de colonne, une feuille est recréée : on saute alors son arrivée, elle est déjà là pour l'utilisateur)
+  pinGlide = () => {
+    const els = document.querySelectorAll('.fh-tile[data-tour^="pin-"]:not([data-ghost])'), st = this.state, old = this.pinAt || {};
+    if (!els.length) { this.pinAt = {}; this.pinSig = ''; return; }
+    const now = {}, parts = [], drag = st.pinDrag && st.pinDrag.id;
+    els.forEach((el) => { const id = el.getAttribute('data-tour').slice(4); let x = 0, y = 0, p = el, root = el.parentElement;
+      while (p && p !== document.body) { x += p.offsetLeft; y += p.offsetTop; p = p.offsetParent; }
+      now[id] = { x, y, el }; parts.push(id + (el.style.position === 'absolute' ? '*' : [...root.parentElement.children].indexOf(root))); });
+    const size = st.vw + 'x' + st.vh, sig = parts.join(), moved = sig !== this.pinSig && size === this.pinVp;
+    this.pinAt = now; this.pinSig = sig; this.pinVp = size;
+    clearTimeout(this.pinAtT); this.pinAtT = setTimeout(() => { if (this.pinAt === now) Object.values(now).forEach(o => { if (!o.el.isConnected) return; let x = 0, y = 0, p = o.el; while (p && p !== document.body) { x += p.offsetLeft; y += p.offsetTop; p = p.offsetParent; } o.x = x; o.y = y; }); }, 650);
+    if (!moved || document.hidden) return;
+    const still = st.s.quality === 'low' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let i = 0;
+    Object.keys(now).forEach((id) => {
+      const a = old[id], b = now[id]; if (!a || id === drag || st.pinOut === id) return;
+      const fresh = a.el !== b.el;
+      if (fresh && b.el.getAnimations) b.el.getAnimations({ subtree: true }).forEach(x => { if (/^fh-(paper|tack)/.test(x.animationName || '')) { try { x.finish(); } catch (e) {} } });
+      const dx = a.x - b.x, dy = a.y - b.y; if (still || !b.el.animate || Math.hypot(dx, dy) < 5) return;
+      const dl = Math.min(6, i++) * 40, dur = Math.min(720, 420 + Math.hypot(dx, dy) * 0.25), lean = Math.max(-3, Math.min(3, -dx / 120));
+      b.el.animate([{ translate: `${dx}px ${dy}px`, rotate: '0deg' }, { rotate: lean + 'deg', offset: 0.35 }, { translate: '0px 0px', rotate: '0deg' }], { duration: dur, delay: dl, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'backwards' });
+      const tk = b.el.querySelector('.fh-tack'); if (tk && tk.animate) tk.animate([{ opacity: 0, translate: '0 -26px' }, { opacity: 0, translate: '0 -26px', offset: 0.35 }, { opacity: 1, translate: '0 0' }], { duration: 380, delay: dl + dur - 150, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'backwards' });
+    });
+  };
+  // ---------- ouverture du site : le décor, l'heure, la date, puis les barres et les widgets ; une fois par onglet, un clic la termine ----------
+  introStart = () => {
+    try { if (sessionStorage.getItem('fh:intro')) return; sessionStorage.setItem('fh:intro', '1'); } catch (e) { return; }
+    const s = this.state.s, blk = this.blockRef.current;
+    if (!blk || !blk.animate || !document.getAnimations || s.quality === 'low' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    this.intro = Date.now(); const all = [], run = (el, kf, o) => { const a = el.animate(kf, { fill: 'backwards', easing: 'cubic-bezier(.2,.7,.2,1)', ...o }); all.push(a); return a; };
+    // le décor sort du noir : tout ce qui est avant la scène de l'heure, sauf la couleur de fond
+    const root = document.querySelector('[data-q]'), kids = [...root.children], stage = kids.findIndex(k => k.contains(blk));
+    kids.slice(1, Math.max(1, stage)).forEach((k) => run(k, [{ opacity: 0 }, { opacity: getComputedStyle(k).opacity }], { duration: 1100, easing: 'ease-out' }));
+    [...blk.children].forEach((k) => { if (getComputedStyle(k).zIndex === '-1') return; const time = k.getAttribute('data-menu') === 'time' && !k.hasAttribute('data-tools');
+      run(k, [{ opacity: 0, translate: time ? '0 22px' : '0 10px' }, { opacity: getComputedStyle(k).opacity, translate: '0 0' }], { duration: time ? 900 : 700, delay: time ? 380 : 820 }); });
+    // les barres et les feuilles ont déjà leur arrivée : on la retarde
+    document.getAnimations().forEach((a) => { const n = a.animationName || '', el = a.effect && a.effect.target; if (!el || a.startTime == null && a.pending === false) return;
+      const wait = /^fh-(bar-in|dock)/.test(n) ? 1050 : /^fh-(paper|tack)/.test(n) ? 1250 + 90 * [...document.querySelectorAll('.fh-tile')].indexOf(el.closest('.fh-tile')) : 0;
+      if (!wait) return; const go = () => { try { a.startTime = (a.startTime == null ? document.timeline.currentTime : a.startTime) + wait; all.push(a); } catch (e) {} }; if (a.pending) a.ready.then(go, () => {}); else go(); });
+    [this.cordEl, document.querySelector('[data-g="fbbtn"]')].forEach((el) => { if (el && el.animate) run(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 1300 }); });
+    const end = () => { window.removeEventListener('pointerdown', end, true); window.removeEventListener('keydown', end, true); all.forEach((a) => { try { if (a.playState !== 'finished') a.finish(); } catch (e) {} }); };
+    window.addEventListener('pointerdown', end, true); window.addEventListener('keydown', end, true); setTimeout(() => { window.removeEventListener('pointerdown', end, true); window.removeEventListener('keydown', end, true); }, 3200);
+  };
   componentDidUpdate() {
+    this.pinGlide();
     const s = this.state.s, st = this.state;
     const key = [s.mode, s.font, s.weight, s.italic, s.letterSpacing, s.fixedDigits, s.seconds, s.hour12, s.ampm, s.sep, s.digits, s.leadingZero, s.outline, s.locale, s.uiLang, s.tz, this.timeLen, st.vw, st.vh, st.fontsTick].join('|');
     if (key !== this.mKey) { this.mKey = key; this.measure(); }
@@ -3244,10 +3290,16 @@ class Component extends DCLogic {
   cardMove = (e) => { const d = this.cardDrag; if (!d) return; const st = this.state; this.setState({ showDrag: { x: Math.max(0, Math.min(st.vw - d.w, e.clientX - d.dx)), y: Math.max(0, Math.min(st.vh - d.h, e.clientY - d.dy)) } }); };
   cardUp = () => { if (!this.cardDrag) return; this.cardDrag = null; const st = this.state, p = st.showDrag; if (p) this.setS({ showPos: { x: p.x / st.vw, y: p.y / st.vh } }); this.setState({ showDrag: null }); };
   // cartes épinglées : glisser pour déplacer, double-clic pour les ranger dans le coin, − / + pour la taille
+  pinFollow = (move, up) => {
+    const off = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', done); window.removeEventListener('pointercancel', stop); }, done = (ev) => { off(); up(ev); }, stop = () => { off(); up(null); };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', done); window.addEventListener('pointercancel', stop);
+  };
   pinDown = (e, id) => {
     if (e.button !== 0 || (e.target.closest && e.target.closest('button,input,[data-rsz],[data-q="1"]'))) return;
     const r = e.currentTarget.getBoundingClientRect(); e.preventDefault();
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
+    // on suit la souris sur toute la page : en quittant sa colonne, la feuille est recréée et ne recevrait plus ses mouvements
+    this.pinFollow(this.pinMove, this.pinUp);
     this.pinD = { id, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height, sx: e.clientX, sy: e.clientY, moved: false };
   };
   pinMove = (e) => {
@@ -3275,6 +3327,7 @@ class Component extends DCLogic {
     if (e.button !== 0) return; e.preventDefault(); e.stopPropagation();
     const card = e.currentTarget.closest('.fh-card'), r = card.getBoundingClientRect();
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
+    this.pinFollow(this.pinRszMove, this.pinRszUp);
     this.pinR = { id, u, gap, x0: r.left, y0: r.top, w0: r.width, h0: r.height, sx: e.clientX, sy: e.clientY };
   };
   pinRszMove = (e) => {
@@ -7160,7 +7213,7 @@ class Component extends DCLogic {
       const f = st.fb, stop = (e) => e.stopPropagation(), font = (w, z) => `${w} ${z}px/1.35 Lexend Deca, system-ui, sans-serif`;
       const glass = { background: ui.bar || (dark ? 'rgba(28,26,31,.8)' : 'rgba(255,255,255,.8)'), border: `1px solid ${ui.border}`, boxShadow: ui.shadow, backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' };
       if (!f && st.tour == null && !st.docs && (!hidden || st.fbUnread > 0)) {
-        fbEls.push(E('button', { key: 'fbbtn', type: 'button', className: 'fh-btn', 'data-menu': 'none', 'aria-label': L.fbBtn, title: L.fbBtn, onClick: (e) => { stop(e); this.fbOpen(); }, onPointerDown: stop,
+        fbEls.push(E('button', { key: 'fbbtn', 'data-g': 'fbbtn', type: 'button', className: 'fh-btn', 'data-menu': 'none', 'aria-label': L.fbBtn, title: L.fbBtn, onClick: (e) => { stop(e); this.fbOpen(); }, onPointerDown: stop,
           style: { position: 'absolute', right: 18, bottom: 18, zIndex: 46, width: 48, height: 48, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', color: ui.fg, cursor: 'pointer', padding: 0, ...glass, animation: 'fh-bar-fadein .4s ease both' } },
           E('span', { style: { ...ICON, fontSize: 26 } }, 'contact_support'),
           st.fbUnread > 0 ? E('span', { style: { position: 'absolute', top: -4, right: -4, minWidth: 20, height: 20, padding: '0 5px', boxSizing: 'border-box', borderRadius: 99, background: '#e5484d', color: '#fff', font: '700 12px/20px Lexend Deca, system-ui, sans-serif', textAlign: 'center', boxShadow: `0 0 0 2px ${ui.solid || '#fff'}`, animation: 'fh-tabpop .6s cubic-bezier(.2,.8,.2,1) both' } }, String(Math.min(9, st.fbUnread))) : null));
