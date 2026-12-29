@@ -12,6 +12,19 @@
 <!-- React servi depuis le site lui-même : marche même si le réseau de l’établissement bloque unpkg.com -->
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
+<script>
+// style « font: … » + un réglage fin (graisse, chiffres alignés…) : quand « font » change, le navigateur efface le réglage fin et React ne le remet pas.
+// On découpe donc « font » en ses parties dès qu'un réglage fin l'accompagne.
+(function () {
+  const ce = React.createElement, memo = new Map(), FINE = ['fontWeight', 'fontStyle', 'fontVariantNumeric', 'fontFeatureSettings', 'fontVariationSettings', 'lineHeight', 'fontSize', 'fontFamily', 'fontStretch', 'fontVariant'];
+  const split = (f) => { let r = memo.get(f); if (r === undefined) { const m = /^\s*(?:(italic|normal|oblique)\s+(?=\S+\s+\S))?(?:(bold|normal|\d+(?:\.\d+)?)\s+)?([\d.]+(?:px|em|rem|vw|vh|vmin|%)|(?:calc|clamp|min|max)\(.*?\)+)(?:\/(\S+))?\s+(.+)$/.exec(f); r = m ? { fontStyle: m[1] || 'normal', fontWeight: m[2] || 'normal', fontSize: m[3], lineHeight: m[4] || 'normal', fontFamily: m[5] } : null; if (memo.size > 3000) memo.clear(); memo.set(f, r); } return r; };
+  React.createElement = function (type, props) {
+    const st = props && props.style;
+    if (st && typeof st.font === 'string' && FINE.some((k) => st[k] !== undefined)) { const p = split(st.font); if (p) { const n = { ...p }; for (const k in st) if (k !== 'font' && (st[k] !== undefined || !(k in p))) n[k] = st[k]; arguments[1] = { ...props, style: n }; } }
+    return ce.apply(this, arguments);
+  };
+})();
+</script>
 <!-- décors animés des thèmes -->
 <script>
 // Page de test : findheure/?debug. Les nouveautés en essai ne s'activent qu'ici (window.FH_BETA), le site normal ne change pas.
@@ -142,9 +155,6 @@ html[data-docs] .fh-still{visibility:hidden}
 @keyframes fh-mi-in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 @keyframes fh-note-out{to{opacity:0;transform:translateY(14px) rotate(var(--r))}}
 @keyframes fh-pic-out{to{opacity:0;transform:translateY(14px)}}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-old(fh-menu0),::view-transition-old(fh-menu1),::view-transition-old(fh-menu2),::view-transition-old(fh-menu3){display:none}
-::view-transition-group(fh-menu0),::view-transition-group(fh-menu1),::view-transition-group(fh-menu2),::view-transition-group(fh-menu3),::view-transition-new(fh-menu0),::view-transition-new(fh-menu1),::view-transition-new(fh-menu2),::view-transition-new(fh-menu3){animation:none}
 @media (prefers-reduced-motion:reduce){.fh-row{animation:none!important}}
 .fh-mi:hover{background:var(--mh)!important}
  /* boîte à jeux */
@@ -801,8 +811,10 @@ const NEWS_HI = [
     end: "Bald sind Ferien!" },
 ];
 const NEWSHIKEY = 'findheure:newshi:v1';
+const PHOTOKEY = 'findheure:photo-hasard:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.56.0', d: '2026-12-29', items: ['Ta prochaine visite commence sur une vraie photo, tirée au hasard. « Annuler » remet ton décor.|Your next visit starts on a real photo, picked at random. “Undo” brings your scenery back.', 'Réparé : changer de thème pouvait faire planter l’onglet.|Fixed: changing the theme could crash the tab.', 'Réparé : le compte à rebours vers les vacances restait parfois vide.|Fixed: the countdown to the holidays was sometimes empty.', 'Les outils de classe tiennent sur un téléphone, et sont traduits en espagnol et en allemand.|Classroom tools fit on a phone, and are translated into Spanish and German.'] },
   { v: '2.55.0', d: '2026-12-28', items: ['Les titres des menus sont écrits à la main, fini les petites majuscules.|Menu headings are handwritten, no more tiny capitals.', 'La boule de la corde ne passe plus devant le texte, et « Compte à rebours » n’est plus coupé.|The cord’s knob no longer covers the text, and “Countdown” is no longer cut off.'] },
   { v: '2.54.0', d: '2026-12-28', items: ['Les widgets glissent jusqu’à leur place quand ils se rangent.|Widgets slide into place when they tidy up.', 'À l’ouverture, le décor apparaît, puis l’heure, puis le reste.|On opening, the scenery appears, then the time, then everything else.', 'Réparé : à partir de 3 widgets, on peut de nouveau en déplacer un sans qu’il se décroche.|Fixed: with 3 widgets or more, dragging one no longer lets go of it.'] },
   { v: '2.53.0', d: '2026-12-28', items: ['Les menus et les fenêtres se ferment aussi en douceur.|Menus and windows now close smoothly too.', 'Tirage au sort : les prénoms défilent comme un rouleau, puis ralentissent.|Random picker: names roll like a reel, then slow down.', 'Le feu tricolore s’allume et s’éteint comme une vraie ampoule.|The traffic light turns on and off like a real bulb.'] },
@@ -1113,7 +1125,8 @@ const measure100 = (txt, fam, wt, it) => {
 };
 const MIND_HEX = MIND_C.map(c => '#' + c.split(',').map(v => (+v).toString(16).padStart(2, '0')).join(''));
 const SKEY = 'findheure:settings:v2', STKEY = 'findheure:styles:v1', NKEY = 'findheure:notes:v1', TKEY = 'findheure:tools:v1', TOURKEY = 'findheure:tour:v1', PKEY = 'findheure:pics:v1';
-const four = (v) => { const a = String(v).split('|'); return [0, 1, 2, 3].map(i => a[i] ?? a[0]); };
+// une langue qui manque prend l'anglais plutôt que le français
+const four = (v) => { const a = String(v).split('|'); return [0, 1, 2, 3].map(i => a[i] ?? a[1] ?? a[0]); };
 
 const T_RAW = {
   tPresets: "Thèmes|Themes|Temas|Themen", tFont: "Police|Font|Fuente|Schrift", tColors: "Couleurs|Colors|Colores|Farben", tBg: "Fond|Background|Fondo|Hintergrund",
@@ -1345,14 +1358,14 @@ const T_RAW = {
   tour5t: "Besoin d’aide ?|Need help?|¿Necesitas ayuda?|Hilfe gebraucht?",
   tour5: "Clique ici pour le guide complet. Bonne classe !|This button starts the full guide, where you try everything yourself. Have a great class!|Este botón inicia la guía completa, donde lo pruebas todo tú. ¡Buena clase!|Dieser Knopf startet die ganze Anleitung, in der du alles selbst ausprobierst. Viel Spaß im Unterricht!",
   // page de test (?debug)
-  bTools: "Outils de classe|Classroom tools", bRand: "Tirage au sort|Random picker", bLight: "Feu tricolore|Traffic light", bWork: "Consignes|Work symbols", bCd: "Compte à rebours|Countdown", bCal: "Calendrier|Calendar",
-  bPullH: "Dérouler|Unroll", bPullClick: "Clic|Click", bPullHold: "Tirer|Pull", bPullHint: "garde appuyé ou tire vers le bas|hold or pull down", bOpenBig: "Ouvrir en grand|Open large", bPin: "Mettre sur l’horloge|Put on the clock", bEdit: "Modifier|Edit",
-  bDraw: "Tirer au sort|Draw a name", bGroups: "Faire des groupes|Make groups", bGroupOf: "Groupes de|Groups of", bGroup: "Groupe|Group", bNames: "Les prénoms (un par ligne)|Names (one per line)", bNoNames: "Ajoute les prénoms de ta classe|Add your class names", bAddNames: "Ajouter les prénoms|Add names",
-  bLeft: "{n} pas encore tirés|{n} not picked yet", bAgain: "Tout le monde est passé : on recommence|Everyone has been picked: starting over", bNoRepeat: "Chacun passe une fois avant de recommencer|Everyone once before repeating", bListName: "Liste|List", bList: "Liste|List", bNewList: "Nouvelle liste|New list", bDelList: "Supprimer cette liste|Delete this list",
-  bL_red: "Silence|Silence", bL_orange: "On chuchote|Whisper", bL_green: "On peut parler|You can talk",
-  bW_silence: "Silence|Silence", bW_whisper: "Chuchoter|Whisper", bW_hand: "Lever la main|Raise your hand", bW_listen: "Écouter|Listen", bW_alone: "Seul|On your own", bW_pair: "À deux|In pairs", bW_group: "En groupe|In groups", bW_write: "Écrire|Write", bW_read: "Lire|Read", bW_tidy: "Ranger|Tidy up", bWorkHint: "Choisis jusqu’à 4 consignes|Pick up to 4 symbols",
-  bCdNone: "Choisis une date|Pick a date", bCdBefore: "avant|until", bCdDays: "jours|days", bCdToday: "C’est le jour !|It’s today!", bCdQuick: "Raccourcis|Shortcuts", bCdNext: "Prochaines vacances|Next holidays", bCdXmas: "Noël|Christmas", bCdXmasN: "Noël|Christmas", bCdNY: "Nouvel An|New Year", bCdNYN: "le Nouvel An|New Year", bCdSummer: "Grandes vacances|Summer holidays", bCdSummerN: "les grandes vacances|the summer holidays", bCdMine: "Ma date|My date", bCdUnder: "Compte à rebours sous la date|Countdown under the date", bCdNamePh: "Ex. : la sortie au musée|E.g. the museum trip", bZone: "Zone|Zone",
-  bCalAdd: "Ajouter|Add", bCalNew: "Nouvel événement|New event", bCalTitle: "Titre (ex. : contrôle de maths)|Title (e.g. maths test)", bCalRem: "Rappel|Reminder", bCalNone: "Pas de rappel|No reminder", bCalAt: "À l’heure|At the time", bCalBefore: "{n} min avant|{n} min before", bCal1h: "1 h avant|1 h before", bCalEve: "La veille|The day before", bCalToday: "Aujourd’hui|Today", bCalNoEv: "Rien de prévu|Nothing planned", bCalSoon: "Bientôt : Google Agenda|Coming soon: Google Calendar", bCalHoliday: "Vacances|Holidays", bCalAllDay: "Toute la journée|All day", bCalDel: "Supprimer|Delete",
+  bTools: "Outils de classe|Classroom tools|Herramientas de clase|Werkzeuge für die Klasse", bRand: "Tirage au sort|Random picker|Sorteo|Auslosung", bLight: "Feu tricolore|Traffic light|Semáforo|Ampel", bWork: "Consignes|Work symbols|Consignas|Arbeitssymbole", bCd: "Compte à rebours|Countdown|Cuenta atrás|Countdown", bCal: "Calendrier|Calendar|Calendario|Kalender",
+  bPullH: "Dérouler|Unroll|Desplegar|Ausrollen", bPullClick: "Clic|Click|Clic|Klick", bPullHold: "Tirer|Pull|Tirar|Ziehen", bPullHint: "garde appuyé ou tire vers le bas|hold or pull down|mantén pulsado o tira hacia abajo|halten oder nach unten ziehen", bOpenBig: "Ouvrir en grand|Open large|Abrir en grande|Groß öffnen", bPin: "Mettre sur l’horloge|Put on the clock|Poner en el reloj|Auf die Uhr legen", bEdit: "Modifier|Edit|Editar|Bearbeiten",
+  bDraw: "Tirer au sort|Draw a name|Sortear|Namen ziehen", bGroups: "Faire des groupes|Make groups|Hacer grupos|Gruppen bilden", bGroupOf: "Groupes de|Groups of|Grupos de|Gruppen zu", bGroup: "Groupe|Group|Grupo|Gruppe", bNames: "Les prénoms (un par ligne)|Names (one per line)|Los nombres (uno por línea)|Die Namen (einer pro Zeile)", bNoNames: "Ajoute les prénoms de ta classe|Add your class names|Añade los nombres de tu clase|Füge die Namen deiner Klasse hinzu", bAddNames: "Ajouter les prénoms|Add names|Añadir nombres|Namen hinzufügen",
+  bLeft: "{n} pas encore tirés|{n} not picked yet|{n} por salir|{n} noch nicht gezogen", bAgain: "Tout le monde est passé : on recommence|Everyone has been picked: starting over|Ya han salido todos: volvemos a empezar|Alle waren dran: Es geht von vorn los", bNoRepeat: "Chacun passe une fois avant de recommencer|Everyone once before repeating|Todos salen una vez antes de repetir|Jeder kommt einmal dran, bevor es von vorn losgeht", bListName: "Liste|List|Lista|Liste", bList: "Liste|List|Lista|Liste", bNewList: "Nouvelle liste|New list|Nueva lista|Neue Liste", bDelList: "Supprimer cette liste|Delete this list|Eliminar esta lista|Diese Liste löschen",
+  bL_red: "Silence|Silence|Silencio|Ruhe", bL_orange: "On chuchote|Whisper|En voz baja|Flüstern", bL_green: "On peut parler|You can talk|Se puede hablar|Reden erlaubt",
+  bW_silence: "Silence|Silence|Silencio|Ruhe", bW_whisper: "Chuchoter|Whisper|Voz baja|Flüstern", bW_hand: "Lever la main|Raise your hand|Levantar la mano|Melden", bW_listen: "Écouter|Listen|Escuchar|Zuhören", bW_alone: "Seul|On your own|Solo|Allein", bW_pair: "À deux|In pairs|En parejas|Zu zweit", bW_group: "En groupe|In groups|En grupo|In der Gruppe", bW_write: "Écrire|Write|Escribir|Schreiben", bW_read: "Lire|Read|Leer|Lesen", bW_tidy: "Ranger|Tidy up|Recoger|Aufräumen", bWorkHint: "Choisis jusqu’à 4 consignes|Pick up to 4 symbols|Elige hasta 4 consignas|Wähle bis zu 4 Symbole",
+  bCdNone: "Choisis une date|Pick a date|Elige una fecha|Wähle ein Datum", bCdBefore: "avant|until|para|bis", bCdDays: "jours|days|días|Tage", bCdToday: "C’est le jour !|It’s today!|¡Es hoy!|Heute ist es so weit!", bCdQuick: "Raccourcis|Shortcuts|Atajos|Schnellwahl", bCdNext: "Prochaines vacances|Next holidays|Próximas vacaciones|Nächste Ferien", bCdXmas: "Noël|Christmas|Navidad|Weihnachten", bCdXmasN: "Noël|Christmas|Navidad|Weihnachten", bCdNY: "Nouvel An|New Year|Año Nuevo|Neujahr", bCdNYN: "le Nouvel An|New Year|Año Nuevo|Neujahr", bCdSummer: "Grandes vacances|Summer holidays|Vacaciones de verano|Sommerferien", bCdSummerN: "les grandes vacances|the summer holidays|las vacaciones de verano|zu den Sommerferien", bCdMine: "Ma date|My date|Mi fecha|Mein Datum", bCdUnder: "Compte à rebours sous la date|Countdown under the date|Cuenta atrás bajo la fecha|Countdown unter dem Datum", bCdNamePh: "Ex. : la sortie au musée|E.g. the museum trip|Ej.: la excursión al museo|Z. B. der Museumsausflug", bZone: "Zone|Zone|Zona|Zone",
+  bCalAdd: "Ajouter|Add|Añadir|Hinzufügen", bCalNew: "Nouvel événement|New event|Nuevo evento|Neuer Termin", bCalTitle: "Titre (ex. : contrôle de maths)|Title (e.g. maths test)|Título (ej.: examen de mates)|Titel (z. B. Mathetest)", bCalRem: "Rappel|Reminder|Recordatorio|Erinnerung", bCalNone: "Pas de rappel|No reminder|Sin recordatorio|Keine Erinnerung", bCalAt: "À l’heure|At the time|A la hora|Zur Uhrzeit", bCalBefore: "{n} min avant|{n} min before|{n} min antes|{n} Min. vorher", bCal1h: "1 h avant|1 h before|1 h antes|1 Std. vorher", bCalEve: "La veille|The day before|La víspera|Am Vortag", bCalToday: "Aujourd’hui|Today|Hoy|Heute", bCalNoEv: "Rien de prévu|Nothing planned|Nada previsto|Nichts geplant", bCalHoliday: "Vacances|Holidays|Vacaciones|Ferien", bCalAllDay: "Toute la journée|All day|Todo el día|Ganztägig", bCalDel: "Supprimer|Delete|Eliminar|Löschen",
   bF_ny: "Jour de l’an|New Year’s Day", bF_easter: "Lundi de Pâques|Easter Monday", bF_may1: "Fête du Travail|Labour Day", bF_may8: "8 Mai 1945|Victory Day", bF_asc: "Ascension|Ascension", bF_pent: "Lundi de Pentecôte|Whit Monday", bF_jul14: "Fête nationale|Bastille Day", bF_aug15: "Assomption|Assumption", bF_nov1: "Toussaint|All Saints’ Day", bF_nov11: "Armistice|Armistice Day", bF_xmas: "Noël|Christmas",
 };
 const T = {}; for (const k in T_RAW) T[k] = four(T_RAW[k]);
@@ -2683,6 +2696,11 @@ class Component extends DCLogic {
   state = (() => {
     // premier passage : le thème suit la date (Halloween seulement à Halloween, Noël en décembre…)
     const s = { ...DEFAULTS, ...(loadJSON(SKEY, null) || { autoTheme: true }) };
+    // à la prochaine visite, chacun arrive une fois sur une vraie photo tirée au hasard (« Annuler » remet son décor)
+    if (!loadJSON(PHOTOKEY, false)) {
+      const L0 = PRESETS.filter(p => /^ph_/.test(p.id) && p.s.scene !== s.scene), pr = L0[Math.floor(Math.random() * L0.length)];
+      if (pr) { const patch = { ...VDEF, ...pr.s, autoTheme: false }, back = {}; Object.keys(patch).forEach(k => { back[k] = s[k]; }); Object.assign(s, patch); this.photoHi = { back, n: pr.n }; }
+    }
     if (s.bgType === 'scene' && String(s.accent).toLowerCase() === HALLOWEEN.accent && s.scene !== 'spooky') Object.assign(s, sceneAccent(s.scene));
     // réglages abîmés (ou d'une vieille version) : une valeur du mauvais type reprend sa valeur par défaut au lieu de faire planter la page
     for (const k in DEFAULTS) {
@@ -2730,6 +2748,13 @@ class Component extends DCLogic {
   cells = new Map();
   zTop = 10;
 
+  // annonce la photo tirée au hasard, après l'ouverture et la fenêtre « Quoi de neuf ? » ; pas pendant la visite guidée
+  photoSay = () => {
+    const h = this.photoHi; this.photoHi = null; try { localStorage.setItem(PHOTOKEY, 'true'); } catch (e) {}
+    this.setS({}); this.themeHist.push(h.back);
+    const say = () => { if (this.state.tour != null || this.state.tab) return; if (this.state.news || document.hidden) { this.photoT = setTimeout(say, 900); return; } this.toast(this.L().themeSet.replace('{n}', h.n[this._li || 0]), this.undoTheme); };
+    this.photoT = setTimeout(say, 2900);
+  };
   newsInit = (known) => {
     let seen = null; try { seen = localStorage.getItem(NEWSKEY); } catch (e) {}
     if (seen === NEWS[0].v) return;
@@ -2881,16 +2906,7 @@ class Component extends DCLogic {
     on(window, 'pointermove', this.depthMove, { passive: true });
     on(window, 'pointerdown', (e) => {
       this.lastPt = { x: e.clientX, y: e.clientY, t: performance.now() };
-      // pendant le cercle du changement de thème, le navigateur envoie les clics à la page entière : on finit l'animation tout de suite…
-      if (this.vt) { this.vtClick = true; try { this.vt.skipTransition(); } catch (er) {} }
     }, { passive: true, capture: true });
-    // … et on renvoie le clic à ce qui se trouve vraiment sous le doigt
-    on(document, 'click', (e) => {
-      if (!this.vtClick) return; this.vtClick = false;
-      if (e.target !== document.documentElement) return;
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      if (el && el !== document.documentElement) { e.stopImmediatePropagation(); el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: e.clientX, clientY: e.clientY, button: 0 })); }
-    }, true);
     on(document, 'fullscreenchange', () => this.setState({ fs: !!document.fullscreenElement }));
     on(window, 'dragenter', this.onDragEnter); on(window, 'dragover', this.onDragOver); on(window, 'dragleave', this.onDragLeave); on(window, 'drop', this.onDrop);
     if (document.fonts) { on(document.fonts, 'loadingdone', this.bumpFonts); document.fonts.ready.then(() => this.bumpFonts()); }
@@ -2906,6 +2922,7 @@ class Component extends DCLogic {
     const known = !!loadJSON(TOURKEY, false) || localStorage.getItem(SKEY) != null;
     if (!loadJSON(TOURKEY, false)) this.tourT = setTimeout(this.startTour, 1200);
     this.newsInit(known);
+    if (this.photoHi) this.photoSay();
     if (this.state.notes.length) this.ensureFont('Caveat');
     this.zTop = [...this.state.notes, ...this.state.pics].reduce((m, n) => Math.max(m, n.z || 0), 10);
     DB.all().then(list => {
@@ -2914,7 +2931,7 @@ class Component extends DCLogic {
     }).catch(() => this.setState({ mediaReady: true }));
     this.measure();
   }
-  componentWillUnmount() { if (this.exitObs) this.exitObs.disconnect(); document.removeEventListener('scroll', this.exitScroll, true); window.removeEventListener('pointerdown', this.onInput, true); window.removeEventListener('keydown', this.onInput, true); clearTimeout(this.fbT); clearInterval(this.fbI); document.removeEventListener('visibilitychange', this.fbWake); window.removeEventListener('focus', this.fbWake); this.closePip(); cancelAnimationFrame(this.depthRaf); [this.tmr, this.idleT, this.toastT, this.prevT, this.noteT, this.tourT, this.ringT, this.testT, this.fontT, this.warmT].forEach(clearTimeout); clearInterval(this.fastT); this.cancelPlan(); this.gridStop(); this.sndStop(true); this.offs.forEach(f => f()); this.state.media.forEach(m => URL.revokeObjectURL(m.url)); }
+  componentWillUnmount() { if (this.veil) this.veil.remove(); clearTimeout(this.photoT); if (this.exitObs) this.exitObs.disconnect(); document.removeEventListener('scroll', this.exitScroll, true); window.removeEventListener('pointerdown', this.onInput, true); window.removeEventListener('keydown', this.onInput, true); clearTimeout(this.fbT); clearInterval(this.fbI); document.removeEventListener('visibilitychange', this.fbWake); window.removeEventListener('focus', this.fbWake); this.closePip(); cancelAnimationFrame(this.depthRaf); [this.tmr, this.idleT, this.toastT, this.prevT, this.noteT, this.tourT, this.ringT, this.testT, this.fontT, this.warmT].forEach(clearTimeout); clearInterval(this.fastT); this.cancelPlan(); this.gridStop(); this.sndStop(true); this.offs.forEach(f => f()); this.state.media.forEach(m => URL.revokeObjectURL(m.url)); }
   // pastille de l'onglet actif de la barre du haut : elle glisse d'un mode à l'autre (et s'étire à la bonne largeur)
   modePillRef = (el) => {
     this.pillEl = el;
@@ -2926,6 +2943,9 @@ class Component extends DCLogic {
   };
   placeModePill = () => {
     const el = this.pillEl; if (!el || !el.isConnected) return;
+    { const b = this.barEl, st = this.state, lg = st.s.uiLang; if (this.barLg !== lg) { this.barLg = lg; if (st.barTight) { this.setState({ barTight: 0 }); return; } }
+      // les noms ne tiennent pas (1024 px, mots allemands) : on garde les icônes ; mesuré une fois les polices là et la barre posée
+      const key = st.vw + lg + st.s.mode; if (b && st.vw > 820 && !(st.barTight >= st.vw) && this.barKey !== key) { this.barKey = key; clearTimeout(this.barT); this.barT = setTimeout(() => { const go = () => { const e = this.barEl, w = this.state.vw; if (e && e.isConnected && !this.state.idle && !(this.state.barTight >= w) && e.scrollWidth > e.clientWidth + 2) this.setState({ barTight: w }); }; if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go(); }, 700); } }
     const cp = !!(this.state.idle && this.state.s.autoHide && this.state.s.barHide === 'icons');
     if (cp !== this.pillCp) { const was = this.pillCp; this.pillCp = cp; if (was != null) { this.pillFollow = performance.now() + 700; cancelAnimationFrame(this.pillRaf); const loop = () => { this.placeModePill(); if (performance.now() < this.pillFollow) this.pillRaf = requestAnimationFrame(loop); else this.pillFollow = 0; }; this.pillRaf = requestAnimationFrame(loop); } }
     const b = el.parentElement.querySelector(`[data-tour="mode-${this.state.s.mode}"]`);
@@ -3049,36 +3069,36 @@ class Component extends DCLogic {
     const back = this.themeHist.pop(); if (!back) return;
     this.themeSwap(back, () => this.toast(this.L().themeBack, this.themeHist.length ? this.undoTheme : null));
   };
-  // le nouveau thème s'ouvre en cercle depuis l'endroit cliqué (fondu au clavier) ; sans la fonction du navigateur : changement direct
+  // changement de thème : l'image du nouveau décor s'ouvre en cercle depuis l'endroit cliqué (fondu au clavier) ; une fois l'écran couvert,
+  // le thème change dessous et l'image s'efface. Un simple élément animé : la transition native de Chrome faisait planter l'onglet.
   vtPatch = null;
   themeSwap = (patch, after) => {
-    // pendant le cercle, l'heure prend tout de suite les couleurs du nouveau thème (pas de couleur intermédiaire)
     // un changement encore en attente passe tout de suite : les thèmes s'appliquent toujours dans l'ordre (ex. S puis Ctrl+Z très vite)
     if (this.swapPending) this.swapPending();
+    if (this.veil) { this.veil.remove(); this.veil = null; }
     let done = false;
     const doc = document, thp = this.thpPick; this.thpPick = false;
-    const apply = () => { if (done) return; done = true; if (this.swapPending === apply) this.swapPending = null; this.vtPatch = null; this.vtNow = true; if (thp) this.setState({ thPage: false }); this.setS(patch); if (after) after(); };
-    this.swapPending = apply;
-    if (!doc.startViewTransition || !window.ReactDOM || !ReactDOM.flushSync || doc.hidden || this.state.tour != null || this.state.s.quality === 'low') { apply(); this.vtNow = false; return; }
-    this.vtPatch = { ...this.vtPatch, ...patch };
-    const go = () => {
-      const pt = this.lastPt && performance.now() - this.lastPt.t < 1500 ? this.lastPt : null, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let vt;
-      try { vt = doc.startViewTransition(() => ReactDOM.flushSync(apply)); } catch (e) { apply(); this.vtNow = false; return; }
-      this.vt = vt;
-      if (vt.updateCallbackDone) vt.updateCallbackDone.catch(() => {});
-      vt.finished.catch(() => {}).then(() => { this.vtNow = false; if (this.vt === vt) this.vt = null; });
-      vt.ready.then(() => {
-        const vw = window.innerWidth, vh = window.innerHeight, opt = { duration: reduce ? 220 : pt ? 1020 : 780, easing: 'cubic-bezier(.3,.7,.15,1)', pseudoElement: '::view-transition-new(root)' };
-        if (pt && !reduce) { const R = Math.hypot(Math.max(pt.x, vw - pt.x), Math.max(pt.y, vh - pt.y)); doc.documentElement.animate({ clipPath: [`circle(0px at ${pt.x}px ${pt.y}px)`, `circle(${R.toFixed(0)}px at ${pt.x}px ${pt.y}px)`] }, opt); }
-        else doc.documentElement.animate({ opacity: [0, 1] }, opt);
-      }).catch(() => {});
-    };
-    // la police du nouveau thème d'abord (400 ms au plus), pour qu'elle ne change pas juste après
-    const f = patch.font;
-    const spec = f && `${patch.weight || 400} 40px "${f}"`;
-    if (!f || !doc.fonts || !doc.fonts.load || doc.fonts.check(spec)) { go(); return; }
-    this.ensureFont(f); Promise.race([doc.fonts.load(spec), new Promise(r => setTimeout(r, 300))]).then(go, go);
+    const apply = () => { if (done) return; done = true; if (this.swapPending === apply) this.swapPending = null; this.vtPatch = null; this.vtNow = true; if (thp) this.setState({ thPage: false }); this.setS(patch); if (after) after(); setTimeout(() => { this.vtNow = false; }, 60); };
+    const next = { ...this.state.s, ...patch }, sameBg = ['bgType', 'scene', 'bg1', 'bg2', 'bg3', 'bgColor', 'bgImage'].every((k) => next[k] === this.state.s[k]);
+    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || sameBg && !thp || !doc.body.animate || doc.hidden || this.state.tour != null || this.state.s.quality === 'low') { apply(); return; }
+    this.swapPending = apply; this.vtPatch = { ...this.vtPatch, ...patch };
+    // la photo en grand se charge pendant que l'écran se couvre
+    let pic = null; try { const c = next.bgType === 'scene' && window.FHScenes._.SC[next.scene].photo; if (c && (c.still || c.file)) { pic = new Image(); pic.src = './photos/' + (c.still || c.file); } } catch (e) {}
+    const f = patch.font; if (f) this.ensureFont(f);
+    const v = this.veil = doc.createElement('div'); v.setAttribute('aria-hidden', 'true'); v.style.cssText = 'position:fixed;inset:0;z-index:95;pointer-events:none;will-change:clip-path,opacity'; v.style.background = this.docsBackdrop(next);
+    doc.body.appendChild(v);
+    const pt = this.lastPt && performance.now() - this.lastPt.t < 1500 ? this.lastPt : null, vw = window.innerWidth, vh = window.innerHeight;
+    const R = pt ? Math.hypot(Math.max(pt.x, vw - pt.x), Math.max(pt.y, vh - pt.y)) + 10 : 0;
+    v.animate(pt ? { clipPath: [`circle(0px at ${pt.x}px ${pt.y}px)`, `circle(${R.toFixed(0)}px at ${pt.x}px ${pt.y}px)`] } : { opacity: [0, 1] }, { duration: pt ? 560 : 260, easing: pt ? 'cubic-bezier(.4,.1,.3,1)' : 'ease-out', fill: 'both' });
+    setTimeout(() => {
+      apply(); if (this.veil !== v) return;
+      const t0 = performance.now(), out = () => { if (this.veil !== v) return;
+        if (pic && !pic.complete && performance.now() - t0 < 800) { setTimeout(out, 60); return; }
+        v.animate({ opacity: [1, 0] }, { duration: 420, easing: 'ease-in-out', fill: 'both' }).onfinish = () => { v.remove(); if (this.veil === v) this.veil = null; };
+        setTimeout(() => { v.remove(); if (this.veil === v) this.veil = null; }, 900); };
+      setTimeout(out, 90);
+    }, pt ? 570 : 270);
   };
   themeHist = [];
   pickPreset = (ps, name) => { const L = this.L(), was = this.state.s.autoTheme; this.themeDo({ ...ps, autoTheme: false }, L.themeSet.replace('{n}', name || '') + (was ? ' · ' + L.autoOff : '')); };
@@ -3381,21 +3401,24 @@ class Component extends DCLogic {
   };
   // vacances scolaires (calendrier officiel de l'Éducation nationale), gardées une semaine dans le navigateur
   holidaysGet = () => {
-    const c = loadJSON('findheure:vacances:v1', null);
-    if (c && Date.now() - c.t < 7 * 864e5) { if (!this.hol) this.hol = c.list; return this.hol; }
-    if (!this.holBusy) {
+    const c = loadJSON('findheure:vacances:v2', null);
+    if (c && Array.isArray(c.list) && c.list.length && Date.now() - c.t < 7 * 864e5) { if (!this.hol) this.hol = c.list; return this.hol; }
+    if (!this.holBusy && Date.now() - (this.holFail || 0) > 6e5) {
       this.holBusy = true;
       const y = new Date().getFullYear(), m = new Date().getMonth(), y0 = m >= 7 ? y : y - 1, yrs = [`${y0}-${y0 + 1}`, `${y0 + 1}-${y0 + 2}`];
-      const url = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/records?limit=100&select=description,start_date,end_date,zones&where=' + encodeURIComponent(`annee_scolaire in (${yrs.map(x => '"' + x + '"').join(',')}) and zones in ("Zone A","Zone B","Zone C")`);
+      const url = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/records?limit=100&select=description,start_date,end_date,zones&group_by=description,start_date,end_date,zones&where=' + encodeURIComponent(`annee_scolaire in (${yrs.map(x => '"' + x + '"').join(',')}) and zones in ("Zone A","Zone B","Zone C")`);
       fetch(url).then(r => r.json()).then(j => {
         const seen = {}, list = [];
         (j.results || []).forEach(r => { const z = (r.zones || '').slice(-1), k = r.description + z + r.start_date; if (seen[k] || !/^Vacances/.test(r.description)) return; seen[k] = 1; list.push({ n: r.description, z, a: r.start_date, b: r.end_date }); });
-        list.sort((p, q) => p.a < q.a ? -1 : 1);
-        this.hol = list; try { localStorage.setItem('findheure:vacances:v1', JSON.stringify({ t: Date.now(), list })); } catch (e) {}
+        if (!list.length) throw new Error('calendrier vide');
+        // une période absente de la réponse est complétée par le calendrier de secours
+        HOL_FALLBACK.forEach(h => { if (!list.some(x => x.z === h.z && Math.abs(this.holDay(x.a) - this.holDay(h.a)) < 5 * 864e5)) list.push(h); });
+        list.sort((p, q) => this.holDay(p.a) - this.holDay(q.a));
+        this.hol = list; try { localStorage.setItem('findheure:vacances:v2', JSON.stringify({ t: Date.now(), list })); } catch (e) {}
         this.holBusy = false; this.setState(st => ({ randV: (st.randV || 0) + 1 }));
-      }).catch(() => { this.holBusy = false; });
+      }).catch(() => { this.holBusy = false; this.holFail = Date.now(); });
     }
-    return this.hol || (c && c.list) || HOL_FALLBACK;
+    return this.hol || (c && c.list && c.list.length ? c.list : HOL_FALLBACK);
   };
   // les dates de l'API sont la veille à 23 h ou 22 h (heure de Paris = minuit) : on prend le jour local
   holDay = (iso) => { const d = new Date(iso); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (d.getHours() >= 12 ? 1 : 0)); };
@@ -3590,10 +3613,10 @@ class Component extends DCLogic {
     if (document.readyState === 'complete') setTimeout(start, 400); else window.addEventListener('load', () => setTimeout(start, 400), { once: true });
   };
   // fond fixe de la page vierge : image du décor actuel (salon 3D photographié, dessin complet du thème, photo, ou couleurs)
-  docsBackdrop = () => {
-    const s = this.state.s, FHS = window.FHScenes, o = { ...s };
+  docsBackdrop = (of) => {
+    const s = of || this.state.s, FHS = window.FHScenes, o = { ...s };
     try {
-      if (s.bgType === 'scene' && s.scene === 'fireplace' && this.fire3d && this.fire3d.snapshot) { const u = this.fire3d.snapshot(); if (u) return `center bottom / cover no-repeat url("${u}"), ${s.bg2}`; }
+      if (!of && s.bgType === 'scene' && s.scene === 'fireplace' && this.fire3d && this.fire3d.snapshot) { const u = this.fire3d.snapshot(); if (u) return `center bottom / cover no-repeat url("${u}"), ${s.bg2}`; }
       if (s.bgType === 'scene' && FHS && FHS.has(s.scene)) return `${FHS.preview(s.scene, o)} center bottom / cover no-repeat, ${FHS.base(s.scene, o)}`;
       if (s.bgType === 'spooky') return `${spookyThumb()} center bottom / cover no-repeat, linear-gradient(180deg, ${s.bg2}, ${s.bg1})`;
       if (s.bgType === 'image') { const m = this.state.media.find(x => x.id === s.bgImage) || this.state.media[0]; if (m && m.type === 'image') return `center / cover no-repeat url("${m.url}"), #111`; }
@@ -6540,8 +6563,8 @@ class Component extends DCLogic {
         return E('div', { key: id, 'data-tour': 'pin-' + id, 'data-menu': 'pin:' + id, 'data-size': z, className: 'fh-card fh-tile', title: L.pinMoveHint, onPointerDown: (e) => this.pinDown(e, id), onPointerMove: this.pinMove, onPointerUp: this.pinUp, onPointerCancel: () => this.pinUp(null), onDoubleClick: (e) => { if (!(e.target.closest && e.target.closest('button,input,[data-rsz]'))) this.pinReset(id); },
           style: { position: free ? 'absolute' : 'relative', left: free ? Math.max(0, Math.min(st.vw - 80, free.x)) : undefined, top: free ? Math.max(0, Math.min(st.vh - 40, free.y)) : undefined, zIndex: drag || rs ? 3 : 1, width: W, height: H, flexShrink: 0, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: Math.round(6 * k), padding: pad, borderRadius: Math.round(30 * k), background: ui.panel, border: `1px solid ${alarm ? '#ef4444' : glow === 'ok' ? '#22c55e' : ui.border}`, backdropFilter: 'blur(22px) saturate(1.5)', WebkitBackdropFilter: 'blur(22px) saturate(1.5)', boxShadow: alarm ? '0 0 0 3px rgba(239,68,68,.35), 0 18px 50px rgba(0,0,0,.35)' : glow === 'ok' ? '0 0 0 3px rgba(34,197,94,.3), ' + ui.shadow : drag ? '0 26px 60px rgba(0,0,0,.42)' : '0 6px 16px rgba(0,0,0,.32), 0 1px 3px rgba(0,0,0,.22)', color: ink, pointerEvents: 'auto', cursor: drag ? 'grabbing' : 'grab', touchAction: 'none', userSelect: 'none', overflow: 'visible', transition: rs ? 'none' : 'width .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s', '--tilt': tilt + 'deg', transform: drag ? 'translateY(-6px) rotate(-2.5deg) scale(1.03)' : undefined, animation: st.pinOut === id ? 'fh-paper-out .45s cubic-bezier(.5,0,.75,.3) .1s forwards' : drag ? 'none' : alarm ? 'fh-ring .8s ease-in-out infinite' : o.shake ? 'fh-shake .45s ease' : settle ? 'fh-paper-settle .55s cubic-bezier(.25,.7,.3,1) both, fh-paper-press .9s ease-out both' : 'fh-paper-in 1s cubic-bezier(.25,.6,.3,1) both, fh-paper-press 1.4s ease-out both' } },
           // la punaise : tombe après la feuille, saute quand on l'attrape, revient quand on la repose
-          E('span', { key: 'tack' + settle + (drag ? 'd' : ''), className: 'fh-tack' + (drag || st.pinOut === id ? ' off' : ''), 'aria-hidden': true, style: { color: accUi, animation: drag || st.pinOut === id ? 'fh-tack-off .3s cubic-bezier(.3,0,.6,1) forwards' : settle ? 'fh-tack-in .38s cubic-bezier(.3,.6,.4,1) .3s both' : 'fh-tack-in .42s cubic-bezier(.3,.6,.4,1) .85s both' } }, E('span', { className: 'sh' }), E('span', { dangerouslySetInnerHTML: { __html: TACK_SVG } })),
-          row([E('span', { key: 'i', style: { ...ICON, fontSize: Math.round(17 * k), color: accUi } }, icon), E('span', { key: 't', style: { font: `600 ${Math.max(11, Math.round(12.5 * k))}px/1 Lexend Deca, system-ui, sans-serif`, color: o.headCol || ui.fg2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, textDecoration: o.headStrike ? 'line-through' : 'none' } }, o.head || title)], { minHeight: Math.round(18 * k) }),
+          E('span', { key: 'tack' + settle + (drag ? 'd' : ''), className: 'fh-tack' + (drag || st.pinOut === id ? ' off' : ''), 'aria-hidden': true, style: { color: accUi, top: -22, zoom: k < 0.75 ? 0.8 : 1, animation: drag || st.pinOut === id ? 'fh-tack-off .3s cubic-bezier(.3,0,.6,1) forwards' : settle ? 'fh-tack-in .38s cubic-bezier(.3,.6,.4,1) .3s both' : 'fh-tack-in .42s cubic-bezier(.3,.6,.4,1) .85s both' } }, E('span', { className: 'sh' }), E('span', { dangerouslySetInnerHTML: { __html: TACK_SVG } })),
+          row([z === 'S' ? null : E('span', { key: 'i', style: { ...ICON, fontSize: Math.round(17 * k), color: accUi } }, icon), E('span', { key: 't', style: { font: `600 ${Math.max(11, Math.round(12.5 * k))}px/1 Lexend Deca, system-ui, sans-serif`, color: o.headCol || ui.fg2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, textDecoration: o.headStrike ? 'line-through' : 'none' } }, o.head || title)], { minHeight: Math.round(18 * k) }),
           E('div', { style: { ...fill, overflow: 'hidden' } }, body(z, k, U, W, H, pad)),
           E('div', { className: 'fh-card-tools', style: { position: 'absolute', top: -12, right: -10, display: 'flex', gap: 4 } },
             o.open ? tb('open', 'open_in_full', L.openFull, o.open) : null, tb('x', 'close', L.unpin, o.close)),
@@ -6584,7 +6607,7 @@ class Component extends DCLogic {
           const mic = st.snd.on ? null : row([ib('mic', 'mic', L.sndOn, this.sndStart, true, k)], { key: 'm', justifyContent: 'center', marginTop: 6 * k });
           if (z === 'M') return [row([emo(64 * k), E('div', { key: 'r', style: { flex: 1, minWidth: 0 } }, small(txt, 14 * k, { color: ink, fontWeight: 600, whiteSpace: 'normal', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, lineHeight: 1.25 }), st.snd.on ? bar : mic)], { gap: 14 * k })];
           const wrap = { whiteSpace: 'normal', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: z === 'L' ? 3 : 2, textWrap: 'balance', lineHeight: 1.2 };
-          return [emo((z === 'L' ? 110 : st.snd.on ? 46 : 34) * k), small(txt, (z === 'L' ? 16 : 11.5) * k, { key: 't', textAlign: 'center', color: ink, fontWeight: 600, marginTop: 5 * k, ...wrap }), st.snd.on ? bar : mic];
+          return [emo((z === 'L' ? 110 : st.snd.on ? 46 : 34) * k), z === 'S' && !st.snd.on ? null : small(txt, (z === 'L' ? 16 : 11.5) * k, { key: 't', textAlign: 'center', color: ink, fontWeight: 600, marginTop: 5 * k, ...wrap }), st.snd.on ? bar : mic];
         }, { alarm: st.snd.alert, open: () => this.setMode('sound'), close: unpin('pinSnd') }));
       }
       if (s.pinRiddle) {
@@ -6679,6 +6702,7 @@ class Component extends DCLogic {
           E('div', { key: 't', style: { display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 } }, small(fmtD(today, { weekday: 'long' }), 14 * k, { color: ink, fontWeight: 700 }), small(fmtD(today, { month: 'long', year: 'numeric' }), 12 * k, { textTransform: 'capitalize' }), ferie(today) || holOn(today) ? small(ferie(today) || holOn(today), 11 * k, { color: accUi }) : null)], { key: 'hd', gap: 10 * k });
         cards.push(tile('pa', 'calendar_today', L.bCal, (z, k) => {
           const list = next.length ? next.slice(0, z === 'L' ? 4 : 2).map(e => evLine(e, k)) : [small(L.bCalNoEv, 12.5 * k, { key: 'no' })];
+          if (z !== 'L' && holOn(today)) list.splice(next.length ? 1 : 0);
           if (z === 'S') return [hd(k), E('div', { key: 'l', style: { marginTop: 8 * k, display: 'flex', flexDirection: 'column', gap: 4 * k } }, list.slice(0, 1))];
           return [hd(k, z === 'L'), E('div', { key: 'l', style: { marginTop: 10 * k, display: 'flex', flexDirection: 'column', gap: 5 * k, minHeight: 0, overflow: 'hidden' } }, list), z === 'L' ? E('div', { key: 'sp', style: { flex: 1 } }) : null, z === 'L' ? row([ib('add', 'add', L.bCalAdd, () => this.betaOpen('pa'), true, k)], { key: 'b', justifyContent: 'flex-end' }) : null];
         }, { open: () => this.betaOpen('pa'), close: unpin('pinCal') }));
@@ -6703,10 +6727,10 @@ class Component extends DCLogic {
       if (st.big && !st.docs) {
         const id = st.big, close = () => this.setState({ big: null }), W = Math.min(st.vw - 32, 1100), H = Math.min(st.vh - 32, 720);
         const title = { pd: L.bRand, pl: L.bLight, pw: L.bWork, pk: L.bCd, pa: L.bCal }[id], pinK = { pd: 'pinRand', pl: 'pinLight', pw: 'pinWork', pk: 'pinCd', pa: 'pinCal' }[id];
-        let body = null;
+        const slim = W < 640; let body = null;
         if (id === 'pd') {
           const d = this.randData(), lst = this.randList(), r = st.rand || {}, shown = r.spin ? r.flash : r.pick, size = s.randGroup || 4;
-          const left = E('div', { key: 'l', style: { width: Math.min(300, W * 0.34), flexShrink: 0, display: 'flex', flexDirection: 'column', minHeight: 0 } },
+          const left = E('div', { key: 'l', style: { width: slim ? '100%' : Math.min(300, W * 0.34), order: slim ? 2 : 0, flexShrink: 0, display: 'flex', flexDirection: 'column', minHeight: 0 } },
             lab(L.bListName), row2([E('select', { key: 'ls', value: d.cur, onChange: (e) => this.randUse(e.target.value), style: { flex: 1, minWidth: 0, height: 40, borderRadius: 10, border: `1px solid ${ui.border}`, background: hexA(ink, 0.06), color: ink, font: '500 14px Lexend Deca, system-ui, sans-serif', padding: '0 8px' } }, d.lists.map((x, i) => E('option', { key: x.id, value: x.id }, x.name || `${L.bList} ${i + 1}`))), btn('nl', '', this.randNew, { icon: 'add', title: L.bNewList }), btn('dl', '', this.randDel, { icon: 'delete', title: L.bDelList })]),
             field('ln', { type: 'text', value: lst.name || '', placeholder: L.bListName, onChange: (e) => this.randSetName(e.target.value) }, { marginTop: 8, width: '100%' }),
             lab(L.bNames + ` · ${lst.names.length}`),
@@ -6722,8 +6746,8 @@ class Component extends DCLogic {
           body = [left, right];
         }
         if (id === 'pl') {
-          const cur = s.light || 'green', d = Math.min((H - 190) / 3.4, 150);
-          body = [E('div', { key: 'c', style: { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 48 } },
+          const cur = s.light || 'green', d = Math.min((H - (slim ? 330 : 190)) / 3.4, 150);
+          body = [E('div', { key: 'c', style: { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: slim ? 20 : 48, flexDirection: slim ? 'column' : 'row' } },
             E('div', { key: 'h', style: { display: 'flex', flexDirection: 'column', gap: d * 0.18, padding: d * 0.2, borderRadius: d * 0.45, background: '#1d1f24', boxShadow: '0 10px 30px rgba(0,0,0,.4), inset 0 1px 0 #ffffff22' } }, LIGHTS.map(c => E('button', { key: c[0], type: 'button', className: 'fh-btn', title: L['bL_' + c[0]], onClick: () => this.setLight(c[0]), style: { width: d, height: d, borderRadius: '50%', border: 0, cursor: 'pointer', padding: 0, position: 'relative', background: hexA(c[1], 0.18), boxShadow: `inset 0 ${d * 0.08}px ${d * 0.2}px #0008` } }, bulb(c, d, cur === c[0])))),
             E('div', { key: 't', style: { display: 'flex', flexDirection: 'column', gap: 14 } }, LIGHTS.map(c => btn(c[0], L['bL_' + c[0]], () => this.setLight(c[0]), { h: 52, fs: 20, on: cur === c[0], style: { justifyContent: 'flex-start', borderColor: cur === c[0] ? c[1] : ui.border } }))))];
         }
@@ -6747,7 +6771,7 @@ class Component extends DCLogic {
             c ? E('div', { key: 'w', style: { font: `${clampW(f, Math.max(400, wt))} 26px/1.2 ${ff}`, color: ink, textAlign: 'center' } }, c.name ? `${L.bCdBefore} ${c.name}` : '') : null,
             c ? E('div', { key: 'd', style: { font: '500 15px Lexend Deca, system-ui, sans-serif', color: ui.fg2 } }, fmtD(c.t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) : null,
             null),
-            E('div', { key: 'f', style: { width: Math.min(320, W * 0.34), flexShrink: 0, display: 'flex', flexDirection: 'column' } },
+            E('div', { key: 'f', style: { width: slim ? '100%' : Math.min(320, W * 0.34), flexShrink: 0, display: 'flex', flexDirection: 'column' } },
               btn('under', L.bCdUnder, () => this.setS({ cdUnder: !s.cdUnder }), { icon: s.cdUnder ? 'check' : 'add', on: !!s.cdUnder, h: 38, fs: 13.5, style: { alignSelf: 'flex-start' } }),
               lab(L.bCdQuick), E('div', { key: 'q', style: { display: 'flex', flexWrap: 'wrap', gap: 8 } }, sc.map(([l, fn], i) => btn('q' + i, l, fn, { h: 36, fs: 13.5, on: i === 0 && !s.cdDate }))),
               lab(L.bZone), E('div', { key: 'z', style: { display: 'flex', gap: 8 } }, ['A', 'B', 'C'].map(zz => btn('z' + zz, zz, () => this.setS({ schoolZone: zz }), { h: 36, on: schZone === zz, style: { minWidth: 48 } }))),
@@ -6769,11 +6793,11 @@ class Component extends DCLogic {
                 fe ? E('span', { key: 'f', style: { font: '600 10.5px/1.2 Lexend Deca, system-ui, sans-serif', color: '#e11d48', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, fe) : null,
                 ...de.slice(0, Math.max(1, Math.floor((cellH - 30) / 17))).map(e => E('span', { key: e.id, style: { font: '500 11px/1.4 Lexend Deca, system-ui, sans-serif', padding: '0 5px', borderRadius: 5, background: hexA(e.color || accUi, 0.85), color: bestInk(e.color || accUi), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, (e.time ? e.time + ' ' : '') + e.title)));
             })),
-            E('div', { key: 'lg', style: { display: 'flex', gap: 14, marginTop: 8, font: '500 12px Lexend Deca, system-ui, sans-serif', color: ui.fg2 } }, E('span', { key: 'h' }, E('span', { style: { display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: hexA('#22c55e', 0.35), marginRight: 5 } }), `${L.bCalHoliday} (${L.bZone} ${schZone})`), E('span', { key: 'g' }, L.bCalSoon)));
+            E('div', { key: 'lg', style: { display: 'flex', gap: 14, marginTop: 8, font: '500 12px Lexend Deca, system-ui, sans-serif', color: ui.fg2 } }, E('span', { key: 'h' }, E('span', { style: { display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: hexA('#22c55e', 0.35), marginRight: 5 } }), `${L.bCalHoliday} (${L.bZone} ${schZone})`)));
           const [sy, sm, sd] = selD.split('-').map(Number), sDate = new Date(sy, sm - 1, sd), dayEvs = evs.filter(e => e.date === selD), fm = st.calF || {};
           const COLS = ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#a855f7', '#14b8a6'];
           const addEv = () => { const t = (fm.title || '').trim(); if (!t) return; this.calAdd({ date: selD, time: fm.time || '', title: t.slice(0, 80), color: fm.color || COLS[0], rem: fm.rem == null ? (fm.time ? 0 : -1) : +fm.rem }); this.setState({ calF: { color: fm.color } }); };
-          const side = E('div', { key: 's', style: { width: Math.min(300, W * 0.3), flexShrink: 0, display: 'flex', flexDirection: 'column', minHeight: 0 } },
+          const side = E('div', { key: 's', style: { width: slim ? '100%' : Math.min(300, W * 0.3), flexShrink: 0, display: 'flex', flexDirection: 'column', minHeight: 0 } },
             E('div', { key: 'd', style: { font: `${clampW(f, Math.max(500, wt))} 22px/1.15 ${ff}`, color: ink } }, fmtD(sDate, { weekday: 'long', day: 'numeric', month: 'long' })),
             ferie(sDate) || holOn(sDate) ? E('div', { key: 'x', style: { font: '500 13px Lexend Deca, system-ui, sans-serif', color: accUi, marginTop: 4 } }, [ferie(sDate), holOn(sDate)].filter(Boolean).join(' · ')) : null,
             E('div', { key: 'l', style: { display: 'flex', flexDirection: 'column', gap: 6, margin: '12px 0', overflowY: 'auto', minHeight: 0, maxHeight: H * 0.32 } }, dayEvs.length ? dayEvs.map(e => E('div', { key: e.id, style: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 10, background: hexA(e.color || accUi, 0.16), borderLeft: `4px solid ${e.color || accUi}` } },
@@ -6790,8 +6814,8 @@ class Component extends DCLogic {
         }
         kids.push(E('div', { key: 'big', 'data-exit': '', 'data-menu': 'none', onPointerDown: (e) => { if (e.target === e.currentTarget) close(); }, onContextMenu: (e) => e.stopPropagation(), style: { position: 'absolute', inset: 0, zIndex: 40, background: 'rgba(8,8,12,.62)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'auto', animation: 'fh-fade .25s ease both' } },
           E('div', { style: { width: W, height: H, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', padding: '16px 22px 20px', borderRadius: 26, background: ui.scheme === 'light' ? 'rgba(250,249,247,.97)' : 'rgba(24,22,28,.96)', backdropFilter: 'blur(22px)', border: `1px solid ${ui.border}`, boxShadow: '0 30px 80px rgba(0,0,0,.45)', color: ink, animation: 'fh-panel-open .38s cubic-bezier(.2,.8,.2,1) both' } },
-            row2([E('div', { key: 't', style: { flex: 1, font: '650 17px/1 Lexend Deca, system-ui, sans-serif' } }, title), !s[pinK] ? btn('pin', L.bPin, () => this.dockToggle(pinK), { icon: 'keep', h: 36, fs: 13 }) : null, btn('x', '', close, { icon: 'close', h: 36, title: L.close })], { marginBottom: 10 }),
-            E('div', { style: { flex: 1, minHeight: 0, display: 'flex', gap: 24 } }, body))));
+            row2([E('div', { key: 't', style: { flex: 1, font: '650 17px/1 Lexend Deca, system-ui, sans-serif' } }, title), !s[pinK] ? btn('pin', slim ? '' : L.bPin, () => this.dockToggle(pinK), { icon: 'keep', h: 36, fs: 13 }) : null, btn('x', '', close, { icon: 'close', h: 36, title: L.close })], { marginBottom: 10 }),
+            E('div', { style: { flex: 1, minHeight: 0, display: 'flex', gap: slim ? 18 : 24, ...(slim ? { flexDirection: 'column', overflowY: 'auto' } : {}) } }, slim ? body.map((x, i) => (x && x.props && x.props.style ? React.cloneElement(x, { key: x.key || i, style: { ...x.props.style, flex: x.props.style.flex ? '1 0 auto' : undefined, minHeight: x.props.style.flex ? 200 : undefined } }) : x)) : body))));
       }
       // ---- rappels de l'agenda : petites cartes en bas à droite ----
       if ((st.notifs || []).length) kids.push(E('div', { key: 'nt', style: { position: 'absolute', right: 18, bottom: 18, zIndex: 45, display: 'flex', flexDirection: 'column', gap: 10, pointerEvents: 'auto' } }, st.notifs.map(n => E('div', { key: n.id, 'data-exit': 'plat', 'data-menu': 'none', style: { width: 300, display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px 14px 14px 16px', borderRadius: 18, background: ui.scheme === 'light' ? 'rgba(250,249,247,.97)' : 'rgba(24,22,28,.96)', border: `1px solid ${ui.border}`, borderLeft: `5px solid ${n.ev.color || accUi}`, boxShadow: '0 14px 40px rgba(0,0,0,.35)', color: ink, animation: 'fh-panel-open .4s cubic-bezier(.2,.8,.2,1) both' } },
@@ -6989,7 +7013,7 @@ class Component extends DCLogic {
         if (it.input) return E('div', { key: it.key, style: { padding: '6px 10px 8px' } },
           E('input', { type: 'text', value: it.value || '', placeholder: it.ph, autoFocus: true, onChange: (e) => it.onText(e.target.value), onKeyDown: (e) => { if (e.key === 'Enter') this.closeMenu(); }, style: { width: '100%', height: 32, boxSizing: 'border-box', padding: '0 10px', borderRadius: 8, border: `1px solid ${ui.border}`, background: ui.field, color: ink, font: '500 13.5px/1 Lexend Deca, system-ui, sans-serif', userSelect: 'text' } }));
         const opened = !!(M.open[level] && M.open[level].key === it.key);
-        const lead = it.thumb ? E('span', { style: { width: 30, height: 20, flexShrink: 0, borderRadius: 5, background: it.thumb, backgroundSize: 'cover', boxShadow: `inset 0 0 0 1px ${hexA(ink, 0.15)}` } })
+        const lead = it.thumb ? E('span', { key: 'th' + String(it.thumb).slice(0, 80), style: { width: 30, height: 20, flexShrink: 0, borderRadius: 5, background: it.thumb, backgroundSize: 'cover', boxShadow: `inset 0 0 0 1px ${hexA(ink, 0.15)}` } })
           : it.icon ? ico(it.icon, 18, it.danger ? '#e5484d' : ui.fg2) : ico(it.check ? 'check' : '', 18, ink);
         return E('div', { key: it.key || 'k' + i, role: 'menuitem', 'data-tour': 'mi-' + it.key, className: 'fh-mi', onPointerEnter: (e) => this.menuHover(level, it.sub ? it.key : null, e.currentTarget), onClick: (e) => this.menuClick(level, it, e.currentTarget),
           style: { display: 'flex', alignItems: 'center', gap: 10, minHeight: 34, padding: '0 10px', borderRadius: 7, cursor: it.disabled ? 'default' : 'pointer', opacity: it.disabled ? 0.45 : 1, background: opened ? ui.active : 'transparent', color: it.danger ? '#e5484d' : ink, font: '500 13.5px/1.25 Lexend Deca, system-ui, sans-serif', whiteSpace: 'nowrap' } },
@@ -7004,7 +7028,7 @@ class Component extends DCLogic {
       const overTour = st.tour != null && !!M.overTour;
       if (items0.length) menuUi = { on: true, el: E('div', { key: 'menus', 'data-menu-layer': '', onClick: (e) => { if (e.target === e.currentTarget) this.closeMenu(); }, onContextMenu: this.menuReopen, style: { position: 'fixed', inset: 0, zIndex: overTour ? 80 : 70 } },
         levels.map((items, level) => E('div', { key: 'm' + level + '-' + M.seq, ref: this.menuRef(level), role: 'menu', className: 'fh-menu', 'data-tour': 'menu' + level,
-          style: { position: 'fixed', left: -9999, top: 0, minWidth: 236, maxWidth: 340, maxHeight: 'calc(100vh - 16px)', overflowY: 'auto', overscrollBehavior: 'contain', boxSizing: 'border-box', padding: 5, borderRadius: 12, background: panelBg, border: `1px solid ${ui.border}`, boxShadow: '0 18px 50px rgba(0,0,0,.32), 0 3px 10px rgba(0,0,0,.18)', color: ink, scrollbarWidth: 'thin', colorScheme: ui.scheme, '--mh': ui.hover, animation: 'fh-menu-in .14s ease-out both', transformOrigin: '0 0', viewTransitionName: 'fh-menu' + level } },
+          style: { position: 'fixed', left: -9999, top: 0, minWidth: 236, maxWidth: 340, maxHeight: 'calc(100vh - 16px)', overflowY: 'auto', overscrollBehavior: 'contain', boxSizing: 'border-box', padding: 5, borderRadius: 12, background: panelBg, border: `1px solid ${ui.border}`, boxShadow: '0 18px 50px rgba(0,0,0,.32), 0 3px 10px rgba(0,0,0,.18)', color: ink, scrollbarWidth: 'thin', colorScheme: ui.scheme, '--mh': ui.hover, animation: 'fh-menu-in .14s ease-out both', transformOrigin: '0 0', } },
           // les lignes arrivent l'une après l'autre : 17 ms d'écart, plus 0,2 s réparties sur toute la liste
           items.map((it, i) => { const el = rowEl(it, i, level), gap = 17 + 200 / Math.max(1, Math.min(items.length, 41) - 1); return React.cloneElement(el, { className: (el.props.className ? el.props.className + ' ' : '') + 'fh-row', style: { ...el.props.style, animation: `fh-mi-in .32s cubic-bezier(.2,.8,.2,1) ${Math.round(Math.min(i, 40) * gap)}ms both` } }); })))) };
     }
@@ -7214,7 +7238,7 @@ class Component extends DCLogic {
       const glass = { background: ui.bar || (dark ? 'rgba(28,26,31,.8)' : 'rgba(255,255,255,.8)'), border: `1px solid ${ui.border}`, boxShadow: ui.shadow, backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' };
       if (!f && st.tour == null && !st.docs && (!hidden || st.fbUnread > 0)) {
         fbEls.push(E('button', { key: 'fbbtn', 'data-g': 'fbbtn', type: 'button', className: 'fh-btn', 'data-menu': 'none', 'aria-label': L.fbBtn, title: L.fbBtn, onClick: (e) => { stop(e); this.fbOpen(); }, onPointerDown: stop,
-          style: { position: 'absolute', right: 18, bottom: 18, zIndex: 46, width: 48, height: 48, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', color: ui.fg, cursor: 'pointer', padding: 0, ...glass, animation: 'fh-bar-fadein .4s ease both' } },
+          style: { position: 'absolute', right: 18, bottom: st.vw < 560 && s.mode === 'clock' ? 84 : 18, zIndex: 46, width: 48, height: 48, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', color: ui.fg, cursor: 'pointer', padding: 0, ...glass, animation: 'fh-bar-fadein .4s ease both' } },
           E('span', { style: { ...ICON, fontSize: 26 } }, 'contact_support'),
           st.fbUnread > 0 ? E('span', { style: { position: 'absolute', top: -4, right: -4, minWidth: 20, height: 20, padding: '0 5px', boxSizing: 'border-box', borderRadius: 99, background: '#e5484d', color: '#fff', font: '700 12px/20px Lexend Deca, system-ui, sans-serif', textAlign: 'center', boxShadow: `0 0 0 2px ${ui.solid || '#fff'}`, animation: 'fh-tabpop .6s cubic-bezier(.2,.8,.2,1) both' } }, String(Math.min(9, st.fbUnread))) : null));
         if (st.fbUnread > 0 && st.fbTip) fbEls.push(E('div', { key: 'fbtip', 'data-menu': 'none', role: 'status', onClick: (e) => { stop(e); this.fbOpen(); }, onPointerDown: stop,
@@ -7342,7 +7366,7 @@ class Component extends DCLogic {
         return { show: mode === 'clock' && !!(s.showDate || zoneText || cdT), hasText: !!dateText, text: dateText, hasZone: !!zoneText, zone: zoneText, hasCd: !!cdT, cd: cdT ? E('span', null, EMI('hourglass_top', '0.95em', { verticalAlign: '-0.14em', marginRight: '0.3em', opacity: 0.85 }), cdT) : '', style: dateStyle }; })(),
       cities: { show: mode === 'clock' && citiesList.length > 0, list: citiesList, style: { order: 3, display: 'flex', flexWrap: 'wrap', justifyContent: P[1], gap: '1em 2.4em', marginTop: Math.round(dPx * 0.9) + 'px', fontFamily: stack(df), fontWeight: clampW(df, 400), fontSize: Math.round(dPx * 0.8) + 'px', lineHeight: 1.1, color: dateColor, opacity: dateOp, textShadow: legib } },
       prog: { ...(mode === 'timer' ? { show: tm.dur > 0 && (tmRun || tm.done || tmLeft !== tm.dur), width: (tmFrac * 100).toFixed(3) + '%', label: pct0.format(tmFrac) } : { show: mode === 'clock' && !!s.progress, width: (dayPct * 100).toFixed(3) + '%', label: `${pct0.format(dayPct)} ${L.ofDay}` }), track: hexA(s.color, 0.16), fill: s.accent, labelColor: s.color, labelBg: lum(s.color) > 0.3 ? 'rgba(0,0,0,.5)' : 'rgba(255,255,255,.72)' },
-      chrome: { barAnim: (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? (hidden || st.docs ? 'fh-bar-fadeout .4s ease forwards' : 'fh-bar-fadein .3s ease both') : hidden || st.docs ? 'fh-bar-out .38s cubic-bezier(.5,0,.75,.3) forwards' : 'fh-bar-in .42s cubic-bezier(.22,.8,.3,1) both', labels: st.vw > 820, btnPad: st.vw > 820 ? (compact ? '0 9px' : '0 13px 0 10px') : '0', ez: '.6s cubic-bezier(.45,0,.2,1)', lblCol: compact ? '0fr' : '1fr', lblOp: compact ? 0 : 1, lblFade: compact ? '.22s ease' : '.32s ease .14s', setBg: st.tab ? ui.active : 'transparent', tabsFlex: st.vw < 1240 ? '1 0 100%' : '1', tabsOrder: st.vw < 1240 ? 9 : 0, sepDisplay: st.vw < 1240 ? 'none' : 'block', opacity: hidden || st.docs ? 0 : 1, pe: hidden || st.docs ? 'none' : 'auto', brand: st.vw > 560, wide: st.vw > 1520, surprisePad: st.vw > 1520 ? '0 12px 0 9px' : '0', fsIcon: st.fs ? 'fullscreen_exit' : 'fullscreen', dotRing: hexA(s.accent, 0.22), pumpkin: spooky },
+      chrome: { barAnim: (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? (hidden || st.docs ? 'fh-bar-fadeout .4s ease forwards' : 'fh-bar-fadein .3s ease both') : hidden || st.docs ? 'fh-bar-out .38s cubic-bezier(.5,0,.75,.3) forwards' : 'fh-bar-in .42s cubic-bezier(.22,.8,.3,1) both', labels: st.vw > 820 && !(st.barTight >= st.vw), btnPad: st.vw > 820 && !(st.barTight >= st.vw) ? (compact ? '0 9px' : '0 13px 0 10px') : '0', ez: '.6s cubic-bezier(.45,0,.2,1)', lblCol: compact ? '0fr' : '1fr', lblOp: compact ? 0 : 1, lblFade: compact ? '.22s ease' : '.32s ease .14s', setBg: st.tab ? ui.active : 'transparent', tabsFlex: st.vw < 1240 ? '1 0 100%' : '1', tabsOrder: st.vw < 1240 ? 9 : 0, sepDisplay: st.vw < 1240 ? 'none' : 'block', opacity: hidden || st.docs ? 0 : 1, pe: hidden || st.docs ? 'none' : 'auto', brand: st.vw > 560, wide: st.vw > 1520, surprisePad: st.vw > 1520 ? '0 12px 0 9px' : '0', fsIcon: st.fs ? 'fullscreen_exit' : 'fullscreen', dotRing: hexA(s.accent, 0.22), pumpkin: spooky },
       menuUi, zones, blockRef: this.blockRef, clockDown: this.clockDown, onCtx: this.onCtx, openSettings: this.openSettings,
       modes, modePillRef: this.modePillRef, pill: { bg: hexA(s.accent, dark ? 0.26 : 0.18), ring: `inset 0 0 0 1px ${hexA(s.accent, 0.45)}` }, panel: { open: !!st.tab, back: false, tip: st.tab === 'clock', maxH: st.vw < 1240 ? 'calc(100vh - 140px)' : 'calc(100vh - 96px)', dir: st.vw >= 760 ? 'row' : 'column', nav: (() => {
         if (!st.tab) return null;
