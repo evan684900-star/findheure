@@ -814,6 +814,7 @@ const NEWSHIKEY = 'findheure:newshi:v1';
 const PHOTOKEY = 'findheure:photo-hasard:v1';
 const NEWSKEY = 'findheure:news:v1';
 const NEWS = [
+  { v: '2.56.1', d: '2026-12-29', items: ['Plus de son quand on pose ou qu’on enlève un widget.|No more sound when you add or remove a widget.'] },
   { v: '2.56.0', d: '2026-12-29', items: ['Ta prochaine visite commence sur une vraie photo, tirée au hasard. « Annuler » remet ton décor.|Your next visit starts on a real photo, picked at random. “Undo” brings your scenery back.', 'Réparé : changer de thème pouvait faire planter l’onglet.|Fixed: changing the theme could crash the tab.', 'Réparé : le compte à rebours vers les vacances restait parfois vide.|Fixed: the countdown to the holidays was sometimes empty.', 'Les outils de classe tiennent sur un téléphone, et sont traduits en espagnol et en allemand.|Classroom tools fit on a phone, and are translated into Spanish and German.'] },
   { v: '2.55.0', d: '2026-12-28', items: ['Les titres des menus sont écrits à la main, fini les petites majuscules.|Menu headings are handwritten, no more tiny capitals.', 'La boule de la corde ne passe plus devant le texte, et « Compte à rebours » n’est plus coupé.|The cord’s knob no longer covers the text, and “Countdown” is no longer cut off.'] },
   { v: '2.54.0', d: '2026-12-28', items: ['Les widgets glissent jusqu’à leur place quand ils se rangent.|Widgets slide into place when they tidy up.', 'À l’ouverture, le décor apparaît, puis l’heure, puis le reste.|On opening, the scenery appears, then the time, then everything else.', 'Réparé : à partir de 3 widgets, on peut de nouveau en déplacer un sans qu’il se décroche.|Fixed: with 3 widgets or more, dragging one no longer lets go of it.'] },
@@ -828,7 +829,7 @@ const NEWS = [
   { v: '2.51.3', d: '2026-12-22', items: ['Un petit son aussi quand la réponse est bonne.|A little sound for right answers too.'] },
   { v: '2.51.2', d: '2026-12-22', items: ['Deux nouveaux sons : l’alerte du sonomètre et la mauvaise réponse dans les jeux.|Two new sounds: the sound meter alert and wrong answers in games.'] },
   { v: '2.51.1', d: '2026-12-22', items: ['La sonnerie Réveil a aussi son vrai son.|The Alarm clock ringtone now has a real sound too.'] },
-  { v: '2.51.0', d: '2026-12-22', items: ['De vrais sons, faits maison : carillon, cloche et gong pour le minuteur, un pop pour les widgets, un roulement et un ta-da pour le tirage au sort.|Real homemade sounds: chime, bell and gong for the timer, a pop for widgets, a drum roll and a ta-da for the random picker.', 'Pour couper les petits sons : clic sur le fond, puis Ambiance.|To turn small sounds off: click the background, then Ambience.'] },
+  { v: '2.51.0', d: '2026-12-22', items: ['De vrais sons, faits maison : carillon, cloche et gong pour le minuteur, un roulement et un ta-da pour le tirage au sort.|Real homemade sounds: chime, bell and gong for the timer, a drum roll and a ta-da for the random picker.', 'Pour couper les petits sons : clic sur le fond, puis Ambiance.|To turn small sounds off: click the background, then Ambience.'] },
   { v: '2.50.0', d: '2026-12-22', items: ['10 nouvelles photos qui bougent : le train traverse le pont, le moulin tourne, les requins nagent, la chouette bat des ailes… Elles sont dans Thèmes, filtre Photos.|10 new moving photos: the train crosses the bridge, the windmill turns, the sharks swim, the owl flaps its wings… Find them in Themes, Photos filter.'] },
   { v: '2.49.1', d: '2026-12-22', items: ['Un petit bonjour en haut de cette fenêtre, différent à chaque fois.|A little hello at the top of this window, different every time.'] },
   { v: '2.49.0', d: '2026-12-22', items: ['Moins de rebonds : les menus et les fenêtres s’ouvrent en fondu.|Less bouncing: menus and windows simply fade in.', 'Les textes et la visite guidée sont plus courts, et le site te dit « tu » partout.|Shorter texts and a shorter guided tour in French.'] },
@@ -1178,7 +1179,7 @@ const T_RAW = {
   a_none: "Aucune|None|Ninguna|Keine", a_fade: "Fondu|Fade|Fundido|Blende", a_slide: "Glisse|Slide|Deslizar|Gleiten", a_drop: "Chute|Drop|Caída|Fallen",
   a_flip: "Bascule|Flip|Giro|Kippen", a_blur: "Flou|Blur|Desenfoque|Unschärfe", a_pop: "Pop|Pop|Pop|Pop",
   breathe: "Respiration lente|Slow breathing|Respiración lenta|Langsames Atmen", vignette: "Vignettage|Vignette|Viñeta|Vignette", grain: "Grain|Grain|Grano|Körnung",
-  scanlines: "Lignes d’écran cathodique|CRT scanlines|Líneas de pantalla CRT|Röhren-Scanlines", sfx: "Petits sons (widgets, corde, outils, jeux)|Small sounds (widgets, cord, tools, games)|Sonidos cortos (widgets, herramientas, juegos)|Kleine Töne (Widgets, Werkzeuge, Spiele)", tick: "Son tic-tac|Ticking sound|Sonido tic-tac|Tick-Tack-Geräusch",
+  scanlines: "Lignes d’écran cathodique|CRT scanlines|Líneas de pantalla CRT|Röhren-Scanlines", sfx: "Petits sons (corde, outils, jeux)|Small sounds (cord, tools, games)|Sonidos cortos (cuerda, herramientas, juegos)|Kleine Töne (Schnur, Werkzeuge, Spiele)", tick: "Son tic-tac|Ticking sound|Sonido tic-tac|Tick-Tack-Geräusch",
   hQuality: "Qualité de l’image|Image quality|Calidad de imagen|Bildqualität", quality: "Qualité|Quality|Calidad|Qualität",
   q_ultra: "Ultra|Ultra|Ultra|Ultra", q_high: "Haute|High|Alta|Hoch", q_medium: "Moyenne|Medium|Media|Mittel", q_low: "Faible|Low|Baja|Niedrig",
   qi_ultra: "Tout à fond : profondeur 3D qui suit la souris, reflets, étoiles filantes, deux fois plus de particules. Il faut un ordinateur récent.|Everything maxed out: 3D depth following the mouse, the time reflected in water, a shadow following the sun, a glow around the mouse, shooting stars, twice as many particles. For a recent computer.|Todo al máximo: profundidad 3D que sigue al ratón, la hora reflejada en el agua, sombra que sigue al sol, halo alrededor del ratón, estrellas fugaces, el doble de partículas. Para un ordenador reciente.|Alles auf Maximum: 3D-Tiefe mit der Maus, Spiegelung der Uhrzeit im Wasser, Schatten nach dem Sonnenstand, Lichtschein um die Maus, Sternschnuppen, doppelt so viele Partikel. Für einen neueren Computer.",
@@ -1542,7 +1543,7 @@ function alarmVoice(ctx, dest, t, kind) {
 const SND_BYTES = {};
 const soundBytes = (name) => SND_BYTES[name] || (SND_BYTES[name] = fetch('./sons/' + name + '.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => { delete SND_BYTES[name]; throw e; }));
 // au premier clic sur la page, les petits sons sont téléchargés (environ 150 Ko) pour partir sans retard ensuite
-const SND_SMALL = ['widget-pop', 'widget-retire', 'corde-zip', 'piece-lancer', 'piece-ting', 'tirage-roulement', 'tirage-tada', 'jeu-bon', 'jeu-faux', 'jeu-gagne', 'feu-clic'];
+const SND_SMALL = ['corde-zip', 'piece-lancer', 'piece-ting', 'tirage-roulement', 'tirage-tada', 'jeu-bon', 'jeu-faux', 'jeu-gagne', 'feu-clic'];
 window.addEventListener('pointerdown', () => { if (navigator.connection && navigator.connection.saveData) return; setTimeout(() => SND_SMALL.forEach(n => soundBytes(n).catch(() => {})), 300); }, { once: true, capture: true });
 const loadSound = (ctx, name) => soundBytes(name).then(x => x.slice(0))
   .then(ab => new Promise((ok, ko) => { const p = ctx.decodeAudioData(ab, ok, ko); if (p && p.catch) p.catch(ko); })).catch(() => null);
@@ -3181,7 +3182,7 @@ class Component extends DCLogic {
   };
   unlockAudio = () => { const ac = this.ac; if (ac && ac.state !== 'running' && ac.state !== 'closed') { const r = ac.resume(); if (r && r.catch) r.catch(() => {}); } };
   alarmBuf = (ac, kind) => { const m = this.alarmBufs || (this.alarmBufs = {}), k = kind + '@' + ac.sampleRate; return m[k] || (m[k] = renderAlarm(kind, ac.sampleRate, ac)); };
-  // petits sons (dossier sons/) : pop des widgets, roulement et « ta-da » du tirage ; se coupent avec le réglage sfx
+  // petits sons (dossier sons/) : roulement et « ta-da » du tirage ; se coupent avec le réglage sfx
   // must : joué même si les petits sons sont coupés (alerte du sonomètre, qui a son propre bouton) ; ko : secours si le fichier manque
   sfxLoad = (name) => { const m = this.sfxBufs || (this.sfxBufs = {}), ac = this.audio(); if (!ac) return Promise.resolve(null); return m[name] || (m[name] = loadSound(ac, name).then(b => { if (!b) delete m[name]; return b; })); };
   sfx = (name, vol, must, ko) => {
@@ -3195,9 +3196,6 @@ class Component extends DCLogic {
       try { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; g.gain.value = vol; src.connect(g); g.connect(ac.destination); src.start(); (this.sfxLog || (this.sfxLog = [])).push(name); if (this.sfxLog.length > 20) this.sfxLog.shift(); } catch (e) {}
     });
   };
-  // le « pop » tombe quand la punaise se plante dans la feuille
-  sfxPin = () => { clearTimeout(this.sfxPinT); const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; this.sfxPinT = setTimeout(() => this.sfx('widget-pop', 0.45), rm ? 0 : 1150); };
-  sfxUnpin = () => { clearTimeout(this.sfxPinT); this.sfx('widget-retire', 0.45); };
   alarmKind = () => (ALARMS.includes(this.state.s.alarmSnd) ? this.state.s.alarmSnd : 'chime');
   // la sonnerie est programmée dans le moteur audio dès le départ du minuteur : elle part à l'heure même si l'onglet est en arrière-plan
   planAlarm = (endAt) => {
@@ -3561,7 +3559,7 @@ class Component extends DCLogic {
   pinTool = (which) => {
     const k = which === 'timer' ? 'pinTimer' : which === 'sound' ? 'pinSnd' : 'pinSw', L = this.L();
     if (this.state.s[k]) { this.dockToggle(k); return; }
-    this.sfxPin(); this.setS({ [k]: true, mode: 'clock' }); this.toast(which === 'timer' ? L.pinnedT : which === 'sound' ? L.pinnedSnd : L.pinnedS);
+    this.setS({ [k]: true, mode: 'clock' }); this.toast(which === 'timer' ? L.pinnedT : which === 'sound' ? L.pinnedSnd : L.pinnedS);
   };
   stopEv = (e) => { e.stopPropagation(); };
   // ---------- page vierge (traitement de texte, docs.js chargé à la demande) ----------
@@ -3638,7 +3636,7 @@ class Component extends DCLogic {
   coinPinFlip = () => { if (this.state.pinCoinBusy) return; this.setState({ pinCoinBusy: true, pinCoinRes: null }); setTimeout(() => { const r = Math.random() < 0.5 ? 'face' : 'pile', n = { pile: 0, face: 0, ...(this.state.pinCoinN || {}) }; n[r]++; this.setState({ pinCoinBusy: false, pinCoinRes: r, pinCoinN: n }); }, 900); };
   pinCount = (s) => ['pinTimer', 'pinSw', 'pinSnd', 'pinRiddle', 'pinCoin', ...(window.FH_BETA ? ['pinRand', 'pinLight', 'pinWork', 'pinCd', 'pinCal'] : [])].filter(k => s[k]).length;
   pinTidy = () => { const old = this.state.s.pinPos || {}; if (!Object.keys(old).length) return; this.setS({ pinPos: {} }); this.toast(this.L().wTidied, () => this.setS({ pinPos: old })); };
-  dockToggle = (k) => { const L = this.L(), on = !this.state.s[k]; if (!on) { const id = { pinTimer: 'pt', pinSw: 'ps', pinSnd: 'pn', pinRiddle: 'pr', pinCoin: 'pc', pinRand: 'pd', pinLight: 'pl', pinWork: 'pw', pinCd: 'pk', pinCal: 'pa' }[k]; if (this.state.pinOut === id) return; this.sfxUnpin(); this.setState({ pinOut: id }); clearTimeout(this.pinOutT); this.pinOutT = setTimeout(() => { this.setState({ pinOut: null }); this.setS({ [k]: false }); }, 560); return; } this.sfxPin(); const tidy = on && this.pinCount(this.state.s) + 1 >= 4 && Object.keys(this.state.s.pinPos || {}).length, oldPos = this.state.s.pinPos; this.setS(tidy ? { [k]: on, pinPos: {} } : { [k]: on }); if (tidy) this.toast(L.wTidied, () => this.setS({ pinPos: oldPos })); else if (on) this.toast({ pinTimer: L.pinnedT, pinSw: L.pinnedS, pinSnd: L.pinnedSnd, pinCoin: L.wCoin, pinRiddle: L.gRPinned, pinRand: L.bRand, pinLight: L.bLight, pinWork: L.bWork, pinCd: L.bCd, pinCal: L.bCal }[k]); if (k === 'pinRiddle' && on) this.rDayEnsure(this.gameLang()); if (k === 'pinSnd' && on) this.sndStart(); };
+  dockToggle = (k) => { const L = this.L(), on = !this.state.s[k]; if (!on) { const id = { pinTimer: 'pt', pinSw: 'ps', pinSnd: 'pn', pinRiddle: 'pr', pinCoin: 'pc', pinRand: 'pd', pinLight: 'pl', pinWork: 'pw', pinCd: 'pk', pinCal: 'pa' }[k]; if (this.state.pinOut === id) return; this.setState({ pinOut: id }); clearTimeout(this.pinOutT); this.pinOutT = setTimeout(() => { this.setState({ pinOut: null }); this.setS({ [k]: false }); }, 560); return; } const tidy = on && this.pinCount(this.state.s) + 1 >= 4 && Object.keys(this.state.s.pinPos || {}).length, oldPos = this.state.s.pinPos; this.setS(tidy ? { [k]: on, pinPos: {} } : { [k]: on }); if (tidy) this.toast(L.wTidied, () => this.setS({ pinPos: oldPos })); else if (on) this.toast({ pinTimer: L.pinnedT, pinSw: L.pinnedS, pinSnd: L.pinnedSnd, pinCoin: L.wCoin, pinRiddle: L.gRPinned, pinRand: L.bRand, pinLight: L.bLight, pinWork: L.bWork, pinCd: L.bCd, pinCal: L.bCal }[k]); if (k === 'pinRiddle' && on) this.rDayEnsure(this.gameLang()); if (k === 'pinSnd' && on) this.sndStart(); };
 
   // ---------- menus comme le clic droit de Windows : sur l'heure, la date, le fond, une note, une image, une carte ----------
   menuEls = [];
